@@ -8,10 +8,11 @@ on:
       topic:
         description: "Optional fixed topic for this video"
         required: false
-      publish:
-        description: "Publish (YouTube/TikTok/Telegram)?"
-        type: boolean
-        default: true
+      mode:
+        description: "publish = YouTube/TikTok/Telegram, review = Telegram only (owner approves), none = just build"
+        type: choice
+        options: [publish, review, none]
+        default: publish
 
 concurrency:
   group: daily-video
@@ -49,11 +50,11 @@ jobs:
       - name: Make and publish video
         run: |
           if [ -z "$GEMINI_API_KEY$GROQ_API_KEY" ]; then echo "::warning::No GROQ_API_KEY or GEMINI_API_KEY secret yet - skipping (see README)"; exit 0; fi
-          NP=""; if [ "$PUBLISH" = "false" ]; then NP="--no-publish"; fi
+          NP=""; if [ "$MODE" = "none" ]; then NP="--no-publish"; elif [ "$MODE" = "review" ]; then NP="--review"; fi
           if [ -n "$TOPIC" ]; then python -m shorts make --topic "$TOPIC" $NP; else python -m shorts make $NP; fi
         env:
           TOPIC: ${{ inputs.topic }}
-          PUBLISH: ${{ inputs.publish }}
+          MODE: ${{ inputs.mode }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}

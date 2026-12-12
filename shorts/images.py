@@ -115,9 +115,13 @@ PROVIDERS = {"cloudflare": _cloudflare, "pollinations": _pollinations, "pexels":
 
 def fetch_image(scene: dict, cfg: dict, out: Path, index: int) -> str:
     """Saves a JPEG at `out` and returns the provider name that produced it."""
-    w, h = cfg["video"]["width"], cfg["video"]["height"]
-    prompt = f'{scene["image_prompt"]}, {cfg["images"].get("style_suffix", "")}'.strip(", ")
-    seed = int(hashlib.sha1(prompt.encode()).hexdigest()[:8], 16) + index
+    w = cfg["video"]["width"]
+    h = cfg["video"].get("image_height", cfg["video"]["height"])
+    if scene.get("_full_frame"):
+        h = cfg["video"]["height"]
+    im = cfg["images"]
+    prompt = f'{im.get("style_prefix", "").strip()} {scene["image_prompt"]}, {im.get("style_suffix", "").strip()}'.strip(", ")
+    seed = scene.get("_seed") or int(hashlib.sha1(prompt.encode()).hexdigest()[:8], 16) + index
     for name in cfg["images"]["providers"]:
         try:
             if name == "placeholder":

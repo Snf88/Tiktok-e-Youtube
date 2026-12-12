@@ -17,7 +17,7 @@ FILE = ROOT / "data" / "feedback.json"
 def load() -> dict:
     if FILE.exists():
         return json.loads(FILE.read_text(encoding="utf-8"))
-    return {"offset": 0, "notes": []}
+    return {"offset": 0, "rules": [], "notes": []}
 
 
 def save(data: dict) -> None:
@@ -56,5 +56,7 @@ def collect() -> int:
 
 
 def recent_notes(n: int = 12) -> list[str]:
-    return [f'{x["date"]}: {x["text"]}' + (f' (about: {x["about"]})' if x.get("about") else "")
-            for x in load()["notes"][-n:]]
+    """Permanent rules (owner-approved, never dropped) first, then the newest Telegram notes."""
+    data = load()
+    return [f"RULE: {r}" for r in data.get("rules", [])] + [f'{x["date"]}: {x["text"]}' + (f' (about: {x["about"]})' if x.get("about") else "")
+            for x in data["notes"][-n:]]

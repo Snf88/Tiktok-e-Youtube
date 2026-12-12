@@ -18,15 +18,24 @@ MOTIONS = [
 
 
 def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int) -> None:
+    """Picture (with slow zoom/pan) in the middle band over a blurred, darkened copy of itself."""
     v = cfg["video"]
     w, h, fps = v["width"], v["height"], v["fps"]
+    ih = v.get("image_height", h)
+    top = v.get("top_band", 0) if ih < h else 0
     frames = max(1, int(round(seconds * fps)))
     z, x, y = MOTIONS[index % len(MOTIONS)]
     p = f"(on/{frames})"
     zp = (f"zoompan=z='{z.replace('p', p)}':x='{x.replace('p', p)}':y='{y.replace('p', p)}'"
-          f":d={frames}:s={w}x{h}:fps={fps}")
-    vf = f"scale={w * 3 // 2}:{h * 3 // 2},{zp},format=yuv420p"
-    run(["ffmpeg", "-y", "-i", str(img), "-vf", vf, "-frames:v", str(frames),
+          f":d={frames}:s={w}x{ih}:fps={fps}")
+    fg = f"scale={w * 3 // 2}:{ih * 3 // 2}:force_original_aspect_ratio=increase,crop={w * 3 // 2}:{ih * 3 // 2},{zp}"
+    if ih >= h:
+        vf = f"[0:v]{fg},format=yuv420p[v]"
+    else:
+        bg = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=40:3,"
+              f"eq=brightness=-0.28:saturation=0.8,zoompan=z=1:d={frames}:s={w}x{h}:fps={fps}")
+        vf = f"[0:v]split[a][b];[a]{bg}[bg];[b]{fg}[fg];[bg][fg]overlay=0:{top},format=yuv420p[v]"
+    run(["ffmpeg", "-y", "-i", str(img), "-filter_complex", vf, "-map", "[v]", "-frames:v", str(frames),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps), str(out)])
 
 

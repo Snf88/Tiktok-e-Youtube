@@ -47,7 +47,9 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
         t0 += seconds
 
     print("[3/5] images")
+    video_seed = int(datetime.now(timezone.utc).strftime("%Y%m%d")) % 100000
     for i, s in enumerate(sc["scenes"]):
+        s["_seed"] = video_seed
         img = work / f"img_{i:02d}.jpg"
         src = images.fetch_image(s, cfg, img, i)
         scenes[i]["image"] = img
@@ -57,10 +59,19 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
     ass = work / "subs.ass"
     ass.write_text(subtitles.build_ass(all_words, cfg, sc["hook_text"]), encoding="utf-8")
     final = render(scenes, ass, cfg, work, work / "final.mp4")
-    thumb = make_thumbnail(scenes[0]["image"], sc["hook_text"], cfg, work / "thumbnail.jpg")
+    thumb_img = work / "thumb_art.jpg"
+    try:
+        images.fetch_image({"image_prompt": sc["thumbnail_prompt"], "_full_frame": True, "_seed": video_seed},
+                           cfg, thumb_img, 99)
+    except Exception as e:
+        print(f"  thumbnail art failed ({e}); using scene 1")
+        thumb_img = scenes[0]["image"]
+    thumb = make_thumbnail(thumb_img, sc["hook_text"], cfg, work / "thumbnail.jpg")
 
     hashtags = list(dict.fromkeys(sc["hashtags"] + cfg["channel"].get("hashtags", [])))
     tag_line = " ".join(hashtags)
+    for s in sc["scenes"]:
+        s.pop("_seed", None)
     meta = {**{k: sc[k] for k in ("topic", "title", "description", "tags", "hook_text")},
             "hashtags": hashtags,
             "full_description": f"{sc['description']}\n\n{tag_line}",

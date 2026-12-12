@@ -20,26 +20,30 @@ video:
   words_per_second: 2.6        # used to size the script
   music_volume: 0.10           # 0 disables music; files go in assets/music/
   scene_gap: 0.15              # silence between scenes (seconds)
+  # Layout (owner rule: captions must never cover the picture):
+  # top band = hook title, middle = picture, bottom band = captions. Background = blurred picture.
+  top_band: 250
+  image_height: 1350           # picture area 1080x1350 (4:5)
 
 voice:
   engine: edge                 # edge (free, online) | silent (offline tests)
-  name: en-US-AndrewMultilingualNeural   # pt-PT: pt-PT-DuarteNeural or pt-PT-RaquelNeural
-  rate: "+8%"
-  pitch: "+0Hz"
+  name: en-US-BrianMultilingualNeural    # energetic storyteller; pt-PT: pt-PT-DuarteNeural
+  rate: "+15%"                 # owner rule: lively, never sad
+  pitch: "+2Hz"
   fallback: {lang: en, tld: com}   # gTTS backup voice if Edge fails; pt-PT: {lang: pt, tld: pt}
 
 subtitles:
   font: "Anton"                 # bundled in assets/fonts (OFL licence)
-  size: 120
-  title_size: 150
-  title_seconds: 2.6             # hook text shown at the top at the start (also the TikTok cover)
+  size: 100
+  title_size: 84
+  title_seconds: 0               # 0 = hook title stays in the top band for the whole video
   brand: true                    # small channel name watermark
   words_per_chunk: 3
   uppercase: true
   primary_colour: "&H00FFFFFF"   # ASS BGR: white
   highlight_colour: "&H0000E5FF" # ASS BGR: yellow
   outline: 7
-  margin_v: 620                  # distance from bottom (pixels); ~1/3 up the screen
+  margin_v: 120                  # inside the bottom band, below the picture
 
 llm:
   # Free tier of the Gemini API. Models are tried in order until one answers.
@@ -56,9 +60,14 @@ images:
   # pollinations = free AI images, no key (often busy: 503) | pexels = free photos (PEXELS_API_KEY)
   # placeholder = abstract background, never fails
   providers: ["cloudflare", "pexels", "pollinations", "placeholder"]
+  # ONE fixed art style for every image of every video (owner rule: never mix styles).
+  style_prefix: >-
+    2D digital illustration in a consistent graphic-novel style, clean bold outlines, flat cel shading,
+    warm cinematic palette of deep navy, teal, amber and gold, soft film grain, dramatic but friendly,
+    expressive characters with large readable faces,
   style_suffix: >-
-    cinematic digital painting, dramatic lighting, rich colours, vertical composition,
-    highly detailed, no text, no watermark
+    same art style as a single animated series, vertical 4:5 composition, main subject centred in the upper two thirds,
+    no text, no letters, no watermark, not photographic, not 3D
 
 publish:
   youtube:

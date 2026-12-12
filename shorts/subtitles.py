@@ -13,8 +13,8 @@ ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{font},{size},{primary},{primary},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,{outline},3,2,60,60,{margin_v},1
-Style: Title,{font},{title_size},{highlight},{highlight},&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,{outline},4,8,70,70,230,1
-Style: Brand,{font},44,&H50FFFFFF,&H50FFFFFF,&H90000000,&H00000000,0,0,0,0,100,100,4,0,1,2,0,8,40,40,110,1
+Style: Title,{font},{title_size},{highlight},{highlight},&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,5,3,8,50,50,{title_margin},1
+Style: Brand,{font},38,&H60FFFFFF,&H60FFFFFF,&H90000000,&H00000000,0,0,0,0,100,100,4,0,1,2,0,2,40,40,28,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -51,11 +51,12 @@ def build_ass(words: list[Word], cfg: dict, hook_text: str | None = None) -> str
     hi = s["highlight_colour"]
     out = [HEADER.format(w=v["width"], h=v["height"], font=s["font"], size=s["size"],
                          primary=s["primary_colour"], outline=s["outline"], margin_v=s["margin_v"],
-                         title_size=s.get("title_size", 120), highlight=hi)]
+                         title_size=s.get("title_size", 120), highlight=hi,
+                         title_margin=max(20, (v.get("top_band", 250) - 2 * s.get("title_size", 84)) // 2))]
     total = words[-1].end if words else 0
     if hook_text:
-        secs = s.get("title_seconds", 2.6)
-        out.append(f"Dialogue: 1,{ts(0)},{ts(secs)},Title,,0,0,0,,{{\\fad(0,250)}}{_clean(hook_text)}")
+        secs = s.get("title_seconds", 0) or (total + 1)
+        out.append(f"Dialogue: 1,{ts(0)},{ts(secs)},Title,,0,0,0,,{_clean(hook_text)}")
     if s.get("brand") and cfg["channel"].get("name"):
         out.append(f"Dialogue: 0,{ts(0)},{ts(total + 1)},Brand,,0,0,0,,{_clean(cfg['channel']['name'].upper())}")
     for chunk in chunk_words(words, s["words_per_chunk"]):

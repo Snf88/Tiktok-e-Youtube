@@ -1,4 +1,4 @@
-"""CLI.  python -m shorts make [--offline] [--no-publish] [--topic "..."]
+"""CLI.  python -m shorts make [--offline] [--no-publish|--review] [--topic "..."]
          python -m shorts check"""
 from __future__ import annotations
 
@@ -41,6 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     mk.add_argument("--topic")
     mk.add_argument("--offline", action="store_true", help="no network: sample script, silent voice, placeholder images")
     mk.add_argument("--no-publish", action="store_true")
+    mk.add_argument("--review", action="store_true", help="send only to Telegram for the owner to approve")
     mk.add_argument("--config")
     ck = sub.add_parser("check", help="show which tools and secrets are configured")
     ck.add_argument("--config")
@@ -56,6 +57,10 @@ def main(argv: list[str] | None = None) -> int:
     if a.offline:
         make_video(cfg, offline=True)
     else:
+        if a.review:  # owner review: Telegram only, YouTube/TikTok untouched
+            pub = cfg["publish"]
+            cfg = {**cfg, "publish": {**pub, "youtube": {**pub["youtube"], "enabled": False},
+                                      "tiktok": {**pub["tiktok"], "enabled": False}}}
         daily(cfg, topic=a.topic, do_publish=not a.no_publish)
     return 0
 

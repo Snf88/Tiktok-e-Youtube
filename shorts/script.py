@@ -11,6 +11,7 @@ SAMPLE_SCRIPT = {
     "description": "In 1518, hundreds of people in Strasbourg danced for days. Some never stopped.",
     "tags": ["history", "mystery", "dancing plague", "strasbourg"],
     "hook_text": "THEY DANCED TO DEATH",
+    "thumbnail_prompt": "close-up of a frightened young medieval woman dancing, crowd behind her",
     "hashtags": ["#dancingplague", "#strasbourg"],
     "scenes": [
         {"narration": "In July 1518, a woman stepped into a street in Strasbourg and started to dance.",
@@ -51,8 +52,11 @@ Rules:
 - Short spoken sentences, no emojis, no hashtags, no stage directions in narration.
 - Only well-documented facts; say "historians believe" when uncertain.
 - Last scene ends with a question that invites comments.
-- image_prompt: a concrete visual description in ENGLISH for an AI image generator, no text in image,
-  no real living people.
+- image_prompt: in ENGLISH, describe ONLY what is shown (characters, place, action, period clothing). Do NOT
+  mention any art style, medium, camera or lighting: the style is fixed by the channel. Re-describe recurring
+  characters the same way in every scene (same age, hair, clothes) so they look consistent. No text, no living people.
+- thumbnail_prompt: in ENGLISH, a close-up of the story's main character(s) FRONT AND CENTRE, big expressive faces,
+  the key mysterious detail visible, simple background (owner rule: the main characters must be obvious at first glance).
 - title: max 70 characters, curiosity-driven, no clickbait lies.
 - description: 2-3 sentences for YouTube search: what the story is, main keywords, a question.
 - tags: 5-10 lowercase keywords.
@@ -60,7 +64,7 @@ Rules:
 - hashtags: 3-5 specific hashtags for this story (with #).
 
 Reply with JSON only:
-{{"topic": "...", "title": "...", "description": "...", "tags": ["..."], "hook_text": "...", "hashtags": ["#..."],
+{{"topic": "...", "title": "...", "description": "...", "tags": ["..."], "hook_text": "...", "hashtags": ["#..."], "thumbnail_prompt": "...",
   "scenes": [{{"narration": "...", "image_prompt": "..."}}]}}"""
 
 
@@ -81,6 +85,7 @@ def validate(script: dict, cfg: dict) -> dict:
     script["hook_text"] = " ".join(hook.split()[:6])
     tags = [("#" + str(h).strip().lstrip("#")).replace(" ", "") for h in script.get("hashtags", [])]
     script["hashtags"] = [h for h in tags if len(h) > 1][:5]
+    script["thumbnail_prompt"] = str(script.get("thumbnail_prompt") or script["scenes"][0]["image_prompt"])
     return script
 
 
