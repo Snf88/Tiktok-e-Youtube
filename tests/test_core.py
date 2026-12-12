@@ -66,3 +66,8 @@ def test_llm_uses_groq_without_gemini(cfg, monkeypatch):
     monkeypatch.setattr(llm, "_groq", lambda p, c: {"ok": True})
     monkeypatch.setattr(llm, "_gemini", lambda p, c: (_ for _ in ()).throw(AssertionError("gemini called")))
     assert llm.generate_json("hi", cfg) == {"ok": True}
+
+
+def test_prompt_includes_owner_feedback(cfg):
+    p = script.build_prompt(cfg, None, [], notes=["2026-12-12: voice too fast"])
+    assert "voice too fast" in p and "feedback" in p.lower()

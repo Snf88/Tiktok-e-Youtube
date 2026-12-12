@@ -1,6 +1,8 @@
 """Turns a niche (or a queued topic) into a structured video script."""
 from __future__ import annotations
 
+import json
+
 from . import llm
 
 SAMPLE_SCRIPT = {
@@ -23,7 +25,8 @@ SAMPLE_SCRIPT = {
 }
 
 
-def build_prompt(cfg: dict, topic: str | None, avoid: list[str], winners: list[str] | None = None) -> str:
+def build_prompt(cfg: dict, topic: str | None, avoid: list[str], winners: list[str] | None = None,
+                 notes: list[str] | None = None) -> str:
     ch, v = cfg["channel"], cfg["video"]
     words = int(v["target_seconds"] * v["words_per_second"])
     subject = (f'The topic is fixed: "{topic}".' if topic else
@@ -32,6 +35,8 @@ def build_prompt(cfg: dict, topic: str | None, avoid: list[str], winners: list[s
     avoid_txt = "\n".join(f"- {t}" for t in avoid[-80:]) or "- (none yet)"
     win_txt = ("\nOur best performing videos so far (learn from their angle and tone, do not repeat them):\n"
                + "\n".join(f"- {w}" for w in winners)) if winners else ""
+    notes_txt = ("\nThe channel owner's feedback on past videos. Follow it strictly, newest wins:\n"
+                 + "\n".join(f"- {n}" for n in notes)) if notes else ""
     return f"""You write viral faceless short videos (YouTube Shorts / TikTok).
 Language for ALL text fields: {ch["language"]}.
 Audience: {ch["audience"]}.
@@ -39,7 +44,7 @@ Style: {ch["style"]}
 {subject}
 Do NOT repeat any of these past topics:
 {avoid_txt}
-{win_txt}
+{win_txt}{notes_txt}
 Rules:
 - Total narration about {words} words, split into exactly {v["scenes"]} scenes.
 - Scene 1 is the hook: one punchy sentence that creates curiosity in under 3 seconds.
@@ -79,9 +84,34 @@ def validate(script: dict, cfg: dict) -> dict:
     return script
 
 
+REVIEW = """You are a strict editor for viral history Shorts. Improve this script and return the SAME JSON shape.
+Check and fix: hook in the first sentence (under 12 words, creates curiosity); facts stated carefully (no invented
+names, dates or numbers; say "historians believe" when unsure); short spoken sentences; about {words} words over
+exactly {scenes} scenes; last scene ends with a question; image_prompt is concrete, visual, no text, no living people;
+title under 70 characters; nothing that breaks YouTube policies.
+{notes}
+Script:
+{script}"""
+
+
+def self_review(sc: dict, cfg: dict, notes: list[str] | None) -> dict:
+    v = cfg["video"]
+    prompt = REVIEW.format(words=int(v["target_seconds"] * v["words_per_second"]), scenes=v["scenes"],
+                           notes=("Owner feedback to respect:\n" + "\n".join(f"- {n}" for n in notes)) if notes else "",
+                           script=json.dumps(sc, ensure_ascii=False))
+    try:
+        return validate(llm.generate_json(prompt, cfg), cfg)
+    except Exception as e:  # keep the first draft if the review fails
+        print(f"  self-review skipped: {str(e)[:150]}")
+        return sc
+
+
 def write_script(cfg: dict, topic: str | None, avoid: list[str], offline: bool = False,
-                 winners: list[str] | None = None) -> dict:
+                 winners: list[str] | None = None, notes: list[str] | None = None) -> dict:
     if offline:
         import copy
         return validate(copy.deepcopy(SAMPLE_SCRIPT), cfg)
-    return validate(llm.generate_json(build_prompt(cfg, topic, avoid, winners), cfg), cfg)
+    draft = validate(llm.generate_json(build_prompt(cfg, topic, avoid, winners, notes), cfg), cfg)
+    if not cfg["llm"].get("self_review", True):
+        return draft
+    return self_review(draft, cfg, notes)

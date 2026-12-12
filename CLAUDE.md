@@ -12,7 +12,7 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
 - `shorts/render.py` ffmpeg (zoompan per scene, concat, captions, music) · `shorts/media.py` ffmpeg helpers
 - `shorts/thumbnail.py` cover image · `shorts/stats.py` view counts → best topics fed back into the prompt
 - `shorts/youtube.py`, `shorts/tiktok.py` (inbox|direct), `shorts/notify.py` (Telegram) — publishers, each has `configured()`.
-- `branding/` + `scripts/make_branding.py` channel logo/banner · `assets/fonts/` Anton + Cinzel (OFL)
+- `branding/` + `scripts/make_branding.py` channel logo/banner · `scripts/ai_logos.py` AI logo concepts → Telegram · `shorts/feedback.py` owner Telegram replies → prompt rules · `assets/fonts/` Anton + Cinzel (OFL)
 - `data/history.json` past topics (committed by the daily run) · `data/ideas_queue.txt` manual topic queue.
 - `.github/workflows/daily-video.yml` daily cron · `ci.yml` tests · `claude.yml` @claude on issues.
 
@@ -41,5 +41,6 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
 - Pollinations without a key is flaky from GitHub runners (503 seen); Cloudflare Workers AI is the main image source.
 - GitHub Models was retired (July 2026): don't suggest it.
 - Gemini free tier is unavailable for the owner's (EU) project: Groq is the main LLM; Gemini optional.
+- Learning loop: owner replies to the daily Telegram video; feedback.collect() stores them in data/feedback.json and the prompt + self-review apply the newest notes.
 - Email: drafts only; sending or accepting anything needs the owner's explicit OK (skill inbox-triage).
 - Scheduled workflows stop after 60 days without commits; the daily history commit keeps them alive.

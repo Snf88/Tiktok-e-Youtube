@@ -6,7 +6,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import history, images, notify, script, stats, subtitles, tiktok, tts, youtube
+from . import feedback, history, images, notify, script, stats, subtitles, tiktok, tts, youtube
 from .thumbnail import make_thumbnail
 from .config import ROOT
 from .render import render
@@ -27,7 +27,8 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
 
     print(f"[1/5] script (topic: {topic or 'AI choice'})")
     winners = [] if offline else stats.top_topics(cfg)
-    sc = script.write_script(cfg, topic, history.recent_titles(cfg), offline=offline, winners=winners)
+    notes = [] if offline else feedback.recent_notes()
+    sc = script.write_script(cfg, topic, history.recent_titles(cfg), offline=offline, winners=winners, notes=notes)
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     work = (out_root or ROOT / "output") / f"{stamp}-{slug(sc['title'])}"
@@ -90,7 +91,9 @@ def publish(meta: dict, cfg: dict) -> dict:
         try:
             yt = f"\nYouTube: https://youtube.com/shorts/{results['youtube_id']}" if "youtube_id" in results else ""
             notify.send_photo(meta["thumbnail"], "Capa / thumbnail")
-            notify.send_video(meta["video"], f"{meta['caption']}{yt}")
+            notify.send_video(meta["video"], f"{meta['caption']}{yt}\n\n"
+                              "Feedback? Responde a este vídeo (ex.: 👍 / 👎 voz rápida / mais imagens) "
+                              "e o próximo já aplica.")
             results["telegram"] = "sent"
         except Exception as e:
             results["telegram_error"] = str(e)[:300]
@@ -100,6 +103,7 @@ def publish(meta: dict, cfg: dict) -> dict:
 
 def daily(cfg: dict, topic: str | None = None, do_publish: bool = True) -> dict:
     print(f"stats updated for {stats.refresh(cfg)} videos")
+    print(f"feedback notes added: {feedback.collect()}")
     meta = make_video(cfg, topic=topic)
     results = publish(meta, cfg) if do_publish else {}
     if meta.get("queued") and not topic:
