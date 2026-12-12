@@ -1,0 +1,32 @@
+name: Copy a video to a temporary release (for manual upload)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of the video"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: video-*
+          path: v
+      - name: Publish files as a pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run_id }}
+        run: |
+          d=$(dirname "$(find v -name final.mp4 | head -1)")
+          gh release create "video-$RUN" --repo "$GITHUB_REPOSITORY" --prerelease --title "video $RUN (temporary)" \
+            --notes "Temporary copy for manual upload; deleted afterwards." \
+            "$d/final.mp4" "$d/thumbnail.jpg" "$d/metadata.json"
