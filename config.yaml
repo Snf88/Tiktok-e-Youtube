@@ -3,6 +3,8 @@
 
 channel:
   name: "Lost Ledger"
+  youtube_handle: "@Lost-Ledger"
+  tiktok_handle: "@_lostledger"
   language: en                 # language of narration, titles and subtitles (en, pt-PT, es, ...)
   niche: "history and unsolved mysteries"
   style: >-
