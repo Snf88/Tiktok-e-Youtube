@@ -11,13 +11,17 @@ def configured() -> bool:
 
 
 def _api(method: str) -> str:
-    return f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}"
+    return f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN'].strip()}/{method}"
+
+
+def _chat() -> str:
+    return "".join(os.environ["TELEGRAM_CHAT_ID"].split())
 
 
 def send_video(path: str, caption: str) -> None:
     with open(path, "rb") as f:
         r = requests.post(_api("sendVideo"), timeout=300,
-                          data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": caption[:1024],
+                          data={"chat_id": _chat(), "caption": caption[:1024],
                                 "supports_streaming": "true"},
                           files={"video": ("short.mp4", f, "video/mp4")})
     r.raise_for_status()
@@ -25,12 +29,12 @@ def send_video(path: str, caption: str) -> None:
 
 def send_text(text: str) -> None:
     requests.post(_api("sendMessage"), timeout=30,
-                  data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text[:4000]}).raise_for_status()
+                  data={"chat_id": _chat(), "text": text[:4000]}).raise_for_status()
 
 
 def send_photo(path: str, caption: str = "") -> None:
     with open(path, "rb") as f:
         r = requests.post(_api("sendPhoto"), timeout=120,
-                          data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": caption[:1024]},
+                          data={"chat_id": _chat(), "caption": caption[:1024]},
                           files={"photo": ("thumbnail.jpg", f, "image/jpeg")})
     r.raise_for_status()

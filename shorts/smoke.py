@@ -78,9 +78,11 @@ def run(cfg: dict) -> int:
         r = requests.get(notify._api("getMe"), timeout=30)
         r.raise_for_status()
         bot = r.json()["result"]["username"]
-        c = requests.get(notify._api("getChat"), params={"chat_id": os.environ["TELEGRAM_CHAT_ID"]}, timeout=30)
+        chat = notify._chat()
+        c = requests.get(notify._api("getChat"), params={"chat_id": chat}, timeout=30)
         if not c.ok:
-            raise RuntimeError(f"bot @{bot} ok, but chat id not reachable ({c.status_code}): press Start in the bot")
+            shape = f"{len(chat)} chars, digits only: {chat.lstrip('-').isdigit()}"
+            raise RuntimeError(f"bot @{bot} ok, but chat id rejected: {c.json().get('description')} ({shape})")
         return f"bot @{bot}, chat ok (no message sent)"
 
     for name, fn in [("Edge TTS voice", edge), ("gTTS backup voice", gtts), ("Cloudflare AI images", cloudflare), ("Pollinations images (no key, optional)", pollinations),
