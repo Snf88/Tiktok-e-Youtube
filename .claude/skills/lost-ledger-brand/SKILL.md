@@ -7,7 +7,7 @@ description: Lost Ledger brand rules (logo, colours, fonts, art style). Use befo
 
 - Logo (owner's choice, Dec 2026): hooded explorer with a **brown cloak** holding a glowing lantern, flat silhouette,
   navy background with warm lantern glow. Source: `branding/v2/concepts.js` (SVG, render with `branding/v2/render.js`
-  via Node Playwright). Final PNG: `branding/escolhido/explorador-capa-castanha.png`.
+  via Node Playwright). Final PNG: `branding/escolhido/logo-explorador.png (perfil.jpg 800x800, banner-youtube.jpg 2560x1440; banner source branding/v2/banner.js)`.
 - Colours: navy `#0E1A2B` / `#16324F`, gold `#F2B632`, cream `#F5ECD7`, cloak browns `#4A2C17` → `#A8692F`.
 - Fonts: Anton (titles, captions), Cinzel (classic accents). Both OFL in `assets/fonts/`.
 - Channel icon rules (from research on big faceless channels): ONE bold symbol, high contrast, no small text,
