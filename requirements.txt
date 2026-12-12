@@ -5,7 +5,7 @@ google-auth==2.*
 google-auth-oauthlib==1.*
 requests==2.*
 PyYAML==6.*
-Pillow>=11
+Pillow>=13.0.0
 pytest==8.*
 gTTS==2.*
 rembg==2.0.92
