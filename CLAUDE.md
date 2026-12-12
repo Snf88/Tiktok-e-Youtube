@@ -58,6 +58,7 @@ Code, comments and commit messages are in English.
 8. **Facts first.** The title, thumbnail text and captions must match the story's facts (`script.fact_check`).
 9. **Animation.** The goal is to move from still images to real animation. A scheduled task researches free animation options every day, logs them in `docs/animation-research.md` and ships at most one small, tested improvement per day (commit prefix `animation:`).
 10. **Style.** One art style for every scene and the thumbnail. Captions never cover the picture. The voice is energetic (Brian). Main characters appear front and centre on thumbnails.
+11. **Next step: a Brazilian Portuguese channel.** Once Lost Ledger is well tuned, launch a second channel in pt-BR that reuses this system (separate config and secrets). Every weekly report says whether Lost Ledger is ready. Ready means: two weeks of daily videos with no failed runs, no owner corrections in the last 7 days, the YouTube audit approved, and stable views.
 
 ## Channel facts
 

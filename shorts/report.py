@@ -119,6 +119,14 @@ def build(cfg: dict) -> str:
     anim = [c for c in commits if c.lower().startswith("animation")]
     L += ["", "🎞️ Animação esta semana"] + [f"  • {x[:120]}" for x in anim or ["sem mudanças (ver docs/animation-research.md)"]]
     views_now = ch.get("views", 0) - prev.get("youtube", {}).get("views", 0) if ch else 0
+    ready = not failed and not notes and len(week) >= 7 and any(h.get("youtube_id") for h in week)
+    L += ["", "🇧🇷 Canal brasileiro: " + ("o Lost Ledger parece afinado (7 vídeos, sem falhas nem correções). "
+                                       "Se mais uma semana correr assim, avançamos." if ready else
+                                       "ainda não. Falta: " + ", ".join(x for x, bad in [
+                                           ("semana sem falhas", bool(failed)), ("semana sem correções tuas", bool(notes)),
+                                           ("7 vídeos na semana", len(week) < 7),
+                                           ("auditoria do YouTube aprovada", not any(h.get("youtube_id") for h in week))]
+                                           if bad) + ".")]
     L += ["", "📈 1 ou 2 vídeos por dia? " + ("Os números já justificam testar 2 por dia." if views_now >= 5000 else
                                             "Ainda 1 por dia (passamos a 2 quando houver ~5.000 views por semana).")]
     past_ideas = [i for sn in snaps for i in sn.get("ideas", [])]
