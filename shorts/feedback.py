@@ -45,7 +45,7 @@ def collect() -> int:
         if str(msg.get("chat", {}).get("id")) != notify._chat():
             continue  # only the owner
         text = (msg.get("text") or msg.get("caption") or "").strip()
-        if not text or text.startswith("/start"):
+        if not text or text.startswith("/") or (len(text) <= 3 and text.strip(".!").isdigit()):
             continue
         about = (msg.get("reply_to_message") or {}).get("caption", "")[:80]
         data["notes"].append({"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "text": text[:500],
