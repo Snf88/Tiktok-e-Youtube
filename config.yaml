@@ -36,7 +36,9 @@ video:
   # Layout (owner rule: captions must never cover the picture):
   # top band = hook title, middle = picture, bottom band = captions. Background = blurred picture.
   top_band: 250
-  image_height: 1350           # picture area 1080x1350 (4:5)
+  image_height: 1350
+  animation: parallax          # parallax = 2.5D layers + dust + light (free, CPU) | zoom = plain slow zoom
+  dust: 45                     # floating dust motes per scene (0 = off)           # picture area 1080x1350 (4:5)
 
 voice:
   engine: edge                 # edge (free, online) | silent (offline tests)

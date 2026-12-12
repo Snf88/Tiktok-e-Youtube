@@ -1,62 +1,78 @@
-# Lost Ledger — faceless Shorts/TikTok bot
+# Lost Ledger: automated faceless Shorts and TikTok channel
 
-Python pipeline that makes one vertical short per day and publishes it, run by GitHub Actions at zero cost.
-Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by step. Code and comments in English.
+A Python pipeline that writes, voices, illustrates, animates and edits one vertical short every day, then delivers
+it for publishing. It runs on GitHub Actions at zero cost.
 
-## Map (read only what you need)
-- `config.yaml` — ALL channel settings (niche, language, voice, captions, models, publish targets). Change behaviour here first.
-- `shorts/pipeline.py` — orchestration: `make_video()` then `publish()`; `daily()` = both + history.
-- `shorts/script.py` — Gemini prompt + validation (`SAMPLE_SCRIPT` used offline).
-- `shorts/llm.py` Gemini JSON call with model fallback, then Groq if GROQ_API_KEY · `shorts/tts.py` Edge TTS + word timings
-- `shorts/images.py` cloudflare → pexels → pollinations → placeholder · `shorts/smoke.py` live check of all services (`python -m shorts smoke`) · `shorts/subtitles.py` ASS word-highlight captions
-- `shorts/render.py` ffmpeg (zoompan per scene, concat, captions, music) · `shorts/media.py` ffmpeg helpers
-- `shorts/thumbnail.py` cover image · `shorts/stats.py` view counts → best topics fed back into the prompt
-- `shorts/youtube.py`, `shorts/tiktok.py` (inbox|direct), `shorts/notify.py` (Telegram) — publishers, each has `configured()`.
-- `branding/` + `scripts/make_branding.py` channel logo/banner · `scripts/ai_logos.py` AI logo concepts → Telegram · `shorts/feedback.py` owner Telegram replies → prompt rules · `assets/fonts/` Anton + Cinzel (OFL)
-- `.claude/skills/lost-ledger-brand` brand rules + chosen logo · `canvas-design` (Anthropic, Apache-2.0) for graphics · workflows `send-images.yml`, `read-replies.yml` (owner Telegram replies, encrypted for the session's RSA key; logs are public)
-- `data/history.json` past topics (committed by the daily run) · `data/ideas_queue.txt` manual topic queue.
-- `shorts/report.py` weekly report · `.github/workflows/daily-video.yml` daily cron · `ci.yml` tests · `claude.yml` @claude on issues.
+**Owner:** Simão (Portugal). Reply to him in European Portuguese (pt-PT), in simple words and step by step.
+Code, comments and commit messages are in English.
+
+## Project map (read only what the task needs)
+
+| Area | Files |
+| --- | --- |
+| Settings | `config.yaml`: every channel setting (niche, language, voice, captions, animation, models, publishing). Change behaviour here first. |
+| Orchestration | `shorts/pipeline.py`: `make_video()` then `publish()`; `daily()` runs both and updates history. |
+| Script | `shorts/script.py`: prompt, validation, self-review, hook fix, fact check, weekly themes (`SAMPLE_SCRIPT` is used offline). |
+| Language model | `shorts/llm.py`: Groq (main) or Gemini, JSON output, model fallback. |
+| Voice | `shorts/tts.py`: Edge TTS with word timings; gTTS fallback. |
+| Images | `shorts/images.py`: Cloudflare Workers AI, then Pexels, Pollinations and a placeholder. |
+| Animation | `shorts/animate.py`: 2.5D parallax (subject cut-out, inpainted background, dust, light). `shorts/render.py`: ffmpeg assembly, captions and music. `shorts/media.py`: ffmpeg helpers. |
+| Captions | `shorts/subtitles.py`: ASS captions with word highlight, title band and brand. |
+| Thumbnail | `shorts/thumbnail.py`. |
+| Learning | `shorts/stats.py` (YouTube views to best topics), `shorts/feedback.py` (owner's Telegram messages to rules, receipts, TikTok numbers). |
+| Reports | `shorts/report.py`: weekly report. `docs/animation-research.md`: daily animation research log. |
+| Publishers | `shorts/youtube.py`, `shorts/tiktok.py` (inbox or direct), `shorts/notify.py` (Telegram). Each has `configured()`. |
+| Health check | `shorts/smoke.py`: live check of every service (`python -m shorts smoke`). |
+| Branding | `branding/` (chosen logo in `branding/escolhido/`), `scripts/make_branding.py`, `scripts/ai_logos.py`, `.claude/skills/lost-ledger-brand`, `canvas-design` skill (Anthropic, Apache-2.0), fonts Anton and Cinzel (OFL) in `assets/fonts/`. |
+| Data | `data/history.json` (past videos), `data/ideas_queue.txt` (manual topic queue), `data/feedback.json` (permanent rules and notes), `data/tiktok_stats.json`, `data/weekly.json`. |
+| Workflows | `daily-video.yml` (daily video; modes publish, review, none; `revise_run`), `telegram-inbox.yml` (receipts every 15 min), `weekly-report.yml` (Monday report), `read-replies.yml` (owner's Telegram messages, encrypted for the session's RSA key, because logs are public), `send-images.yml`, `voice-samples.yml`, `video-to-release.yml` (temporary copy of a video for manual upload; delete it afterwards), `smoke-test.yml`, `logo-concepts.yml`, `ci.yml`, `claude.yml`. |
 
 ## Commands
+
 - Tests (fast, offline): `python -m pytest -q -x`
-- Offline sample video (no keys/network, ~15 s): `python -m shorts make --offline` → `output/<stamp>-<slug>/final.mp4`
-- Real video without publishing: `python -m shorts make --no-publish` (needs GROQ_API_KEY or GEMINI_API_KEY)
-- Which secrets are set: `python -m shorts check`
-- Check a frame: `ffmpeg -v error -ss 3 -i output/*/final.mp4 -frames:v 1 -vf scale=360:-1 /tmp/f.png` then view /tmp/f.png
+- Offline sample video (no keys or network, about 50 s): `python -m shorts make --offline` writes `output/<stamp>-<slug>/final.mp4`
+- Real video without publishing: `python -m shorts make --no-publish` (needs `GROQ_API_KEY` or `GEMINI_API_KEY`)
+- Fix an earlier video instead of making a new one: `python -m shorts make --revise <folder> --review`
+- Configured secrets: `python -m shorts check` · Telegram inbox: `python -m shorts inbox` · Weekly report: `python -m shorts report --no-send`
+- Inspect one frame: `ffmpeg -v error -ss 3 -i output/*/final.mp4 -frames:v 1 -vf scale=360:-1 /tmp/f.png`, then view `/tmp/f.png`
 
-## Rules
-- Zero cost is a hard requirement: never add a paid API or service. Free tiers only, and say which limit applies.
-- Never print, log or commit secrets. Keys live only in GitHub Actions secrets / env vars.
-- Never publish (YouTube/TikTok/Telegram) from a local session without the owner asking; use `--no-publish` or `--offline`.
-- Don't open `output/` media or big files unless debugging a render; prefer a single extracted frame at 360 px.
-- Keep the pipeline resilient: each publisher fails independently; image providers fall back; LLM tries next model.
-- After changing code run the tests. Only re-run the failing test while fixing.
-- No reproductions of copyrighted material; music in `assets/music/` must be royalty-free (e.g. YouTube Audio Library).
+## Engineering rules
 
-## Owner's standing rules (Simão, 12 Dec 2026)
-- Every Telegram message from him gets a "✅ Recebido: mensagem de <data>" reply (telegram-inbox.yml, every 15 min).
-  When working in the Claude project, also tell him there which Telegram messages you read.
-- Weekly report every Monday (weekly-report.yml → Telegram + reports/<date>.md): what went wrong and what was improved,
-  skills used/added, YouTube + TikTok view evolution and blockers, and NEW (never repeated) monetization ideas,
-  new apps/platforms and new channel ideas. TikTok numbers: he sends "tiktok <views> views <n> seguidores".
-- You don't need permission to add or improve anything in the system. Still ask before sending emails, accepting deals,
-  spending money or publishing publicly in a new way.
-- Content plan: themed weeks (`channel.weekly_themes`), every video stands alone; "Part 1/2" only for stories too big for one short.
-- When he asks for a retouch, change ONLY what he named (revise mode below).
-- Every video comes with a ready-to-paste TikTok caption, sent as its own Telegram message (easy to copy).
-- Title, thumbnail text and captions must match the story's facts (script.fact_check).
+- **Zero cost is a hard requirement.** Never add a paid API or service. Use free tiers only and state which limit applies.
+- Never print, log or commit secrets. Keys live only in GitHub Actions secrets or environment variables.
+- Never publish (YouTube, TikTok or Telegram) from a local session unless the owner asks. Use `--no-publish` or `--offline`.
+- Do not open `output/` media or large files unless you are debugging a render; extract a single 360 px frame instead.
+- Keep the pipeline resilient: each publisher fails on its own, image providers and language models fall back, and animation falls back to the plain zoom.
+- Run the tests after every code change. While fixing, re-run only the failing test.
+- No copyrighted material. Music in `assets/music/` must be royalty-free (for example, the YouTube Audio Library).
+
+## Owner's standing rules (Simão, 12 December 2026)
+
+1. **Telegram receipts.** Every message he sends in Telegram gets a reply from the bot: "✅ Recebido: mensagem de <data>" (`telegram-inbox.yml`, every 15 minutes). When you work in the Claude project, also tell him there which Telegram messages you read.
+2. **Weekly report, every Monday at 09:00 Lisbon time** (`weekly-report.yml`, sent to Telegram and saved in `reports/<date>.md`). It covers: what went wrong and what was improved; skills used and added; YouTube and TikTok view trends and blockers; new monetisation ideas, new apps or platforms, and new channel ideas (never repeated); animation progress; and whether to move from 1 to 2 videos per day. He sends TikTok numbers in Telegram as "tiktok <views> views <n> seguidores".
+3. **Autonomy.** You do not need permission to add or improve anything in the system. Still ask before sending emails, accepting deals, spending money or publishing publicly in a new way.
+4. **Content plan.** Themed weeks (`channel.weekly_themes`); every video stands on its own. Use "Part 1/2" only for stories too big for one short; Part 2 is queued for the next day automatically.
+5. **Publishing frequency.** One video per day for now. Propose two per day in the weekly report once views and retention justify it.
+6. **Retouches.** When he asks for a fix, change only what he named. Use revise mode, which re-renders the same story and reuses its images, voice and thumbnail art.
+7. **TikTok caption.** Every video comes with a ready-to-paste TikTok caption, sent as a separate Telegram message.
+8. **Facts first.** The title, thumbnail text and captions must match the story's facts (`script.fact_check`).
+9. **Animation.** The goal is to move from still images to real animation. A scheduled task researches free animation options every day, logs them in `docs/animation-research.md` and ships at most one small, tested improvement per day (commit prefix `animation:`).
+10. **Style.** One art style for every scene and the thumbnail. Captions never cover the picture. The voice is energetic (Brian). Main characters appear front and centre on thumbnails.
+
+## Channel facts
+
+- YouTube: "Lost Ledger", @Lost-Ledger. TikTok: @_lostledger. Business email: losthedger.stories@gmail.com.
 
 ## Known limits
-- YouTube API projects that haven't passed Google's free audit upload as private only (locked). Owner must submit the
-  audit form; until then videos also go to Telegram for manual posting.
-- OAuth consent screen must be "In production", otherwise the refresh token dies after 7 days.
-- TikTok API posts are SELF_ONLY until the TikTok app is audited, and TikTok says personal upload tools aren't the
-  intended use. Default path is Telegram → post from phone. Never automate TikTok's website (ToS).
-- Pollinations without a key is flaky from GitHub runners (503 seen); Cloudflare Workers AI is the main image source.
-- GitHub Models was retired (July 2026): don't suggest it.
-- Gemini free tier is unavailable for the owner's (EU) project: Groq is the main LLM; Gemini optional.
-- Learning loop: owner replies to the daily Telegram video; feedback.collect() stores them in data/feedback.json and the prompt + self-review apply the newest notes. Owner-approved permanent rules go in `rules` there (always applied).
-- Owner review run: daily-video workflow with mode=review sends only to Telegram; voice-samples.yml sends voice options.
-- Owner asks for fixes to a video → dispatch daily-video with revise_run=<run id> (+ mode=review): same story re-rendered with current code, NOT a new video. Change ONLY what the owner named; images, voice and thumbnail art are reused from the run artifact (kept since 12 Dec).
-- Email: drafts only; sending or accepting anything needs the owner's explicit OK (skill inbox-triage).
+
+- YouTube API projects that have not passed Google's free audit can only upload private videos. The audit form has been submitted; until it is approved, videos also go to Telegram, and the owner publishes them by hand (or uploads them through YouTube Studio).
+- The OAuth consent screen must stay "In production", otherwise the refresh token expires after 7 days.
+- TikTok API posts are `SELF_ONLY` until the TikTok app is audited, and TikTok says personal upload tools are not the intended use. The default path is Telegram, then posting from the phone. Never automate TikTok's website (terms of service); reading public pages is fine.
+- Pollinations without a key is unreliable from GitHub runners (503 errors). Cloudflare Workers AI is the main image source (10,000 free neurons per day, about 1,500 per video).
+- AI image-to-video models are paid (for example, Cloudflare's video model bills per second), so animation is done on CPU.
+- GitHub Models was retired in July 2026: do not suggest it.
+- Gemini's free tier is unavailable for the owner's EU project. Groq is the main language model; Gemini is optional.
+- Learning loop: the owner replies in Telegram; `feedback.collect()` stores the messages in `data/feedback.json`, and the prompt and self-review apply the newest notes. Owner-approved permanent rules live under `rules` there and are always applied.
+- Review run: `daily-video` with `mode=review` sends only to Telegram. `voice-samples.yml` sends voice options.
+- Email: drafts only. Sending or accepting anything needs the owner's explicit approval (skill `inbox-triage`).
 - Scheduled workflows stop after 60 days without commits; the daily history commit keeps them alive.

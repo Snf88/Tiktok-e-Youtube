@@ -8,3 +8,6 @@ PyYAML==6.*
 Pillow>=11
 pytest==8.*
 gTTS==2.*
+rembg==2.0.92
+onnxruntime>=1.20
+opencv-python-headless>=4.10

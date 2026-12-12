@@ -30,13 +30,29 @@ def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int) -> N
           f":d={frames}:s={w}x{ih}:fps={fps}")
     # Upscale 4x first: zoompan rounds x/y to whole pixels, which looks like shaking at 1.5x.
     fg = f"scale={w * 4}:{ih * 4}:force_original_aspect_ratio=increase:flags=bicubic,crop={w * 4}:{ih * 4},{zp}"
+    anim = None
+    if v.get("animation") == "parallax":
+        try:
+            from .animate import animate
+            anim = out.with_name(out.stem + "_anim.mp4")
+            if not animate(img, seconds, cfg, anim, index):
+                anim = None
+        except Exception as e:  # never lose a video because of the animation step
+            print(f"  animation failed on scene {index + 1} ({str(e)[:120]}); using zoom")
+            anim = None
+    if anim:
+        fg = "null"
     if ih >= h:
-        vf = f"[0:v]{fg},format=yuv420p[v]"
+        vf = f"[{1 if anim else 0}:v]{fg},format=yuv420p[v]"
     else:
         bg = (f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},boxblur=40:3,"
               f"eq=brightness=-0.28:saturation=0.8,zoompan=z=1:d={frames}:s={w}x{h}:fps={fps}")
-        vf = f"[0:v]split[a][b];[a]{bg}[bg];[b]{fg}[fg];[bg][fg]overlay=0:{top},format=yuv420p[v]"
-    run(["ffmpeg", "-y", "-i", str(img), "-filter_complex", vf, "-map", "[v]", "-frames:v", str(frames),
+        src = "[1:v]null[fg]" if anim else f"[b]{fg}[fg]"
+        vf = f"[0:v]split[a][b];[a]{bg}[bg];{src};[bg][fg]overlay=0:{top},format=yuv420p[v]"
+        if anim:
+            vf = vf.replace("[0:v]split[a][b];[a]", "[0:v]").replace("[b]", "")
+    extra = ["-i", str(anim)] if anim else []
+    run(["ffmpeg", "-y", "-i", str(img), *extra, "-filter_complex", vf, "-map", "[v]", "-frames:v", str(frames),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps), str(out)])
 
 

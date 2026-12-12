@@ -116,6 +116,11 @@ def build(cfg: dict) -> str:
     L += ["", f"🧠 Skills no projeto: {', '.join(skills)}",
           f"➕ Skills adicionadas esta semana: {', '.join(added) or 'nenhuma'}",
           "", f"📅 Tema desta semana: {_theme(cfg)}"]
+    anim = [c for c in commits if c.lower().startswith("animation")]
+    L += ["", "🎞️ Animação esta semana"] + [f"  • {x[:120]}" for x in anim or ["sem mudanças (ver docs/animation-research.md)"]]
+    views_now = ch.get("views", 0) - prev.get("youtube", {}).get("views", 0) if ch else 0
+    L += ["", "📈 1 ou 2 vídeos por dia? " + ("Os números já justificam testar 2 por dia." if views_now >= 5000 else
+                                            "Ainda 1 por dia (passamos a 2 quando houver ~5.000 views por semana).")]
     past_ideas = [i for sn in snaps for i in sn.get("ideas", [])]
     ideas = _ideas(cfg, week, past_ideas)
     for key, title in (("monetization", "💰 Ideias de monetização"), ("platforms", "📱 Novas apps / plataformas"),
