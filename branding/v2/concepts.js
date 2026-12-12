@@ -33,12 +33,12 @@ exports.concepts = {
 </svg>`,
 // 4. Mascot: hooded explorer holding a lantern (flat silhouette)
 '4-explorador-lanterna': `<svg width="800" height="800" viewBox="0 0 800 800">
- <defs><radialGradient id="l" cx="62%" cy="60%" r="45%"><stop offset="0" stop-color="${GOLD}" stop-opacity=".95"/><stop offset=".55" stop-color="${GOLD}" stop-opacity=".35"/><stop offset="1" stop-color="${GOLD}" stop-opacity="0"/></radialGradient></defs>
+ <defs><linearGradient id="cloak" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#4A2C17"/><stop offset=".75" stop-color="#7A4A26"/><stop offset="1" stop-color="#A8692F"/></linearGradient><radialGradient id="l" cx="62%" cy="60%" r="45%"><stop offset="0" stop-color="${GOLD}" stop-opacity=".95"/><stop offset=".55" stop-color="${GOLD}" stop-opacity=".35"/><stop offset="1" stop-color="${GOLD}" stop-opacity="0"/></radialGradient></defs>
  <rect width="800" height="800" fill="#16324F"/>
  <rect width="800" height="800" fill="url(#l)"/>
- <path d="M330 175 C250 185 215 270 220 360 C222 420 200 470 170 520 L150 800 L560 800 L540 560 C520 520 470 470 470 400 C475 300 440 180 330 175 Z" fill="#050B14"/>
- <path d="M300 250 C265 280 258 340 272 390 C285 430 330 445 365 425 C395 405 410 360 400 310 C390 265 345 225 300 250 Z" fill="#0A1626"/>
- <path d="M420 560 C470 540 500 520 520 500" stroke="#050B14" stroke-width="42" stroke-linecap="round" fill="none"/>
+ <path d="M330 175 C250 185 215 270 220 360 C222 420 200 470 170 520 L150 800 L560 800 L540 560 C520 520 470 470 470 400 C475 300 440 180 330 175 Z" fill="url(#cloak)" stroke="#F2B632" stroke-width="6" stroke-opacity=".7"/>
+ <path d="M300 250 C265 280 258 340 272 390 C285 430 330 445 365 425 C395 405 410 360 400 310 C390 265 345 225 300 250 Z" fill="#0B0704"/>
+ <path d="M420 560 C470 540 500 520 520 500" stroke="#5E381C" stroke-width="42" stroke-linecap="round" fill="none"/>
  <line x1="525" y1="455" x2="525" y2="500" stroke="#050B14" stroke-width="10"/>
  <rect x="490" y="500" width="70" height="20" rx="6" fill="#050B14"/>
  <rect x="497" y="520" width="56" height="80" rx="10" fill="#FFD36B"/>
