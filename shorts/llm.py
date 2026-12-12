@@ -41,6 +41,11 @@ def _groq(prompt: str, cfg: dict) -> dict:
 
 
 def generate_json(prompt: str, cfg: dict) -> dict:
+    """Gemini first (if GEMINI_API_KEY), else/then Groq (if GROQ_API_KEY). Either one is enough."""
+    if not os.environ.get("GEMINI_API_KEY"):
+        if not os.environ.get("GROQ_API_KEY"):
+            raise LLMError("set GROQ_API_KEY or GEMINI_API_KEY")
+        return _groq(prompt, cfg)
     try:
         return _gemini(prompt, cfg)
     except LLMError as e:

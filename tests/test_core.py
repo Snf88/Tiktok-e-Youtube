@@ -57,3 +57,12 @@ def test_ideas_queue(cfg, tmp_path, monkeypatch):
     assert history.pop_queued_idea(cfg) == "First idea"
     assert history.pop_queued_idea(cfg) == "Second idea"
     assert history.pop_queued_idea(cfg) is None
+
+
+def test_llm_uses_groq_without_gemini(cfg, monkeypatch):
+    from shorts import llm
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    monkeypatch.setattr(llm, "_groq", lambda p, c: {"ok": True})
+    monkeypatch.setattr(llm, "_gemini", lambda p, c: (_ for _ in ()).throw(AssertionError("gemini called")))
+    assert llm.generate_json("hi", cfg) == {"ok": True}

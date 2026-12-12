@@ -20,7 +20,8 @@ Tudo corre no **GitHub Actions** (grátis em repositórios públicos). Não prec
 | Peça | Grátis? | Limite a saber |
 |---|---|---|
 | GitHub Actions | Sim (repo público) | O agendamento pode atrasar alguns minutos |
-| Gemini API | Sim, plano gratuito | Poucos pedidos por minuto; usamos 1 por dia. (Os termos da Google limitam o plano grátis para apps *oferecidas* a utilizadores na UE; isto é uma ferramenta só tua e corre nos servidores do GitHub. Se um dia for recusado, há a reserva Groq, também grátis.) |
+| Groq API (guiões) | Sim, plano gratuito sem cartão | Limites diários largos; usamos 1 pedido por dia |
+| Gemini API | Opcional | Na UE o plano grátis não está disponível; não é preciso |
 | Edge TTS | Sim | Serviço não oficial da Microsoft; se falhar, repete-se |
 | Pollinations (imagens IA) | Sim | Sem chave: 1 imagem a cada 45 s e tamanho pequeno (o vídeo demora ~6 min a fazer, não faz mal). Com chave grátis fica melhor |
 | Pexels (fotos) | Sim | Reserva se a IA falhar; se tudo falhar, usa-se um fundo abstrato |
@@ -36,10 +37,12 @@ Tudo corre no **GitHub Actions** (grátis em repositórios públicos). Não prec
 > Todas as chaves vão para **Segredos do GitHub**: no repositório, **Settings → Secrets and variables → Actions → New repository secret**.
 > Escreves o **nome** exatamente como está aqui e colas o **valor**.
 
-### Passo 1 — Chave do Gemini (guiões)
-1. Abre <https://aistudio.google.com/apikey> e entra com a tua conta Google.
-2. Clica **Create API key** (se pedir, escolhe "criar projeto novo").
-3. Copia a chave e cria o segredo **`GEMINI_API_KEY`** no GitHub.
+### Passo 1 — Chave de IA para os guiões: Groq (grátis)
+O plano grátis do Gemini **não está disponível para projetos na UE** (pede faturação), por isso usamos o **Groq**.
+1. Abre <https://console.groq.com/keys> e entra (podes usar "Continue with Google" com o Gmail do canal).
+2. **Create API Key** → nome `lost-ledger` → copia a chave (começa por `gsk_`). Só aparece uma vez.
+3. Cria o segredo **`GROQ_API_KEY`**.
+(Se um dia tiveres o Gemini grátis disponível, junta também **`GEMINI_API_KEY`**; o sistema usa um e o outro como reserva.)
 
 ### Passo 2 — Bot do Telegram (recebes o vídeo no telemóvel)
 1. No Telegram, procura **@BotFather**, envia `/newbot`, escolhe um nome. Ele dá-te um **token**.
@@ -139,6 +142,6 @@ Para escolher os próximos temas: escreve-os, um por linha, em `data/ideas_queue
 pip install -r requirements.txt          # precisa de ffmpeg
 python -m pytest -q                       # testes
 python -m shorts make --offline           # vídeo de exemplo sem rede nem chaves
-python -m shorts make --no-publish        # vídeo real sem publicar (GEMINI_API_KEY)
+python -m shorts make --no-publish        # vídeo real sem publicar (GROQ_API_KEY)
 python -m shorts check                    # que chaves estão configuradas
 ```

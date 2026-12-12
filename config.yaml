@@ -45,8 +45,9 @@ llm:
   # Free tier of the Gemini API. Models are tried in order until one answers.
   models: ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
   temperature: 0.9
-  # Optional backup if Gemini fails: Groq free tier (secret GROQ_API_KEY, OpenAI-compatible).
-  fallback_models: ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"]
+  # Groq free tier (secret GROQ_API_KEY): used alone if there is no Gemini key, or as backup.
+  # Gemini's free tier is not offered to EU projects, so for Portugal Groq is the main option.
+  fallback_models: ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"]
 
 images:
   # Tried in order per scene. pollinations = free AI images (no key);

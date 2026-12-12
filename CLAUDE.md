@@ -19,7 +19,7 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
 ## Commands
 - Tests (fast, offline): `python -m pytest -q -x`
 - Offline sample video (no keys/network, ~15 s): `python -m shorts make --offline` → `output/<stamp>-<slug>/final.mp4`
-- Real video without publishing: `python -m shorts make --no-publish` (needs GEMINI_API_KEY)
+- Real video without publishing: `python -m shorts make --no-publish` (needs GROQ_API_KEY or GEMINI_API_KEY)
 - Which secrets are set: `python -m shorts check`
 - Check a frame: `ffmpeg -v error -ss 3 -i output/*/final.mp4 -frames:v 1 -vf scale=360:-1 /tmp/f.png` then view /tmp/f.png
 
@@ -40,5 +40,6 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
   intended use. Default path is Telegram → post from phone. Never automate TikTok's website (ToS).
 - Pollinations without a key: ≤768x768 area, 1 image / 45 s per IP, logo (we crop it). Handled in images.py.
 - GitHub Models was retired (July 2026): don't suggest it.
+- Gemini free tier is unavailable for the owner's (EU) project: Groq is the main LLM; Gemini optional.
 - Email: drafts only; sending or accepting anything needs the owner's explicit OK (skill inbox-triage).
 - Scheduled workflows stop after 60 days without commits; the daily history commit keeps them alive.

@@ -18,7 +18,11 @@ def check(cfg: dict) -> int:
         found = shutil.which(tool) is not None
         ok &= found
         print(f"{'OK ' if found else 'NO '} {tool}")
-    rows = [("GEMINI_API_KEY", bool(os.environ.get("GEMINI_API_KEY")), True),
+    has_llm = bool(os.environ.get("GEMINI_API_KEY") or os.environ.get("GROQ_API_KEY"))
+    ok &= has_llm
+    print(f"{'OK ' if has_llm else 'NO '} AI for scripts (GROQ_API_KEY or GEMINI_API_KEY)")
+    rows = [("GEMINI_API_KEY", bool(os.environ.get("GEMINI_API_KEY")), False),
+            ("GROQ_API_KEY", bool(os.environ.get("GROQ_API_KEY")), False),
             ("YouTube upload", youtube.configured(), False),
             ("Telegram", notify.configured(), False),
             ("TikTok API", tiktok.configured(), False),
@@ -40,10 +44,15 @@ def main(argv: list[str] | None = None) -> int:
     mk.add_argument("--config")
     ck = sub.add_parser("check", help="show which tools and secrets are configured")
     ck.add_argument("--config")
+    sm = sub.add_parser("smoke", help="test every free service without publishing anything")
+    sm.add_argument("--config")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
     if a.cmd == "check":
         return check(cfg)
+    if a.cmd == "smoke":
+        from .smoke import run
+        return run(cfg)
     if a.offline:
         make_video(cfg, offline=True)
     else:
