@@ -8,7 +8,7 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
 - `shorts/pipeline.py` — orchestration: `make_video()` then `publish()`; `daily()` = both + history.
 - `shorts/script.py` — Gemini prompt + validation (`SAMPLE_SCRIPT` used offline).
 - `shorts/llm.py` Gemini JSON call with model fallback, then Groq if GROQ_API_KEY · `shorts/tts.py` Edge TTS + word timings
-- `shorts/images.py` pollinations → pexels → placeholder · `shorts/subtitles.py` ASS word-highlight captions
+- `shorts/images.py` cloudflare → pexels → pollinations → placeholder · `shorts/smoke.py` live check of all services (`python -m shorts smoke`) · `shorts/subtitles.py` ASS word-highlight captions
 - `shorts/render.py` ffmpeg (zoompan per scene, concat, captions, music) · `shorts/media.py` ffmpeg helpers
 - `shorts/thumbnail.py` cover image · `shorts/stats.py` view counts → best topics fed back into the prompt
 - `shorts/youtube.py`, `shorts/tiktok.py` (inbox|direct), `shorts/notify.py` (Telegram) — publishers, each has `configured()`.
@@ -38,7 +38,7 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
 - OAuth consent screen must be "In production", otherwise the refresh token dies after 7 days.
 - TikTok API posts are SELF_ONLY until the TikTok app is audited, and TikTok says personal upload tools aren't the
   intended use. Default path is Telegram → post from phone. Never automate TikTok's website (ToS).
-- Pollinations without a key: ≤768x768 area, 1 image / 45 s per IP, logo (we crop it). Handled in images.py.
+- Pollinations without a key is flaky from GitHub runners (503 seen); Cloudflare Workers AI is the main image source.
 - GitHub Models was retired (July 2026): don't suggest it.
 - Gemini free tier is unavailable for the owner's (EU) project: Groq is the main LLM; Gemini optional.
 - Email: drafts only; sending or accepting anything needs the owner's explicit OK (skill inbox-triage).

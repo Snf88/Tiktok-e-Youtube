@@ -22,10 +22,11 @@ Tudo corre no **GitHub Actions** (grátis em repositórios públicos). Não prec
 | GitHub Actions | Sim (repo público) | O agendamento pode atrasar alguns minutos |
 | Groq API (guiões) | Sim, plano gratuito sem cartão | Limites diários largos; usamos 1 pedido por dia |
 | Gemini API | Opcional | Na UE o plano grátis não está disponível; não é preciso |
-| Edge TTS | Sim | Serviço não oficial da Microsoft; se falhar, repete-se |
-| Pollinations (imagens IA) | Sim | Sem chave: 1 imagem a cada 45 s e tamanho pequeno (o vídeo demora ~6 min a fazer, não faz mal). Com chave grátis fica melhor |
+| Cloudflare Workers AI (imagens IA) | Sim, sem cartão | 10 000 neurons/dia; cada vídeo usa ~1 500 |
+| Pollinations (reserva) | Sim | Sem chave falha muitas vezes (503) e é lento; é só reserva |
 | Pexels (fotos) | Sim | Reserva se a IA falhar; se tudo falhar, usa-se um fundo abstrato |
-| YouTube Data API | Sim | ~6 uploads por dia; **vídeos ficam privados até a Google aprovar a auditoria (grátis)** |
+| YouTube Data API | Sim, sem faturação | ~6 uploads por dia; **vídeos ficam privados até a Google aprovar a auditoria (grátis)** |
+| Edge TTS (voz) | Sim | Testado nos servidores do GitHub: funciona. Reserva: gTTS |
 | TikTok API | Sim | Precisa de app aprovada; sem auditoria só publica em "só eu". Por isso usamos o Telegram |
 | Telegram | Sim | Vídeos até 50 MB (os nossos têm ~10-20 MB) |
 
@@ -51,53 +52,66 @@ O plano grátis do Gemini **não está disponível para projetos na UE** (pede f
 4. Procura **@userinfobot**, envia "olá"; ele responde com o teu **Id** (um número).
 5. Cria o segredo **`TELEGRAM_CHAT_ID`** com esse número.
 
-### Passo 3 — YouTube (publicação automática)
-**3a. Projeto Google Cloud**
-1. Abre <https://console.cloud.google.com/> → no topo, **Selecionar projeto → Novo projeto** → nome `shorts-bot` → Criar.
-2. Menu → **APIs e serviços → Biblioteca** → procura **YouTube Data API v3** → **Ativar**.
+### Passo 3 — Imagens com IA: Cloudflare (grátis, sem cartão)
+O Pollinations sem chave falha muitas vezes (testado: erro 503), por isso a fonte principal é o Cloudflare.
+O plano grátis dá 10 000 "neurons" por dia; cada vídeo gasta cerca de 1 500.
+1. Cria conta em <https://dash.cloudflare.com/sign-up> (com o Gmail do canal). Não pede cartão.
+2. No painel, menu da esquerda **Compute & AI → Workers AI** (ou **AI → Workers AI**). Copia o **Account ID**
+   (também aparece no URL: `dash.cloudflare.com/<ACCOUNT_ID>/...`). Segredo **`CLOUDFLARE_ACCOUNT_ID`**.
+3. No mesmo ecrã, **Use REST API → Create a Workers AI API Token** (ou: ícone de perfil → **My Profile → API Tokens →
+   Create Token → modelo "Workers AI"**) → **Create Token** → copia. Segredo **`CLOUDFLARE_API_TOKEN`**.
 
-**3b. Ecrã de consentimento**
-1. **APIs e serviços → Ecrã de consentimento OAuth** (ou "Google Auth Platform") → tipo **Externo**.
-2. Preenche nome da app e o teu email. Em **Público-alvo**, adiciona o teu email como utilizador de teste.
-3. **Muito importante:** em **Público-alvo**, clica **Publicar app** para ficar **"Em produção"**.
-   Se ficar em "Teste", a autorização expira ao fim de 7 dias e os uploads param.
-   (A Google vai avisar que a app "não está verificada": para uso só teu, está bem.)
+### Passo 4 — YouTube (publicação automática)
+> Faz tudo isto **com a conta Google do canal Lost Ledger** (canto superior direito do Google Cloud). No modo "Pessoal"
+> só a conta que cria a app a pode usar.
 
-**3c. Credenciais**
-1. **APIs e serviços → Credenciais → Criar credenciais → ID do cliente OAuth**.
-2. Tipo: **Aplicação Web**. Em **URIs de redirecionamento autorizados** adiciona:
+**4a. Projeto e API**
+1. <https://console.cloud.google.com/projectcreate> → nome `lost-ledger` → **Criar**. Não é preciso faturação.
+2. <https://console.cloud.google.com/apis/library/youtube.googleapis.com> → confirma que está no projeto `lost-ledger` → **Ativar**.
+
+**4b. App OAuth em modo Pessoal** (sem verificação da Google e sem expirar ao fim de 7 dias)
+1. <https://console.cloud.google.com/auth/overview> → **Get started / Começar**.
+2. Nome da app: `Lost Ledger Bot`; email de suporte: o do canal.
+3. Em **Público-alvo / Audience** escolhe **Pessoal / Personal**. (Esta escolha não se pode mudar depois.)
+   Se a opção Pessoal não aparecer: escolhe **Externo**, adiciona o email do canal em *Utilizadores de teste* e depois,
+   em **Público-alvo**, carrega em **Publicar app** para ficar "Em produção". Se ficar em "Teste", o token morre em 7 dias.
+4. Aceita os termos → **Criar**.
+
+**4c. Cliente OAuth**
+1. <https://console.cloud.google.com/auth/clients> → **Criar cliente**.
+2. Tipo: **Aplicação Web**. Em **URIs de redirecionamento autorizados** adiciona exatamente:
    `https://developers.google.com/oauthplayground`
-3. Cria. Guarda o **ID do cliente** e o **Segredo do cliente**.
-4. Cria os segredos **`YOUTUBE_CLIENT_ID`** e **`YOUTUBE_CLIENT_SECRET`**.
+3. **Criar** → copia o **ID do cliente** e o **Segredo do cliente** → segredos **`YOUTUBE_CLIENT_ID`** e **`YOUTUBE_CLIENT_SECRET`**.
 
-**3d. Token de atualização (sem instalar nada)**
+**4d. Token de atualização (sem instalar nada)**
 1. Abre <https://developers.google.com/oauthplayground>.
-2. Roda dentada ⚙️ (canto superior direito) → marca **Use your own OAuth credentials** → cola o ID e o Segredo.
-3. À esquerda, na caixa de baixo, cola isto (as duas permissões, separadas por espaço) → **Authorize APIs**:
+2. Roda dentada ⚙️ (canto superior direito) → marca **Use your own OAuth credentials** → cola o ID e o Segredo → fecha.
+3. À esquerda, na caixa "Input your own scopes", cola (as duas, separadas por espaço) → **Authorize APIs**:
    `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly`
-   (a primeira publica vídeos, a segunda lê as visualizações para a IA aprender o que funciona).
-4. Entra com a conta Google **do canal** e aceita (se aparecer "app não verificada": *Avançado → Continuar*).
-5. Clica **Exchange authorization code for tokens**. Copia o **Refresh token**.
-6. Cria o segredo **`YOUTUBE_REFRESH_TOKEN`**.
+4. Entra com a conta do canal e aceita (se aparecer "app não verificada": *Avançado → Continuar*).
+   Se perguntar qual canal, escolhe **Lost Ledger**.
+5. **Exchange authorization code for tokens** → copia o **Refresh token** (começa por `1//`) → segredo **`YOUTUBE_REFRESH_TOKEN`**.
 
-(Alternativa para quem tem Python: `python scripts/youtube_auth.py client_secret.json` com um cliente do tipo "App para computador".)
+(Alternativa para quem tem Python: `python scripts/youtube_auth.py client_secret.json` com um cliente "App para computador".)
 
-**3e. Pedir para os vídeos serem públicos (auditoria grátis)**
+**4e. Pedir para os vídeos serem públicos (auditoria grátis)**
 Enquanto a Google não aprovar, **os vídeos enviados pela API ficam privados e não podem passar a públicos**.
 Pede a auditoria em <https://support.google.com/youtube/contact/yt_api_form> (formulário *YouTube API Services – Audit and Quota Extension*).
 Explica: "ferramenta pessoal que publica 1 Short por dia no meu próprio canal". Demora dias ou semanas.
-Até lá, o `config.yaml` tem `privacy: private` e **publicas a partir do Telegram** (passo seguinte). Depois da aprovação, muda para `public`.
+Até lá, o `config.yaml` tem `privacy: private` e **publicas a partir do Telegram**. Depois da aprovação, muda para `public`.
 
-### Passo 4 — (Opcionais, mas recomendados) chaves grátis de reserva
-- **Pollinations** (imagens melhores, sem marca de água, sem esperar): <https://enter.pollinations.ai> → chave → segredo **`POLLINATIONS_API_KEY`**.
-- **Pexels** (fotos de reserva): <https://www.pexels.com/api/> → chave → segredo **`PEXELS_API_KEY`**.
-- **Groq** (IA de reserva se o Gemini falhar): <https://console.groq.com/keys> → chave → segredo **`GROQ_API_KEY`**.
+### Passo 5 — (Opcionais) reservas grátis
+- **Pexels** (fotos se a IA falhar): <https://www.pexels.com/api/> → chave → segredo **`PEXELS_API_KEY`**.
+- **Pollinations** (outra IA de imagens): <https://enter.pollinations.ai> → chave → segredo **`POLLINATIONS_API_KEY`**.
 
-### Passo 5 — Primeiro teste
-1. No GitHub: separador **Actions** → **Daily video** → **Run workflow**.
-2. Desmarca **Publish** para o primeiro teste → **Run workflow**.
-3. Em ~5 minutos, abre a execução → em baixo, **Artifacts → video-N** → descarrega e vê o vídeo.
-4. Se estiver bom, corre outra vez com **Publish** marcado. A partir daí, corre sozinho todos os dias (~16:17 UTC).
+### Passo 6 — Verificar tudo sem publicar
+**Actions → Smoke test (nothing is published) → Run workflow**. No fim, o resumo mostra ✅ ou ❌ para cada serviço.
+Não envia mensagens nem publica nada.
+
+### Passo 7 — Primeiro vídeo
+1. **Actions → Daily video → Run workflow**, com **Publish** desmarcado.
+2. Em ~8 minutos, abre a execução → **Artifacts → video-N** → descarrega e vê o vídeo e a capa.
+3. Se estiver bom, corre outra vez com **Publish** marcado. A partir daí corre sozinho todos os dias (~16:17 UTC).
 
 ### TikTok — o que é possível (a verdade)
 - **Hoje, sem nada:** recebes no Telegram a capa, o vídeo e o texto. No telemóvel: guardar → TikTok → **+** → colar texto → Publicar (~30 s).
