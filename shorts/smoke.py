@@ -44,6 +44,13 @@ def run(cfg: dict) -> int:
         images.fetch_image(scene, c, tmp / "p.jpg", 0)
         return f"{(tmp / 'p.jpg').stat().st_size // 1024} KB"
 
+    def cloudflare():
+        if not os.environ.get("CLOUDFLARE_API_TOKEN"):
+            return "skipped (no key)"
+        c = {**cfg, "images": {**cfg["images"], "providers": ["cloudflare"]}}
+        images.fetch_image({"image_prompt": "an old leather ledger on a candlelit desk"}, c, tmp / "cf.jpg", 0)
+        return f"{(tmp / 'cf.jpg').stat().st_size // 1024} KB"
+
     def pexels():
         if not os.environ.get("PEXELS_API_KEY"):
             return "skipped (no key)"
@@ -72,7 +79,7 @@ def run(cfg: dict) -> int:
         r.raise_for_status()
         return f"bot @{r.json()['result']['username']} (no message sent)"
 
-    for name, fn in [("Edge TTS voice", edge), ("gTTS backup voice", gtts), ("Pollinations images", pollinations),
+    for name, fn in [("Edge TTS voice", edge), ("gTTS backup voice", gtts), ("Cloudflare AI images", cloudflare), ("Pollinations images (no key, optional)", pollinations),
                      ("Pexels images", pexels), ("AI scripts (Groq/Gemini)", ai), ("YouTube login", yt),
                      ("Telegram bot", tg)]:
         _check(name, fn, results)
@@ -86,4 +93,5 @@ def run(cfg: dict) -> int:
             f.write("| Serviço | Estado | Detalhe |\n|---|---|---|\n")
             for name, status, detail in results:
                 f.write(f"| {name} | {'✅' if status == 'OK' else '❌'} | {detail.replace('|', '/')} |\n")
-    return 1 if any(s == "FAIL" for _, s, _ in results) else 0
+    optional = {"Pollinations images (no key, optional)", "gTTS backup voice"}
+    return 1 if any(s == "FAIL" and n not in optional for n, s, _ in results) else 0

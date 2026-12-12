@@ -50,9 +50,11 @@ llm:
   fallback_models: ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"]
 
 images:
-  # Tried in order per scene. pollinations = free AI images (no key);
-  # pexels = free stock photos (needs PEXELS_API_KEY); placeholder = never fails.
-  providers: ["pollinations", "pexels", "placeholder"]
+  # Tried in order per scene; a provider without its key is skipped instantly.
+  # cloudflare = free AI images (CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN) - main, most reliable
+  # pollinations = free AI images, no key (often busy: 503) | pexels = free photos (PEXELS_API_KEY)
+  # placeholder = abstract background, never fails
+  providers: ["cloudflare", "pexels", "pollinations", "placeholder"]
   style_suffix: >-
     cinematic digital painting, dramatic lighting, rich colours, vertical composition,
     highly detailed, no text, no watermark

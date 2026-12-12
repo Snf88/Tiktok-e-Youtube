@@ -42,7 +42,7 @@ def _pollinations(prompt: str, w: int, h: int, seed: int) -> bytes:
     for attempt in range(2):
         r = requests.get(url, headers=headers, timeout=TIMEOUT)
         _last_pollinations = time.monotonic()
-        if r.status_code in (402, 429) and attempt == 0:
+        if r.status_code in (402, 429, 500, 502, 503) and attempt == 0:
             time.sleep(min(int(r.headers.get("Retry-After", 46)), 90))
             continue
         r.raise_for_status()
@@ -57,6 +57,24 @@ def _pollinations(prompt: str, w: int, h: int, seed: int) -> bytes:
             data = buf.getvalue()
         return data
     raise RuntimeError("pollinations rate limited")
+
+
+def _cloudflare(prompt: str, w: int, h: int, seed: int) -> bytes:
+    """Cloudflare Workers AI, FLUX.2 klein. Free plan: 10,000 neurons/day (~1,500 per video), no card needed."""
+    acc, tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
+    if not (acc and tok):
+        raise RuntimeError("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN not set")
+    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-2-klein-4b"
+    form = {"prompt": (None, prompt[:2000]), "width": (None, str(min(w, 1920))),
+            "height": (None, str(min(h, 1920))), "seed": (None, str(seed % 2**31))}
+    r = requests.post(url, headers={"Authorization": f"Bearer {tok}"}, files=form, timeout=TIMEOUT)
+    if r.headers.get("content-type", "").startswith("image"):
+        return r.content
+    body = r.json()
+    if not r.ok or not body.get("success", True):
+        raise RuntimeError(f"cloudflare {r.status_code}: {str(body.get('errors'))[:200]}")
+    import base64
+    return base64.b64decode(body["result"]["image"])
 
 
 def _pexels(query: str, w: int, h: int, seed: int) -> bytes:
@@ -92,7 +110,7 @@ def placeholder(w: int, h: int, seed: int) -> Image.Image:
     return img
 
 
-PROVIDERS = {"pollinations": _pollinations, "pexels": _pexels}
+PROVIDERS = {"cloudflare": _cloudflare, "pollinations": _pollinations, "pexels": _pexels}
 
 
 def fetch_image(scene: dict, cfg: dict, out: Path, index: int) -> str:
@@ -106,7 +124,7 @@ def fetch_image(scene: dict, cfg: dict, out: Path, index: int) -> str:
                 img = placeholder(w, h, seed)
             else:
                 query = scene.get("stock_query") or " ".join(scene["image_prompt"].split()[:4])
-                data = PROVIDERS[name](prompt if name == "pollinations" else query, w, h, seed)
+                data = PROVIDERS[name](query if name == "pexels" else prompt, w, h, seed)
                 img = _cover(Image.open(io.BytesIO(data)), w, h)
             img.save(out, "JPEG", quality=92)
             return name
