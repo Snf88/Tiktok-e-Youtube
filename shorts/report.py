@@ -1,7 +1,8 @@
 """Weekly report for the owner (Telegram + reports/<date>.md), every Monday.
 
 Owner rules (12 Dec 2026): every week report (a) what went wrong and what was improved, which skills were used and
-added; (b) how YouTube and TikTok views evolved and what is holding them back. TikTok has no free stats API for an
+added; (b) how YouTube and TikTok views evolved and what is holding them back; (c) new monetization ideas,
+new apps/platforms and new channel ideas. TikTok has no free stats API for an
 unaudited app, so the owner sends "tiktok <views> views <n> seguidores" in Telegram and it is stored."""
 from __future__ import annotations
 
@@ -115,7 +116,14 @@ def build(cfg: dict) -> str:
     L += ["", f"🧠 Skills no projeto: {', '.join(skills)}",
           f"➕ Skills adicionadas esta semana: {', '.join(added) or 'nenhuma'}",
           "", f"📅 Tema desta semana: {_theme(cfg)}"]
-    snaps.append({"date": f"{today}", "youtube": ch, "tiktok": tk[-1] if tk else {}})
+    past_ideas = [i for sn in snaps for i in sn.get("ideas", [])]
+    ideas = _ideas(cfg, week, past_ideas)
+    for key, title in (("monetization", "💰 Ideias de monetização"), ("platforms", "📱 Novas apps / plataformas"),
+                       ("content", "💡 Novas ideias para o canal")):
+        if ideas.get(key):
+            L += ["", title] + [f"  • {x}" for x in ideas[key]]
+    snaps.append({"date": f"{today}", "youtube": ch, "tiktok": tk[-1] if tk else {},
+                  "ideas": [x for v in ideas.values() for x in v]})
     SNAP.write_text(json.dumps(snaps[-60:], indent=2) + "\n", encoding="utf-8")
     return "\n".join(L)
 
@@ -135,6 +143,33 @@ def _pt(cfg: dict, changes: list[str]) -> list[str]:
     except Exception as e:
         print(f"  report summary skipped: {str(e)[:120]}")
         return changes
+
+
+def _ideas(cfg: dict, week: list[dict], past: list[str]) -> dict:
+    """Owner rule 6: every week new monetization ideas, new apps/platforms and new channel ideas (never repeated)."""
+    if not (os.environ.get("GROQ_API_KEY") or os.environ.get("GEMINI_API_KEY")):
+        return {}
+    from . import llm
+    ch = cfg["channel"]
+    prompt = (
+        f'You advise a small faceless Shorts/TikTok channel "{ch["name"]}" ({ch["niche"]}, English narration, '
+        "owner in Portugal, fully automated, budget = zero). Videos this week: "
+        + "; ".join(h["title"] for h in week) +
+        ". Give NEW, concrete, realistic ideas in European Portuguese (pt-PT), simple words, one sentence each, "
+        "with the requirement or threshold when there is one (e.g. YouTube Partner Program needs 1,000 subscribers "
+        "plus 10M Shorts views in 90 days or 4,000 watch hours). Only free or zero-cost options; no scams, no "
+        "buying followers, nothing that breaks platform rules. Say 'verificar' when you are not sure a programme "
+        "is still available in Portugal. Do NOT repeat any of these earlier ideas:\n"
+        + "\n".join(f"- {p}" for p in past[-60:]) +
+        '\nReturn JSON {"monetization": [3 ideas], "platforms": [2-3 new apps or platforms to post or grow on], '
+        '"content": [3 new video/series/format ideas]}')
+    try:
+        r = llm.generate_json(prompt, cfg)
+        return {k: [str(x).strip() for x in r.get(k, []) if str(x).strip()][:4]
+                for k in ("monetization", "platforms", "content")}
+    except Exception as e:
+        print(f"  ideas skipped: {str(e)[:120]}")
+        return {}
 
 
 def _theme(cfg: dict) -> str:

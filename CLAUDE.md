@@ -37,7 +37,8 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
 - Every Telegram message from him gets a "✅ Recebido: mensagem de <data>" reply (telegram-inbox.yml, every 15 min).
   When working in the Claude project, also tell him there which Telegram messages you read.
 - Weekly report every Monday (weekly-report.yml → Telegram + reports/<date>.md): what went wrong and what was improved,
-  skills used/added, YouTube + TikTok view evolution and blockers. TikTok numbers: he sends "tiktok <views> views <n> seguidores".
+  skills used/added, YouTube + TikTok view evolution and blockers, and NEW (never repeated) monetization ideas,
+  new apps/platforms and new channel ideas. TikTok numbers: he sends "tiktok <views> views <n> seguidores".
 - You don't need permission to add or improve anything in the system. Still ask before sending emails, accepting deals,
   spending money or publishing publicly in a new way.
 - Content plan: themed weeks (`channel.weekly_themes`), every video stands alone; "Part 1/2" only for stories too big for one short.
