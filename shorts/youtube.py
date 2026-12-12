@@ -12,10 +12,10 @@ def _service():
 
     creds = Credentials(
         None,
-        refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],
+        refresh_token="".join(os.environ["YOUTUBE_REFRESH_TOKEN"].split()),
         token_uri="https://oauth2.googleapis.com/token",
-        client_id=os.environ["YOUTUBE_CLIENT_ID"],
-        client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
+        client_id="".join(os.environ["YOUTUBE_CLIENT_ID"].split()),
+        client_secret="".join(os.environ["YOUTUBE_CLIENT_SECRET"].split()),
         scopes=SCOPES,
     )
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
