@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 
 from shorts import notify  # noqa: E402
 from shorts.config import load_config  # noqa: E402
-from shorts.images import _cloudflare  # noqa: E402
+from shorts.images import _cloudflare, _pollinations  # noqa: E402
 from shorts.thumbnail import font  # noqa: E402
 
 SCENES = [
@@ -37,7 +37,12 @@ def main() -> int:
     for si, scene in enumerate(SCENES):
         row = []
         for label, pre, suf in styles:
-            img = Image.open(io.BytesIO(_cloudflare(pre + scene + suf, 768, 960, 4242 + si))).convert("RGB")
+            try:
+                data = _cloudflare(pre + scene + suf, 768, 960, 4242 + si)
+            except Exception as e:  # e.g. daily free neurons used up: fall back to Pollinations
+                print(f"cloudflare failed ({str(e)[:80]}); trying pollinations")
+                data = _pollinations(pre + scene + suf, 768, 960, 4242 + si)
+            img = Image.open(io.BytesIO(data)).convert("RGB").resize((768, 960))
             name = f"{si + 1}{label[0]}.jpg"
             img.save(out / name, quality=90)
             row.append((label, img))
