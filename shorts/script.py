@@ -158,6 +158,38 @@ def fix_hook(sc: dict, cfg: dict, offline: bool = False) -> dict:
     return sc
 
 
+CONSISTENCY = """You check a history Short before it is published. The NARRATION is the source of truth.
+Compare the title, hook_text (shown on the thumbnail and on screen), description and thumbnail_prompt with it.
+Any word that contradicts the narration or overstates it must be fixed (example of an error: hook says
+"CREW VANISHED" while the narration says the crew was found dead). Keep the style and length rules: hook_text 3-6
+words ALL CAPS, complete phrase; title under 70 characters. Change nothing that is already accurate.
+Return JSON {{"ok": true/false, "problems": ["..."], "title": "...", "hook_text": "...", "description": "...",
+"thumbnail_prompt": "..."}}
+Narration:
+{narration}
+Current: {fields}"""
+
+
+def fact_check(sc: dict, cfg: dict) -> dict:
+    """Owner rule (12 Dec 2026): title and thumbnail text must match the story's facts."""
+    fields = {k: sc[k] for k in ("title", "hook_text", "description", "thumbnail_prompt")}
+    try:
+        r = llm.generate_json(CONSISTENCY.format(narration=" ".join(x["narration"] for x in sc["scenes"]),
+                                                 fields=json.dumps(fields, ensure_ascii=False)), cfg)
+    except Exception as e:
+        print(f"  fact check skipped: {str(e)[:120]}")
+        return sc
+    if r.get("problems"):
+        print(f"  fact check fixed: {r['problems']}")
+    for k in fields:
+        v = str(r.get(k) or "").strip()
+        if v:
+            sc[k] = v
+    sc["title"] = sc["title"][:95]
+    sc["hook_text"] = " ".join(sc["hook_text"].upper().split())
+    return fix_hook(sc, cfg)
+
+
 def write_script(cfg: dict, topic: str | None, avoid: list[str], offline: bool = False,
                  winners: list[str] | None = None, notes: list[str] | None = None) -> dict:
     if offline:
@@ -165,5 +197,5 @@ def write_script(cfg: dict, topic: str | None, avoid: list[str], offline: bool =
         return fix_hook(validate(copy.deepcopy(SAMPLE_SCRIPT), cfg), cfg, offline=True)
     draft = validate(llm.generate_json(build_prompt(cfg, topic, avoid, winners, notes), cfg), cfg)
     if not cfg["llm"].get("self_review", True):
-        return fix_hook(draft, cfg)
-    return fix_hook(self_review(draft, cfg, notes), cfg)
+        return fact_check(fix_hook(draft, cfg), cfg)
+    return fact_check(fix_hook(self_review(draft, cfg, notes), cfg), cfg)

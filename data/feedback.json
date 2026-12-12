@@ -6,7 +6,8 @@
     "Voice must sound energetic, curious and upbeat, like a storyteller hooking a friend. Never sad, flat or slow.",
     "Thumbnails: the main characters of the story (e.g. both children) must be big, front and centre, faces clearly visible, looking at the viewer or each other.",
     "The hook title above the picture must be self-explanatory: say who/where and what the mystery is (e.g. '9 HIKERS FLED THEIR TENT. WHY?'). Owner did not understand a vague title.",
-    "Pictures must move smoothly and slowly, never shake (renderer upscales before zoompan)."
+    "Pictures must move smoothly and slowly, never shake (renderer upscales before zoompan).",
+    "Title and thumbnail/hook text must match the narration's facts exactly (owner saw 'CREW VANISHED' when the crew was found dead). Never overstate or contradict the story."
   ],
   "notes": [
     {
