@@ -159,7 +159,10 @@ def _ideas(cfg: dict, week: list[dict], past: list[str]) -> dict:
         "with the requirement or threshold when there is one (e.g. YouTube Partner Program needs 1,000 subscribers "
         "plus 10M Shorts views in 90 days or 4,000 watch hours). Only free or zero-cost options; no scams, no "
         "buying followers, nothing that breaks platform rules. Say 'verificar' when you are not sure a programme "
-        "is still available in Portugal. Do NOT repeat any of these earlier ideas:\n"
+        "is still available in Portugal. Facts to respect: TikTok's old Creator Fund was replaced by the Creator Rewards "
+        "Program (10,000 followers, 100,000 views in 30 days, videos over 1 minute, only some countries: verificar); "
+        "Byte/Clash and Vine are dead, do not suggest them; avoid apps that pay in points or need deposits. "
+        "The channel already ends every video with a question. Do NOT repeat any of these earlier ideas:\n"
         + "\n".join(f"- {p}" for p in past[-60:]) +
         '\nReturn JSON {"monetization": [3 ideas], "platforms": [2-3 new apps or platforms to post or grow on], '
         '"content": [3 new video/series/format ideas]}')
