@@ -1,0 +1,28 @@
+"""Sends the finished video + ready-to-paste caption to a Telegram chat (free)."""
+from __future__ import annotations
+
+import os
+
+import requests
+
+
+def configured() -> bool:
+    return bool(os.environ.get("TELEGRAM_BOT_TOKEN") and os.environ.get("TELEGRAM_CHAT_ID"))
+
+
+def _api(method: str) -> str:
+    return f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}"
+
+
+def send_video(path: str, caption: str) -> None:
+    with open(path, "rb") as f:
+        r = requests.post(_api("sendVideo"), timeout=300,
+                          data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": caption[:1024],
+                                "supports_streaming": "true"},
+                          files={"video": ("short.mp4", f, "video/mp4")})
+    r.raise_for_status()
+
+
+def send_text(text: str) -> None:
+    requests.post(_api("sendMessage"), timeout=30,
+                  data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text[:4000]}).raise_for_status()

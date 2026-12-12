@@ -1,0 +1,100 @@
+"""End-to-end: topic -> script -> voice -> images -> captions -> MP4 -> publish."""
+from __future__ import annotations
+
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import history, images, notify, script, subtitles, tiktok, tts, youtube
+from .config import ROOT
+from .render import render
+from .tts import Word
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50] or "video"
+
+
+def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_root: Path | None = None) -> dict:
+    if offline:
+        cfg = {**cfg, "voice": {**cfg["voice"], "engine": "silent"},
+               "images": {**cfg["images"], "providers": ["placeholder"]}}
+    queued = None
+    if not topic and not offline:
+        topic = queued = history.pop_queued_idea(cfg, consume=False)
+
+    print(f"[1/5] script (topic: {topic or 'AI choice'})")
+    sc = script.write_script(cfg, topic, history.recent_titles(cfg), offline=offline)
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    work = (out_root or ROOT / "output") / f"{stamp}-{slug(sc['title'])}"
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "script.json").write_text(json.dumps(sc, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    print("[2/5] voice")
+    gap = cfg["video"].get("scene_gap", 0.15)
+    t0, all_words, scenes = 0.0, [], []
+    for i, s in enumerate(sc["scenes"]):
+        audio = work / f"voice_{i:02d}.mp3"
+        secs, words = tts.synthesize(s["narration"], cfg, audio)
+        seconds = secs + gap
+        all_words += [Word(w.start + t0, w.end + t0, w.text) for w in words]
+        scenes.append({"audio": audio, "seconds": seconds})
+        t0 += seconds
+
+    print("[3/5] images")
+    for i, s in enumerate(sc["scenes"]):
+        img = work / f"img_{i:02d}.jpg"
+        src = images.fetch_image(s, cfg, img, i)
+        scenes[i]["image"] = img
+        print(f"  scene {i + 1}: {src}")
+
+    print("[4/5] render")
+    ass = work / "subs.ass"
+    ass.write_text(subtitles.build_ass(all_words, cfg), encoding="utf-8")
+    final = render(scenes, ass, cfg, work, work / "final.mp4")
+
+    tags = " ".join(cfg["channel"].get("hashtags", []))
+    meta = {**{k: sc[k] for k in ("topic", "title", "description", "tags")},
+            "full_description": f"{sc['description']}\n\n{tags}",
+            "seconds": round(t0, 1), "video": str(final), "queued": queued}
+    (work / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"done: {final} ({meta['seconds']}s)")
+    return meta
+
+
+def publish(meta: dict, cfg: dict) -> dict:
+    print("[5/5] publish")
+    pub, results = cfg["publish"], {}
+    if pub["youtube"].get("enabled") and youtube.configured():
+        try:
+            results["youtube_id"] = youtube.upload(meta["video"], meta, cfg)
+            print(f"  youtube: https://youtube.com/shorts/{results['youtube_id']}")
+        except Exception as e:
+            results["youtube_error"] = str(e)[:300]
+            print(f"  youtube failed: {e}")
+    if pub["tiktok"].get("enabled") and tiktok.configured():
+        try:
+            results["tiktok_publish_id"] = tiktok.upload(meta["video"], meta, cfg)
+        except Exception as e:
+            results["tiktok_error"] = str(e)[:300]
+            print(f"  tiktok failed: {e}")
+    if pub["telegram"].get("enabled") and notify.configured():
+        try:
+            yt = f"\nYouTube: https://youtube.com/shorts/{results['youtube_id']}" if "youtube_id" in results else ""
+            notify.send_video(meta["video"], f"{meta['title']}\n\n{meta['full_description']}{yt}")
+            results["telegram"] = "sent"
+        except Exception as e:
+            results["telegram_error"] = str(e)[:300]
+            print(f"  telegram failed: {e}")
+    return results
+
+
+def daily(cfg: dict, topic: str | None = None, do_publish: bool = True) -> dict:
+    meta = make_video(cfg, topic=topic)
+    results = publish(meta, cfg) if do_publish else {}
+    if meta.get("queued") and not topic:
+        history.pop_queued_idea(cfg, consume=True)
+    history.add(cfg, {"topic": meta["topic"], "title": meta["title"], **results})
+    return {**meta, **results}

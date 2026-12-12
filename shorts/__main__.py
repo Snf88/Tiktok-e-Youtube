@@ -1,0 +1,55 @@
+"""CLI.  python -m shorts make [--offline] [--no-publish] [--topic "..."]
+         python -m shorts check"""
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import sys
+
+from . import notify, tiktok, youtube
+from .config import load_config
+from .pipeline import daily, make_video
+
+
+def check(cfg: dict) -> int:
+    ok = True
+    for tool in ("ffmpeg", "ffprobe"):
+        found = shutil.which(tool) is not None
+        ok &= found
+        print(f"{'OK ' if found else 'NO '} {tool}")
+    rows = [("GEMINI_API_KEY", bool(os.environ.get("GEMINI_API_KEY")), True),
+            ("YouTube upload", youtube.configured(), False),
+            ("Telegram", notify.configured(), False),
+            ("TikTok API", tiktok.configured(), False),
+            ("PEXELS_API_KEY", bool(os.environ.get("PEXELS_API_KEY")), False)]
+    for name, present, required in rows:
+        ok &= present or not required
+        print(f"{'OK ' if present else ('NO ' if required else '-- ')} {name}{'' if present else ' (missing)'}")
+    print(f"niche: {cfg['channel']['niche']} | language: {cfg['channel']['language']} | voice: {cfg['voice']['name']}")
+    return 0 if ok else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="shorts")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    mk = sub.add_parser("make", help="make (and publish) one video")
+    mk.add_argument("--topic")
+    mk.add_argument("--offline", action="store_true", help="no network: sample script, silent voice, placeholder images")
+    mk.add_argument("--no-publish", action="store_true")
+    mk.add_argument("--config")
+    ck = sub.add_parser("check", help="show which tools and secrets are configured")
+    ck.add_argument("--config")
+    a = ap.parse_args(argv)
+    cfg = load_config(a.config)
+    if a.cmd == "check":
+        return check(cfg)
+    if a.offline:
+        make_video(cfg, offline=True)
+    else:
+        daily(cfg, topic=a.topic, do_publish=not a.no_publish)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

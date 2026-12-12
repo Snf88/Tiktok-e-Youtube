@@ -1,0 +1,12 @@
+name: Ideia de vídeo
+description: Sugere um tema; comenta "@claude adiciona à fila" para o pôr em data/ideas_queue.txt
+title: "Ideia: "
+labels: ["ideia"]
+body:
+  - type: textarea
+    id: topic
+    attributes:
+      label: Tema
+      description: Um tema por linha.
+    validations:
+      required: true

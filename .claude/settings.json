@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest:*)",
+      "Bash(python -m shorts make --offline:*)",
+      "Bash(python -m shorts make --no-publish:*)",
+      "Bash(python -m shorts check:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./client_secret*.json)",
+      "Read(./token*.json)"
+    ]
+  }
+}

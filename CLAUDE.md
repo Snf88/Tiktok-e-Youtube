@@ -1,0 +1,38 @@
+# Faceless Shorts/TikTok bot
+
+Python pipeline that makes one vertical short per day and publishes it, run by GitHub Actions at zero cost.
+Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by step. Code and comments in English.
+
+## Map (read only what you need)
+- `config.yaml` — ALL channel settings (niche, language, voice, captions, models, publish targets). Change behaviour here first.
+- `shorts/pipeline.py` — orchestration: `make_video()` then `publish()`; `daily()` = both + history.
+- `shorts/script.py` — Gemini prompt + validation (`SAMPLE_SCRIPT` used offline).
+- `shorts/llm.py` Gemini JSON call with model fallback · `shorts/tts.py` Edge TTS + word timings
+- `shorts/images.py` pollinations → pexels → placeholder · `shorts/subtitles.py` ASS word-highlight captions
+- `shorts/render.py` ffmpeg (zoompan per scene, concat, captions, music) · `shorts/media.py` ffmpeg helpers
+- `shorts/youtube.py`, `shorts/tiktok.py`, `shorts/notify.py` (Telegram) — publishers, each has `configured()`.
+- `data/history.json` past topics (committed by the daily run) · `data/ideas_queue.txt` manual topic queue.
+- `.github/workflows/daily-video.yml` daily cron · `ci.yml` tests · `claude.yml` @claude on issues.
+
+## Commands
+- Tests (fast, offline): `python -m pytest -q -x`
+- Offline sample video (no keys/network, ~15 s): `python -m shorts make --offline` → `output/<stamp>-<slug>/final.mp4`
+- Real video without publishing: `python -m shorts make --no-publish` (needs GEMINI_API_KEY)
+- Which secrets are set: `python -m shorts check`
+- Check a frame: `ffmpeg -v error -ss 3 -i output/*/final.mp4 -frames:v 1 -vf scale=360:-1 /tmp/f.png` then view /tmp/f.png
+
+## Rules
+- Zero cost is a hard requirement: never add a paid API or service. Free tiers only, and say which limit applies.
+- Never print, log or commit secrets. Keys live only in GitHub Actions secrets / env vars.
+- Never publish (YouTube/TikTok/Telegram) from a local session without the owner asking; use `--no-publish` or `--offline`.
+- Don't open `output/` media or big files unless debugging a render; prefer a single extracted frame at 360 px.
+- Keep the pipeline resilient: each publisher fails independently; image providers fall back; LLM tries next model.
+- After changing code run the tests. Only re-run the failing test while fixing.
+- No reproductions of copyrighted material; music in `assets/music/` must be royalty-free (e.g. YouTube Audio Library).
+
+## Known limits
+- YouTube API projects that haven't passed Google's free audit upload as private only (locked). Owner must submit the
+  audit form; until then videos also go to Telegram for manual posting.
+- OAuth consent screen must be "In production", otherwise the refresh token dies after 7 days.
+- TikTok API posts are SELF_ONLY until the TikTok app is audited; default path is Telegram → post from phone.
+- Scheduled workflows stop after 60 days without commits; the daily history commit keeps them alive.

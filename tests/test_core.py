@@ -1,0 +1,59 @@
+import copy
+
+import pytest
+
+from shorts import history, script, subtitles
+from shorts.config import load_config
+from shorts.tts import Word, estimate_words
+
+
+@pytest.fixture
+def cfg():
+    return load_config()
+
+
+def test_config_has_sections(cfg):
+    for k in ("channel", "video", "voice", "subtitles", "llm", "images", "publish", "history"):
+        assert k in cfg
+
+
+def test_validate_cleans_script(cfg):
+    sc = copy.deepcopy(script.SAMPLE_SCRIPT)
+    sc["tags"] = ["#History", " mystery "]
+    sc["scenes"].append({"narration": "   "})
+    out = script.validate(sc, cfg)
+    assert out["tags"] == ["History", "mystery"]
+    assert all(s["narration"] for s in out["scenes"])
+
+
+def test_validate_rejects_short(cfg):
+    with pytest.raises(ValueError):
+        script.validate({"topic": "x", "title": "x", "description": "x", "tags": [], "scenes": [{"narration": "a"}]}, cfg)
+
+
+def test_prompt_mentions_language_and_avoid(cfg):
+    p = script.build_prompt(cfg, None, ["Old topic"])
+    assert cfg["channel"]["language"] in p and "Old topic" in p
+
+
+def test_estimate_words_covers_duration():
+    ws = estimate_words("one two three four", 4.0)
+    assert len(ws) == 4 and ws[0].start == 0 and abs(ws[-1].end - 4.0) < 1e-6
+
+
+def test_ass_has_event_per_word(cfg):
+    words = [Word(0, 0.4, "Hello"), Word(0.4, 0.8, "{world}."), Word(0.9, 1.2, "Again")]
+    ass = subtitles.build_ass(words, cfg)
+    assert ass.count("Dialogue:") == 3
+    assert "{world}" not in ass  # braces escaped
+    assert subtitles.ts(3661.5) == "1:01:01.50"
+
+
+def test_ideas_queue(cfg, tmp_path, monkeypatch):
+    q = tmp_path / "q.txt"
+    q.write_text("# comment\n\nFirst idea\nSecond idea\n")
+    monkeypatch.setattr(history, "_path", lambda c, k: q)
+    assert history.pop_queued_idea(cfg, consume=False) == "First idea"
+    assert history.pop_queued_idea(cfg) == "First idea"
+    assert history.pop_queued_idea(cfg) == "Second idea"
+    assert history.pop_queued_idea(cfg) is None

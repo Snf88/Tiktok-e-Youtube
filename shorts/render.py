@@ -1,0 +1,73 @@
+"""Assembles images + narration + music + captions into a vertical MP4 with ffmpeg."""
+from __future__ import annotations
+
+import random
+from pathlib import Path
+
+from .config import ROOT
+from .media import run
+
+MOTIONS = [
+    # (zoom expression, x expression, y expression); `p` = progress 0..1
+    ("1.0+0.18*p", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),          # zoom in, centre
+    ("1.18-0.18*p", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),         # zoom out
+    ("1.15", "(iw-iw/zoom)*p", "ih/2-(ih/zoom/2)"),                  # pan left->right
+    ("1.15", "(iw-iw/zoom)*(1-p)", "ih/2-(ih/zoom/2)"),              # pan right->left
+    ("1.05+0.15*p", "iw/2-(iw/zoom/2)", "(ih-ih/zoom)*(1-p)"),       # zoom in drifting up
+]
+
+
+def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int) -> None:
+    v = cfg["video"]
+    w, h, fps = v["width"], v["height"], v["fps"]
+    frames = max(1, int(round(seconds * fps)))
+    z, x, y = MOTIONS[index % len(MOTIONS)]
+    p = f"(on/{frames})"
+    zp = (f"zoompan=z='{z.replace('p', p)}':x='{x.replace('p', p)}':y='{y.replace('p', p)}'"
+          f":d={frames}:s={w}x{h}:fps={fps}")
+    vf = f"scale={w * 3 // 2}:{h * 3 // 2},{zp},format=yuv420p"
+    run(["ffmpeg", "-y", "-i", str(img), "-vf", vf, "-frames:v", str(frames),
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps), str(out)])
+
+
+def pick_music(cfg: dict) -> Path | None:
+    if cfg["video"].get("music_volume", 0) <= 0:
+        return None
+    files = [p for p in (ROOT / "assets" / "music").iterdir() if p.suffix.lower() in {".mp3", ".m4a", ".wav", ".ogg"}]
+    return random.choice(files) if files else None
+
+
+def render(scenes: list[dict], ass_path: Path, cfg: dict, work: Path, out: Path) -> Path:
+    """scenes: [{image, audio, seconds}] in order. Returns `out`."""
+    v = cfg["video"]
+    clips = []
+    for i, s in enumerate(scenes):
+        clip = work / f"clip_{i:02d}.mp4"
+        scene_clip(s["image"], s["seconds"], cfg, clip, i)
+        clips.append(clip)
+    (work / "clips.txt").write_text("".join(f"file '{c.name}'\n" for c in clips))
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "clips.txt", "-c", "copy", "video.mp4"], cwd=work)
+
+    # Narration: each scene's audio padded to its scene length, then concatenated.
+    inputs, filt = [], []
+    for i, s in enumerate(scenes):
+        inputs += ["-i", str(s["audio"])]
+        filt.append(f"[{i}:a]aresample=44100,aformat=channel_layouts=stereo,apad=whole_dur={s['seconds']:.3f}[a{i}]")
+    filt.append("".join(f"[a{i}]" for i in range(len(scenes))) + f"concat=n={len(scenes)}:v=0:a=1[out]")
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[out]", "narration.wav"], cwd=work)
+
+    music = pick_music(cfg)
+    cmd = ["ffmpeg", "-y", "-i", "video.mp4", "-i", "narration.wav"]
+    fonts = ROOT / "assets" / "fonts"
+    vf = f"ass={ass_path.name}:fontsdir={fonts}"
+    if music:
+        cmd += ["-stream_loop", "-1", "-i", str(music)]
+        af = (f"[2:a]volume={v['music_volume']},aformat=channel_layouts=stereo[m];"
+              "[1:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
+    else:
+        af = "[1:a]anull[a]"
+    cmd += ["-filter_complex", f"[0:v]{vf}[v];{af}", "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out.resolve())]
+    run(cmd, cwd=work)
+    return out
