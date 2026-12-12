@@ -4,7 +4,9 @@
     "ONE art style for the whole video: every scene and the thumbnail look like frames of the same animated series. Never mix drawing, photo, 3D or different illustration styles.",
     "Captions must never cover anything important: they live in their own band under the picture, the hook title in the band above it.",
     "Voice must sound energetic, curious and upbeat, like a storyteller hooking a friend. Never sad, flat or slow.",
-    "Thumbnails: the main characters of the story (e.g. both children) must be big, front and centre, faces clearly visible, looking at the viewer or each other."
+    "Thumbnails: the main characters of the story (e.g. both children) must be big, front and centre, faces clearly visible, looking at the viewer or each other.",
+    "The hook title above the picture must be self-explanatory: say who/where and what the mystery is (e.g. '9 HIKERS FLED THEIR TENT. WHY?'). Owner did not understand a vague title.",
+    "Pictures must move smoothly and slowly, never shake (renderer upscales before zoompan)."
   ],
   "notes": []
 }

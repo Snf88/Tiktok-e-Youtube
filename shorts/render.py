@@ -9,11 +9,11 @@ from .media import run
 
 MOTIONS = [
     # (zoom expression, x expression, y expression); `p` = progress 0..1
-    ("1.0+0.18*p", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),          # zoom in, centre
-    ("1.18-0.18*p", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),         # zoom out
-    ("1.15", "(iw-iw/zoom)*p", "ih/2-(ih/zoom/2)"),                  # pan left->right
-    ("1.15", "(iw-iw/zoom)*(1-p)", "ih/2-(ih/zoom/2)"),              # pan right->left
-    ("1.05+0.15*p", "iw/2-(iw/zoom/2)", "(ih-ih/zoom)*(1-p)"),       # zoom in drifting up
+    ("1.0+0.10*p", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),          # zoom in, centre
+    ("1.10-0.10*p", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),         # zoom out
+    ("1.10", "(iw-iw/zoom)*p", "ih/2-(ih/zoom/2)"),                  # pan left->right
+    ("1.10", "(iw-iw/zoom)*(1-p)", "ih/2-(ih/zoom/2)"),              # pan right->left
+    ("1.04+0.08*p", "iw/2-(iw/zoom/2)", "(ih-ih/zoom)*(1-p)"),       # zoom in drifting up
 ]
 
 
@@ -28,7 +28,8 @@ def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int) -> N
     p = f"(on/{frames})"
     zp = (f"zoompan=z='{z.replace('p', p)}':x='{x.replace('p', p)}':y='{y.replace('p', p)}'"
           f":d={frames}:s={w}x{ih}:fps={fps}")
-    fg = f"scale={w * 3 // 2}:{ih * 3 // 2}:force_original_aspect_ratio=increase,crop={w * 3 // 2}:{ih * 3 // 2},{zp}"
+    # Upscale 4x first: zoompan rounds x/y to whole pixels, which looks like shaking at 1.5x.
+    fg = f"scale={w * 4}:{ih * 4}:force_original_aspect_ratio=increase:flags=bicubic,crop={w * 4}:{ih * 4},{zp}"
     if ih >= h:
         vf = f"[0:v]{fg},format=yuv420p[v]"
     else:

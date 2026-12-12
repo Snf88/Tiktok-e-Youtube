@@ -60,7 +60,7 @@ Rules:
 - title: max 70 characters, curiosity-driven, no clickbait lies.
 - description: 2-3 sentences for YouTube search: what the story is, main keywords, a question.
 - tags: 5-10 lowercase keywords.
-- hook_text: 2-5 word ALL CAPS teaser for the thumbnail and the opening frame (not the same as the title).
+- hook_text: 3-6 word ALL CAPS line shown above the picture for the whole video and on the thumbnail. It must be instantly clear to someone who knows nothing about the story: name the subject (who/where) plus the mystery, e.g. "9 HIKERS FLED THEIR TENT. WHY?". No vague teasers, no names the viewer doesn't know yet.
 - hashtags: 3-5 specific hashtags for this story (with #).
 
 Reply with JSON only:
