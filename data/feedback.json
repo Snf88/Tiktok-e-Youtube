@@ -1,5 +1,5 @@
 {
-  "offset": 0,
+  "offset": 165104632,
   "rules": [
     "ONE art style for the whole video: every scene and the thumbnail look like frames of the same animated series. Never mix drawing, photo, 3D or different illustration styles.",
     "Captions must never cover anything important: they live in their own band under the picture, the hook title in the band above it.",
@@ -8,5 +8,31 @@
     "The hook title above the picture must be self-explanatory: say who/where and what the mystery is (e.g. '9 HIKERS FLED THEIR TENT. WHY?'). Owner did not understand a vague title.",
     "Pictures must move smoothly and slowly, never shake (renderer upscales before zoompan)."
   ],
-  "notes": []
+  "notes": [
+    {
+      "date": "2026-12-12",
+      "text": "Ola",
+      "about": ""
+    },
+    {
+      "date": "2026-12-12",
+      "text": "1 sem duvida",
+      "about": ""
+    },
+    {
+      "date": "2026-12-12",
+      "text": "1 sobre a voz o logotipo, nao gostei de nenhum",
+      "about": ""
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Voz gostei, legendas boas, imagens e arte boa. Nao percebi o titulo e nao percebi pq que a imagem aparece a tremer",
+      "about": ""
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Gostei do explorador da lanterna mas mete a capa dele castanho e envia para aqui atualizado",
+      "about": ""
+    }
+  ]
 }
