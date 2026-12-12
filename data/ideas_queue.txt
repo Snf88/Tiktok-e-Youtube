@@ -1,3 +1,2 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. When empty, Gemini invents a new topic.
-The Dancing Plague of 1518: hundreds of people danced for days and no one knows why
