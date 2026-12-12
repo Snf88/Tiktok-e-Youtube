@@ -26,3 +26,11 @@ def send_video(path: str, caption: str) -> None:
 def send_text(text: str) -> None:
     requests.post(_api("sendMessage"), timeout=30,
                   data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text[:4000]}).raise_for_status()
+
+
+def send_photo(path: str, caption: str = "") -> None:
+    with open(path, "rb") as f:
+        r = requests.post(_api("sendPhoto"), timeout=120,
+                          data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": caption[:1024]},
+                          files={"photo": ("thumbnail.jpg", f, "image/jpeg")})
+    r.raise_for_status()

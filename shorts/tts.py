@@ -71,4 +71,15 @@ def synthesize(text: str, cfg: dict, out: Path) -> tuple[float, list[Word]]:
             return secs, words
         except Exception as e:  # network hiccups
             last = e
-    raise RuntimeError(f"Edge TTS failed: {last}")
+    print(f"  edge-tts failed ({last}); using gTTS fallback")
+    return _gtts(text, cfg, out)
+
+
+def _gtts(text: str, cfg: dict, out: Path) -> tuple[float, list[Word]]:
+    """Backup voice (Google Translate TTS, free). Less natural; timings are estimated."""
+    from gtts import gTTS
+
+    fb = cfg["voice"].get("fallback", {})
+    gTTS(text, lang=fb.get("lang", "en"), tld=fb.get("tld", "com")).save(str(out))
+    secs = duration(out)
+    return secs, estimate_words(text, secs)

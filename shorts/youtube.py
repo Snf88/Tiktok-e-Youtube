@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
 
 
 def _service():
@@ -52,4 +52,10 @@ def upload(path: str, meta: dict, cfg: dict) -> str:
     resp = None
     while resp is None:
         _, resp = req.next_chunk()
-    return resp["id"]
+    video_id = resp["id"]
+    if meta.get("thumbnail"):
+        try:  # needs a phone-verified channel; harmless if it fails
+            _service().thumbnails().set(videoId=video_id, media_body=MediaFileUpload(meta["thumbnail"])).execute()
+        except Exception as e:
+            print(f"  youtube thumbnail skipped: {str(e)[:150]}")
+    return video_id

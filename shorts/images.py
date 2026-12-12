@@ -5,6 +5,7 @@ import hashlib
 import io
 import os
 import random
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -22,12 +23,40 @@ def _cover(img: Image.Image, w: int, h: int) -> Image.Image:
     return img.crop((left, top, left + w, top + h))
 
 
+_last_pollinations = 0.0
+
+
 def _pollinations(prompt: str, w: int, h: int, seed: int) -> bytes:
+    """Free AI images. Anonymous use: max 768x768 area, 1 image per ~45 s per IP, small logo.
+    A free key from enter.pollinations.ai (secret POLLINATIONS_API_KEY) removes the logo and the wait."""
+    global _last_pollinations
+    key = os.environ.get("POLLINATIONS_API_KEY")
+    if not key:  # keep 9:16 inside the 768x768 anonymous area
+        w, h = 576, 1024
+        wait = 46 - (time.monotonic() - _last_pollinations)
+        if _last_pollinations and wait > 0:
+            time.sleep(wait)
     url = (f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}"
-           f"?width={w}&height={h}&nologo=true&seed={seed}&model=flux")
-    r = requests.get(url, timeout=TIMEOUT)
-    r.raise_for_status()
-    return r.content
+           f"?width={w}&height={h}&seed={seed}&nologo=true")
+    headers = {"Authorization": f"Bearer {key}"} if key else {}
+    for attempt in range(2):
+        r = requests.get(url, headers=headers, timeout=TIMEOUT)
+        _last_pollinations = time.monotonic()
+        if r.status_code in (402, 429) and attempt == 0:
+            time.sleep(min(int(r.headers.get("Retry-After", 46)), 90))
+            continue
+        r.raise_for_status()
+        if not r.headers.get("content-type", "").startswith("image"):
+            raise RuntimeError(f"not an image: {r.headers.get('content-type')}")
+        data = r.content
+        if not key:  # trim the bottom strip where the free-tier logo sits
+            img = Image.open(io.BytesIO(data))
+            img = img.crop((0, 0, img.width, int(img.height * 0.94)))
+            buf = io.BytesIO()
+            img.convert("RGB").save(buf, "JPEG", quality=95)
+            data = buf.getvalue()
+        return data
+    raise RuntimeError("pollinations rate limited")
 
 
 def _pexels(query: str, w: int, h: int, seed: int) -> bytes:

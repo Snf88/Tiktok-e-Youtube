@@ -8,6 +8,8 @@ SAMPLE_SCRIPT = {
     "title": "The Town That Couldn't Stop Dancing",
     "description": "In 1518, hundreds of people in Strasbourg danced for days. Some never stopped.",
     "tags": ["history", "mystery", "dancing plague", "strasbourg"],
+    "hook_text": "THEY DANCED TO DEATH",
+    "hashtags": ["#dancingplague", "#strasbourg"],
     "scenes": [
         {"narration": "In July 1518, a woman stepped into a street in Strasbourg and started to dance.",
          "image_prompt": "medieval street in Strasbourg, a lone woman dancing, townspeople staring"},
@@ -21,13 +23,15 @@ SAMPLE_SCRIPT = {
 }
 
 
-def build_prompt(cfg: dict, topic: str | None, avoid: list[str]) -> str:
+def build_prompt(cfg: dict, topic: str | None, avoid: list[str], winners: list[str] | None = None) -> str:
     ch, v = cfg["channel"], cfg["video"]
     words = int(v["target_seconds"] * v["words_per_second"])
     subject = (f'The topic is fixed: "{topic}".' if topic else
                f'Pick ONE fascinating, little-known, TRUE topic in the niche "{ch["niche"]}". '
                "Prefer topics with a strong mystery or twist.")
     avoid_txt = "\n".join(f"- {t}" for t in avoid[-80:]) or "- (none yet)"
+    win_txt = ("\nOur best performing videos so far (learn from their angle and tone, do not repeat them):\n"
+               + "\n".join(f"- {w}" for w in winners)) if winners else ""
     return f"""You write viral faceless short videos (YouTube Shorts / TikTok).
 Language for ALL text fields: {ch["language"]}.
 Audience: {ch["audience"]}.
@@ -35,7 +39,7 @@ Style: {ch["style"]}
 {subject}
 Do NOT repeat any of these past topics:
 {avoid_txt}
-
+{win_txt}
 Rules:
 - Total narration about {words} words, split into exactly {v["scenes"]} scenes.
 - Scene 1 is the hook: one punchy sentence that creates curiosity in under 3 seconds.
@@ -45,11 +49,13 @@ Rules:
 - image_prompt: a concrete visual description in ENGLISH for an AI image generator, no text in image,
   no real living people.
 - title: max 70 characters, curiosity-driven, no clickbait lies.
-- description: 1-2 sentences.
+- description: 2-3 sentences for YouTube search: what the story is, main keywords, a question.
 - tags: 5-10 lowercase keywords.
+- hook_text: 2-5 word ALL CAPS teaser for the thumbnail and the opening frame (not the same as the title).
+- hashtags: 3-5 specific hashtags for this story (with #).
 
 Reply with JSON only:
-{{"topic": "...", "title": "...", "description": "...", "tags": ["..."],
+{{"topic": "...", "title": "...", "description": "...", "tags": ["..."], "hook_text": "...", "hashtags": ["#..."],
   "scenes": [{{"narration": "...", "image_prompt": "..."}}]}}"""
 
 
@@ -66,11 +72,16 @@ def validate(script: dict, cfg: dict) -> dict:
     script["scenes"] = scenes
     script["title"] = str(script["title"]).strip()[:95]
     script["tags"] = [str(t).strip().lstrip("#") for t in script["tags"]][:15]
+    hook = str(script.get("hook_text") or script["title"]).strip().upper()
+    script["hook_text"] = " ".join(hook.split()[:6])
+    tags = [("#" + str(h).strip().lstrip("#")).replace(" ", "") for h in script.get("hashtags", [])]
+    script["hashtags"] = [h for h in tags if len(h) > 1][:5]
     return script
 
 
-def write_script(cfg: dict, topic: str | None, avoid: list[str], offline: bool = False) -> dict:
+def write_script(cfg: dict, topic: str | None, avoid: list[str], offline: bool = False,
+                 winners: list[str] | None = None) -> dict:
     if offline:
         import copy
         return validate(copy.deepcopy(SAMPLE_SCRIPT), cfg)
-    return validate(llm.generate_json(build_prompt(cfg, topic, avoid), cfg), cfg)
+    return validate(llm.generate_json(build_prompt(cfg, topic, avoid, winners), cfg), cfg)

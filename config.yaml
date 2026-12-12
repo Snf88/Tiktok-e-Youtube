@@ -2,6 +2,7 @@
 # Change niche/language here; no code changes needed.
 
 channel:
+  name: "Lost Ledger"
   language: en                 # language of narration, titles and subtitles (en, pt-PT, es, ...)
   niche: "history and unsolved mysteries"
   style: >-
@@ -25,10 +26,14 @@ voice:
   name: en-US-AndrewMultilingualNeural   # pt-PT: pt-PT-DuarteNeural or pt-PT-RaquelNeural
   rate: "+8%"
   pitch: "+0Hz"
+  fallback: {lang: en, tld: com}   # gTTS backup voice if Edge fails; pt-PT: {lang: pt, tld: pt}
 
 subtitles:
-  font: "DejaVu Sans"
-  size: 84
+  font: "Anton"                 # bundled in assets/fonts (OFL licence)
+  size: 120
+  title_size: 150
+  title_seconds: 2.6             # hook text shown at the top at the start (also the TikTok cover)
+  brand: true                    # small channel name watermark
   words_per_chunk: 3
   uppercase: true
   primary_colour: "&H00FFFFFF"   # ASS BGR: white
@@ -40,6 +45,8 @@ llm:
   # Free tier of the Gemini API. Models are tried in order until one answers.
   models: ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
   temperature: 0.9
+  # Optional backup if Gemini fails: Groq free tier (secret GROQ_API_KEY, OpenAI-compatible).
+  fallback_models: ["llama-3.3-70b-versatile", "openai/gpt-oss-120b"]
 
 images:
   # Tried in order per scene. pollinations = free AI images (no key);
@@ -57,8 +64,9 @@ publish:
     made_for_kids: false
     ai_disclosure: true        # sets containsSyntheticMedia
   tiktok:
-    enabled: false             # needs an approved TikTok developer app; see README
-    privacy: SELF_ONLY         # unaudited apps can only post SELF_ONLY
+    enabled: false             # needs a TikTok developer app; see README
+    mode: inbox                # inbox = draft in your TikTok app, you tap Post | direct = auto post
+    privacy: SELF_ONLY         # direct mode before audit can only be SELF_ONLY
   telegram:
     enabled: true              # sends the finished video to your phone for 1-tap posting
 

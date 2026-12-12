@@ -44,7 +44,7 @@ def test_estimate_words_covers_duration():
 def test_ass_has_event_per_word(cfg):
     words = [Word(0, 0.4, "Hello"), Word(0.4, 0.8, "{world}."), Word(0.9, 1.2, "Again")]
     ass = subtitles.build_ass(words, cfg)
-    assert ass.count("Dialogue:") == 3
+    assert ass.count(",Cap,,") == 3
     assert "{world}" not in ass  # braces escaped
     assert subtitles.ts(3661.5) == "1:01:01.50"
 

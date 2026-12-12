@@ -19,7 +19,38 @@ def _extract_json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
+def _groq(prompt: str, cfg: dict) -> dict:
+    import requests
+
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        raise LLMError("GROQ_API_KEY not set")
+    last: Exception | None = None
+    for model in cfg["llm"].get("fallback_models", []):
+        try:
+            r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=120,
+                              headers={"Authorization": f"Bearer {key}"},
+                              json={"model": model, "temperature": cfg["llm"].get("temperature", 0.9),
+                                    "response_format": {"type": "json_object"},
+                                    "messages": [{"role": "user", "content": prompt}]})
+            r.raise_for_status()
+            return _extract_json(r.json()["choices"][0]["message"]["content"])
+        except Exception as e:
+            last = e
+    raise LLMError(f"Groq fallback failed: {last}")
+
+
 def generate_json(prompt: str, cfg: dict) -> dict:
+    try:
+        return _gemini(prompt, cfg)
+    except LLMError as e:
+        if not os.environ.get("GROQ_API_KEY"):
+            raise
+        print(f"  {e}; trying Groq")
+        return _groq(prompt, cfg)
+
+
+def _gemini(prompt: str, cfg: dict) -> dict:
     from google import genai
     from google.genai import types
 

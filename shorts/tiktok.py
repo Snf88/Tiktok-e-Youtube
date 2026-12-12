@@ -1,6 +1,8 @@
-"""Optional TikTok Content Posting API (direct post). Needs an approved TikTok developer app.
+"""Optional TikTok Content Posting API. Needs a TikTok developer app (free) with the Content Posting API.
 
-Unaudited apps can only post with privacy SELF_ONLY (visible only to you)."""
+mode "inbox":  video lands in your TikTok inbox/drafts; you tap the notification and Post (scope video.upload).
+mode "direct": posts straight away (scope video.publish). Until TikTok audits the app, posts are SELF_ONLY.
+Note: TikTok's guidelines say personal upload tools are not the intended use, so the audit may be refused."""
 from __future__ import annotations
 
 import os
@@ -27,14 +29,20 @@ def _access_token() -> str:
 
 
 def upload(path: str, meta: dict, cfg: dict) -> str:
+    tk = cfg["publish"]["tiktok"]
     size = Path(path).stat().st_size
     headers = {"Authorization": f"Bearer {_access_token()}", "Content-Type": "application/json; charset=UTF-8"}
-    caption = f'{meta["title"]} {" ".join(cfg["channel"].get("hashtags", []))}'[:2200]
-    init = requests.post(f"{API}/post/publish/video/init/", headers=headers, timeout=30, json={
-        "post_info": {"title": caption, "privacy_level": cfg["publish"]["tiktok"].get("privacy", "SELF_ONLY"),
-                      "is_aigc": True},
-        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1},
-    })
+    source = {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1}
+    if tk.get("mode", "inbox") == "direct":
+        endpoint = f"{API}/post/publish/video/init/"
+        body = {"post_info": {"title": meta.get("caption", meta["title"])[:2200],
+                              "privacy_level": tk.get("privacy", "SELF_ONLY"),
+                              "video_cover_timestamp_ms": 800, "is_aigc": True},
+                "source_info": source}
+    else:
+        endpoint = f"{API}/post/publish/inbox/video/init/"
+        body = {"source_info": source}
+    init = requests.post(endpoint, headers=headers, timeout=30, json=body)
     init.raise_for_status()
     data = init.json()["data"]
     with open(path, "rb") as f:

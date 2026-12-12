@@ -6,7 +6,8 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import history, images, notify, script, subtitles, tiktok, tts, youtube
+from . import history, images, notify, script, stats, subtitles, tiktok, tts, youtube
+from .thumbnail import make_thumbnail
 from .config import ROOT
 from .render import render
 from .tts import Word
@@ -25,7 +26,8 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
         topic = queued = history.pop_queued_idea(cfg, consume=False)
 
     print(f"[1/5] script (topic: {topic or 'AI choice'})")
-    sc = script.write_script(cfg, topic, history.recent_titles(cfg), offline=offline)
+    winners = [] if offline else stats.top_topics(cfg)
+    sc = script.write_script(cfg, topic, history.recent_titles(cfg), offline=offline, winners=winners)
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     work = (out_root or ROOT / "output") / f"{stamp}-{slug(sc['title'])}"
@@ -52,13 +54,17 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
 
     print("[4/5] render")
     ass = work / "subs.ass"
-    ass.write_text(subtitles.build_ass(all_words, cfg), encoding="utf-8")
+    ass.write_text(subtitles.build_ass(all_words, cfg, sc["hook_text"]), encoding="utf-8")
     final = render(scenes, ass, cfg, work, work / "final.mp4")
+    thumb = make_thumbnail(scenes[0]["image"], sc["hook_text"], cfg, work / "thumbnail.jpg")
 
-    tags = " ".join(cfg["channel"].get("hashtags", []))
-    meta = {**{k: sc[k] for k in ("topic", "title", "description", "tags")},
-            "full_description": f"{sc['description']}\n\n{tags}",
-            "seconds": round(t0, 1), "video": str(final), "queued": queued}
+    hashtags = list(dict.fromkeys(sc["hashtags"] + cfg["channel"].get("hashtags", [])))
+    tag_line = " ".join(hashtags)
+    meta = {**{k: sc[k] for k in ("topic", "title", "description", "tags", "hook_text")},
+            "hashtags": hashtags,
+            "full_description": f"{sc['description']}\n\n{tag_line}",
+            "caption": f"{sc['title']} {tag_line}",
+            "seconds": round(t0, 1), "video": str(final), "thumbnail": str(thumb), "queued": queued}
     (work / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"done: {final} ({meta['seconds']}s)")
     return meta
@@ -83,7 +89,8 @@ def publish(meta: dict, cfg: dict) -> dict:
     if pub["telegram"].get("enabled") and notify.configured():
         try:
             yt = f"\nYouTube: https://youtube.com/shorts/{results['youtube_id']}" if "youtube_id" in results else ""
-            notify.send_video(meta["video"], f"{meta['title']}\n\n{meta['full_description']}{yt}")
+            notify.send_photo(meta["thumbnail"], "Capa / thumbnail")
+            notify.send_video(meta["video"], f"{meta['caption']}{yt}")
             results["telegram"] = "sent"
         except Exception as e:
             results["telegram_error"] = str(e)[:300]
@@ -92,6 +99,7 @@ def publish(meta: dict, cfg: dict) -> dict:
 
 
 def daily(cfg: dict, topic: str | None = None, do_publish: bool = True) -> dict:
+    print(f"stats updated for {stats.refresh(cfg)} videos")
     meta = make_video(cfg, topic=topic)
     results = publish(meta, cfg) if do_publish else {}
     if meta.get("queued") and not topic:

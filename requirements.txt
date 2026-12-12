@@ -7,3 +7,4 @@ requests==2.*
 PyYAML==6.*
 Pillow>=11
 pytest==8.*
+gTTS==2.*
