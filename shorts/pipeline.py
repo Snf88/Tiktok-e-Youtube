@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,7 +18,10 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50] or "video"
 
 
-def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_root: Path | None = None) -> dict:
+def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_root: Path | None = None,
+               revise: Path | None = None) -> dict:
+    """revise = folder of an earlier video (its script.json, plus images/voice if kept): re-render THAT video
+    with today's code and rules instead of writing a new one (owner asked: fixes, not a brand-new video)."""
     if offline:
         cfg = {**cfg, "voice": {**cfg["voice"], "engine": "silent"},
                "images": {**cfg["images"], "providers": ["placeholder"]}}
@@ -25,47 +29,63 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
     if not topic and not offline:
         topic = queued = history.pop_queued_idea(cfg, consume=False)
 
-    print(f"[1/5] script (topic: {topic or 'AI choice'})")
-    winners = [] if offline else stats.top_topics(cfg)
-    notes = [] if offline else feedback.recent_notes()
-    sc = script.write_script(cfg, topic, history.recent_titles(cfg), offline=offline, winners=winners, notes=notes)
+    if revise:
+        print(f"[1/5] script (revising {revise.name})")
+        sc = script.fix_hook(json.loads((revise / "script.json").read_text(encoding="utf-8")), cfg)
+    else:
+        print(f"[1/5] script (topic: {topic or 'AI choice'})")
+        winners = [] if offline else stats.top_topics(cfg)
+        notes = [] if offline else feedback.recent_notes()
+        sc = script.write_script(cfg, topic, history.recent_titles(cfg), offline=offline, winners=winners,
+                                 notes=notes)
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     work = (out_root or ROOT / "output") / f"{stamp}-{slug(sc['title'])}"
     work.mkdir(parents=True, exist_ok=True)
-    (work / "script.json").write_text(json.dumps(sc, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print("[2/5] voice")
     gap = cfg["video"].get("scene_gap", 0.15)
     t0, all_words, scenes = 0.0, [], []
     for i, s in enumerate(sc["scenes"]):
         audio = work / f"voice_{i:02d}.mp3"
-        secs, words = tts.synthesize(s["narration"], cfg, audio)
+        secs, words = tts.synthesize(s["narration"], cfg, audio)  # Edge is deterministic: same text, same voice
         seconds = secs + gap
         all_words += [Word(w.start + t0, w.end + t0, w.text) for w in words]
         scenes.append({"audio": audio, "seconds": seconds})
         t0 += seconds
 
     print("[3/5] images")
-    video_seed = int(datetime.now(timezone.utc).strftime("%Y%m%d")) % 100000
+    video_seed = sc.get("seed") or int(datetime.now(timezone.utc).strftime("%Y%m%d")) % 100000
+    sc["seed"] = video_seed
     for i, s in enumerate(sc["scenes"]):
         s["_seed"] = video_seed
         img = work / f"img_{i:02d}.jpg"
-        src = images.fetch_image(s, cfg, img, i)
+        old = revise / img.name if revise else None
+        if old and old.exists():
+            shutil.copy(old, img)
+            src = "kept from the earlier version"
+        else:
+            src = images.fetch_image(s, cfg, img, i)
         scenes[i]["image"] = img
         print(f"  scene {i + 1}: {src}")
 
+    (work / "script.json").write_text(json.dumps({**sc, "scenes": [{k: v for k, v in x.items() if k != "_seed"}
+                                                                    for x in sc["scenes"]]},
+                                                 indent=2, ensure_ascii=False), encoding="utf-8")
     print("[4/5] render")
     ass = work / "subs.ass"
     ass.write_text(subtitles.build_ass(all_words, cfg, sc["hook_text"]), encoding="utf-8")
     final = render(scenes, ass, cfg, work, work / "final.mp4")
     thumb_img = work / "thumb_art.jpg"
-    try:
-        images.fetch_image({"image_prompt": sc["thumbnail_prompt"], "_full_frame": True, "_seed": video_seed},
-                           cfg, thumb_img, 99)
-    except Exception as e:
-        print(f"  thumbnail art failed ({e}); using scene 1")
-        thumb_img = scenes[0]["image"]
+    if revise and (revise / thumb_img.name).exists():
+        shutil.copy(revise / thumb_img.name, thumb_img)
+    else:
+        try:
+            images.fetch_image({"image_prompt": sc["thumbnail_prompt"], "_full_frame": True, "_seed": video_seed},
+                               cfg, thumb_img, 99)
+        except Exception as e:
+            print(f"  thumbnail art failed ({e}); using scene 1")
+            thumb_img = scenes[0]["image"]
     thumb = make_thumbnail(thumb_img, sc["hook_text"], cfg, work / "thumbnail.jpg")
 
     hashtags = list(dict.fromkeys(sc["hashtags"] + cfg["channel"].get("hashtags", [])))
@@ -112,11 +132,13 @@ def publish(meta: dict, cfg: dict) -> dict:
     return results
 
 
-def daily(cfg: dict, topic: str | None = None, do_publish: bool = True) -> dict:
+def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: Path | None = None) -> dict:
     print(f"stats updated for {stats.refresh(cfg)} videos")
     print(f"feedback notes added: {feedback.collect()}")
-    meta = make_video(cfg, topic=topic)
+    meta = make_video(cfg, topic=topic, revise=revise)
     results = publish(meta, cfg) if do_publish else {}
+    if revise:
+        return {**meta, **results}  # same story, already in history
     if meta.get("queued") and not topic:
         history.pop_queued_idea(cfg, consume=True)
     history.add(cfg, {"topic": meta["topic"], "title": meta["title"], **results})

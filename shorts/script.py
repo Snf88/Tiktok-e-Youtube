@@ -81,8 +81,7 @@ def validate(script: dict, cfg: dict) -> dict:
     script["scenes"] = scenes
     script["title"] = str(script["title"]).strip()[:95]
     script["tags"] = [str(t).strip().lstrip("#") for t in script["tags"]][:15]
-    hook = str(script.get("hook_text") or script["title"]).strip().upper()
-    script["hook_text"] = " ".join(hook.split()[:6])
+    script["hook_text"] = " ".join(str(script.get("hook_text") or script["title"]).strip().upper().split())
     tags = [("#" + str(h).strip().lstrip("#")).replace(" ", "") for h in script.get("hashtags", [])]
     script["hashtags"] = [h for h in tags if len(h) > 1][:5]
     script["thumbnail_prompt"] = str(script.get("thumbnail_prompt") or script["scenes"][0]["image_prompt"])
@@ -111,12 +110,45 @@ def self_review(sc: dict, cfg: dict, notes: list[str] | None) -> dict:
         return sc
 
 
+STOPWORDS = {"OF", "THE", "A", "AN", "TO", "AND", "OR", "IN", "ON", "AT", "FOR", "WITH", "FROM", "BY", "WHO", "THAT",
+             "WHAT", "HOW", "WHY", "WHEN", "WHERE", "IS", "WAS", "WERE", "ARE", "THEIR", "HIS", "HER", "ITS", "THIS"}
+
+
+def hook_ok(hook: str) -> bool:
+    words = hook.rstrip("?!.").split()
+    if not 2 <= len(words) <= 8:
+        return False
+    last = words[-1].strip(".,:;!?")
+    return last not in STOPWORDS or (hook.endswith("?") and last in {"WHY", "HOW", "WHO", "WHAT", "WHERE", "WHEN"})
+
+
+def fix_hook(sc: dict, cfg: dict, offline: bool = False) -> dict:
+    """The hook is shown whole on the video and thumbnail: never cut mid-sentence (owner saw
+    "WHAT HAPPENED TO THE CREW OF"). Ask the LLM for a complete short one; else shorten the title cleanly."""
+    if hook_ok(sc["hook_text"]):
+        return sc
+    if not offline:
+        try:
+            r = llm.generate_json(
+                "Write a complete, self-explanatory hook for a history Short, 3-6 words, ALL CAPS, naming who/where "
+                "and the mystery, e.g. \"9 HIKERS FLED THEIR TENT. WHY?\". It must be a full phrase, never cut off. "
+                f'Title: "{sc["title"]}". Return JSON {{"hook_text": "..."}}', cfg)
+            hook = " ".join(str(r.get("hook_text", "")).upper().split())
+            if hook_ok(hook):
+                sc["hook_text"] = hook
+                return sc
+        except Exception as e:
+            print(f"  hook fix via LLM failed: {str(e)[:120]}")
+    sc["hook_text"] = " ".join(sc["title"].upper().split())  # the full title is short and never cut
+    return sc
+
+
 def write_script(cfg: dict, topic: str | None, avoid: list[str], offline: bool = False,
                  winners: list[str] | None = None, notes: list[str] | None = None) -> dict:
     if offline:
         import copy
-        return validate(copy.deepcopy(SAMPLE_SCRIPT), cfg)
+        return fix_hook(validate(copy.deepcopy(SAMPLE_SCRIPT), cfg), cfg, offline=True)
     draft = validate(llm.generate_json(build_prompt(cfg, topic, avoid, winners, notes), cfg), cfg)
     if not cfg["llm"].get("self_review", True):
-        return draft
-    return self_review(draft, cfg, notes)
+        return fix_hook(draft, cfg)
+    return fix_hook(self_review(draft, cfg, notes), cfg)

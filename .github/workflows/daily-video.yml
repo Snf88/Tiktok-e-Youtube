@@ -8,6 +8,9 @@ on:
       topic:
         description: "Optional fixed topic for this video"
         required: false
+      revise_run:
+        description: "Run id of an earlier video to FIX and re-render (same story, today's rules) instead of a new one"
+        required: false
       mode:
         description: "publish = YouTube/TikTok/Telegram, review = Telegram only (owner approves), none = just build"
         type: choice
@@ -20,6 +23,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   make:
@@ -47,14 +51,24 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Get the earlier video to revise
+        if: inputs.revise_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.revise_run }}
+          github-token: ${{ github.token }}
+          pattern: video-*
+          path: revise
       - name: Make and publish video
         run: |
           if [ -z "$GEMINI_API_KEY$GROQ_API_KEY" ]; then echo "::warning::No GROQ_API_KEY or GEMINI_API_KEY secret yet - skipping (see README)"; exit 0; fi
           NP=""; if [ "$MODE" = "none" ]; then NP="--no-publish"; elif [ "$MODE" = "review" ]; then NP="--review"; fi
-          if [ -n "$TOPIC" ]; then python -m shorts make --topic "$TOPIC" $NP; else python -m shorts make $NP; fi
+          if [ -n "$REVISE_RUN" ]; then python -m shorts make --revise revise $NP
+          elif [ -n "$TOPIC" ]; then python -m shorts make --topic "$TOPIC" $NP; else python -m shorts make $NP; fi
         env:
           TOPIC: ${{ inputs.topic }}
           MODE: ${{ inputs.mode }}
+          REVISE_RUN: ${{ inputs.revise_run }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -79,6 +93,8 @@ jobs:
             output/*/thumbnail.jpg
             output/*/metadata.json
             output/*/script.json
+            output/*/img_*.jpg
+            output/*/thumb_art.jpg
           retention-days: 14
           if-no-files-found: ignore
       - name: Save history (avoids repeated topics, keeps the schedule alive)

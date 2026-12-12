@@ -41,6 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     mk.add_argument("--topic")
     mk.add_argument("--offline", action="store_true", help="no network: sample script, silent voice, placeholder images")
     mk.add_argument("--no-publish", action="store_true")
+    mk.add_argument("--revise", help="folder of an earlier video to fix and re-render (same story)")
     mk.add_argument("--review", action="store_true", help="send only to Telegram for the owner to approve")
     mk.add_argument("--config")
     ck = sub.add_parser("check", help="show which tools and secrets are configured")
@@ -61,7 +62,14 @@ def main(argv: list[str] | None = None) -> int:
             pub = cfg["publish"]
             cfg = {**cfg, "publish": {**pub, "youtube": {**pub["youtube"], "enabled": False},
                                       "tiktok": {**pub["tiktok"], "enabled": False}}}
-        daily(cfg, topic=a.topic, do_publish=not a.no_publish)
+        from pathlib import Path
+        rev = None
+        if a.revise:  # artifact folder may hold the video's files directly or one sub-folder per video
+            root = Path(a.revise)
+            rev = next((p.parent for p in sorted(root.rglob("script.json"))), None)
+            if rev is None:
+                raise SystemExit(f"no script.json under {root}")
+        daily(cfg, topic=a.topic, do_publish=not a.no_publish, revise=rev)
     return 0
 
 
