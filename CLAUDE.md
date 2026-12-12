@@ -44,6 +44,6 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
 - Gemini free tier is unavailable for the owner's (EU) project: Groq is the main LLM; Gemini optional.
 - Learning loop: owner replies to the daily Telegram video; feedback.collect() stores them in data/feedback.json and the prompt + self-review apply the newest notes. Owner-approved permanent rules go in `rules` there (always applied).
 - Owner review run: daily-video workflow with mode=review sends only to Telegram; voice-samples.yml sends voice options.
-- Owner asks for fixes to a video → dispatch daily-video with revise_run=<run id> (+ mode=review): same story re-rendered with current code, NOT a new video.
+- Owner asks for fixes to a video → dispatch daily-video with revise_run=<run id> (+ mode=review): same story re-rendered with current code, NOT a new video. Change ONLY what the owner named; images, voice and thumbnail art are reused from the run artifact (kept since 12 Dec).
 - Email: drafts only; sending or accepting anything needs the owner's explicit OK (skill inbox-triage).
 - Scheduled workflows stop after 60 days without commits; the daily history commit keeps them alive.
