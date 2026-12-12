@@ -13,6 +13,7 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
 - `shorts/thumbnail.py` cover image · `shorts/stats.py` view counts → best topics fed back into the prompt
 - `shorts/youtube.py`, `shorts/tiktok.py` (inbox|direct), `shorts/notify.py` (Telegram) — publishers, each has `configured()`.
 - `branding/` + `scripts/make_branding.py` channel logo/banner · `scripts/ai_logos.py` AI logo concepts → Telegram · `shorts/feedback.py` owner Telegram replies → prompt rules · `assets/fonts/` Anton + Cinzel (OFL)
+- `.claude/skills/lost-ledger-brand` brand rules + chosen logo · `canvas-design` (Anthropic, Apache-2.0) for graphics · workflows `send-images.yml`, `read-replies.yml` (owner Telegram replies, encrypted for the session's RSA key; logs are public)
 - `data/history.json` past topics (committed by the daily run) · `data/ideas_queue.txt` manual topic queue.
 - `.github/workflows/daily-video.yml` daily cron · `ci.yml` tests · `claude.yml` @claude on issues.
 
