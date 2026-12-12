@@ -67,6 +67,7 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
         else:
             src = images.fetch_image(s, cfg, img, i)
         scenes[i]["image"] = img
+        scenes[i]["graphic"] = s.get("graphic")
         print(f"  scene {i + 1}: {src}")
 
     (work / "script.json").write_text(json.dumps({**sc, "scenes": [{k: v for k, v in x.items() if k != "_seed"}

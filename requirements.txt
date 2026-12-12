@@ -11,3 +11,4 @@ gTTS==2.*
 rembg==2.0.92
 onnxruntime>=1.20
 opencv-python-headless>=4.10
+playwright>=1.48

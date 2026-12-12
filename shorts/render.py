@@ -17,7 +17,7 @@ MOTIONS = [
 ]
 
 
-def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int) -> None:
+def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int, graphic: dict | None = None) -> None:
     """Picture (with slow zoom/pan) in the middle band over a blurred, darkened copy of itself."""
     v = cfg["video"]
     w, h, fps = v["width"], v["height"], v["fps"]
@@ -52,6 +52,17 @@ def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int) -> N
         if anim:
             vf = vf.replace("[0:v]split[a][b];[a]", "[0:v]").replace("[b]", "")
     extra = ["-i", str(anim)] if anim else []
+    overlay = None
+    if graphic:
+        try:
+            from .motion import render_overlay
+            overlay = render_overlay(graphic, seconds, cfg, out.with_name(out.stem + "_gfx"))
+        except Exception as e:
+            print(f"  graphic failed on scene {index + 1} ({str(e)[:120]}); skipped")
+    if overlay:
+        n = 2 if anim else 1
+        extra += ["-framerate", str(fps), "-i", str(overlay)]
+        vf = vf.replace(",format=yuv420p[v]", f"[pre];[pre][{n}:v]overlay=0:{top}:eof_action=pass,format=yuv420p[v]")
     run(["ffmpeg", "-y", "-i", str(img), *extra, "-filter_complex", vf, "-map", "[v]", "-frames:v", str(frames),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(fps), str(out)])
 
@@ -69,7 +80,7 @@ def render(scenes: list[dict], ass_path: Path, cfg: dict, work: Path, out: Path)
     clips = []
     for i, s in enumerate(scenes):
         clip = work / f"clip_{i:02d}.mp4"
-        scene_clip(s["image"], s["seconds"], cfg, clip, i)
+        scene_clip(s["image"], s["seconds"], cfg, clip, i, s.get("graphic"))
         clips.append(clip)
     (work / "clips.txt").write_text("".join(f"file '{c.name}'\n" for c in clips))
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "clips.txt", "-c", "copy", "video.mp4"], cwd=work)

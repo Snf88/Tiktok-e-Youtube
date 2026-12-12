@@ -38,6 +38,8 @@ jobs:
       - name: Install ffmpeg and fonts
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - run: pip install -r requirements.txt
+      - name: Install Chromium for motion graphics
+        run: python -m playwright install --with-deps chromium || echo "::warning::no Chromium; graphics skipped"
       - name: Check configuration
         run: python -m shorts check || true
         env:

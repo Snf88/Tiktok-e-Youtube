@@ -15,11 +15,13 @@ SAMPLE_SCRIPT = {
     "hashtags": ["#dancingplague", "#strasbourg"],
     "scenes": [
         {"narration": "In July 1518, a woman stepped into a street in Strasbourg and started to dance.",
-         "image_prompt": "medieval street in Strasbourg, a lone woman dancing, townspeople staring"},
+         "image_prompt": "medieval street in Strasbourg, a lone woman dancing, townspeople staring",
+         "graphic": {"type": "date", "text": "JULY 1518"}},
         {"narration": "She did not stop. Not for hours. Not for days.",
          "image_prompt": "exhausted woman dancing at night under torchlight, medieval town"},
         {"narration": "Within a month, four hundred people had joined her, unable to stop.",
-         "image_prompt": "crowd of medieval peasants dancing wildly in a town square"},
+         "image_prompt": "crowd of medieval peasants dancing wildly in a town square",
+         "graphic": {"type": "counter", "from": 1, "to": 400, "unit": "", "label": "DANCERS IN ONE MONTH"}},
         {"narration": "So what really happened? Tell me your theory in the comments.",
          "image_prompt": "old parchment manuscript with mysterious drawings of dancers, candlelight"},
     ],
@@ -77,13 +79,16 @@ Rules:
 - tags: 5-10 lowercase keywords.
 - hook_text: 3-6 word ALL CAPS line shown above the picture for the whole video and on the thumbnail. It must be instantly clear to someone who knows nothing about the story: name the subject (who/where) plus the mystery, e.g. "9 HIKERS FLED THEIR TENT. WHY?". No vague teasers, no names the viewer doesn't know yet.
 - hashtags: 3-5 specific hashtags for this story (with #).
+- graphic (optional, per scene, use in 2-3 scenes at most): an animated on-screen graphic for a key fact said in
+  that scene. One of {{"type": "date", "text": "1947"}}, {{"type": "counter", "from": 0, "to": 23, "unit": "",
+  "label": "CREW FOUND DEAD"}}, {{"type": "label", "text": "NO SURVIVORS"}}. Only facts stated in the narration.
 - tiktok_caption: ready-to-paste TikTok caption: one curiosity line (max 100 characters, can use 1 emoji), one line
   asking viewers what they think, then 4-6 hashtags (mix of specific and broad like #history #mystery
   #unsolvedmysteries). Must match the narration's facts.
 
 Reply with JSON only:
 {{"topic": "...", "title": "...", "description": "...", "tags": ["..."], "hook_text": "...", "hashtags": ["#..."], "thumbnail_prompt": "...", "tiktok_caption": "...",
-  "scenes": [{{"narration": "...", "image_prompt": "..."}}]}}"""
+  "scenes": [{{"narration": "...", "image_prompt": "...", "graphic": null}}]}}"""
 
 
 def validate(script: dict, cfg: dict) -> dict:
@@ -96,6 +101,12 @@ def validate(script: dict, cfg: dict) -> dict:
     for s in scenes:
         s["narration"] = " ".join(str(s["narration"]).split())
         s.setdefault("image_prompt", script["topic"])
+        from .motion import valid
+        g = valid(s.get("graphic"))
+        if g:
+            s["graphic"] = g
+        else:
+            s.pop("graphic", None)
     script["scenes"] = scenes
     script["title"] = str(script["title"]).strip()[:95]
     script["tags"] = [str(t).strip().lstrip("#") for t in script["tags"]][:15]
@@ -174,7 +185,8 @@ Any word that contradicts the narration or overstates it must be fixed (example 
 "CREW VANISHED" while the narration says the crew was found dead). Keep the style and length rules: hook_text 3-6
 words ALL CAPS, complete phrase; title under 70 characters. Change nothing that is already accurate.
 Return JSON {{"ok": true/false, "problems": ["..."], "title": "...", "hook_text": "...", "description": "...",
-"thumbnail_prompt": "...", "tiktok_caption": "..."}}
+"thumbnail_prompt": "...", "tiktok_caption": "...", "graphics_ok": true/false}}
+Also check every scene "graphic" against the narration; list wrong ones in problems.
 Narration:
 {narration}
 Current: {fields}"""
