@@ -43,6 +43,8 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
   spending money or publishing publicly in a new way.
 - Content plan: themed weeks (`channel.weekly_themes`), every video stands alone; "Part 1/2" only for stories too big for one short.
 - When he asks for a retouch, change ONLY what he named (revise mode below).
+- Every video comes with a ready-to-paste TikTok caption, sent as its own Telegram message (easy to copy).
+- Title, thumbnail text and captions must match the story's facts (script.fact_check).
 
 ## Known limits
 - YouTube API projects that haven't passed Google's free audit upload as private only (locked). Owner must submit the

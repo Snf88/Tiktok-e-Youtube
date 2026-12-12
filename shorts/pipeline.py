@@ -93,6 +93,7 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
     for s in sc["scenes"]:
         s.pop("_seed", None)
     meta = {**{k: sc[k] for k in ("topic", "title", "description", "tags", "hook_text")},
+            "tiktok_caption": sc.get("tiktok_caption", ""),
             "hashtags": hashtags,
             "full_description": f"{sc['description']}\n\n{tag_line}",
             "caption": f"{sc['title']} {tag_line}",
@@ -125,6 +126,8 @@ def publish(meta: dict, cfg: dict) -> dict:
             notify.send_video(meta["video"], f"{meta['caption']}{yt}\n\n"
                               "Feedback? Responde a este vídeo (ex.: 👍 / 👎 voz rápida / mais imagens) "
                               "e o próximo já aplica.")
+            if meta.get("tiktok_caption"):  # owner rule: TikTok caption always ready to copy
+                notify.send_text(meta["tiktok_caption"])
             results["telegram"] = "sent"
         except Exception as e:
             results["telegram_error"] = str(e)[:300]

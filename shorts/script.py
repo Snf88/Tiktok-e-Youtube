@@ -77,9 +77,12 @@ Rules:
 - tags: 5-10 lowercase keywords.
 - hook_text: 3-6 word ALL CAPS line shown above the picture for the whole video and on the thumbnail. It must be instantly clear to someone who knows nothing about the story: name the subject (who/where) plus the mystery, e.g. "9 HIKERS FLED THEIR TENT. WHY?". No vague teasers, no names the viewer doesn't know yet.
 - hashtags: 3-5 specific hashtags for this story (with #).
+- tiktok_caption: ready-to-paste TikTok caption: one curiosity line (max 100 characters, can use 1 emoji), one line
+  asking viewers what they think, then 4-6 hashtags (mix of specific and broad like #history #mystery
+  #unsolvedmysteries). Must match the narration's facts.
 
 Reply with JSON only:
-{{"topic": "...", "title": "...", "description": "...", "tags": ["..."], "hook_text": "...", "hashtags": ["#..."], "thumbnail_prompt": "...",
+{{"topic": "...", "title": "...", "description": "...", "tags": ["..."], "hook_text": "...", "hashtags": ["#..."], "thumbnail_prompt": "...", "tiktok_caption": "...",
   "scenes": [{{"narration": "...", "image_prompt": "..."}}]}}"""
 
 
@@ -100,6 +103,12 @@ def validate(script: dict, cfg: dict) -> dict:
     tags = [("#" + str(h).strip().lstrip("#")).replace(" ", "") for h in script.get("hashtags", [])]
     script["hashtags"] = [h for h in tags if len(h) > 1][:5]
     script["thumbnail_prompt"] = str(script.get("thumbnail_prompt") or script["scenes"][0]["image_prompt"])
+    cap = str(script.get("tiktok_caption") or "").strip()
+    if not cap or "#" not in cap:
+        first = str(script.get("description", "")).split(".")[0].strip()
+        cap = (f"{first}. What do you think happened? 👇\n\n"
+               + " ".join(dict.fromkeys(script["hashtags"] + ["#history", "#mystery", "#unsolvedmysteries"])))
+    script["tiktok_caption"] = cap[:2200]
     return script
 
 
@@ -159,12 +168,13 @@ def fix_hook(sc: dict, cfg: dict, offline: bool = False) -> dict:
 
 
 CONSISTENCY = """You check a history Short before it is published. The NARRATION is the source of truth.
-Compare the title, hook_text (shown on the thumbnail and on screen), description and thumbnail_prompt with it.
+Compare the title, hook_text (shown on the thumbnail and on screen), description, tiktok_caption and thumbnail_prompt
+with it.
 Any word that contradicts the narration or overstates it must be fixed (example of an error: hook says
 "CREW VANISHED" while the narration says the crew was found dead). Keep the style and length rules: hook_text 3-6
 words ALL CAPS, complete phrase; title under 70 characters. Change nothing that is already accurate.
 Return JSON {{"ok": true/false, "problems": ["..."], "title": "...", "hook_text": "...", "description": "...",
-"thumbnail_prompt": "..."}}
+"thumbnail_prompt": "...", "tiktok_caption": "..."}}
 Narration:
 {narration}
 Current: {fields}"""
@@ -172,7 +182,7 @@ Current: {fields}"""
 
 def fact_check(sc: dict, cfg: dict) -> dict:
     """Owner rule (12 Dec 2026): title and thumbnail text must match the story's facts."""
-    fields = {k: sc[k] for k in ("title", "hook_text", "description", "thumbnail_prompt")}
+    fields = {k: sc[k] for k in ("title", "hook_text", "description", "thumbnail_prompt", "tiktok_caption") if k in sc}
     try:
         r = llm.generate_json(CONSISTENCY.format(narration=" ".join(x["narration"] for x in sc["scenes"]),
                                                  fields=json.dumps(fields, ensure_ascii=False)), cfg)
