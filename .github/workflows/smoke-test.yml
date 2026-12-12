@@ -1,9 +1,11 @@
 name: Smoke test (nothing is published)
 
+# Not on every push any more: each run spends free image quota and failed runs email the owner.
+# Code changes are covered by ci.yml (offline tests); this live check runs weekly or on demand.
 on:
   workflow_dispatch:
-  push:
-    paths: ["shorts/**", "requirements.txt", "config.yaml"]
+  schedule:
+    - cron: "23 6 * * 0"   # Sunday 06:23 UTC
 
 jobs:
   smoke:

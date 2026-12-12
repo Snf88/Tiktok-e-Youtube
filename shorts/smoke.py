@@ -47,9 +47,13 @@ def run(cfg: dict) -> int:
     def cloudflare():
         if not os.environ.get("CLOUDFLARE_API_TOKEN"):
             return "skipped (no key)"
-        c = {**cfg, "images": {**cfg["images"], "providers": ["cloudflare"]}}
-        images.fetch_image({"image_prompt": "an old leather ledger on a candlelit desk"}, c, tmp / "cf.jpg", 0)
-        return f"{(tmp / 'cf.jpg').stat().st_size // 1024} KB"
+        try:  # one call costs ~200 of the 10,000 free daily neurons
+            img = images._cloudflare("an old leather ledger on a candlelit desk", 512, 640, 7)
+        except RuntimeError as e:
+            if "daily free allocation" in str(e):
+                return "WARN free daily quota used up (resets 00:00 UTC); the daily video falls back to other providers"
+            raise
+        return f"{len(img) // 1024} KB"
 
     def pexels():
         if not os.environ.get("PEXELS_API_KEY"):

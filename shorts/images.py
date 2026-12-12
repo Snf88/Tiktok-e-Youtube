@@ -37,7 +37,7 @@ def _pollinations(prompt: str, w: int, h: int, seed: int) -> bytes:
         if _last_pollinations and wait > 0:
             time.sleep(wait)
     url = (f"https://image.pollinations.ai/prompt/{urllib.parse.quote(prompt)}"
-           f"?width={w}&height={h}&seed={seed}&nologo=true")
+           f"?width={w}&height={h}&seed={seed % 1_000_000}&nologo=true")  # big seeds gave HTTP 400
     headers = {"Authorization": f"Bearer {key}"} if key else {}
     for attempt in range(2):
         r = requests.get(url, headers=headers, timeout=TIMEOUT)
