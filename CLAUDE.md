@@ -15,7 +15,7 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
 - `branding/` + `scripts/make_branding.py` channel logo/banner · `scripts/ai_logos.py` AI logo concepts → Telegram · `shorts/feedback.py` owner Telegram replies → prompt rules · `assets/fonts/` Anton + Cinzel (OFL)
 - `.claude/skills/lost-ledger-brand` brand rules + chosen logo · `canvas-design` (Anthropic, Apache-2.0) for graphics · workflows `send-images.yml`, `read-replies.yml` (owner Telegram replies, encrypted for the session's RSA key; logs are public)
 - `data/history.json` past topics (committed by the daily run) · `data/ideas_queue.txt` manual topic queue.
-- `.github/workflows/daily-video.yml` daily cron · `ci.yml` tests · `claude.yml` @claude on issues.
+- `shorts/report.py` weekly report · `.github/workflows/daily-video.yml` daily cron · `ci.yml` tests · `claude.yml` @claude on issues.
 
 ## Commands
 - Tests (fast, offline): `python -m pytest -q -x`
@@ -32,6 +32,16 @@ Owner speaks Portuguese (Portugal): reply to him in pt-PT, simple words, step by
 - Keep the pipeline resilient: each publisher fails independently; image providers fall back; LLM tries next model.
 - After changing code run the tests. Only re-run the failing test while fixing.
 - No reproductions of copyrighted material; music in `assets/music/` must be royalty-free (e.g. YouTube Audio Library).
+
+## Owner's standing rules (Simão, 12 Dec 2026)
+- Every Telegram message from him gets a "✅ Recebido: mensagem de <data>" reply (telegram-inbox.yml, every 15 min).
+  When working in the Claude project, also tell him there which Telegram messages you read.
+- Weekly report every Monday (weekly-report.yml → Telegram + reports/<date>.md): what went wrong and what was improved,
+  skills used/added, YouTube + TikTok view evolution and blockers. TikTok numbers: he sends "tiktok <views> views <n> seguidores".
+- You don't need permission to add or improve anything in the system. Still ask before sending emails, accepting deals,
+  spending money or publishing publicly in a new way.
+- Content plan: themed weeks (`channel.weekly_themes`), every video stands alone; "Part 1/2" only for stories too big for one short.
+- When he asks for a retouch, change ONLY what he named (revise mode below).
 
 ## Known limits
 - YouTube API projects that haven't passed Google's free audit upload as private only (locked). Owner must submit the

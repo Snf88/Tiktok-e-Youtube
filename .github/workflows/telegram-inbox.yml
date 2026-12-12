@@ -1,0 +1,39 @@
+name: Telegram inbox (confirm owner messages)
+
+# Owner rule: every Telegram message gets a "Recebido" reply. Free: public repo minutes; GitHub may delay
+# scheduled runs by a few minutes, so the reply arrives within ~15-30 min.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: telegram-inbox
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m shorts inbox
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Save messages
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/feedback.json data/tiktok_stats.json 2>/dev/null || git add data/feedback.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: owner messages [skip ci]"
+          git pull --rebase -q origin main && git push

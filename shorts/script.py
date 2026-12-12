@@ -26,13 +26,28 @@ SAMPLE_SCRIPT = {
 }
 
 
+def weekly_theme(cfg: dict, when=None) -> str | None:
+    from datetime import date
+    themes = cfg["channel"].get("weekly_themes") or []
+    if not themes:
+        return None
+    return themes[(when or date.today()).isocalendar()[1] % len(themes)]
+
+
+def weekly_theme_line(cfg: dict) -> str:
+    t = weekly_theme(cfg)
+    return (f' This week\'s theme is "{t}": pick a story that fits it. The video must make sense on its own '
+            "(viewers may never see the others). Only if the story is too big for one short, end with "
+            '"Part 2 tomorrow" and put "(Part 1)" in the title.') if t else ""
+
+
 def build_prompt(cfg: dict, topic: str | None, avoid: list[str], winners: list[str] | None = None,
                  notes: list[str] | None = None) -> str:
     ch, v = cfg["channel"], cfg["video"]
     words = int(v["target_seconds"] * v["words_per_second"])
     subject = (f'The topic is fixed: "{topic}".' if topic else
                f'Pick ONE fascinating, little-known, TRUE topic in the niche "{ch["niche"]}". '
-               "Prefer topics with a strong mystery or twist.")
+               "Prefer topics with a strong mystery or twist." + weekly_theme_line(cfg))
     avoid_txt = "\n".join(f"- {t}" for t in avoid[-80:]) or "- (none yet)"
     win_txt = ("\nOur best performing videos so far (learn from their angle and tone, do not repeat them):\n"
                + "\n".join(f"- {w}" for w in winners)) if winners else ""

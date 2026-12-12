@@ -40,3 +40,12 @@ def pop_queued_idea(cfg: dict, consume: bool = True) -> str | None:
                 p.write_text("\n".join(lines[:i] + lines[i + 1:]) + "\n", encoding="utf-8")
             return line.strip()
     return None
+
+
+def queue_first(cfg: dict, idea: str) -> None:
+    """Put an idea at the top of the queue (used for "Part 2" the day after a Part 1)."""
+    p = _path(cfg, "ideas_queue")
+    lines = p.read_text(encoding="utf-8").splitlines() if p.exists() else []
+    head = [x for x in lines if x.lstrip().startswith("#")]
+    rest = [x for x in lines if not x.lstrip().startswith("#")]
+    p.write_text("\n".join(head + [idea] + rest) + "\n", encoding="utf-8")

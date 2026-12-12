@@ -24,8 +24,32 @@ def save(data: dict) -> None:
     FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def collect() -> int:
-    """Pull new Telegram messages from the owner's chat into feedback.json. Returns how many were added."""
+TIKTOK = ROOT / "data" / "tiktok_stats.json"
+
+
+def _lisbon(ts: int) -> str:
+    from zoneinfo import ZoneInfo
+    return datetime.fromtimestamp(ts, ZoneInfo("Europe/Lisbon")).strftime("%d/%m às %H:%M")
+
+
+def _tiktok_numbers(text: str) -> dict | None:
+    """Owner reports TikTok numbers by hand (no free API): "tiktok 1200 views 35 seguidores"."""
+    import re
+    if "tiktok" not in text.lower():
+        return None
+    nums = [int(n.replace(".", "").replace(",", "")) for n in re.findall(r"\d[\d.,]*", text)]
+    if not nums:
+        return None
+    out = {"views": nums[0]}
+    m = re.search(r"(\d[\d.,]*)\s*(seguidores|followers)", text.lower())
+    if m:
+        out["followers"] = int(m.group(1).replace(".", "").replace(",", ""))
+    return out
+
+
+def collect(ack: bool = False) -> int:
+    """Pull new Telegram messages from the owner's chat into feedback.json. Returns how many were added.
+    ack=True answers each one in Telegram ("Recebido ...") so the owner knows it was read (owner rule)."""
     if not notify.configured():
         return 0
     import requests
@@ -45,7 +69,22 @@ def collect() -> int:
         if str(msg.get("chat", {}).get("id")) != notify._chat():
             continue  # only the owner
         text = (msg.get("text") or msg.get("caption") or "").strip()
-        if not text or text.startswith("/") or (len(text) <= 3 and text.strip(".!").isdigit()):
+        if not text or text.startswith("/"):
+            continue
+        if ack:
+            short = text if len(text) <= 80 else text[:77] + "..."
+            try:
+                notify.send_text(f"✅ Recebido: mensagem de {_lisbon(msg.get('date', 0))}\n“{short}”\n"
+                                 "Fica guardada e o próximo vídeo já a aplica.")
+            except Exception as e:
+                print(f"  ack failed: {e}")
+        tk = _tiktok_numbers(text)
+        if tk:
+            hist = json.loads(TIKTOK.read_text(encoding="utf-8")) if TIKTOK.exists() else []
+            hist.append({"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), **tk})
+            TIKTOK.write_text(json.dumps(hist, indent=2) + "\n", encoding="utf-8")
+            continue
+        if len(text) <= 3 and text.strip(".!").isdigit():
             continue
         about = (msg.get("reply_to_message") or {}).get("caption", "")[:80]
         data["notes"].append({"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "text": text[:500],

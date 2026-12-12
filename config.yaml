@@ -10,6 +10,17 @@ channel:
     reveal facts step by step, end with an open question or twist that makes people comment.
   audience: "curious adults who like strange true stories"
   hashtags: ["#shorts", "#history", "#mystery", "#facts"]
+  # Themed weeks (owner + Claude decision, Dec 2026): each week has one theme, every video still stands alone.
+  # Rotates by ISO week number. A story too big for 45 s may become "Part 1/2" on two consecutive days.
+  weekly_themes:
+    - "ghost ships and lost crews"
+    - "vanished people and towns"
+    - "cursed and mysterious objects"
+    - "strange medieval events"
+    - "lost expeditions and explorers"
+    - "ancient places nobody can explain"
+    - "unsolved codes, letters and maps"
+    - "bizarre true stories from wars"
 
 video:
   width: 1080

@@ -46,12 +46,25 @@ def main(argv: list[str] | None = None) -> int:
     mk.add_argument("--config")
     ck = sub.add_parser("check", help="show which tools and secrets are configured")
     ck.add_argument("--config")
+    ib = sub.add_parser("inbox", help="read the owner's Telegram messages, store them and confirm receipt")
+    ib.add_argument("--config")
+    rp = sub.add_parser("report", help="weekly report to Telegram + reports/<date>.md")
+    rp.add_argument("--config")
+    rp.add_argument("--no-send", action="store_true")
     sm = sub.add_parser("smoke", help="test every free service without publishing anything")
     sm.add_argument("--config")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
     if a.cmd == "check":
         return check(cfg)
+    if a.cmd == "inbox":
+        from .feedback import collect
+        print(f"new messages: {collect(ack=True)}")
+        return 0
+    if a.cmd == "report":
+        from .report import run as report
+        report(cfg, send=not a.no_send)
+        return 0
     if a.cmd == "smoke":
         from .smoke import run
         return run(cfg)

@@ -134,7 +134,7 @@ def publish(meta: dict, cfg: dict) -> dict:
 
 def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: Path | None = None) -> dict:
     print(f"stats updated for {stats.refresh(cfg)} videos")
-    print(f"feedback notes added: {feedback.collect()}")
+    print(f"feedback notes added: {feedback.collect(ack=True)}")
     meta = make_video(cfg, topic=topic, revise=revise)
     results = publish(meta, cfg) if do_publish else {}
     if revise:
@@ -142,4 +142,7 @@ def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: 
     if meta.get("queued") and not topic:
         history.pop_queued_idea(cfg, consume=True)
     history.add(cfg, {"topic": meta["topic"], "title": meta["title"], **results})
+    if "(part 1)" in meta["title"].lower():
+        history.queue_first(cfg, f'Part 2 of "{meta["title"].replace("(Part 1)", "").strip()}": continue and finish '
+                                 "the same story; recap part 1 in one sentence; put (Part 2) in the title")
     return {**meta, **results}
