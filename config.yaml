@@ -47,7 +47,7 @@ llm:
   temperature: 0.9
   # Groq free tier (secret GROQ_API_KEY): used alone if there is no Gemini key, or as backup.
   # Gemini's free tier is not offered to EU projects, so for Portugal Groq is the main option.
-  fallback_models: ["openai/gpt-oss-120b", "llama-3.3-70b-versatile"]
+  fallback_models: ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b"]
 
 images:
   # Tried in order per scene; a provider without its key is skipped instantly.

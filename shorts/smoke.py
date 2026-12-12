@@ -61,8 +61,9 @@ def run(cfg: dict) -> int:
     def ai():
         if not (os.environ.get("GROQ_API_KEY") or os.environ.get("GEMINI_API_KEY")):
             raise RuntimeError("no GROQ_API_KEY / GEMINI_API_KEY secret")
-        out = llm.generate_json('Reply with JSON only: {"ok": true, "word": "<one english word>"}', cfg)
-        return f"reply {out}"
+        from . import script
+        sc = script.validate(llm.generate_json(script.build_prompt(cfg, None, []), cfg), cfg)
+        return f"real script ok: {sc['title'][:60]!r}, {len(sc['scenes'])} scenes"
 
     def yt():
         if not youtube.configured():
