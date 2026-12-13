@@ -1,0 +1,27 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// India -> Versailles, 1668: a merchant offers the big blue stone to Louis XIV.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#E9C98A"/>`;
+for (let i = 0; i < 5; i++) h += `<path d="M${i * 240 - 40} 700 Q${i * 240 + 60} 360 ${i * 240 + 160} 380 Q${i * 240 + 200} 360 ${i * 240 + 200} 700 Z" fill="#C9A15F"/><rect x="${i * 240 + 50}" y="420" width="100" height="280" fill="#D8B472"/>`;
+h += `<rect y="0" width="${W}" height="90" fill="#B78B3E"/><rect y="700" width="${W}" height="650" fill="#8E5A3C"/>
+<path d="M0 700 L${W} 700" stroke="#6B3F27" stroke-width="10"/>`;
+for (let i = 0; i < 9; i++) h += `<rect x="${i * 130 - 20}" y="${720 + (i % 2) * 6}" width="120" height="620" fill="${i % 2 ? '#94603F' : '#8A563A'}"/>`;
+h += `<g transform="translate(800 1080)"><rect x="-90" y="-250" width="180" height="260" rx="20" fill="#B5462E"/><path d="M-90 -250 Q0 -330 90 -250 Z" fill="#F2B632"/>
+<rect x="-110" y="0" width="220" height="40" rx="8" fill="#F2B632"/></g>
+${person('k', { coat: '#2D5D8C', trousers: '#F5ECD7', hat: 'crown', hair: '#4A2E1A' })}
+${person('mer', { coat: '#7A4B2A', trousers: '#3E2A1A', hat: 'top', hatColor: '#3A2618' })}
+<g id="stone">${gem('gm', 0, 0, 55)}${sparkle('sp', 30, -30, 24)}</g>
+<g id="map" opacity="0"><rect x="60" y="140" width="300" height="200" rx="14" fill="#F5ECD7" stroke="#6B3F27" stroke-width="6"/>
+<text x="210" y="225" text-anchor="middle" font-family="Anton" font-size="56" fill="#6B3F27">INDIA</text><text x="210" y="300" text-anchor="middle" font-family="Anton" font-size="34" fill="#B5462E">KOLLUR MINE</text></g>
+</g>${label('date', '1668', W / 2, 170)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 });
+  const mx = lerp(-60, 430, ease(t / (T * .45))), walking = t < T * .45;
+  pose('mer', t, { x: mx, y: 1170, scale: 2.3, walk: walking ? 1.4 : 0, point: walking ? 0 : ease((t - T * .45) / .5) });
+  pose('k', t, { x: 800, y: 1120, scale: 2.3, dir: -1, look: -4 + 3 * Math.sin(t), point: t > T * .7 ? .3 : 0 });
+  const k = ease((t - T * .45) / .5);
+  $('stone').setAttribute('transform', `translate(${mx + lerp(40, 150, k)} ${1170 - 2.3 * lerp(20, 140, k)}) scale(${1 + .25 * k})`);
+  twinkleAt('sp', t); $('map').setAttribute('opacity', span(t, .2, T * .5));
+  popLabel('date', t, T * .35);
+}
+</script></body></html>

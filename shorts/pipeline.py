@@ -55,6 +55,8 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
         t0 += seconds
 
     print("[3/5] images")
+    from . import flat
+    flat_dir = flat.scene_dir(slug(sc["title"]))
     video_seed = sc.get("seed") or int(datetime.now(timezone.utc).strftime("%Y%m%d")) % 100000
     sc["seed"] = video_seed
     for i, s in enumerate(sc["scenes"]):
@@ -68,6 +70,10 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
             src = images.fetch_image(s, cfg, img, i)
         scenes[i]["image"] = img
         scenes[i]["graphic"] = s.get("graphic")
+        if flat_dir and (flat_dir / f"scene_{i:02d}.html").exists():
+            scenes[i]["flat"] = flat_dir / f"scene_{i:02d}.html"
+            scenes[i]["graphic"] = None  # the flat scene draws its own dates and labels
+            src += " + style B scene"
         print(f"  scene {i + 1}: {src}")
 
     (work / "script.json").write_text(json.dumps({**sc, "scenes": [{k: v for k, v in x.items() if k != "_seed"}
@@ -78,7 +84,9 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
     ass.write_text(subtitles.build_ass(all_words, cfg, sc["hook_text"]), encoding="utf-8")
     final = render(scenes, ass, cfg, work, work / "final.mp4")
     thumb_img = work / "thumb_art.jpg"
-    if revise and (revise / thumb_img.name).exists():
+    if flat_dir and (flat_dir / "thumb.html").exists() and flat.still(flat_dir / "thumb.html", cfg, thumb_img):
+        pass
+    elif revise and (revise / thumb_img.name).exists():
         shutil.copy(revise / thumb_img.name, thumb_img)
     else:
         try:

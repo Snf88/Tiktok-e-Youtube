@@ -1,0 +1,74 @@
+{
+  "topic": "The Hope Diamond: the cursed blue diamond mailed to the Smithsonian in 1958",
+  "title": "The Cursed Hope Diamond Was Sent by Mail",
+  "description": "The Hope Diamond is said to curse its owners. In 1958, Harry Winston mailed it to the Smithsonian in a plain package with $2.44 in postage.",
+  "tags": [
+    "hope diamond",
+    "cursed",
+    "smithsonian",
+    "blue gem",
+    "history",
+    "mystery",
+    "jewelry",
+    "museum"
+  ],
+  "hook_text": "THE CURSED DIAMOND SENT BY MAIL",
+  "hashtags": [
+    "#HopeDiamond",
+    "#CursedGem",
+    "#Smithsonian",
+    "#HistoryMystery",
+    "#BlueDiamond"
+  ],
+  "thumbnail_prompt": "flat 2D vector: blue diamond on a brown paper package",
+  "tiktok_caption": "The world's most cursed diamond was sent by regular mail 💎📦 In 1958, Harry Winston mailed the Hope Diamond to the Smithsonian for $2.44 in postage. Curse or sales story? #hopediamond #history #mystery #cursed #lostledger",
+  "scenes": [
+    {
+      "narration": "In 1958, the most cursed diamond on Earth was dropped in the mail, wrapped in plain brown paper.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "Its story begins in India. In 1668, a French merchant sold a huge blue stone to King Louis the Fourteenth.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "1668"
+      }
+    },
+    {
+      "narration": "Then, in 1792, during the French Revolution, thieves raided the crown jewels, and the blue diamond vanished.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "1792"
+      }
+    },
+    {
+      "narration": "Years later it surfaced in London, cut smaller, and took the name of a new owner: Henry Philip Hope.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "In 1911, heiress Evalyn Walsh McLean bought it. Her son died in a car crash, her daughter of an overdose, and her husband in a psychiatric hospital.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "CURSED?"
+      }
+    },
+    {
+      "narration": "In 1949, jeweler Harry Winston bought it. Nine years later he mailed it to the Smithsonian, insured for one million dollars, with just two dollars and forty-four cents in postage.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "$2.44"
+      }
+    },
+    {
+      "narration": "Today it sits behind glass in Washington, seen by millions. Was the curse real, or just a brilliant sales story?",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    }
+  ]
+}

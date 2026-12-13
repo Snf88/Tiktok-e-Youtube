@@ -69,7 +69,8 @@ def main(argv: list[str] | None = None) -> int:
         from .smoke import run
         return run(cfg)
     if a.offline:
-        make_video(cfg, offline=True)
+        from pathlib import Path
+        make_video(cfg, offline=True, revise=Path(a.revise) if a.revise else None)
     else:
         if a.review:  # owner review: Telegram only, YouTube/TikTok untouched
             pub = cfg["publish"]

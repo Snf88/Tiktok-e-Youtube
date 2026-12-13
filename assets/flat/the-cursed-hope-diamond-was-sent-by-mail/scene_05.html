@@ -1,0 +1,23 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1949-1958: Harry Winston mails the diamond: insured for $1,000,000, postage $2.44.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#DCCFB4"/>
+<rect y="0" width="${W}" height="120" fill="#2D5D8C"/><text x="${W / 2}" y="85" text-anchor="middle" font-family="Anton" font-size="64" fill="#F5ECD7">POST OFFICE</text>`;
+for (let i = 0; i < 5; i++) h += `<rect x="${60 + i * 200}" y="200" width="160" height="300" rx="10" fill="#B8A684"/><rect x="${75 + i * 200}" y="215" width="130" height="270" fill="#8FA4B0" opacity=".6"/>`;
+h += `${person('hw', { coat: '#2F3640', trousers: '#1E2228', hat: 'hair', hair: '#6E6E6E' })}
+<rect x="0" y="880" width="${W}" height="470" fill="#7A5236"/><rect x="0" y="870" width="${W}" height="24" fill="#5E3E28"/>
+<g id="pk"><rect x="-140" y="-80" width="280" height="160" rx="8" fill="#B98A57"/><path d="M-140 -8 L140 -8 M-10 -80 L-10 80" stroke="#8A6236" stroke-width="10"/>
+<text x="60" y="55" font-family="Anton" font-size="30" fill="#3A2618">SMITHSONIAN</text></g>
+<g id="stamp"><rect x="-55" y="-65" width="110" height="130" fill="#F5ECD7" stroke="#B5462E" stroke-width="6" stroke-dasharray="10 6"/><text x="0" y="22" text-anchor="middle" font-family="Anton" font-size="56" fill="#B5462E">$</text></g>
+<g id="ins" opacity="0"><text x="${W / 2}" y="1180" text-anchor="middle" font-family="Anton" font-size="54" fill="#F5ECD7">INSURED FOR</text>
+<text id="cnt" x="${W / 2}" y="1290" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.gold}">$0</text></g>
+</g>${label('post', '$2.44', 790, 560, 150, PAL.red)}${label('date', '1958', 180, 200, 80)}${label('d49', '1949', 180, 200, 80)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  pose('hw', t, { x: 300, y: 930, scale: 2.6, point: ease(t / .8) * .4 + .2 * fade(t, T * .3), look: 4 });
+  $('pk').setAttribute('transform', `translate(600 ${780 - 10 * back(fade(t, .1, .5))})`);
+  const k = back(fade(t, T * .25, .45)); $('stamp').setAttribute('transform', `translate(${lerp(1300, 690, clamp(k))} ${lerp(200, 760, clamp(k))}) rotate(${lerp(40, -8, clamp(k))}) scale(${lerp(1.6, .55, clamp(k))})`);
+  $('ins').setAttribute('opacity', fade(t, T * .4)); count('cnt', t, T * .42, T * .75, 0, 1000000, v => '$' + Math.round(v).toLocaleString('en-US'));
+  popLabel('post', t, T * .78); popLabel('d49', t, .2, T * .38); popLabel('date', t, T * .42);
+}
+</script></body></html>

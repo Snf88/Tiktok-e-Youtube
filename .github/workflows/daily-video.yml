@@ -9,7 +9,7 @@ on:
         description: "Optional fixed topic for this video"
         required: false
       revise_run:
-        description: "Run id of an earlier video to FIX and re-render (same story, today's rules) instead of a new one"
+        description: "Run id of an earlier video to FIX and re-render, or a repo folder (assets/flat/<video>) with a hand-made script and style-B scenes"
         required: false
       mode:
         description: "publish = YouTube/TikTok/Telegram, review = Telegram only (owner approves), none = just build"
@@ -54,7 +54,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Get the earlier video to revise
-        if: inputs.revise_run != ''
+        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/')
         uses: actions/download-artifact@v4
         with:
           run-id: ${{ inputs.revise_run }}
@@ -65,7 +65,7 @@ jobs:
         run: |
           if [ -z "$GEMINI_API_KEY$GROQ_API_KEY" ]; then echo "::warning::No GROQ_API_KEY or GEMINI_API_KEY secret yet - skipping (see README)"; exit 0; fi
           NP=""; if [ "$MODE" = "none" ]; then NP="--no-publish"; elif [ "$MODE" = "review" ]; then NP="--review"; fi
-          if [ -n "$REVISE_RUN" ]; then python -m shorts make --revise revise $NP
+          if [ -n "$REVISE_RUN" ]; then R=revise; [ -d "$REVISE_RUN" ] && R="$REVISE_RUN"; python -m shorts make --revise "$R" $NP
           elif [ -n "$TOPIC" ]; then python -m shorts make --topic "$TOPIC" $NP; else python -m shorts make $NP; fi
         env:
           TOPIC: ${{ inputs.topic }}

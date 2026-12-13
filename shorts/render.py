@@ -17,7 +17,8 @@ MOTIONS = [
 ]
 
 
-def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int, graphic: dict | None = None) -> None:
+def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int, graphic: dict | None = None,
+               flat: Path | None = None) -> None:
     """Picture (with slow zoom/pan) in the middle band over a blurred, darkened copy of itself."""
     v = cfg["video"]
     w, h, fps = v["width"], v["height"], v["fps"]
@@ -31,7 +32,10 @@ def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int, grap
     # Upscale 4x first: zoompan rounds x/y to whole pixels, which looks like shaking at 1.5x.
     fg = f"scale={w * 4}:{ih * 4}:force_original_aspect_ratio=increase:flags=bicubic,crop={w * 4}:{ih * 4},{zp}"
     anim = None
-    if v.get("animation") == "parallax":
+    if flat:
+        from .flat import render_scene
+        anim = render_scene(flat, seconds, cfg, out.with_name(out.stem + "_flat.mp4"))
+    if not anim and v.get("animation") == "parallax":
         try:
             from .animate import animate
             anim = out.with_name(out.stem + "_anim.mp4")
@@ -80,7 +84,7 @@ def render(scenes: list[dict], ass_path: Path, cfg: dict, work: Path, out: Path)
     clips = []
     for i, s in enumerate(scenes):
         clip = work / f"clip_{i:02d}.mp4"
-        scene_clip(s["image"], s["seconds"], cfg, clip, i, s.get("graphic"))
+        scene_clip(s["image"], s["seconds"], cfg, clip, i, s.get("graphic"), s.get("flat"))
         clips.append(clip)
     (work / "clips.txt").write_text("".join(f"file '{c.name}'\n" for c in clips))
     run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "clips.txt", "-c", "copy", "video.mp4"], cwd=work)

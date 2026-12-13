@@ -1,0 +1,28 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1958: a mailman carries a plain brown package through a night street; the diamond glows inside.
+let h = svg() + `<defs><radialGradient id="g"><stop offset="0" stop-color="#6FA8FF" stop-opacity=".95"/><stop offset="1" stop-color="#6FA8FF" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1626"/><stop offset="1" stop-color="#28405C"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(30, 380)}`;
+const bld = [[0, 420, 230], [220, 520, 180], [390, 380, 260], [640, 470, 200], [830, 400, 260]];
+bld.forEach(([x, y, w], i) => { h += `<rect x="${x}" y="${y}" width="${w}" height="${1000 - y}" fill="${i % 2 ? '#1A2738' : '#16202E'}"/>`;
+  for (let wy = y + 40; wy < 900; wy += 90) for (let wx = x + 30; wx < x + w - 40; wx += 70) h += `<rect class="win" data-p="${wx * 7 + wy}" x="${wx}" y="${wy}" width="34" height="48" rx="4" fill="#F2C14E"/>`; });
+h += `<rect y="1000" width="${W}" height="350" fill="#2A2F38"/><rect y="1000" width="${W}" height="18" fill="#3C4350"/>
+<g transform="translate(850 860)"><rect x="-55" y="0" width="110" height="150" rx="50" fill="#2D5D8C"/><rect x="-60" y="140" width="120" height="14" fill="#1F4166"/>
+<rect x="-40" y="50" width="80" height="10" rx="4" fill="#0E1A2B"/><text x="0" y="105" text-anchor="middle" font-family="Anton" font-size="26" fill="#F5ECD7">U.S. MAIL</text></g>
+<g transform="translate(140 640)"><rect x="-6" y="0" width="12" height="370" fill="#3B3B3B"/><circle cx="0" cy="0" r="26" fill="#FFE08A"/><circle cx="0" cy="0" r="150" fill="#FFE08A" opacity=".12"/></g>
+${person('m', { coat: '#3B5878', trousers: '#2A3446', hat: 'cap', hatColor: '#24364D' })}
+<g id="pk"><circle cx="0" cy="0" r="120" fill="url(#g)" id="glow"/><rect x="-62" y="-44" width="124" height="88" rx="6" fill="#B98A57"/>
+<path d="M-62 -6 L62 -6 M-6 -44 L-6 44" stroke="#8A6236" stroke-width="7"/><path d="M20 -44 L44 -44 L36 -20 Z" fill="#1F4FA8"/>${sparkle('sp', 34, -40, 22)}</g>
+</g>${label('date', '1958', W / 2, 170)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08, y: -20 }); twinkle(t);
+  document.querySelectorAll('.win').forEach(w => w.setAttribute('opacity', ((+w.dataset.p) % 5 === 0 && Math.sin(t * 2 + +w.dataset.p) > .6) ? .15 : .85));
+  const x = lerp(-80, 470, ease(t / (T * .7))), walking = t < T * .7;
+  pose('m', t, { x, y: 1100, scale: 2.2, walk: walking ? 1.5 : 0, look: walking ? 0 : -6 });
+  const bob = walking ? 4 * Math.abs(Math.sin(t * Math.PI * 3)) : 0;
+  $('pk').setAttribute('transform', `translate(${x + 70} ${1100 - 170 - bob})`);
+  $('glow').setAttribute('opacity', .35 + .35 * Math.sin(t * 4)); twinkleAt('sp', t);
+  popLabel('date', t, .4);
+}
+</script></body></html>

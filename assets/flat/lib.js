@@ -1,0 +1,90 @@
+// Shared pieces for style B (flat 2D vector) scenes. Every scene defines draw(t, T).
+// W and H (page size) are defined before this file runs.
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = x => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const fade = (t, a, d = .35) => clamp((t - a) / d);           // 0 -> 1 starting at a
+const span = (t, a, b, d = .35) => fade(t, a, d) * (1 - fade(t, b, d)); // in at a, out at b
+const lerp = (a, b, k) => a + (b - a) * k;
+const svg = (w = W, h = H) => `<svg id="s" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
+const PAL = { ink: '#0E1A2B', gold: '#F2B632', red: '#E2552D', cream: '#F5ECD7', skin: '#F0C9A0', skin2: '#C98E62', blue: '#2D5D8C' };
+
+// Wavy band (sea, hills). Returns a path d string.
+function wave(y, amp, len, ph, w = W, h = H) {
+  let d = `M0 ${h} L0 ${y}`;
+  for (let x = 0; x <= w; x += 20) d += ` L${x} ${(y + amp * Math.sin(x / len * 2 * Math.PI + ph)).toFixed(1)}`;
+  return d + ` L${w} ${h} Z`;
+}
+function stars(n = 40, maxY = 500) {
+  let s = '';
+  for (let i = 0; i < n; i++) s += `<circle class="st" data-p="${i}" cx="${(i * 277) % W}" cy="${(i * 131) % maxY}" r="${1 + i % 3}" fill="${PAL.cream}"/>`;
+  return s;
+}
+function twinkle(t) { document.querySelectorAll('.st').forEach(s => s.setAttribute('opacity', .35 + .65 * Math.abs(Math.sin(t * 1.5 + +s.dataset.p)))); }
+
+// A person. o: {coat, trousers, skin, hat: 'none'|'cap'|'top'|'crown'|'bonnet'|'hood'|'hair', hatColor, hair, dress, scale}
+function person(id, o = {}) {
+  const c = Object.assign({ coat: '#3E4C5E', trousers: '#22262F', skin: PAL.skin, hat: 'hair', hatColor: '#2B2B2B', hair: '#3A2A1E', dress: false }, o);
+  const legs = c.dress ? '' : `<g class="legL"><line x1="-6" y1="0" x2="-6" y2="50" stroke="${c.trousers}" stroke-width="14" stroke-linecap="round"/></g>
+    <g class="legR"><line x1="6" y1="0" x2="6" y2="50" stroke="${c.trousers}" stroke-width="14" stroke-linecap="round"/></g>`;
+  const body = c.dress ? `<path d="M-20 -72 Q0 -80 20 -72 L34 50 L-34 50 Z" fill="${c.coat}"/>`
+                       : `<rect x="-22" y="-74" width="44" height="80" rx="15" fill="${c.coat}"/>`;
+  const hats = {
+    none: '', hair: `<path d="M-23 -96 Q-22 -124 0 -124 Q22 -124 23 -96 Q12 -110 -23 -96 Z" fill="${c.hair}"/>`,
+    cap: `<path d="M-24 -106 Q0 -132 24 -106 Z" fill="${c.hatColor}"/><rect x="-24" y="-109" width="52" height="7" rx="3" fill="${c.hatColor}"/>`,
+    top: `<rect x="-17" y="-160" width="34" height="48" rx="3" fill="${c.hatColor}"/><rect x="-28" y="-116" width="56" height="8" rx="4" fill="${c.hatColor}"/>`,
+    crown: `<path d="M-20 -112 L-20 -140 L-10 -126 L0 -144 L10 -126 L20 -140 L20 -112 Z" fill="${PAL.gold}"/>`,
+    bonnet: `<path d="M-28 -92 Q-28 -132 0 -132 Q28 -132 28 -92 Q14 -118 -28 -92 Z" fill="${c.hatColor}"/>`,
+    hood: `<path d="M-30 -70 Q-34 -134 0 -136 Q34 -134 30 -70 Q20 -112 0 -114 Q-20 -112 -30 -70 Z" fill="${c.hatColor}"/>`,
+  };
+  return `<g id="${id}">${legs}
+    <g class="armB"><line x1="0" y1="-62" x2="0" y2="-18" stroke="${c.coat}" stroke-width="12" stroke-linecap="round" opacity=".75"/></g>
+    ${body}
+    <g class="armF"><line x1="0" y1="-62" x2="0" y2="-18" stroke="${c.coat}" stroke-width="12" stroke-linecap="round"/><circle cx="0" cy="-14" r="7" fill="${c.skin}"/></g>
+    <g class="head"><circle cx="0" cy="-96" r="23" fill="${c.skin}"/>${hats[c.hat] || ''}
+      <circle class="eye" cx="10" cy="-96" r="3.5" fill="#1B1B1B"/><path class="mouth" d="M6 -84 Q11 -82 15 -85" stroke="#1B1B1B" stroke-width="2.5" fill="none"/></g></g>`;
+}
+// Pose a person. p: {x, y, dir (1 right / -1 left), scale, walk (steps per second, 0 = stand), phase, point (0..1 raises front arm), look (deg), shock (0..1)}
+function pose(id, t, p) {
+  const g = $(id); if (!g) return;
+  const q = Object.assign({ dir: 1, scale: 1, walk: 0, phase: 0, point: 0, look: 0, shock: 0 }, p);
+  const c = t * 2 * Math.PI * q.walk + q.phase, sw = q.walk ? 26 * Math.sin(c) : 0;
+  const breathe = 1.5 * Math.sin(t * 2.2 + q.phase);
+  g.setAttribute('transform', `translate(${q.x} ${q.y - (q.walk ? 3 * Math.abs(Math.sin(c)) : 0)}) scale(${q.dir * q.scale} ${q.scale})`);
+  const set = (cls, tr) => { const e = g.querySelector('.' + cls); if (e) e.setAttribute('transform', tr); };
+  set('legL', `rotate(${sw})`); set('legR', `rotate(${-sw})`);
+  const arm = -sw * .8 - q.point * 120 - q.shock * 150;
+  set('armF', `rotate(${arm} 0 -62)`); set('armB', `rotate(${sw * .8 + q.shock * 150} 0 -62)`);
+  set('head', `rotate(${q.look + breathe + 2 * Math.sin(c / 2)} 0 -96) translate(0 ${-q.shock * 4})`);
+  const eye = g.querySelector('.eye'); if (eye) eye.setAttribute('r', (Math.floor(t * 10 + q.phase * 7) % 41 === 0) ? .8 : 3.5 + q.shock * 1.5);
+  const m = g.querySelector('.mouth'); if (m) m.setAttribute('d', q.shock > .3 ? 'M7 -86 Q11 -78 15 -86 Q11 -82 7 -86' : 'M6 -84 Q11 -82 15 -85');
+}
+// Big date or label that pops in (y = centre). Returns svg; animate with popLabel.
+function label(id, text, x, y, size = 110, color = PAL.gold, box = true) {
+  const w = text.length * size * .52 + 80, h = size * 1.3;
+  return `<g id="${id}" opacity="0">${box ? `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="20" fill="${PAL.ink}" stroke="${color}" stroke-width="9"/>` : ''}
+    <text x="${x}" y="${y + size * .36}" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="${size}" fill="${color}" ${box ? '' : `stroke="${PAL.ink}" stroke-width="7" paint-order="stroke"`}>${text}</text></g>`;
+}
+function popLabel(id, t, a, b = 1e9) {
+  const g = $(id); if (!g) return; const k = span(t, a, b, .3);
+  const bb = g.getBBox(), cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2, s = .6 + .4 * back(fade(t, a, .4));
+  g.setAttribute('opacity', k); g.setAttribute('transform', `translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`);
+}
+// Counter text that runs from a to b between t0 and t1.
+function count(id, t, t0, t1, a, b, fmt = v => Math.round(v).toLocaleString('en-US')) { const e = $(id); if (e) e.textContent = fmt(lerp(a, b, ease((t - t0) / (t1 - t0)))); }
+// Gentle camera: wrap the scene in <g id="cam"> and call cam(t,T,{zoom, x, y}).
+function cam(t, T, o = {}) { const g = $('cam'); if (!g) return; const k = ease(t / T), z = 1 + (o.zoom || .06) * k;
+  g.setAttribute('transform', `translate(${W / 2 + (o.x || 0) * k} ${H / 2 + (o.y || 0) * k}) scale(${z}) translate(${-W / 2} ${-H / 2})`); }
+// Sparkle on a gem: returns svg of 4-point star; animate with opacity/scale.
+const sparkle = (id, x, y, r = 30, color = '#FFFFFF') => `<path id="${id}" d="M${x} ${y - r} Q${x + r * .15} ${y - r * .15} ${x + r} ${y} Q${x + r * .15} ${y + r * .15} ${x} ${y + r} Q${x - r * .15} ${y + r * .15} ${x - r} ${y} Q${x - r * .15} ${y - r * .15} ${x} ${y - r} Z" fill="${color}"/>`;
+function twinkleAt(id, t, ph = 0) { const e = $(id); if (!e) return; const b = e.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, s = Math.max(0, Math.sin(t * 3 + ph));
+  e.setAttribute('transform', `translate(${cx} ${cy}) scale(${s}) rotate(${t * 40}) translate(${-cx} ${-cy})`); }
+// The Hope Diamond style gem (deep blue cushion cut) centred at x,y with radius r.
+function gem(id, x, y, r = 120, c1 = '#1F4FA8', c2 = '#3D7BE0', c3 = '#0C2A63') {
+  return `<g id="${id}"><path d="M${x - r} ${y - r * .2} L${x - r * .55} ${y - r * .75} L${x + r * .55} ${y - r * .75} L${x + r} ${y - r * .2} L${x} ${y + r} Z" fill="${c1}"/>
+    <path d="M${x - r * .55} ${y - r * .75} L${x - r * .2} ${y - r * .2} L${x + r * .2} ${y - r * .2} L${x + r * .55} ${y - r * .75} Z" fill="${c2}"/>
+    <path d="M${x - r} ${y - r * .2} L${x - r * .2} ${y - r * .2} L${x} ${y + r} Z" fill="${c3}"/>
+    <path d="M${x + r} ${y - r * .2} L${x + r * .2} ${y - r * .2} L${x} ${y + r} Z" fill="${c2}" opacity=".8"/>
+    <path d="M${x - r * .2} ${y - r * .2} L${x + r * .2} ${y - r * .2} L${x} ${y + r} Z" fill="#5A96F0" opacity=".7"/></g>`;
+}

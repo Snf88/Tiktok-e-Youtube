@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail art (1080x1920): the mailman holds the open package with the glowing blue diamond, front and centre.
+let h = svg() + `<defs><radialGradient id="g"><stop offset="0" stop-color="#6FA8FF" stop-opacity=".95"/><stop offset="1" stop-color="#6FA8FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="bg" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2A4466"/><stop offset="1" stop-color="#0B1220"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/>${stars(50, 1900)}
+${person('m', { coat: '#3B5878', trousers: '#2A3446', hat: 'cap', hatColor: '#24364D' })}
+<circle cx="540" cy="1300" r="380" fill="url(#g)"/>
+<g transform="translate(540 1450) scale(.8)"><rect x="-200" y="-90" width="400" height="200" rx="10" fill="#B98A57"/><path d="M-200 -90 L-260 -210 L-40 -150 Z" fill="#C99A67"/><path d="M200 -90 L270 -200 L40 -150 Z" fill="#A87A47"/>
+<path d="M-200 0 L200 0" stroke="#8A6236" stroke-width="12"/></g>
+${gem('gm', 540, 1310, 150)}${sparkle('a', 620, 1210, 44)}${sparkle('b', 440, 1260, 28)}${sparkle('c', 660, 1370, 24)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { pose('m', 2, { x: 540, y: 2010, scale: 3.2, shock: .5 }); }
+</script></body></html>

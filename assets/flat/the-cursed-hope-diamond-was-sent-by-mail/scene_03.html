@@ -1,0 +1,28 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// London: the stone is recut smaller and takes the name of Henry Philip Hope.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E6B78"/><stop offset="1" stop-color="#9AA7B2"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+for (let i = 0; i < 6; i++) { const x = i * 190 - 30, y = 380 + (i % 3) * 50;
+  h += `<rect x="${x}" y="${y}" width="180" height="${1000 - y}" fill="${['#7A4E3A', '#6B4434', '#83594A'][i % 3]}"/><rect x="${x + 20}" y="${y - 50}" width="30" height="60" fill="#4A3027"/>`;
+  for (let wy = y + 50; wy < 880; wy += 120) h += `<rect x="${x + 30}" y="${wy}" width="50" height="80" fill="#2E3440"/><rect x="${x + 100}" y="${wy}" width="50" height="80" fill="#2E3440"/>`; }
+h += `<g id="fog" opacity=".55"><ellipse cx="250" cy="930" rx="420" ry="70" fill="#E4E9EE"/><ellipse cx="900" cy="960" rx="380" ry="60" fill="#E4E9EE"/></g>
+<rect y="1000" width="${W}" height="350" fill="#4B5058"/><rect y="1000" width="${W}" height="16" fill="#62686F"/>
+<g transform="translate(900 700)"><rect x="-6" y="0" width="12" height="310" fill="#232323"/><rect x="-24" y="-40" width="48" height="50" fill="#232323"/><rect x="-16" y="-32" width="32" height="34" fill="#FFE08A"/></g>
+${person('hope', { coat: '#2B3A2E', trousers: '#1E2421', hat: 'top', hatColor: '#151515' })}
+<g id="stone">${gem('gm', 0, 0, 70)}${sparkle('sp', 40, -40, 26)}</g><g id="chips"></g>
+<g id="plate" opacity="0"><rect x="260" y="1120" width="560" height="140" rx="14" fill="#C9A15F" stroke="#7A5A2A" stroke-width="8"/>
+<text x="540" y="1220" text-anchor="middle" font-family="Anton" font-size="96" fill="#3A2618">THE HOPE</text></g>
+</g>${label('city', 'LONDON', W / 2, 170, 100, '#F5ECD7')}</svg>`;
+$('root').innerHTML = h;
+let ch = ''; for (let i = 0; i < 8; i++) ch += `<path class="chip" data-p="${i}" d="M0 -10 L10 6 L-8 8 Z" fill="#5A96F0"/>`; $('chips').innerHTML = ch;
+function draw(t, T) {
+  cam(t, T, { zoom: .09, y: 30 });
+  $('fog').setAttribute('transform', `translate(${Math.sin(t * .6) * 60} 0)`);
+  pose('hope', t, { x: 380, y: 1080, scale: 2.4, point: ease(t / .8) * .55, look: -8 });
+  const cut = ease((t - T * .25) / (T * .35)), s = lerp(1.5, .8, cut);
+  $('stone').setAttribute('transform', `translate(640 ${600 + 10 * Math.sin(t * 2)}) scale(${s})`); twinkleAt('sp', t);
+  document.querySelectorAll('.chip').forEach(c => { const i = +c.dataset.p, k = clamp((t - T * .25 - i * .12) / 1.2), a = i / 8 * 6.28;
+    c.setAttribute('transform', `translate(${640 + Math.cos(a) * 260 * k} ${600 + Math.sin(a) * 200 * k + 300 * k * k}) rotate(${k * 400})`); c.setAttribute('opacity', k > 0 && k < 1 ? 1 : 0); });
+  $('plate').setAttribute('opacity', fade(t, T * .6)); popLabel('city', t, .3);
+}
+</script></body></html>

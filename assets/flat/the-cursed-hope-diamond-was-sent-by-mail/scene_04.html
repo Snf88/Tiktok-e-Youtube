@@ -1,0 +1,29 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1911: Evalyn Walsh McLean wears the diamond; three tragedies appear one by one.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3B2A3A"/>
+<rect id="flash" width="${W}" height="${H}" fill="#E8E4FF" opacity="0"/>
+<g transform="translate(70 230)"><rect width="300" height="420" fill="#1C1424"/><rect x="0" y="200" width="300" height="10" fill="#5A4560"/><rect x="145" width="10" height="420" fill="#5A4560"/>
+<path id="bolt" d="M190 30 L130 190 L180 190 L120 360 L230 150 L175 150 L220 30 Z" fill="#FFF2A8" opacity="0"/></g>
+<rect y="1020" width="${W}" height="330" fill="#5A3A2E"/>`;
+const icons = [
+  `<rect x="-70" y="-10" width="140" height="40" rx="12" fill="#E8E2D0"/><path d="M-45 -10 L-25 -45 L30 -45 L50 -10 Z" fill="#E8E2D0"/><circle cx="-40" cy="34" r="16" fill="#1B1B1B"/><circle cx="40" cy="34" r="16" fill="#1B1B1B"/>`,
+  `<rect x="-35" y="-55" width="70" height="105" rx="12" fill="#E8E2D0"/><rect x="-42" y="-75" width="84" height="26" rx="6" fill="#B5462E"/><rect x="-25" y="-15" width="50" height="34" fill="#9FB3C2"/>`,
+  `<rect x="-60" y="-55" width="120" height="110" rx="8" fill="#E8E2D0"/><rect x="-14" y="-40" width="28" height="80" fill="#B5462E"/><rect x="-40" y="-14" width="80" height="28" fill="#B5462E"/>`];
+const words = ['SON', 'DAUGHTER', 'HUSBAND'];
+icons.forEach((ic, i) => h += `<g id="fr${i}" opacity="0"><rect x="${430 + i * 210}" y="250" width="180" height="240" rx="8" fill="#C9A15F"/><rect x="${445 + i * 210}" y="265" width="150" height="210" fill="#231A28"/>
+  <g transform="translate(${520 + i * 210} 360) scale(.85)">${ic}</g><text x="${520 + i * 210}" y="545" text-anchor="middle" font-family="Anton" font-size="40" fill="#F5ECD7">${words[i]}</text></g>`);
+h += `${person('ev', { coat: '#7A2E4A', hat: 'hair', hair: '#2A1A12', dress: true })}
+<g id="neck">${gem('gm', 0, 0, 22)}${sparkle('sp', 14, -14, 14)}</g>
+</g>${label('date', '1911', W / 2, 120)}${label('cur', 'CURSED?', W / 2, 1210, 130, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 });
+  const shock = fade(t, T * .3, .6);
+  pose('ev', t, { x: 250, y: 1040, scale: 2.6, look: -4 - shock * 6, shock: shock * .6 });
+  $('neck').setAttribute('transform', `translate(${250 + 2.6 * 4} ${1040 - 2.6 * 60})`); twinkleAt('sp', t);
+  for (let i = 0; i < 3; i++) { const a = T * (.22 + i * .2); popLabel('fr' + i, t, a); }
+  const fl = [T * .3, T * .5, T * .7].some(a => t > a && t < a + .12);
+  $('flash').setAttribute('opacity', fl ? .35 : 0); $('bolt').setAttribute('opacity', fl ? 1 : 0);
+  popLabel('date', t, .2); popLabel('cur', t, T * .8);
+}
+</script></body></html>
