@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Title card: the building at dusk; "Erfurt Latrine Disaster" stamped; a visitor shakes his head.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2A4A"/><stop offset="1" stop-color="#E08A5A"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<rect x="250" y="420" width="580" height="580" fill="#BFB29A"/><path d="M220 430 L540 220 L860 430 Z" fill="#6B5A4A"/>
+${[0, 1, 2].map(i => `<rect x="${310 + i * 170}" y="520" width="100" height="150" rx="50" fill="#3A3040"/><rect class="lw" x="${310 + i * 170}" y="760" width="100" height="150" rx="8" fill="#F2C14E"/>`).join('')}
+<rect y="1000" width="${W}" height="350" fill="#5A4A3A"/>
+${person('v', { coat: '#2D5D8C', hat: 'hair', hair: '#3A2A1E' })}
+</g>${label('l', 'ERFURT LATRINE DISASTER', W / 2, 140, 76, PAL.red)}${label('q', 'WOULD YOU HAVE GONE?', W / 2, 1230, 80, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 });
+  document.querySelectorAll('.lw').forEach((w, i) => w.setAttribute('opacity', .6 + .4 * Math.sin(t * 2 + i)));
+  pose('v', t, { x: lerp(-60, 860, clamp(t / (T * .5))), y: 1180, scale: 2.3, walk: t < T * .5 ? 1.2 : 0, dir: 1, look: t > T * .5 ? 12 * Math.sin(t * 6) : 0 });
+  popLabel('l', t, .3); popLabel('q', t, T * .6);
+}
+</script></body></html>

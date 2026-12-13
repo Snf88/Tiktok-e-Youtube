@@ -1,0 +1,72 @@
+{
+  "topic": "The Erfurt latrine disaster of 1184: a floor collapsed and dozens of nobles drowned in a cesspit",
+  "title": "The Meeting That Ended in a Sewage Pit",
+  "description": "In 1184, King Henry VI held a meeting in Erfurt. The wooden floor collapsed and around 60 people died, many drowning in the latrine pit below.",
+  "tags": [
+    "erfurt latrine disaster",
+    "1184",
+    "henry vi",
+    "medieval history",
+    "germany",
+    "weird history"
+  ],
+  "hook_text": "NOBLES FELL INTO A SEWAGE PIT",
+  "hashtags": [
+    "#MedievalHistory",
+    "#Erfurt",
+    "#WeirdHistory",
+    "#History",
+    "#Germany"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "In 1184 a royal meeting ended with the floor collapsing and nobles falling into a sewage pit 😳 About 60 people died. The king survived by clinging to a window. #history #medieval #weirdhistory #erfurt #lostledger",
+  "scenes": [
+    {
+      "narration": "In 1184, a hall full of German nobles fell through the floor, and many of them drowned in a pit of sewage.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "1184"
+      }
+    },
+    {
+      "narration": "King Henry the Sixth had called a meeting in Erfurt to end a bitter feud between an archbishop and a powerful lord.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "So many nobles crowded into the upstairs hall that the old wooden floor began to creak.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "Then it gave way. They crashed down through the building, into the latrine pit beneath it.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "Around sixty people died, many of them drowning in human waste.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 60,
+        "suffix": " DEAD"
+      }
+    },
+    {
+      "narration": "The king survived. He was sitting in a stone window alcove, and held on while the floor vanished beneath him.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "THE KING SURVIVED"
+      }
+    },
+    {
+      "narration": "History remembers it as the Erfurt Latrine Disaster. Would you have gone to that meeting?",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    }
+  ],
+  "previewed": true
+}

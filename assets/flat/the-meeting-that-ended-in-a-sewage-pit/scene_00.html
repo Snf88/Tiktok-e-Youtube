@@ -1,0 +1,23 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1184: cross-section of the hall; nobles on a wooden floor that drops into a brown pit.
+const N = 6;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#6E5A48"/>
+${[0, 1, 2].map(i => `<rect x="${120 + i * 320}" y="200" width="200" height="300" rx="100" fill="#4E3E30"/>`).join('')}
+<rect y="980" width="${W}" height="370" fill="#3A2E24"/><path id="pit" d="${wave(1100, 10, 300, 0)}" fill="#6B4A1E"/>`;
+for (let i = 0; i < N; i++) h += person('n' + i, { coat: ['#7A2E4A', '#2D5D8C', '#5E7A3B', '#B5462E', '#3E8E8E', '#8A6A45'][i], trousers: '#2A2A2A', hat: ['hair', 'cap', 'hair', 'hood', 'hair', 'cap'][i], hatColor: '#4A2E1A', hair: '#3A2A1E' });
+h += `<g id="floorL"><rect x="0" y="820" width="540" height="40" fill="#A9744A"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 108}" y="820" width="4" height="40" fill="#6B3F27"/>`).join('')}</g>
+<g id="floorR"><rect x="540" y="820" width="540" height="40" fill="#A9744A"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${540 + i * 108}" y="820" width="4" height="40" fill="#6B3F27"/>`).join('')}</g>
+<g id="spl">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<circle class="dr" data-p="${i}" r="14" fill="#7A5524"/>`).join('')}</g>
+</g>${label('date', '1184', W / 2, 140)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const drop = clamp((t - T * .45) / (T * .3)), g = drop * drop;
+  $('floorL').setAttribute('transform', `rotate(${70 * g} 0 840)`); $('floorR').setAttribute('transform', `rotate(${-70 * g} 1080 840)`);
+  for (let i = 0; i < N; i++) { const x = 120 + i * 168, fall = g * (300 + i * 20);
+    pose('n' + i, t, { x: x + (x < 540 ? 1 : -1) * 120 * g, y: 820 + fall, scale: 1.8, dir: i % 2 ? -1 : 1, shock: drop > 0 ? 1 : 0, look: 6 * Math.sin(t * 2 + i), point: drop ? 0 : .2 * Math.sin(t + i) }); }
+  $('pit').setAttribute('d', wave(1100, 10 + 20 * drop, 300, t * 3));
+  document.querySelectorAll('.dr').forEach(d => { const i = +d.dataset.p, k = clamp((t - T * .7) / .8), a = -Math.PI * (i + .5) / 8;
+    d.setAttribute('cx', 540 + Math.cos(a) * 400 * k); d.setAttribute('cy', 1100 + Math.sin(a) * 300 * k + 400 * k * k); d.setAttribute('opacity', k > 0 && k < 1 ? 1 : 0); });
+  popLabel('date', t, .3);
+}
+</script></body></html>

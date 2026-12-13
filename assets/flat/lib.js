@@ -36,6 +36,7 @@ function person(id, o = {}) {
     top: `<rect x="-17" y="-160" width="34" height="48" rx="3" fill="${c.hatColor}"/><rect x="-28" y="-116" width="56" height="8" rx="4" fill="${c.hatColor}"/>`,
     crown: `<path d="M-20 -112 L-20 -140 L-10 -126 L0 -144 L10 -126 L20 -140 L20 -112 Z" fill="${PAL.gold}"/>`,
     bonnet: `<path d="M-28 -92 Q-28 -132 0 -132 Q28 -132 28 -92 Q14 -118 -28 -92 Z" fill="${c.hatColor}"/>`,
+    mitre: `<path d="M-20 -114 L-20 -150 Q0 -176 20 -150 L20 -114 Z" fill="${PAL.cream}"/><rect x="-4" y="-160" width="8" height="46" fill="${PAL.gold}"/>`,
     hood: `<path d="M-30 -70 Q-34 -134 0 -136 Q34 -134 30 -70 Q20 -112 0 -114 Q-20 -112 -30 -70 Z" fill="${c.hatColor}"/>`,
   };
   return `<g id="${id}">${legs}

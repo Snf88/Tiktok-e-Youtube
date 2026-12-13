@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// About sixty dead: a counter runs up while grave markers appear.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2E3440"/><circle cx="820" cy="250" r="70" fill="#F5ECD7"/>
+<rect y="900" width="${W}" height="450" fill="#3E4A3A"/>`;
+for (let i = 0; i < 12; i++) { const x = 70 + (i % 6) * 190, y = 930 + Math.floor(i / 6) * 180;
+  h += `<g class="gr" data-p="${i}"><rect x="${x - 34}" y="${y - 60}" width="68" height="100" rx="34" fill="#8A8F98"/><rect x="${x - 4}" y="${y - 44}" width="8" height="44" fill="#5A5F68"/><rect x="${x - 18}" y="${y - 32}" width="36" height="8" fill="#5A5F68"/></g>`; }
+h += `<text id="n" x="${W / 2}" y="560" text-anchor="middle" font-family="Anton" font-size="260" fill="${PAL.gold}">0</text>
+<text x="${W / 2}" y="680" text-anchor="middle" font-family="Anton" font-size="90" fill="#F5ECD7">PEOPLE DIED</text></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); count('n', t, .2, T * .7, 0, 60, v => '~' + Math.round(v));
+  document.querySelectorAll('.gr').forEach(g => { const i = +g.dataset.p, k = back(fade(t, .3 + i * T * .05, .3)); const b = g.getBBox();
+    g.setAttribute('transform', `translate(${b.x + b.width / 2} ${b.y + b.height}) scale(1 ${clamp(k, 0, 1.2)}) translate(${-b.x - b.width / 2} ${-b.y - b.height})`); });
+}
+</script></body></html>

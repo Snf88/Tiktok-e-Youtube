@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The king holds on in a stone window alcove while the floor is gone below him.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#4E3E30"/>
+<rect x="300" y="200" width="480" height="560" rx="40" fill="#8A8F98"/><rect x="350" y="250" width="380" height="460" rx="190" fill="#1E2A3A"/>
+${stars(14, 300).replace(/cy="(\d+)"/g, (m, y) => `cy="${300 + +y}"`).replace(/cx="(\d+)"/g, (m, x) => `cx="${380 + (+x % 320)}"`)}
+<rect x="280" y="700" width="520" height="70" rx="10" fill="#A9AEB6"/>
+<rect y="1000" width="${W}" height="350" fill="#6B4A1E"/><path id="pit" fill="#7A5524"/>
+${person('k', { coat: '#2D5D8C', trousers: '#F5ECD7', hat: 'crown', hair: '#8A5A2A' })}
+</g>${label('l', 'THE KING SURVIVED', W / 2, 140, 90, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1, y: 80 }); twinkle(t);
+  const g = $('k'); pose('k', t, { x: 540, y: 820 + 6 * Math.sin(t * 3), scale: 2.4, shock: .9, walk: .9, look: 8 * Math.sin(t * 2) });
+  $('pit').setAttribute('d', wave(1020, 12, 260, t * 2)); popLabel('l', t, T * .3);
+}
+</script></body></html>

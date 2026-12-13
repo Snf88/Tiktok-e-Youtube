@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Cross-section of the building: nobles fall two floors down into the latrine pit.
+const N = 5;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A2018"/>
+<rect x="60" y="80" width="960" height="1200" fill="#4E3E30"/>
+<rect x="60" y="420" width="960" height="30" fill="#A9744A" id="f1"/><rect x="60" y="780" width="960" height="30" fill="#8E5A3C" id="f2"/>
+<rect x="60" y="1060" width="960" height="220" fill="#6B4A1E"/><path id="pit" fill="#7A5524"/>`;
+for (let i = 0; i < N; i++) h += person('n' + i, { coat: ['#7A2E4A', '#2D5D8C', '#5E7A3B', '#B5462E', '#3E8E8E'][i], trousers: '#2A2A2A', hat: ['hair', 'cap', 'hair', 'hood', 'hair'][i], hatColor: '#4A2E1A', hair: '#3A2A1E' });
+h += `<g id="planks">${[0, 1, 2, 3, 4, 5, 6].map(i => `<rect class="pk" data-p="${i}" x="-60" y="-12" width="120" height="24" fill="#A9744A"/>`).join('')}</g>
+</g>${label('l', 'INTO THE LATRINE PIT', W / 2, 1200, 80, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const k = clamp((t - T * .15) / (T * .55)), g = k * k;
+  $('f1').setAttribute('opacity', k > 0 ? 0 : 1); $('f2').setAttribute('opacity', g > .35 ? 0 : 1);
+  for (let i = 0; i < N; i++) { const y = lerp(420, 1110, clamp(g * (1 + i * .06))); pose('n' + i, t, { x: 220 + i * 160, y, scale: 1.5, dir: i % 2 ? -1 : 1, shock: 1, look: 20 * Math.sin(t * 6 + i) }); }
+  document.querySelectorAll('.pk').forEach(p => { const i = +p.dataset.p; p.setAttribute('transform', `translate(${140 + i * 130} ${lerp(430, 1090, clamp(g * 1.1))}) rotate(${g * (i % 2 ? 160 : -140)})`); p.setAttribute('opacity', k > 0 ? 1 : 0); });
+  $('pit').setAttribute('d', wave(1080, 6 + 18 * fade(t, T * .6), 240, t * 4));
+  popLabel('l', t, T * .7);
+}
+</script></body></html>

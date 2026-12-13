@@ -1,0 +1,8 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: a noble mid-fall above the brown pit, broken planks around him.
+let h = svg() + `<rect width="${W}" height="${H}" fill="#3A2E24"/><path d="${wave(1640, 18, 300, 1)}" fill="#7A5524"/>
+${person('n', { coat: '#7A2E4A', trousers: '#2A2A2A', hat: 'hair', hair: '#3A2A1E' })}${person('k', { coat: '#2E5E4E', trousers: '#2A2A2A', hat: 'cap', hatColor: '#4A2E1A' })}
+${[0, 1, 2, 3].map(i => `<rect x="-80" y="-15" width="160" height="30" fill="#A9744A" transform="translate(${200 + i * 230} ${1150 + (i % 2) * 120}) rotate(${i * 50 - 60})"/>`).join('')}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { pose('n', 1, { x: 330, y: 1560, scale: 3.4, shock: 1, dir: 1 }); pose('k', 1, { x: 780, y: 1500, scale: 3.4, shock: 1, dir: -1 }); }
+</script></body></html>

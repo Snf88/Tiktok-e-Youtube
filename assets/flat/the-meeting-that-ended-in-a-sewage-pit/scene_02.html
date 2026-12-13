@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The upstairs hall fills up; the wooden floor sags and creaks.
+const N = 9;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#6E5A48"/>
+${[0, 1, 2].map(i => `<rect x="${120 + i * 320}" y="180" width="200" height="300" rx="100" fill="#4E3E30"/>`).join('')}
+<rect y="980" width="${W}" height="370" fill="#2A2018"/>`;
+for (let i = 0; i < N; i++) h += person('n' + i, { coat: ['#7A2E4A', '#2D5D8C', '#5E7A3B', '#B5462E', '#3E8E8E', '#8A6A45', '#4A4A6A', '#9A4A2A', '#2E5E4E'][i], trousers: '#2A2A2A', hat: ['hair', 'cap', 'hood', 'hair', 'mitre', 'cap', 'hair', 'hood', 'hair'][i], hatColor: '#4A2E1A', hair: '#3A2A1E' });
+h += `<path id="floor" fill="#A9744A"/><g id="cr" opacity="0"><path d="M500 900 L530 940 L510 960 L545 1000" stroke="#1B1B1B" stroke-width="6" fill="none"/><path d="M640 905 L610 950 L640 990" stroke="#1B1B1B" stroke-width="6" fill="none"/></g>
+</g>${label('c1', 'CREAK...', 260, 1180, 100, PAL.gold, false)}${label('c2', 'CREAK!', 820, 1220, 120, PAL.red, false)}</svg>`;
+$('root').innerHTML = h;
+function floorY(x, t, T) { const s = 60 * fade(t, T * .2, T * .7) * Math.sin(Math.PI * x / W) + 4 * Math.sin(t * 20) * fade(t, T * .5); return 860 + s; }
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  let d = `M0 ${floorY(0, t, T)}`; for (let x = 0; x <= W; x += 30) d += ` L${x} ${floorY(x, t, T)}`; d += ` L${W} ${floorY(W, t, T) + 40}`; for (let x = W; x >= 0; x -= 30) d += ` L${x} ${floorY(x, t, T) + 40}`;
+  $('floor').setAttribute('d', d + 'Z');
+  for (let i = 0; i < N; i++) { const x = 70 + i * 118, arrive = clamp((t - i * .25) / .8);
+    pose('n' + i, t, { x: lerp(i < 5 ? -100 : 1180, x, ease(arrive)), y: floorY(x, t, T), scale: 1.6, dir: i < 5 ? 1 : -1, walk: arrive < 1 ? 1.4 : 0, phase: i, look: -10 * fade(t, T * .6) }); }
+  $('cr').setAttribute('opacity', fade(t, T * .6)); popLabel('c1', t, T * .35); popLabel('c2', t, T * .7);
+}
+</script></body></html>
