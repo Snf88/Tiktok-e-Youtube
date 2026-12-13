@@ -6,6 +6,10 @@ on:
       run_id:
         description: "Run id of the style-A video (animated illustrated version)"
         default: "49011339126"
+      send:
+        description: "Send to Telegram (off = only refresh the release)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -34,6 +38,7 @@ jobs:
             -af "afade=t=out:st=11.3:d=0.7" -c:v copy -c:a aac -t 12 out/estilo-B.mp4
           ls -la out
       - name: Send to Telegram
+        if: inputs.send
         env:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -45,8 +50,8 @@ jobs:
             --form-string caption="ESTILO A: o atual. Ilustração pintada com movimento 2.5D (camadas, pó, luz). As personagens não se mexem."
           tg "$api/sendVideo" -F chat_id="$CHAT" -F supports_streaming=true -F video=@out/estilo-B.mp4 \
             --form-string caption="ESTILO B: desenho plano 2D com animação a sério (marinheiros a andar, barco a balançar, ondas, luz a piscar, data e SOS a aparecer). Demo de 12 s com a mesma voz."
-          tg "$api/sendMessage" -d chat_id="$CHAT" \
-            --data-urlencode text="Qual preferes? Responde só A ou B."
+          tg "$api/sendMessage" -F chat_id="$CHAT" \
+            --form-string text="Qual preferes? Responde só A ou B."
       - name: Copy to a temporary release (for the Claude project)
         env:
           GH_TOKEN: ${{ github.token }}
