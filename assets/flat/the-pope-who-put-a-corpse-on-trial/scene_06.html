@@ -1,0 +1,9 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Title card: "The Cadaver Synod" over the basilica, the dead pope on his throne in the doorway.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1A30"/><stop offset="1" stop-color="#7A4A5A"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(30, 400)}<path d="M240 1000 L240 560 L540 380 L840 560 L840 1000 Z" fill="#2A2438"/><rect x="480" y="200" width="120" height="260" fill="#2A2438"/><path d="M470 210 L540 120 L610 210 Z" fill="#2A2438"/><rect x="510" y="60" width="20" height="80" fill="#2A2438"/><rect x="490" y="80" width="60" height="16" fill="#2A2438"/>
+<rect x="430" y="700" width="220" height="300" rx="110" fill="#F2C14E" opacity=".85"/>${throneSvg(540, 990, .8)}${corpseSvg('c')}
+<rect y="1000" width="${W}" height="350" fill="#1E1A28"/></g>${label('l', 'THE CADAVER SYNOD', W / 2, 170, 100, PAL.gold)}${label('q', 'STRANGEST TRIAL EVER?', W / 2, 1200, 80, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { cam(t, T, { zoom: .1, y: 30 }); twinkle(t); corpse('c', t, 540, 975, .95); popLabel('l', t, .3); popLabel('q', t, T * .55); }
+</script></body></html>

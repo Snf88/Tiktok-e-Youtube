@@ -1,0 +1,71 @@
+{
+  "topic": "The Cadaver Synod of 897: a pope dug up a dead pope and put the corpse on trial",
+  "title": "The Pope Who Put a Corpse on Trial",
+  "description": "In 897, Pope Stephen VI had the corpse of Pope Formosus dug up, dressed in robes and put on trial. It is known as the Cadaver Synod.",
+  "tags": [
+    "cadaver synod",
+    "pope formosus",
+    "stephen vi",
+    "897",
+    "medieval history",
+    "weird history",
+    "rome"
+  ],
+  "hook_text": "A DEAD POPE WENT ON TRIAL",
+  "hashtags": [
+    "#MedievalHistory",
+    "#WeirdHistory",
+    "#History",
+    "#Rome",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "In 897 a pope dug up the dead body of another pope and put it on trial 💀⚖️ It's called the Cadaver Synod, maybe the strangest trial ever. #history #medieval #weirdhistory #rome #lostledger",
+  "scenes": [
+    {
+      "narration": "In January 897, a pope was put on trial in Rome. The strange part? He had been dead for months.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "897"
+      }
+    },
+    {
+      "narration": "Pope Stephen the Sixth ordered the body of his rival, Pope Formosus, dug up from its tomb.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "The corpse was dressed in papal robes and propped up on a throne to face the court.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "THE ACCUSED"
+      }
+    },
+    {
+      "narration": "A young deacon stood beside it and answered the questions for the dead man.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "The verdict was guilty. They cut off the three fingers he used for blessings, and threw the body into the Tiber river.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "GUILTY"
+      }
+    },
+    {
+      "narration": "Rome was disgusted. Within months, Stephen himself was thrown into prison and strangled.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "It is remembered as the Cadaver Synod, maybe the strangest trial in history. Would you believe it really happened?",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    }
+  ],
+  "previewed": true
+}

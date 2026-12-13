@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Stephen VI points at a tomb; two workers dig and the stone lid slides off.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A3448"/>
+${[0, 1, 2].map(i => `<rect x="${80 + i * 340}" y="160" width="220" height="520" rx="110" fill="#2A2438"/>`).join('')}
+<rect y="900" width="${W}" height="450" fill="#5A5048"/>
+<rect x="420" y="860" width="440" height="200" rx="10" fill="#A8A29A"/><g id="lid"><rect x="400" y="820" width="480" height="50" rx="10" fill="#C8C2BA"/></g>
+${person('st', { coat: '#B5462E', trousers: '#7A2E2E', hat: 'mitre' })}
+${person('w1', { coat: '#6E5A48', hat: 'cap', hatColor: '#4A3A2A' })}${person('w2', { coat: '#5E5A48', hat: 'hair', hair: '#2A2A2A' })}
+</g>${label('n', 'POPE STEPHEN VI', 260, 1250, 64, '#F5ECD7', false)}${label('f', 'TOMB OF POPE FORMOSUS', 650, 160, 64)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  pose('st', t, { x: 220, y: 1130, scale: 2.4, point: .6 + .1 * Math.sin(t * 4), look: 4 });
+  const k = ease((t - T * .35) / (T * .4)); $('lid').setAttribute('transform', `translate(${k * 260} ${k * 40}) rotate(${k * 12} 640 845)`);
+  pose('w1', t, { x: 520, y: 860, scale: 1.9, point: .6 + .4 * Math.sin(t * 6), look: -10 });
+  pose('w2', t, { x: 800, y: 860, scale: 1.9, dir: -1, point: .6 + .4 * Math.sin(t * 6 + 1.5), look: -10 });
+  popLabel('n', t, .3); popLabel('f', t, T * .2);
+}
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// January 897, Rome at night: a basilica; a pope is on trial... and he has been dead for months.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E0E1E"/><stop offset="1" stop-color="#3A3050"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(40, 500)}<circle cx="860" cy="220" r="64" fill="#F5ECD7"/>
+<path d="M240 1000 L240 560 L540 380 L840 560 L840 1000 Z" fill="#2A2438"/><rect x="480" y="200" width="120" height="260" fill="#2A2438"/><path d="M470 210 L540 120 L610 210 Z" fill="#2A2438"/><rect x="510" y="60" width="20" height="80" fill="#2A2438"/><rect x="490" y="80" width="60" height="16" fill="#2A2438"/>
+${[0, 1, 2].map(i => `<rect class="lw" x="${330 + i * 150}" y="700" width="90" height="160" rx="45" fill="#F2C14E"/>`).join('')}
+<rect y="1000" width="${W}" height="350" fill="#1E1A28"/></g>${label('date', 'JANUARY 897', W / 2, 170, 90)}${label('d', 'DEAD FOR MONTHS', W / 2, 1180, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1, y: 40 }); twinkle(t);
+  document.querySelectorAll('.lw').forEach((w, i) => w.setAttribute('opacity', .55 + .45 * Math.sin(t * 3 + i * 2)));
+  popLabel('date', t, .3); popLabel('d', t, T * .55);
+}
+</script></body></html>

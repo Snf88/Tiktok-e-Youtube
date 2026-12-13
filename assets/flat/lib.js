@@ -134,3 +134,10 @@ function banner(id, t, x, y, ph = 0) {
   g.querySelector('.bc').setAttribute('d', `M46 ${-245 + w(3)} L46 ${-195 + w(3)} M22 ${-222 + w(1.5)} L70 ${-222 + w(4.5)}`);
 }
 const KID = i => ({ coat: ['#E2552D', '#2D5D8C', '#5E7A3B', '#F2B632', '#7A2E4A', '#3E8E8E', '#B5462E', '#8A6A45'][i % 8], trousers: '#4A3A2A', hat: ['hair', 'hood', 'hair', 'cap'][i % 4], hatColor: '#5A4A3A', hair: ['#3A2A1E', '#C98E62', '#111', '#8A5A2A'][i % 4], dress: i % 3 === 2 });
+// A long-dead pope on a throne: skull face, mitre, robes. Wobbles with corpse(id,t).
+const corpseSvg = id => `<g id="${id}"><path d="M-60 0 L-40 -150 Q0 -170 40 -150 L60 0 Z" fill="#C9A15F"/><path d="M-12 -160 L12 -160 L8 0 L-8 0 Z" fill="${PAL.cream}"/>
+  <g class="hd"><circle cx="0" cy="-190" r="34" fill="#E8E2D0"/><circle cx="-12" cy="-194" r="9" fill="#2A2A2A"/><circle cx="12" cy="-194" r="9" fill="#2A2A2A"/><path d="M-4 -180 L0 -172 L4 -180 Z" fill="#2A2A2A"/>
+  <path d="M-14 -166 L14 -166" stroke="#2A2A2A" stroke-width="4" stroke-dasharray="3 3"/><path d="M-24 -218 L-24 -260 Q0 -290 24 -260 L24 -218 Z" fill="${PAL.cream}"/><rect x="-4" y="-272" width="8" height="54" fill="${PAL.gold}"/></g></g>`;
+function corpse(id, t, x, y, s = 1) { const g = $(id); if (!g) return; g.setAttribute('transform', `translate(${x} ${y}) scale(${s}) rotate(${2 * Math.sin(t * 1.3)})`);
+  g.querySelector('.hd').setAttribute('transform', `rotate(${-8 + 6 * Math.sin(t * .9)} 0 -160)`); }
+const throneSvg = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-100" y="-320" width="200" height="340" rx="16" fill="#7A2E2E"/><path d="M-100 -320 Q0 -400 100 -320 Z" fill="${PAL.gold}"/><rect x="-120" y="-20" width="240" height="40" rx="8" fill="${PAL.gold}"/></g>`;

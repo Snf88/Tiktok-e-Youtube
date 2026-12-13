@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Guilty: three fingers raised in blessing fade away; the body is thrown into the Tiber (splash, ripples).
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2E3A4E"/>
+<g id="hand"><rect x="-70" y="0" width="140" height="150" rx="40" fill="#E8E2D0"/>${[0, 1, 2].map(i => `<rect class="fg" data-p="${i}" x="${-66 + i * 46}" y="-150" width="38" height="160" rx="19" fill="#E8E2D0"/>`).join('')}<rect x="-110" y="40" width="60" height="34" rx="17" fill="#E8E2D0" transform="rotate(-30 -80 57)"/></g>
+<path id="r1" fill="#3E6A8E"/><path id="r2" fill="#5A88AA"/>
+<g id="spl">${[0, 1, 2, 3, 4, 5, 6].map(i => `<circle class="dr" data-p="${i}" r="12" fill="#CFE3F5"/>`).join('')}<ellipse id="rip" cx="540" cy="1080" rx="0" ry="0" fill="none" stroke="#CFE3F5" stroke-width="6"/></g>
+</g>${label('g', 'GUILTY', W / 2, 160, 140, PAL.red)}${label('tb', 'THROWN INTO THE TIBER', W / 2, 1260, 70, '#F5ECD7', false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .04 });
+  $('hand').setAttribute('transform', `translate(540 ${520 + 8 * Math.sin(t * 2)}) scale(1.6)`);
+  document.querySelectorAll('.fg').forEach(f => f.setAttribute('opacity', 1 - fade(t, T * .25 + +f.dataset.p * .25, .3)));
+  $('hand').setAttribute('opacity', 1 - fade(t, T * .5, .4));
+  $('r1').setAttribute('d', wave(1000, 12, 300, t * 1.5)); $('r2').setAttribute('d', wave(1080, 16, 240, -t * 2));
+  const k = clamp((t - T * .6) / .9); document.querySelectorAll('.dr').forEach(d => { const i = +d.dataset.p, a = -Math.PI * (i + .5) / 7;
+    d.setAttribute('cx', 540 + Math.cos(a) * 220 * k); d.setAttribute('cy', 1060 + Math.sin(a) * 260 * k + 300 * k * k); d.setAttribute('opacity', k > 0 && k < 1 ? 1 : 0); });
+  const r = clamp((t - T * .6) / 1.6); $('rip').setAttribute('rx', 300 * r); $('rip').setAttribute('ry', 40 * r); $('rip').setAttribute('opacity', 1 - r);
+  popLabel('g', t, .2); popLabel('tb', t, T * .6);
+}
+</script></body></html>

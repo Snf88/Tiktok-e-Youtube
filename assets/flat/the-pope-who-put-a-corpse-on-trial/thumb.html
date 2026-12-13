@@ -1,0 +1,8 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: the dead pope on his throne, front and centre, the living pope pointing at him.
+let h = svg() + `<defs><radialGradient id="bg" cx=".5" cy=".75" r=".8"><stop offset="0" stop-color="#7A3A3A"/><stop offset="1" stop-color="#1A1010"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/><rect y="1820" width="${W}" height="100" fill="#3A2420"/>${throneSvg(600, 1830, 1.6)}${corpseSvg('c')}
+${person('st', { coat: '#B5462E', trousers: '#7A2E2E', hat: 'mitre' })}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { corpse('c', .5, 600, 1790, 2); pose('st', 1, { x: 190, y: 1900, scale: 2.6, point: .7 }); }
+</script></body></html>
