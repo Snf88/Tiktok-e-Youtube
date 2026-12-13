@@ -1,0 +1,73 @@
+{
+  "topic": "The pig put on trial: Falaise, 1386, a pig dressed in clothes was executed for murder",
+  "title": "The Pig That Was Put on Trial for Murder",
+  "description": "In 1386, in Falaise, France, a sow was tried in court, dressed in clothes and executed for killing a baby. Medieval Europe really put animals on trial.",
+  "tags": [
+    "animal trials",
+    "falaise",
+    "1386",
+    "medieval history",
+    "pig trial",
+    "france",
+    "weird history"
+  ],
+  "hook_text": "A PIG WENT ON TRIAL FOR MURDER",
+  "hashtags": [
+    "#MedievalHistory",
+    "#AnimalTrials",
+    "#WeirdHistory",
+    "#History",
+    "#France"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "In 1386 a pig was arrested, tried by a judge and executed, dressed in human clothes 🐷⚖️ Medieval Europe really put animals on trial. Would you believe it? #history #medieval #weirdhistory #animaltrials #lostledger",
+  "scenes": [
+    {
+      "narration": "In 1386, in the French town of Falaise, a pig was arrested, put on trial, and sentenced to death.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "1386"
+      }
+    },
+    {
+      "narration": "Its crime? A sow had attacked a baby in his cradle, and the child died of his wounds.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "The court treated the animal like a human criminal, and a judge declared it guilty of murder.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "GUILTY"
+      }
+    },
+    {
+      "narration": "For the execution, the sow was dressed in a jacket and trousers, and hanged in the town square in front of a crowd.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "The executioner was paid for the job, and the records even mention a new pair of gloves for him.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "NEW GLOVES"
+      }
+    },
+    {
+      "narration": "It was not a one-off. Across medieval Europe, pigs, rats and even insects were taken to court.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "ANIMAL TRIALS"
+      }
+    },
+    {
+      "narration": "The town later painted the scene on a church wall. Would you have believed a pig could stand trial?",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    }
+  ]
+}

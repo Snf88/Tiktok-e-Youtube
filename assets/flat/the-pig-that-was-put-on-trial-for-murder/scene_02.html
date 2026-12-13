@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The courtroom: a judge bangs his gavel, the pig stands in the dock.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#5A3A2E"/>
+${[0, 1, 2, 3].map(i => `<rect x="${60 + i * 260}" y="140" width="180" height="420" rx="90" fill="#4A2E24"/>`).join('')}
+<rect x="420" y="180" width="240" height="140" rx="10" fill="#2D5D8C"/><path d="M450 250 L540 200 L630 250 L540 300 Z" fill="${PAL.gold}"/>
+${person('j', { coat: '#1B1B1B', trousers: '#111', hat: 'bonnet', hatColor: '#B5462E', hair: '#DDD' })}
+<rect x="340" y="620" width="560" height="260" rx="10" fill="#7A4B2A"/><rect x="320" y="600" width="600" height="40" rx="10" fill="#8E5A3C"/>
+<g id="gav"><rect x="0" y="-12" width="130" height="16" rx="8" fill="#6B3F27"/><rect x="110" y="-40" width="40" height="70" rx="10" fill="#4A2E1A"/></g>
+<rect x="30" y="920" width="360" height="300" rx="10" fill="#7A4B2A"/>${pig('p')}<rect x="30" y="1040" width="360" height="180" fill="#8E5A3C"/>
+<rect y="1220" width="${W}" height="130" fill="#3A261C"/>
+</g>${label('g', 'GUILTY', 690, 1050, 140, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  pose('j', t, { x: 620, y: 700, scale: 2.4, dir: -1, point: .35, look: -6 });
+  const bang = Math.max(0, Math.sin(t * 5)) * (t > T * .4 ? 1 : 0);
+  $('gav').setAttribute('transform', `translate(440 ${560 - 0}) rotate(${-30 + 30 * bang} 0 0) scale(-1 1)`);
+  posePig('p', t, { x: 210, y: 960, scale: 1.25 }); popLabel('g', t, T * .55);
+}
+</script></body></html>

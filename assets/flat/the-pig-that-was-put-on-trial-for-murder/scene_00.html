@@ -1,0 +1,21 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1386, Falaise: two guards march a pig across the town square.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#A9CDE3"/>
+<g fill="#FFFFFF" opacity=".8" id="cl"><ellipse cx="200" cy="300" rx="120" ry="40"/><ellipse cx="800" cy="250" rx="150" ry="45"/></g>
+<g transform="translate(650 0)"><rect x="80" y="280" width="260" height="720" fill="#BFB29A"/><path d="M60 290 L210 120 L360 290 Z" fill="#6B5A4A"/><rect x="170" y="700" width="80" height="300" rx="40" fill="#5A4A3A"/></g>
+${houses(1000)}<rect y="1000" width="${W}" height="350" fill="#A8977E"/>
+${person('g1', { coat: '#6E7B85', trousers: '#3A3F46', hat: 'cap', hatColor: '#9AA4AE' })}${spearSvg('s1')}
+${pig('p')}<path id="rope" stroke="#8A6A45" stroke-width="5" fill="none"/>
+${person('g2', { coat: '#6E7B85', trousers: '#3A3F46', hat: 'cap', hatColor: '#9AA4AE' })}${spearSvg('s2')}
+</g>${label('date', '1386', W / 2, 170)}${label('pl', 'FALAISE, FRANCE', W / 2, 1250, 70, '#F5ECD7', false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); $('cl').setAttribute('transform', `translate(${t * 12} 0)`);
+  const x = lerp(-150, 760, ease(t / T));
+  pose('g1', t, { x: x + 170, y: 1150, scale: 2.1, walk: 1.2 }); $('s1').setAttribute('transform', `translate(${x + 200} 1120)`);
+  posePig('p', t, { x, y: 1120, scale: 1.2, walk: 1.6 });
+  pose('g2', t, { x: x - 200, y: 1160, scale: 2.1, walk: 1.2, phase: 1, point: .25 }); $('s2').setAttribute('transform', `translate(${x - 170} 1130)`);
+  $('rope').setAttribute('d', `M${x - 170} ${1160 - 2.1 * 30} Q${x - 120} ${1140} ${x + 70} ${1090}`);
+  popLabel('date', t, .3); popLabel('pl', t, T * .35);
+}
+</script></body></html>

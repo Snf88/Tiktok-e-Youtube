@@ -128,7 +128,10 @@ def publish(meta: dict, cfg: dict) -> dict:
         except Exception as e:
             results["tiktok_error"] = str(e)[:300]
             print(f"  tiktok failed: {e}")
-    if pub["telegram"].get("enabled") and notify.configured():
+    import os
+    if os.environ.get("NO_TELEGRAM"):
+        print("  telegram: skipped (already sent earlier)")
+    elif pub["telegram"].get("enabled") and notify.configured():
         try:
             yt = f"\nYouTube: https://youtube.com/shorts/{results['youtube_id']}" if "youtube_id" in results else ""
             notify.send_photo(meta["thumbnail"], "Capa / thumbnail")

@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The scene painted on a church wall; a visitor looks up at it.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#CFC3AA"/>
+${[0, 1, 2].map(i => `<rect x="${i * 380}" y="0" width="60" height="${H}" fill="#BDB096"/>`).join('')}
+<path d="M180 820 L180 330 Q540 130 900 330 L900 820 Z" fill="#E9D8B4" stroke="#8A6A45" stroke-width="18"/>
+<g opacity=".85"><rect x="230" y="560" width="620" height="230" fill="#C7A97A"/><g transform="translate(540 600) scale(1.4)">${pig('fp', { jacket: '#7A5236', trousers: '#5A4A3A' })}</g>
+<rect x="370" y="300" width="16" height="230" fill="#5A3A2A"/><rect x="370" y="300" width="150" height="14" fill="#5A3A2A"/></g>
+<rect y="1000" width="${W}" height="350" fill="#9E8E72"/>
+${person('v', { coat: '#2D5D8C', hat: 'hair', hair: '#3A2A1E' })}
+</g>${label('l', 'PAINTED ON A CHURCH WALL', W / 2, 140, 70)}${label('q', 'WOULD YOU BELIEVE IT?', W / 2, 1210, 80, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1, y: -50 });
+  posePig('fp', 0, { x: 0, y: 0, scale: 1 });
+  const x = t < T * .4 ? lerp(-60, 420, t / (T * .4)) : 420;
+  pose('v', t, { x, y: 1180, scale: 2.4, walk: t < T * .4 ? 1.2 : 0, look: t < T * .4 ? 0 : -20, point: t > T * .55 ? .6 : 0 });
+  popLabel('l', t, .3); popLabel('q', t, T * .65);
+}
+</script></body></html>

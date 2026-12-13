@@ -16,6 +16,10 @@ on:
         type: choice
         options: [publish, review, none]
         default: publish
+      telegram:
+        description: "Also send to Telegram (turn off when the owner already has this video)"
+        type: boolean
+        default: true
 
 concurrency:
   group: daily-video
@@ -71,6 +75,7 @@ jobs:
           TOPIC: ${{ inputs.topic }}
           MODE: ${{ inputs.mode }}
           REVISE_RUN: ${{ inputs.revise_run }}
+          NO_TELEGRAM: ${{ inputs.telegram == false && '1' || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}

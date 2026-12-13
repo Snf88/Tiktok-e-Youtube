@@ -104,3 +104,23 @@ const pipe = (id) => `<g id="${id}"><rect x="0" y="-6" width="90" height="12" rx
 function noteSvg(n = 6) { let s = ''; for (let i = 0; i < n; i++) s += `<g class="note" data-p="${i}"><circle cx="0" cy="0" r="11" fill="#F5ECD7"/><rect x="8" y="-44" width="5" height="44" fill="#F5ECD7"/><path d="M13 -44 Q30 -36 26 -20" stroke="#F5ECD7" stroke-width="5" fill="none"/></g>`; return s; }
 function notes(t, x, y) { document.querySelectorAll('.note').forEach(e => { const i = +e.dataset.p, k = ((t * .5 + i / 6) % 1);
   e.setAttribute('transform', `translate(${x + 40 * Math.sin(k * 6 + i) + k * 60} ${y - k * 320}) scale(${.6 + k * .6})`); e.setAttribute('opacity', Math.sin(k * Math.PI)); }); }
+// A pig (side view, facing right). o: {jacket: colour or '', trousers: colour or ''}
+function pig(id, o = {}) {
+  const legs = [-55, -25, 30, 60].map((x, i) => `<g class="pl${i % 2}"><rect x="${x - 9}" y="20" width="18" height="${o.trousers && i < 2 ? 0 : 52}" rx="8" fill="#E79AA8"/></g>`).join('');
+  const tr = o.trousers ? `<g class="pl0"><rect x="-70" y="10" width="40" height="62" rx="8" fill="${o.trousers}"/></g>` : '';
+  return `<g id="${id}">${legs}${tr}<ellipse cx="0" cy="0" rx="95" ry="58" fill="#F2B3BE"/>
+    ${o.jacket ? `<path d="M-10 -56 Q40 -60 70 -30 L70 40 Q30 58 -10 56 Z" fill="${o.jacket}"/><circle cx="35" cy="-10" r="5" fill="${PAL.gold}"/><circle cx="35" cy="15" r="5" fill="${PAL.gold}"/>` : ''}
+    <circle cx="85" cy="-20" r="42" fill="#F2B3BE"/><path d="M70 -58 L88 -84 L96 -52 Z" fill="#E79AA8"/>
+    <ellipse cx="124" cy="-12" rx="16" ry="20" fill="#E79AA8"/><circle cx="120" cy="-16" r="3" fill="#8A4A55"/><circle cx="128" cy="-8" r="3" fill="#8A4A55"/>
+    <circle class="peye" cx="96" cy="-32" r="5" fill="#1B1B1B"/><path class="ptail" d="M-95 -10 q-20 -10 -12 -24 q10 -8 6 8" stroke="#E79AA8" stroke-width="6" fill="none"/></g>`;
+}
+function posePig(id, t, p) {
+  const g = $(id); if (!g) return; const q = Object.assign({ dir: 1, scale: 1, walk: 0, phase: 0 }, p);
+  const c = t * 2 * Math.PI * q.walk + q.phase, sw = q.walk ? 18 * Math.sin(c) : 0;
+  g.setAttribute('transform', `translate(${q.x} ${q.y - (q.walk ? 3 * Math.abs(Math.sin(c)) : 0)}) scale(${q.dir * q.scale} ${q.scale})`);
+  g.querySelectorAll('.pl0').forEach(e => e.setAttribute('transform', `rotate(${sw} 0 20)`)); g.querySelectorAll('.pl1').forEach(e => e.setAttribute('transform', `rotate(${-sw} 0 20)`));
+  const e = g.querySelector('.peye'); if (e) e.setAttribute('r', Math.floor(t * 10 + q.phase * 5) % 37 === 0 ? 1 : 5);
+  const tl = g.querySelector('.ptail'); if (tl) tl.setAttribute('transform', `rotate(${12 * Math.sin(t * 8)} -95 -10)`);
+}
+// Guard/soldier with a spear: person + spear group id+'sp' (pose it with spear(id,t,x,y,k)).
+const spearSvg = id => `<g id="${id}"><rect x="-4" y="-300" width="8" height="320" fill="#6B3F27"/><path d="M0 -340 L14 -296 L-14 -296 Z" fill="#B8C2CC"/></g>`;

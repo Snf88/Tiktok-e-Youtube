@@ -1,0 +1,24 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Animal trials across Europe: a pig, a rat and an insect line up before the judge.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3B2A22"/>
+<rect x="60" y="250" width="960" height="420" rx="20" fill="#E9D8B4"/><text x="540" y="350" text-anchor="middle" font-family="Anton" font-size="70" fill="#3A2618">ON TRIAL</text>
+${[0, 1, 2].map(i => `<g id="a${i}" opacity="0"><rect x="${110 + i * 300}" y="400" width="260" height="220" rx="14" fill="#C9B48A"/></g>`).join('')}
+${pig('pg')}
+<g id="rat"><ellipse cx="0" cy="0" rx="70" ry="40" fill="#7D7F86"/><circle cx="60" cy="-16" r="32" fill="#8A8C93"/><circle cx="52" cy="-46" r="16" fill="#E8A3A3"/><circle cx="76" cy="-22" r="5" fill="#111"/><path d="M-68 4 Q-130 -20 -140 30" stroke="#E8A3A3" stroke-width="7" fill="none"/></g>
+<g id="bug"><ellipse cx="0" cy="0" rx="60" ry="36" fill="#4E6B2E"/><circle cx="58" cy="-6" r="26" fill="#3E5A24"/><path id="wing" d="M-20 -30 Q-60 -110 20 -60 Z" fill="#CFE3F5" opacity=".8"/>
+<path d="M70 -26 Q90 -70 110 -70 M60 -28 Q70 -76 90 -84" stroke="#2A3A1A" stroke-width="5" fill="none"/></g>
+${person('j', { coat: '#1B1B1B', trousers: '#111', hat: 'bonnet', hatColor: '#B5462E' })}
+<rect y="1000" width="${W}" height="350" fill="#2A1C16"/>
+</g>${label('l', 'ANIMAL TRIALS', W / 2, 150, 100, PAL.red)}${label('e', 'ALL OVER EUROPE', W / 2, 1180, 80, PAL.gold, false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  for (let i = 0; i < 3; i++) $('a' + i).setAttribute('opacity', fade(t, .3 + i * T * .18));
+  posePig('pg', t, { x: 220, y: 520, scale: .9 * fade(t, .3), walk: 0 });
+  $('rat').setAttribute('transform', `translate(540 ${540 - 6 * Math.abs(Math.sin(t * 8))}) scale(${fade(t, .3 + T * .18)})`);
+  $('bug').setAttribute('transform', `translate(840 ${520 + 10 * Math.sin(t * 4)}) scale(${fade(t, .3 + T * .36)})`);
+  $('wing').setAttribute('transform', `rotate(${20 * Math.sin(t * 30)} -20 -30)`);
+  pose('j', t, { x: 540, y: 1050, scale: 2.2, point: .4 + .2 * Math.sin(t * 2), look: -4 });
+  popLabel('l', t, .2); popLabel('e', t, T * .7);
+}
+</script></body></html>

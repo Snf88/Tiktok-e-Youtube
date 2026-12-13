@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The executioner's pay: coins drop onto a table, then a new pair of gloves pops in.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2E2620"/>
+${person('ex', { coat: '#1B1B1B', trousers: '#111', hat: 'hood', hatColor: '#111' })}
+<rect x="0" y="900" width="${W}" height="450" fill="#7A5236"/><rect x="0" y="890" width="${W}" height="24" fill="#5E3E28"/>
+<g id="coins">${[0, 1, 2, 3, 4, 5].map(i => `<g class="coin" data-p="${i}"><ellipse cx="0" cy="0" rx="46" ry="16" fill="#B8862B"/><ellipse cx="0" cy="-8" rx="46" ry="16" fill="${PAL.gold}"/></g>`).join('')}</g>
+<g id="gl" opacity="0"><path d="M-70 60 L-70 -30 Q-70 -60 -50 -60 L-50 -90 Q-40 -100 -30 -90 L-30 -100 Q-20 -110 -10 -100 L-10 -95 Q0 -105 10 -95 L10 -60 Q30 -70 34 -50 L10 0 L10 60 Z" fill="#C9A15F"/>
+<g transform="translate(110 0)"><path d="M-70 60 L-70 -30 Q-70 -60 -50 -60 L-50 -90 Q-40 -100 -30 -90 L-30 -100 Q-20 -110 -10 -100 L-10 -95 Q0 -105 10 -95 L10 -60 Q30 -70 34 -50 L10 0 L10 60 Z" fill="#B8904F"/></g></g>
+</g>${label('pay', 'PAID: 10 SOUS', W / 2, 170, 90)}${label('g', '+ NEW GLOVES', W / 2, 1200, 110, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  pose('ex', t, { x: 300, y: 960, scale: 2.6, point: .3 * fade(t, T * .5), look: 6 });
+  document.querySelectorAll('.coin').forEach(c => { const i = +c.dataset.p, k = clamp((t - .3 - i * .25) / .35);
+    c.setAttribute('transform', `translate(${640 + (i % 2) * 60} ${lerp(200, 860 - i * 18, k * k)})`); c.setAttribute('opacity', k > 0 ? 1 : 0); });
+  const g = fade(t, T * .5, .3); $('gl').setAttribute('opacity', g); $('gl').setAttribute('transform', `translate(780 ${760 - 20 * Math.sin(t * 3)}) scale(${.5 + .7 * back(g)})`);
+  popLabel('pay', t, .3); popLabel('g', t, T * .55);
+}
+</script></body></html>

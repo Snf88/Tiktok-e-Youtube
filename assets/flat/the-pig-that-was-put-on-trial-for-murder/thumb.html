@@ -1,0 +1,9 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: the pig in human clothes, front and centre, in the dock; judge's gavel behind.
+let h = svg() + `<defs><radialGradient id="bg" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#8E5A3C"/><stop offset="1" stop-color="#2A1A12"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/>
+<rect x="180" y="1500" width="720" height="420" rx="16" fill="#7A4B2A"/>${pig('p', { jacket: '#2D5D8C', trousers: '#7A2E4A' })}<rect x="180" y="1620" width="720" height="300" fill="#8E5A3C"/>
+<g transform="translate(860 1240) rotate(-35)"><rect x="-90" y="-12" width="180" height="22" rx="10" fill="#6B3F27"/><rect x="60" y="-50" width="60" height="96" rx="12" fill="#4A2E1A"/></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { posePig('p', 0, { x: 500, y: 1480, scale: 3 }); }
+</script></body></html>

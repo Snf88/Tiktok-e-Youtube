@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The pig in a jacket and trousers on a wooden platform; the crowd watches at dusk (nothing graphic).
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A2E4A"/><stop offset="1" stop-color="#E07A4F"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>${houses(900, ['#5A4436', '#4E3A2E', '#66503F'])}
+<rect y="900" width="${W}" height="450" fill="#4A3A2E"/>
+<rect x="290" y="560" width="500" height="40" fill="#6B3F27"/><rect x="320" y="600" width="30" height="300" fill="#6B3F27"/><rect x="730" y="600" width="30" height="300" fill="#6B3F27"/>
+<rect x="340" y="230" width="26" height="340" fill="#3A2618"/><rect x="340" y="230" width="230" height="22" fill="#3A2618"/>
+${pig('p', { jacket: '#2D5D8C', trousers: '#7A2E4A' })}`;
+for (let i = 0; i < 6; i++) h += person('c' + i, { coat: ['#5E7A3B', '#7A2E4A', '#2D5D8C', '#B5462E', '#6E5A48', '#3E8E8E'][i], hat: ['hair', 'hood', 'cap', 'bonnet', 'hair', 'hood'][i], hatColor: '#4A3A2A', hair: '#3A2A1E', dress: i % 3 === 1 });
+h += `</g>${label('l', 'DRESSED LIKE A MAN', W / 2, 150, 90)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08, y: -40 });
+  posePig('p', t, { x: 560, y: 480, scale: 1.3, walk: t < T * .3 ? .8 : 0 });
+  for (let i = 0; i < 6; i++) pose('c' + i, t, { x: 90 + i * 180, y: 1280 + (i % 2) * 30, scale: 2.2, dir: i < 3 ? 1 : -1, look: -14 + 4 * Math.sin(t + i), point: i === 2 ? .5 * span(t, T * .3, T) : 0, shock: i === 4 ? .4 * fade(t, T * .5) : 0 });
+  popLabel('l', t, .4);
+}
+</script></body></html>

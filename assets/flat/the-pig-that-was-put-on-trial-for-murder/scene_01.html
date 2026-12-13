@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The crime, shown gently: an empty cradle rocking in a dim room, the sow's shadow at the door.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A2E26"/><rect y="980" width="${W}" height="370" fill="#5A4636"/>
+<rect x="90" y="300" width="300" height="680" fill="#F2C14E" opacity=".25"/><g id="shadow" opacity="0"><g transform="translate(240 900) scale(1.4)" fill="#14100C"><ellipse cx="0" cy="0" rx="95" ry="58"/><circle cx="85" cy="-20" r="42"/><ellipse cx="124" cy="-12" rx="16" ry="20"/><path d="M70 -58 L88 -84 L96 -52 Z"/></g></g>
+<g id="cradle"><path d="M-160 -60 Q0 80 160 -60 L150 20 Q0 120 -150 20 Z" fill="#8A5A36"/><rect x="-150" y="-80" width="300" height="30" rx="12" fill="#A9744A"/><path d="M-180 110 Q0 170 180 110" stroke="#6B3F27" stroke-width="18" fill="none"/>
+<rect x="-110" y="-110" width="220" height="40" rx="18" fill="#E8E2D0"/></g>
+</g>${label('l', 'A BABY ATTACKED', W / 2, 200, 90, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1, x: 60 });
+  $('cradle').setAttribute('transform', `translate(700 850) rotate(${6 * Math.sin(t * 2.2)} 0 110)`);
+  $('shadow').setAttribute('opacity', .8 * fade(t, T * .3, .8)); popLabel('l', t, T * .5);
+}
+</script></body></html>
