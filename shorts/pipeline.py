@@ -138,6 +138,7 @@ def publish(meta: dict, cfg: dict) -> dict:
             if meta.get("tiktok_caption"):  # owner rule: TikTok caption always ready to copy
                 notify.send_text(meta["tiktok_caption"])
             results["telegram"] = "sent"
+            print("  telegram: sent")
         except Exception as e:
             results["telegram_error"] = str(e)[:300]
             print(f"  telegram failed: {e}")
