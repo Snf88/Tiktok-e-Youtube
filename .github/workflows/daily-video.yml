@@ -40,7 +40,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install ffmpeg and fonts
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU build for Kokoro voices (small, no CUDA)
       - run: pip install -r requirements.txt
       - name: Install Chromium for motion graphics
         run: python -m playwright install --with-deps chromium || echo "::warning::no Chromium; graphics skipped"

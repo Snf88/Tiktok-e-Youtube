@@ -2,6 +2,11 @@ name: Kokoro voice samples (sent to Telegram)
 
 on:
   workflow_dispatch:
+    inputs:
+      check_only:
+        description: "Only test the pipeline's Kokoro voice (no Telegram)"
+        type: boolean
+        default: false
 
 jobs:
   voices:
@@ -13,8 +18,22 @@ jobs:
         with:
           python-version: "3.12"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
-      - run: pip install requests PyYAML "kokoro>=0.9.4" soundfile
-      - run: python scripts/kokoro_samples.py
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - name: Check the pipeline's Kokoro voice and word timings
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from shorts.tts import synthesize
+          from shorts.config import load_config
+          cfg = load_config()
+          for name in ("am_puck", "af_heart"):
+              c = {**cfg, "voice": {**cfg["voice"], "engine": "kokoro", "name": name}}
+              secs, words = synthesize("In 1958, the most cursed diamond on Earth was dropped in the mail.", c, Path(f"/tmp/{name}.mp3"))
+              print(name, round(secs, 2), len(words), [(w.text, round(w.start, 2)) for w in words[:5]])
+          PY
+      - if: ${{ !inputs.check_only }}
+        run: python scripts/kokoro_samples.py
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

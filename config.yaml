@@ -48,6 +48,8 @@ voice:
   rotation:                    # owner picked these (13 Dec 2026); each video uses one of them
     - {name: en-US-BrianMultilingualNeural, rate: "+15%", pitch: "+2Hz"}
     - {name: en-US-AvaMultilingualNeural, rate: "+12%", pitch: "+0Hz"}
+    - {engine: kokoro, name: am_puck, speed: 1.05}      # Kokoro K3 (free, open-source, more natural)
+    - {engine: kokoro, name: af_heart, speed: 1.05}     # Kokoro K4
   fallback: {lang: en, tld: com}   # gTTS backup voice if Edge fails; pt-PT: {lang: pt, tld: pt}
 
 subtitles:

@@ -28,7 +28,7 @@ def pick_voice(cfg: dict, sc: dict) -> dict:
     if not choice or cfg["voice"].get("engine") == "silent":
         return cfg
     print(f"  voice: {choice['name']}")
-    return {**cfg, "voice": {**cfg["voice"], **{k: choice[k] for k in ("name", "rate", "pitch") if k in choice}}}
+    return {**cfg, "voice": {**cfg["voice"], **{k: choice[k] for k in ("name", "rate", "pitch", "engine", "speed") if k in choice}}}
 
 
 def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_root: Path | None = None,

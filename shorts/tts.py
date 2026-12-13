@@ -45,6 +45,31 @@ async def _edge(text: str, voice: str, rate: str, pitch: str, out: Path) -> list
     return words
 
 
+_KOKORO: dict = {}
+
+
+def _kokoro(text: str, voice: str, speed: float, out: Path) -> list[Word]:
+    """Kokoro-82M (Apache-2.0, free, CPU). Voice names start with a/b (American/British). Word times from tokens."""
+    import numpy as np
+    import soundfile as sf
+    from kokoro import KPipeline
+
+    lang = "b" if voice.startswith("b") else "a"
+    pipe = _KOKORO.setdefault(lang, KPipeline(lang_code=lang))
+    chunks, words, offset = [], [], 0.0
+    for res in pipe(text, voice=voice, speed=speed):
+        audio = np.asarray(res.audio if hasattr(res, "audio") else res[2], dtype=np.float32)
+        for tok in (getattr(res, "tokens", None) or []):
+            if tok.start_ts is not None and tok.end_ts is not None and any(c.isalnum() for c in tok.text):
+                words.append(Word(offset + tok.start_ts, offset + tok.end_ts, tok.text))
+        chunks.append(audio)
+        offset += len(audio) / 24000
+    wav = out.with_suffix(".wav")
+    sf.write(wav, np.concatenate(chunks), 24000)
+    run(["ffmpeg", "-y", "-i", str(wav), "-b:a", "128k", str(out)])
+    return words
+
+
 def _attach_punctuation(words: list[Word], text: str) -> list[Word]:
     """Edge boundaries drop punctuation; copy it back from the source tokens when they line up."""
     tokens = text.split()
@@ -61,6 +86,16 @@ def synthesize(text: str, cfg: dict, out: Path) -> tuple[float, list[Word]]:
         run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", f"{secs:.2f}",
              "-q:a", "9", str(out)])
         return secs, estimate_words(text, secs)
+
+    if v.get("engine") == "kokoro":
+        try:
+            words = _kokoro(text, v["name"], float(v.get("speed", 1.05)), out)
+            secs = duration(out)
+            words = _attach_punctuation(words, text) if words else estimate_words(text, secs)
+            return secs, words
+        except Exception as e:  # never lose a video because of the voice: fall back to Edge (Brian)
+            print(f"  kokoro failed ({str(e)[:160]}); using Edge")
+            v = {**v, "name": v.get("edge_fallback", "en-US-BrianMultilingualNeural"), "rate": "+15%", "pitch": "+2Hz"}
 
     last: Exception | None = None
     for _ in range(3):
