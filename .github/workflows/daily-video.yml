@@ -2,7 +2,8 @@ name: Daily video
 
 on:
   schedule:
-    - cron: "17 16 * * *"   # every day ~16:17 UTC (GitHub may start it a few minutes late)
+    - cron: "17 10 * * *"   # first video of the day (~10:17 UTC); publish.per_day in config.yaml caps the count
+    - cron: "17 16 * * *"   # second video (~16:17 UTC; GitHub may start it a few minutes late)
   workflow_dispatch:
     inputs:
       topic:

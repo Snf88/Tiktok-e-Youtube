@@ -90,6 +90,7 @@ images:
     no text, no letters, no watermark, not photographic, not 3D
 
 publish:
+  per_day: 2                   # owner, 13 Dec 2026: two videos a day when possible (scheduled runs at 10:17 and 16:17 UTC)
   youtube:
     enabled: true
     privacy: private           # unverified Google projects can only upload private; see README

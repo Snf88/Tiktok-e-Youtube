@@ -172,8 +172,8 @@ def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: 
     from datetime import datetime, timezone
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not revise
-            and any(e.get("date") == today for e in history.load(cfg))):
-        print(f"a video was already made today ({today}); the scheduled run skips")
+            and sum(e.get("date") == today for e in history.load(cfg)) >= int(cfg.get("publish", {}).get("per_day", 1))):
+        print(f"today's videos are already made ({today}); the scheduled run skips")
         return {"skipped": True}
     print(f"stats updated for {stats.refresh(cfg)} videos")
     print(f"feedback notes added: {feedback.collect(ack=True)}")
