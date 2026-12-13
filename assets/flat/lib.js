@@ -141,3 +141,6 @@ const corpseSvg = id => `<g id="${id}"><path d="M-60 0 L-40 -150 Q0 -170 40 -150
 function corpse(id, t, x, y, s = 1) { const g = $(id); if (!g) return; g.setAttribute('transform', `translate(${x} ${y}) scale(${s}) rotate(${2 * Math.sin(t * 1.3)})`);
   g.querySelector('.hd').setAttribute('transform', `rotate(${-8 + 6 * Math.sin(t * .9)} 0 -160)`); }
 const throneSvg = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-100" y="-320" width="200" height="340" rx="16" fill="#7A2E2E"/><path d="M-100 -320 Q0 -400 100 -320 Z" fill="${PAL.gold}"/><rect x="-120" y="-20" width="240" height="40" rx="8" fill="${PAL.gold}"/></g>`;
+// Glass shine over a person at (x,y) scale k: diagonal highlights; returns svg group with id.
+const shineSvg = id => `<g id="${id}" opacity=".7"><path d="M-14 -60 L-4 -60 L-18 -10 L-28 -10 Z" fill="#FFFFFF"/><path d="M8 -128 L16 -124 L6 -104 L-2 -108 Z" fill="#FFFFFF"/><path d="M2 -40 L8 -40 L0 -20 L-6 -20 Z" fill="#FFFFFF"/></g>`;
+const GLASS = { coat: '#A8D8F0', trousers: '#8CC4E4', skin: '#D2EEFA', hat: 'crown' };

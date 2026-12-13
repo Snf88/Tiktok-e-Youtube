@@ -1,0 +1,74 @@
+{
+  "topic": "King Charles VI of France believed he was made of glass",
+  "title": "The King Who Thought He Was Made of Glass",
+  "description": "King Charles VI of France lost his mind in 1392 and later believed his body was made of glass. He reportedly had iron rods sewn into his clothes so he would not shatter.",
+  "tags": [
+    "charles vi",
+    "glass delusion",
+    "mad king",
+    "france",
+    "medieval history",
+    "weird history"
+  ],
+  "hook_text": "THIS KING THOUGHT HE WAS GLASS",
+  "hashtags": [
+    "#MedievalHistory",
+    "#WeirdHistory",
+    "#History",
+    "#France",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "The King of France was sure his body was made of glass 👑🫙 He reportedly had iron rods sewn into his clothes so he wouldn't shatter. #history #medieval #weirdhistory #france #lostledger",
+  "scenes": [
+    {
+      "narration": "In the 1390s, the King of France became convinced that his body was made of glass.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "MADE OF GLASS"
+      }
+    },
+    {
+      "narration": "Charles the Sixth was a popular young king until 1392, when he suddenly attacked his own knights in a forest.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "1392"
+      }
+    },
+    {
+      "narration": "From then on, his mind came and went. At times he forgot his own name, and did not recognise his wife.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "Then came the glass delusion. He feared he would shatter if anyone touched him.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "He reportedly had iron rods sewn into his clothes, so he would not break if he fell.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "IRON RODS"
+      }
+    },
+    {
+      "narration": "There was no cure. He stayed on the throne for thirty more years, while nobles fought for power around him.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "counter",
+        "from": 1392,
+        "to": 1422
+      }
+    },
+    {
+      "narration": "Today this rare fear is still called the glass delusion. Would you have kept him on the throne?",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    }
+  ],
+  "previewed": true
+}

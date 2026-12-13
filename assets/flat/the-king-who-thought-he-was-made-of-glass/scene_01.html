@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1392, in a forest: the king suddenly charges at his own knights, sword raised.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2E4A2E"/>
+${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${i * 200 + 40}" y="100" width="44" height="900" fill="#3A2A1E"/><circle cx="${i * 200 + 62}" cy="${180 + (i % 2) * 80}" r="160" fill="${i % 2 ? '#3E6A3A' : '#4A7A42'}"/>`).join('')}
+<rect y="1000" width="${W}" height="350" fill="#5A4A2E"/>
+${person('k', { coat: '#2D5D8C', trousers: '#F5ECD7', hat: 'crown', hair: '#8A5A2A' })}<g id="sw"><rect x="-4" y="-170" width="8" height="170" fill="#C8D2DC"/><rect x="-24" y="-10" width="48" height="10" fill="${PAL.gold}"/></g>
+${person('n1', { coat: '#6E7B85', trousers: '#3A3F46', hat: 'cap', hatColor: '#9AA4AE' })}${person('n2', { coat: '#6E7B85', trousers: '#3A3F46', hat: 'cap', hatColor: '#9AA4AE' })}
+</g>${label('date', '1392', W / 2, 160)}${label('l', 'HE ATTACKED HIS OWN MEN', W / 2, 1260, 70, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); const run = ease(t / (T * .6)), kx = lerp(100, 480, run);
+  pose('k', t, { x: kx, y: 1150, scale: 2.4, walk: t < T * .6 ? 2 : 0, point: .9 + .2 * Math.sin(t * 9), look: 5 });
+  $('sw').setAttribute('transform', `translate(${kx + 110} ${1150 - 2.4 * 75}) rotate(${40 + 50 * Math.sin(t * 9)})`);
+  const back = fade(t, T * .3); pose('n1', t, { x: 760 + 120 * back, y: 1150, scale: 2.2, dir: -1, shock: back, walk: back > 0 && back < 1 ? 2 : 0 });
+  pose('n2', t, { x: 940 + 100 * back, y: 1170, scale: 2.2, dir: -1, shock: back, walk: back > 0 && back < 1 ? 2 : 0, phase: 1 });
+  popLabel('date', t, .2); popLabel('l', t, T * .5);
+}
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The glass king on his throne under light rays: "the glass delusion".
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#1E2236"/>
+<g id="rays" opacity=".2">${[0, 1, 2, 3, 4].map(i => `<path d="M540 0 L${140 + i * 200} 1350 L${220 + i * 200} 1350 Z" fill="#CFE8F8"/>`).join('')}</g>
+${throneSvg(540, 1080, 1.8)}<g opacity=".8">${person('k', GLASS)}</g>${shineSvg('sh')}
+<rect y="1080" width="${W}" height="270" fill="#14162A"/>
+</g>${label('l', 'THE GLASS DELUSION', W / 2, 160, 100, '#A8D8F0')}${label('q', 'KEEP HIM ON THE THRONE?', W / 2, 1220, 70, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 }); $('rays').setAttribute('opacity', .15 + .1 * Math.sin(t * 2));
+  pose('k', t, { x: 540, y: 1060, scale: 2.6, look: 3 * Math.sin(t) }); $('sh').setAttribute('transform', 'translate(540 1060) scale(2.6)');
+  popLabel('l', t, .3); popLabel('q', t, T * .55);
+}
+</script></body></html>

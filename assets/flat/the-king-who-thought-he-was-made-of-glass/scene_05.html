@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thirty more years: the year counter runs 1392 to 1422 while two nobles pull at the crown.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A2A3A"/><rect y="1050" width="${W}" height="300" fill="#2A1E2A"/>
+<text id="yr" x="${W / 2}" y="420" text-anchor="middle" font-family="Anton" font-size="240" fill="${PAL.gold}">1392</text>
+<g id="crown"><path d="M-80 40 L-80 -40 L-40 0 L0 -60 L40 0 L80 -40 L80 40 Z" fill="${PAL.gold}"/></g>
+${person('a', { coat: '#7A2E2E', trousers: '#2A2A2A', hat: 'hair', hair: '#3A2A1E' })}${person('b', { coat: '#2E5E4E', trousers: '#2A2A2A', hat: 'cap', hatColor: '#1E3A30' })}
+</g>${label('l', '30 MORE YEARS', W / 2, 1260, 90, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); count('yr', t, .2, T * .7, 1392, 1422, v => Math.round(v));
+  const tug = 30 * Math.sin(t * 3);
+  $('crown').setAttribute('transform', `translate(${540 + tug} 680) rotate(${tug / 3})`);
+  pose('a', t, { x: 330 + tug * .5, y: 1150, scale: 2.4, point: .65, look: 4 });
+  pose('b', t, { x: 750 + tug * .5, y: 1150, scale: 2.4, dir: -1, point: .65, look: 4 });
+  popLabel('l', t, T * .6);
+}
+</script></body></html>

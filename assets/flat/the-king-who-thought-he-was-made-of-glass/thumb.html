@@ -1,0 +1,8 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: the glass king front and centre, cracks on his chest.
+let h = svg() + `<defs><radialGradient id="bg" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#3A4A7A"/><stop offset="1" stop-color="#0E1020"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/><g opacity=".85">${person('k', GLASS)}</g>${shineSvg('sh')}
+<g fill="none" stroke="#FFFFFF" stroke-width="7" transform="translate(0 150)"><path d="M560 1500 L610 1570 L585 1640 L650 1710"/><path d="M610 1570 L690 1560"/></g>${sparkle('a', 700, 1300, 40)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { pose('k', 1, { x: 540, y: 1900, scale: 4.4, shock: .4 }); $('sh').setAttribute('transform', 'translate(540 1900) scale(4.4)'); }
+</script></body></html>

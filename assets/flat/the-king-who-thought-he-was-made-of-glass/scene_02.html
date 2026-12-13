@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The king does not recognise the queen; question marks float around his head.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#4A2E4A"/>
+<rect x="80" y="200" width="920" height="560" fill="#5A3A5A"/>${[0, 1, 2, 3].map(i => `<path d="M${200 + i * 220} 300 l30 -40 l30 40 l-30 40 Z" fill="${PAL.gold}" opacity=".5"/>`).join('')}
+<rect y="1000" width="${W}" height="350" fill="#3A2438"/>
+${person('k', { coat: '#2D5D8C', trousers: '#F5ECD7', hat: 'crown', hair: '#8A5A2A' })}${person('q', { coat: '#7A2E4A', hat: 'crown', hair: '#3A2A1E', dress: true })}
+${[0, 1, 2].map(i => `<text class="qm" data-p="${i}" font-family="Anton" font-size="110" fill="${PAL.gold}">?</text>`).join('')}
+</g>${label('l', '"WHO ARE YOU?"', W / 2, 160, 100, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 });
+  pose('k', t, { x: 330, y: 1150, scale: 2.5, look: 14 * Math.sin(t * 1.5), point: .15 });
+  pose('q', t, { x: 780, y: 1150, scale: 2.5, dir: -1, point: .5 + .3 * Math.sin(t * 4), look: -4 });
+  document.querySelectorAll('.qm').forEach(q => { const i = +q.dataset.p, k = (t * .4 + i / 3) % 1;
+    q.setAttribute('x', 260 + i * 90 + 20 * Math.sin(t * 2 + i)); q.setAttribute('y', 760 - k * 300); q.setAttribute('opacity', Math.sin(k * Math.PI)); });
+  popLabel('l', t, T * .3);
+}
+</script></body></html>

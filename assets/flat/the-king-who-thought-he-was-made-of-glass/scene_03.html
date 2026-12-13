@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// A servant reaches out; cracks spread over the glass king, who recoils.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A2E44"/><rect y="1050" width="${W}" height="300" fill="#1E2030"/>
+<g opacity=".8">${person('k', GLASS)}</g>${shineSvg('sh')}
+<g id="cr" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0"><path d="M560 640 L600 700 L580 760 L630 820"/><path d="M600 700 L660 690"/><path d="M520 820 L480 880 L510 940"/></g>
+${person('s', { coat: '#8A6A45', trousers: '#4A3A2A', hat: 'hair', hair: '#3A2A1E' })}
+</g>${label('l', '"DON\'T TOUCH ME!"', W / 2, 160, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); const near = ease(t / (T * .45)), sh = fade(t, T * .4, .3);
+  pose('s', t, { x: lerp(1150, 850, near), y: 1150, scale: 2.4, dir: -1, walk: near < 1 ? 1.2 : 0, point: .55 * near });
+  const kx = 540 - 60 * sh; pose('k', t, { x: kx, y: 1150, scale: 2.8, shock: sh, look: -10 * sh });
+  $('sh').setAttribute('transform', `translate(${kx} 1150) scale(2.8)`);
+  $('cr').setAttribute('opacity', fade(t, T * .45, .4)); $('cr').setAttribute('transform', `translate(${kx - 540} 330)`);
+  popLabel('l', t, T * .5);
+}
+</script></body></html>
