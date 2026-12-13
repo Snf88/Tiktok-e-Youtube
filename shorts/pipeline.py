@@ -137,6 +137,13 @@ def publish(meta: dict, cfg: dict) -> dict:
 
 
 def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: Path | None = None) -> dict:
+    import os
+    from datetime import datetime, timezone
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not revise
+            and any(e.get("date") == today for e in history.load(cfg))):
+        print(f"a video was already made today ({today}); the scheduled run skips")
+        return {"skipped": True}
     print(f"stats updated for {stats.refresh(cfg)} videos")
     print(f"feedback notes added: {feedback.collect(ack=True)}")
     meta = make_video(cfg, topic=topic, revise=revise)
