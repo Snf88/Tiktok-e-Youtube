@@ -21,6 +21,20 @@ def scene_dir(title_slug: str) -> Path | None:
     return d if d.is_dir() else None
 
 
+def ready_for(topic: str | None) -> Path | None:
+    """A hand-made style-B video waiting for this queued topic (its script.json has the same "topic")."""
+    import json
+    if not topic or not FLAT.is_dir():
+        return None
+    for sj in sorted(FLAT.glob("*/script.json")):
+        try:
+            if json.loads(sj.read_text(encoding="utf-8")).get("topic", "").strip() == topic.strip():
+                return sj.parent
+        except Exception:
+            continue
+    return None
+
+
 def _page(html: Path, w: int, h: int) -> str:
     font = base64.b64encode((ROOT / "assets/fonts/Anton-Regular.ttf").read_bytes()).decode()
     lib = (FLAT / "lib.js").read_text(encoding="utf-8") if (FLAT / "lib.js").exists() else ""

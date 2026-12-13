@@ -155,7 +155,15 @@ def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: 
         return {"skipped": True}
     print(f"stats updated for {stats.refresh(cfg)} videos")
     print(f"feedback notes added: {feedback.collect(ack=True)}")
-    meta = make_video(cfg, topic=topic, revise=revise)
+    ready = None
+    if not revise and not topic:  # a style-B video already made by hand for the next queued topic
+        from . import flat
+        ready = flat.ready_for(history.pop_queued_idea(cfg, consume=False))
+        if ready:
+            print(f"using the ready-made video in {ready}")
+    meta = make_video(cfg, topic=topic, revise=revise or ready)
+    if ready:
+        meta["queued"] = meta.get("queued") or meta["topic"]
     results = publish(meta, cfg) if do_publish else {}
     if revise:
         return {**meta, **results}  # same story, already in history
