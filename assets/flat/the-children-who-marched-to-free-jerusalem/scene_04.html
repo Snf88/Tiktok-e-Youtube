@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// France: Stephen the shepherd boy with his sheep before the king, who sends them home.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A2A3A"/>
+<rect x="620" y="260" width="360" height="640" rx="30" fill="#2D5D8C"/>${[0, 1, 2].map(i => `<path d="M${680 + i * 100} 400 l20 -30 l20 30 l-20 30 Z" fill="${PAL.gold}"/>`).join('')}
+<rect y="980" width="${W}" height="370" fill="#5A4636"/><rect x="700" y="760" width="200" height="220" fill="#8E5A3C"/>
+${person('k', { coat: '#2D5D8C', trousers: '#F5ECD7', hat: 'crown', hair: '#8A5A2A' })}
+${person('s', { coat: '#8A6A45', trousers: '#4A3A2A', hat: 'hair', hair: '#C98E62' })}<g id="staff"><path d="M0 0 L0 -300 Q0 -340 30 -330" stroke="#6B3F27" stroke-width="10" fill="none"/></g>`;
+for (let i = 0; i < 3; i++) h += `<g id="sh${i}"><ellipse cx="0" cy="0" rx="60" ry="38" fill="#F5F5F0"/><circle cx="55" cy="-12" r="20" fill="#3A3A3A"/><rect x="-35" y="25" width="10" height="34" fill="#3A3A3A"/><rect x="25" y="25" width="10" height="34" fill="#3A3A3A"/></g>`;
+h += `</g>${label('st', 'STEPHEN, A SHEPHERD BOY', W / 2, 150, 70)}${label('go', '"GO HOME."', 700, 640, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  pose('k', t, { x: 800, y: 960, scale: 2.4, dir: -1, point: t > T * .55 ? .8 : 0, look: -4 });
+  const sx = lerp(-60, 320, ease(t / (T * .45)));
+  pose('s', t, { x: sx, y: 1160, scale: 2.2, walk: t < T * .45 ? 1.2 : 0, point: .3, look: t > T * .6 ? -10 : 0 });
+  $('staff').setAttribute('transform', `translate(${sx + 40} 1120)`);
+  for (let i = 0; i < 3; i++) $('sh' + i).setAttribute('transform', `translate(${sx - 140 - i * 120} ${1230 + (i % 2) * 30 - 4 * Math.abs(Math.sin(t * 6 + i))})`);
+  popLabel('st', t, .3); popLabel('go', t, T * .6);
+}
+</script></body></html>

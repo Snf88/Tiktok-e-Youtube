@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Nicholas stands on a rock with a cross and speaks; the crowd listens and points south.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#9EC5D9"/><path d="${wave(820, 20, 600, 0)}" fill="#7FA35A"/>
+<path d="M380 820 Q540 640 700 820 Z" fill="#8A8F98"/>
+${person('n', { coat: '#F5ECD7', trousers: '#6B4E32', hat: 'hair', hair: '#C98E62' })}<g id="cr"><rect x="-6" y="-120" width="12" height="160" fill="#6B3F27"/><rect x="-40" y="-90" width="80" height="12" fill="#6B3F27"/></g>`;
+for (let i = 0; i < 7; i++) h += person('k' + i, KID(i + 2));
+h += `</g>${label('n1', 'NICHOLAS OF COLOGNE', W / 2, 150, 80)}${label('s', 'SOUTH →', 860, 1260, 70, PAL.gold, false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07, y: -30 });
+  pose('n', t, { x: 540, y: 740, scale: 2.2, point: .75 + .1 * Math.sin(t * 3), look: -6 });
+  $('cr').setAttribute('transform', `translate(${540 + 60} ${740 - 260 + 6 * Math.sin(t * 3)})`);
+  for (let i = 0; i < 7; i++) pose('k' + i, t, { x: 80 + i * 150, y: 1180 + (i % 2) * 40, scale: 1.7, dir: i < 3 ? 1 : -1, look: -15 + 4 * Math.sin(t * 2 + i), point: t > T * .6 && i % 3 === 0 ? .4 : 0 });
+  popLabel('n1', t, .3); popLabel('s', t, T * .6);
+}
+</script></body></html>

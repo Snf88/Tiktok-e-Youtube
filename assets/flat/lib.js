@@ -7,7 +7,7 @@ const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x
 const fade = (t, a, d = .35) => clamp((t - a) / d);           // 0 -> 1 starting at a
 const span = (t, a, b, d = .35) => fade(t, a, d) * (1 - fade(t, b, d)); // in at a, out at b
 const lerp = (a, b, k) => a + (b - a) * k;
-const svg = (w = W, h = H) => `<svg id="s" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
+const svg = (w = W, h = H) => `<svg id="svgroot" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">`;
 const PAL = { ink: '#0E1A2B', gold: '#F2B632', red: '#E2552D', cream: '#F5ECD7', skin: '#F0C9A0', skin2: '#C98E62', blue: '#2D5D8C' };
 
 // Wavy band (sea, hills). Returns a path d string.
@@ -125,3 +125,12 @@ function posePig(id, t, p) {
 }
 // Guard/soldier with a spear: person + spear group id+'sp' (pose it with spear(id,t,x,y,k)).
 const spearSvg = id => `<g id="${id}"><rect x="-4" y="-300" width="8" height="320" fill="#6B3F27"/><path d="M0 -340 L14 -296 L-14 -296 Z" fill="#B8C2CC"/></g>`;
+// Banner on a pole with a red cross; animate with banner(id,t).
+const bannerSvg = id => `<g id="${id}"><rect x="-4" y="-260" width="8" height="260" fill="#6B3F27"/><path class="bf" fill="#F5ECD7"/><path class="bc" stroke="#C0392B" stroke-width="10" fill="none"/></g>`;
+function banner(id, t, x, y, ph = 0) {
+  const g = $(id); if (!g) return; g.setAttribute('transform', `translate(${x} ${y})`);
+  const w = i => 6 * Math.sin(t * 5 + i * .7 + ph); let d = 'M4 -255'; for (let i = 0; i <= 6; i++) d += ` L${4 + i * 14} ${-255 + w(i)}`;
+  for (let i = 6; i >= 0; i--) d += ` L${4 + i * 14} ${-185 + w(i)}`; g.querySelector('.bf').setAttribute('d', d + 'Z');
+  g.querySelector('.bc').setAttribute('d', `M46 ${-245 + w(3)} L46 ${-195 + w(3)} M22 ${-222 + w(1.5)} L70 ${-222 + w(4.5)}`);
+}
+const KID = i => ({ coat: ['#E2552D', '#2D5D8C', '#5E7A3B', '#F2B632', '#7A2E4A', '#3E8E8E', '#B5462E', '#8A6A45'][i % 8], trousers: '#4A3A2A', hat: ['hair', 'hood', 'hair', 'cap'][i % 4], hatColor: '#5A4A3A', hair: ['#3A2A1E', '#C98E62', '#111', '#8A5A2A'][i % 4], dress: i % 3 === 2 });

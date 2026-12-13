@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The Alps: snow falls while a line of children climbs a mountain path.
+const N = 7;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#7F93A8"/>
+<path d="M-100 900 L250 250 L600 900 Z" fill="#5E6E80"/><path d="M180 380 L250 250 L320 380 L280 360 L250 400 L220 360 Z" fill="#F5F7FA"/>
+<path d="M400 900 L800 180 L1200 900 Z" fill="#4E5E70"/><path d="M720 330 L800 180 L880 330 L840 310 L800 350 L760 310 Z" fill="#F5F7FA"/>
+<path d="M0 1350 L0 1000 L1080 700 L1080 1350 Z" fill="#E8EEF4"/>`;
+for (let i = 0; i < N; i++) h += person('k' + i, KID(i));
+let sn = ''; for (let i = 0; i < 70; i++) sn += `<circle class="sn" data-p="${i}" r="${3 + i % 4}" fill="#FFFFFF"/>`;
+h += `<g>${sn}</g></g>${label('a', 'THE ALPS', W / 2, 150, 100, '#F5ECD7')}${label('c', 'COLD + HUNGER', W / 2, 1260, 80, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  for (let i = 0; i < N; i++) { const x = ((t * 45 + i * 150) % 1200) - 80; pose('k' + i, t, { x, y: 1000 - x * .278 + 40, scale: 1.4, walk: .9, phase: i, look: 8 }); }
+  document.querySelectorAll('.sn').forEach(s => { const i = +s.dataset.p; s.setAttribute('cx', ((i * 151) % W + 40 * Math.sin(t + i)) % W); s.setAttribute('cy', ((i * 97 + t * (90 + i % 5 * 20)) % H)); });
+  popLabel('a', t, .3); popLabel('c', t, T * .5);
+}
+</script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: a child front and centre holding a cross banner, a crowd of children behind, mountains.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2A4A"/><stop offset="1" stop-color="#E08A5A"/></linearGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#sky)"/><path d="M-100 1500 L300 1000 L700 1500 Z" fill="#4E5E70"/><path d="M400 1500 L800 950 L1200 1500 Z" fill="#3E4E60"/><rect y="1480" width="${W}" height="440" fill="#5A4A3A"/>`;
+for (let i = 0; i < 6; i++) h += person('k' + i, KID(i + 1));
+h += person('m', KID(0)) + bannerSvg('b') + `</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { for (let i = 0; i < 6; i++) pose('k' + i, 1 + i * .3, { x: 80 + i * 185, y: 1600, scale: 1.6, walk: 1.4, phase: i });
+  pose('m', 1, { x: 480, y: 1860, scale: 3.4, point: .55 }); banner('b', 1, 620, 1700); $('b').setAttribute('transform', 'translate(620 1700) scale(1.6)'); }
+</script></body></html>

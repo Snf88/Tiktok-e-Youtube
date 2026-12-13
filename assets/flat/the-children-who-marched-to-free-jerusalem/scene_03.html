@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Genoa: children on the shore wait for the sea to part; the waves keep rolling.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#BFE0F0"/>
+<g transform="translate(60 360)">${[0, 1, 2, 3].map(i => `<rect x="${i * 90}" y="${120 - i * 20}" width="80" height="${300 + i * 20}" fill="${['#E0B890', '#D4A87A', '#E8C8A0', '#C99A6A'][i]}"/>`).join('')}</g>
+<path id="s1" fill="#2E6E9E"/><path id="s2" fill="#3E86B8"/><path id="s3" fill="#5AA0CC"/>
+<rect y="1060" width="${W}" height="290" fill="#E3CF9A"/>`;
+for (let i = 0; i < 5; i++) h += person('k' + i, KID(i + 1));
+h += `</g>${label('g', 'GENOA, ITALY', W / 2, 150, 90)}${label('n', 'NO MIRACLE', W / 2, 560, 110, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  $('s1').setAttribute('d', wave(700, 14, 300, t * 1.4)); $('s2').setAttribute('d', wave(820, 18, 260, -t * 1.8)); $('s3').setAttribute('d', wave(940, 22, 220, t * 2.2));
+  for (let i = 0; i < 5; i++) pose('k' + i, t, { x: 180 + i * 180, y: 1220 + (i % 2) * 30, scale: 1.8, dir: 1, look: -18, point: span(t, T * .15 + i * .2, T * .6) * .7, shock: i === 2 ? .3 * fade(t, T * .7) : 0 });
+  popLabel('g', t, .3); popLabel('n', t, T * .7);
+}
+</script></body></html>

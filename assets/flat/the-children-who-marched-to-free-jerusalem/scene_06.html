@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// A lone child on a hill at sunset, looking towards the far horizon, banner in hand.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2A5A"/><stop offset=".7" stop-color="#E07A4F"/><stop offset="1" stop-color="#F4C27A"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="760" cy="860" r="140" fill="#FFD08A"/>
+<path d="${wave(900, 20, 500, 0)}" fill="#5A3A4A"/><path d="M0 1350 L0 1000 Q300 820 620 1000 L1080 1100 L1080 1350 Z" fill="#2E2030"/>
+${person('k', Object.assign(KID(0), { coat: '#3A2A3A', trousers: '#1E141E' }))}${bannerSvg('b')}
+</g>${label('q', 'FAITH, OR MADNESS?', W / 2, 200, 90, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { cam(t, T, { zoom: .1, x: -60 }); pose('k', t, { x: 330, y: 930, scale: 2.4, look: -6 + 3 * Math.sin(t) }); banner('b', t, 380, 880); popLabel('q', t, T * .4); }
+</script></body></html>

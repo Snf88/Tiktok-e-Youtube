@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Rumours vs history: a ship on the horizon with a question mark; a scroll with crossed-out lines.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2E3A4E"/>
+<path id="sea" fill="#3E5A78"/><g id="ship"><path d="M-130 0 L130 0 L100 60 L-100 60 Z" fill="#3A2A20"/><rect x="-5" y="-220" width="10" height="220" fill="#3A2A20"/><path d="M5 -210 L110 -40 L5 -40 Z" fill="#E8E2D0"/><path d="M-5 -190 L-90 -40 L-5 -40 Z" fill="#D8D2C0"/></g>
+<g id="scroll"><rect x="180" y="760" width="720" height="420" rx="18" fill="#E9D8B4"/>${[0, 1, 2, 3].map(i => `<rect x="240" y="${830 + i * 85}" width="${520 - i * 60}" height="18" rx="9" fill="#6B4E32"/><rect class="x" data-p="${i}" x="230" y="${836 + i * 85}" width="0" height="8" fill="${PAL.red}"/>`).join('')}</g>
+</g>${label('q', '?', 640, 360, 160, PAL.gold, false)}${label('l', 'LEGEND OR TRUTH?', W / 2, 150, 90)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  $('sea').setAttribute('d', wave(640, 10, 260, t * 1.5));
+  $('ship').setAttribute('transform', `translate(${lerp(300, 760, t / T)} ${600 + 6 * Math.sin(t * 2)}) rotate(${2 * Math.sin(t * 1.6)}) scale(.9)`);
+  document.querySelectorAll('.x').forEach(x => { const i = +x.dataset.p; x.setAttribute('width', (i % 2 ? 0 : 540 - i * 60) * ease((t - T * .45 - i * .3) / .4)); });
+  popLabel('q', t, T * .2); popLabel('l', t, .3);
+}
+</script></body></html>

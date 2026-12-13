@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1212: a long line of young people with cross banners walks along a road at sunrise.
+const N = 8;
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4A261"/><stop offset="1" stop-color="#FCE3B0"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><circle id="sun" cx="800" cy="520" r="110" fill="#FFE08A"/>
+<path d="${wave(760, 30, 700, 1)}" fill="#C9A46A"/><path d="${wave(880, 20, 500, 3)}" fill="#A9894E"/><rect y="1040" width="${W}" height="310" fill="#8E7A4E"/>
+<path d="M0 1120 L${W} 1080 L${W} 1180 L0 1220 Z" fill="#C9B48A"/>`;
+for (let i = 0; i < N; i++) h += person('k' + i, KID(i));
+h += bannerSvg('b1') + bannerSvg('b2') + `</g>${label('date', '1212', W / 2, 160)}${label('nw', 'NO WEAPONS', W / 2, 1290, 70, '#F5ECD7', false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); $('sun').setAttribute('cy', 520 - 30 * t / T);
+  const sx = lerp(-200, 500, t / T);
+  for (let i = 0; i < N; i++) pose('k' + i, t, { x: sx + 700 - i * 150, y: 1180 - i * 4, scale: 1.6, walk: 1.4, phase: i * .8 });
+  banner('b1', t, sx + 700 + 30, 1100); banner('b2', t, sx + 700 - 450 + 30, 1110, 2);
+  popLabel('date', t, .3); popLabel('nw', t, T * .55);
+}
+</script></body></html>

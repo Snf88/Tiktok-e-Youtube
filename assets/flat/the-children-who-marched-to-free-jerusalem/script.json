@@ -1,0 +1,73 @@
+{
+  "topic": "The Children's Crusade of 1212: thousands of children marched to free Jerusalem",
+  "title": "The Children Who Marched to Free Jerusalem",
+  "description": "In 1212, thousands of young people in France and Germany set out to free Jerusalem without weapons. They crossed the Alps and waited for the sea to part.",
+  "tags": [
+    "childrens crusade",
+    "1212",
+    "crusades",
+    "medieval history",
+    "nicholas of cologne",
+    "stephen of cloyes"
+  ],
+  "hook_text": "THOUSANDS OF KIDS MARCHED TO WAR",
+  "hashtags": [
+    "#MedievalHistory",
+    "#Crusades",
+    "#History",
+    "#Mystery",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "In 1212 thousands of young people walked across Europe to free Jerusalem, with no weapons ✝️⛰️ They believed the sea would part for them. It didn't. #history #medieval #crusades #historyfacts #lostledger",
+  "scenes": [
+    {
+      "narration": "In 1212, thousands of young people across France and Germany set out to free Jerusalem, without any weapons.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "1212"
+      }
+    },
+    {
+      "narration": "In Germany, a boy called Nicholas led them south, promising that God would open the way.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "NICHOLAS"
+      }
+    },
+    {
+      "narration": "They crossed the Alps on foot. Cold and hunger killed many of them along the way.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "THE ALPS"
+      }
+    },
+    {
+      "narration": "Those who reached Genoa waited for the sea to part, like in the Bible. It never did.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "GENOA"
+      }
+    },
+    {
+      "narration": "In France, a shepherd boy named Stephen drew huge crowds, but the king told them to go home.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "Later stories claimed some were sold as slaves. Historians still argue about what is true, and even whether they were all children.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "Faith, or madness? What would you have done at their age?",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    }
+  ],
+  "previewed": true
+}
