@@ -1,0 +1,21 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Today: the quiet street in Hamelin where music is not allowed.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1626"/><stop offset="1" stop-color="#2C3A52"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(30, 300)}${houses(1000, ['#6E5A48', '#5E4C3C', '#7A6450', '#54443A'])}
+<rect y="1000" width="${W}" height="350" fill="#3A3A40"/>
+<g transform="translate(540 560)"><rect x="-6" y="0" width="12" height="440" fill="#222"/><rect x="-230" y="-10" width="460" height="100" rx="10" fill="#E9D8B4" stroke="#4A2E1A" stroke-width="8"/>
+<text x="0" y="60" text-anchor="middle" font-family="Anton" font-size="48" fill="#3A2618">BUNGELOSENSTRASSE</text></g>
+<g id="nn" transform="translate(540 420)"><circle cx="0" cy="0" r="90" fill="#F5ECD7"/><circle cx="-18" cy="22" r="22" fill="#1B1B1B"/><rect x="-2" y="-50" width="8" height="74" fill="#1B1B1B"/>
+<path d="M6 -50 Q36 -40 30 -14" stroke="#1B1B1B" stroke-width="8" fill="none"/><path id="ban" d="M-64 -64 L64 64" stroke="${PAL.red}" stroke-width="18" stroke-linecap="round"/><circle cx="0" cy="0" r="90" fill="none" stroke="${PAL.red}" stroke-width="16"/></g>
+${person('w', { coat: '#3E4C5E', hat: 'hair', hair: '#3A2A1E' })}
+</g>${label('t', 'NO MUSIC ALLOWED', W / 2, 170, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1, y: 40 }); twinkle(t);
+  document.querySelectorAll('.hw').forEach(w => w.setAttribute('opacity', .4 + .5 * Math.abs(Math.sin(t + +w.dataset.p))));
+  const stop = T * .55, x = t < stop ? lerp(-60, 300, t / stop) : 300;
+  pose('w', t, { x, y: 1200, scale: 2.3, walk: t < stop ? 1.2 : 0, look: t < stop ? 0 : -12, shock: t > stop + .5 ? .3 : 0 });
+  $('nn').setAttribute('transform', `translate(540 420) scale(${.8 + .2 * back(fade(t, .4))})`); $('nn').setAttribute('opacity', fade(t, .4));
+  popLabel('t', t, T * .3);
+}
+</script></body></html>

@@ -88,3 +88,19 @@ function gem(id, x, y, r = 120, c1 = '#1F4FA8', c2 = '#3D7BE0', c3 = '#0C2A63') 
     <path d="M${x + r} ${y - r * .2} L${x + r * .2} ${y - r * .2} L${x} ${y + r} Z" fill="${c2}" opacity=".8"/>
     <path d="M${x - r * .2} ${y - r * .2} L${x + r * .2} ${y - r * .2} L${x} ${y + r} Z" fill="#5A96F0" opacity=".7"/></g>`;
 }
+// Medieval house row (timber frame). Returns svg. y = ground line.
+function houses(y = 1000, colors = ['#C9A27A', '#B98F68', '#D4B48C', '#A97F5A']) {
+  let s = '';
+  for (let i = 0; i < 6; i++) { const x = i * 190 - 20, top = y - 420 - (i % 3) * 60;
+    s += `<rect x="${x}" y="${top}" width="180" height="${y - top}" fill="${colors[i % colors.length]}"/>
+      <path d="M${x - 10} ${top} L${x + 90} ${top - 110} L${x + 190} ${top} Z" fill="#6B3F27"/>
+      <path d="M${x} ${top + 120} L${x + 180} ${top + 120} M${x + 60} ${top} L${x + 60} ${y} M${x + 120} ${top} L${x + 120} ${y} M${x} ${top} L${x + 60} ${top + 120} M${x + 180} ${top} L${x + 120} ${top + 120}" stroke="#4A2E1A" stroke-width="10"/>
+      <rect x="${x + 70}" y="${y - 130}" width="40" height="130" rx="18" fill="#4A2E1A"/><rect class="hw" data-p="${i}" x="${x + 18}" y="${top + 160}" width="34" height="46" fill="#F2C14E"/>`; }
+  return s;
+}
+// Pipe for a piper: draw near the head of a person scaled k at (x,y).
+const pipe = (id) => `<g id="${id}"><rect x="0" y="-6" width="90" height="12" rx="6" fill="#6B3F27"/><circle cx="30" cy="0" r="3" fill="#2A1A10"/><circle cx="50" cy="0" r="3" fill="#2A1A10"/><circle cx="70" cy="0" r="3" fill="#2A1A10"/></g>`;
+// Music notes floating up from (x,y); call notes(t) to animate class .note
+function noteSvg(n = 6) { let s = ''; for (let i = 0; i < n; i++) s += `<g class="note" data-p="${i}"><circle cx="0" cy="0" r="11" fill="#F5ECD7"/><rect x="8" y="-44" width="5" height="44" fill="#F5ECD7"/><path d="M13 -44 Q30 -36 26 -20" stroke="#F5ECD7" stroke-width="5" fill="none"/></g>`; return s; }
+function notes(t, x, y) { document.querySelectorAll('.note').forEach(e => { const i = +e.dataset.p, k = ((t * .5 + i / 6) % 1);
+  e.setAttribute('transform', `translate(${x + 40 * Math.sin(k * 6 + i) + k * 60} ${y - k * 320}) scale(${.6 + k * .6})`); e.setAttribute('opacity', Math.sin(k * Math.PI)); }); }

@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The church window (around 1300): a stained-glass piper leading children.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A2230"/>
+<path d="M290 1150 L290 420 Q540 120 790 420 L790 1150 Z" fill="#14101A"/>`;
+const cols = ['#C0392B', '#2D5D8C', '#F2B632', '#5E7A3B', '#7A2E4A', '#3E8E8E'];
+let k = 0; for (let y = 430; y < 1130; y += 100) for (let x = 310; x < 770; x += 115) h += `<rect class="pane" data-p="${k}" x="${x}" y="${y}" width="105" height="90" fill="${cols[(k++ * 7) % 6]}" opacity=".55"/>`;
+h += `<path d="M300 420 Q540 135 780 420 Z" fill="#F2B632" opacity=".55"/>
+<g transform="translate(450 1000) scale(1.6)" fill="#14101A"><circle cx="0" cy="-96" r="23"/><rect x="-22" y="-74" width="44" height="80" rx="15"/><rect x="-6" y="0" width="12" height="50"/><rect x="10" y="-110" width="70" height="10"/></g>`;
+for (let i = 0; i < 3; i++) h += `<g transform="translate(${580 + i * 70} 1030) scale(.9)" fill="#14101A"><circle cx="0" cy="-96" r="23"/><rect x="-22" y="-74" width="44" height="80" rx="15"/><rect x="-6" y="0" width="12" height="50"/></g>`;
+h += `<path d="M290 1150 L290 420 Q540 120 790 420 L790 1150 Z" fill="none" stroke="#5A4560" stroke-width="22"/>
+<g id="rays" opacity=".25">${[0, 1, 2, 3].map(i => `<path d="M${400 + i * 90} 600 L${200 + i * 200} 1350 L${300 + i * 200} 1350 Z" fill="#FFE6A8"/>`).join('')}</g>
+<rect y="1150" width="${W}" height="200" fill="#3B2F3F"/>
+</g>${label('date', 'c. 1300', W / 2, 170)}${label('cap', 'HAMELIN CHURCH WINDOW', W / 2, 1260, 60, '#F5ECD7', false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .12, y: -60 });
+  document.querySelectorAll('.pane').forEach(p => p.setAttribute('opacity', .45 + .35 * Math.abs(Math.sin(t * 1.3 + +p.dataset.p * .7))));
+  $('rays').setAttribute('opacity', .18 + .1 * Math.sin(t * 2)); popLabel('date', t, .3); popLabel('cap', t, T * .3);
+}
+</script></body></html>

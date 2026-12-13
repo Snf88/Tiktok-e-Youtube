@@ -1,0 +1,73 @@
+{
+  "topic": "The Pied Piper is real: 130 children vanished from Hamelin on 26 June 1284",
+  "title": "The Pied Piper Was Real: 130 Children Vanished",
+  "description": "On 26 June 1284, 130 children left the German town of Hamelin and were never seen again. The rats came centuries later. So what really happened?",
+  "tags": [
+    "pied piper",
+    "hamelin",
+    "1284",
+    "medieval mystery",
+    "history",
+    "germany",
+    "vanished children"
+  ],
+  "hook_text": "130 CHILDREN VANISHED IN 1284",
+  "hashtags": [
+    "#PiedPiper",
+    "#Hamelin",
+    "#MedievalHistory",
+    "#Mystery",
+    "#History"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "130 children walked out of a German town in 1284 and never came back 🎶 The Pied Piper story is based on a real record, and the rats were added 300 years later. What do you think happened? #piedpiper #hamelin #history #mystery #lostledger",
+  "scenes": [
+    {
+      "narration": "On the 26th of June, 1284, one hundred and thirty children walked out of a German town, and never came back.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "1284"
+      }
+    },
+    {
+      "narration": "This is Hamelin. Its oldest record, a church window from around 1300, showed a piper in colourful clothes leading children away.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "c. 1300"
+      }
+    },
+    {
+      "narration": "A chronicle from the 1400s says the piper led them out of town, toward a hill called Koppen, where they were lost.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "KOPPEN"
+      }
+    },
+    {
+      "narration": "Notice what is missing: rats. The famous rat story was only added in the 1500s, almost three hundred years later.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "NO RATS"
+      }
+    },
+    {
+      "narration": "So what really happened? Some historians think the young people left to settle new lands in Eastern Europe, led by a recruiter.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "Others blame disease, a landslide, or a wild dancing frenzy. No one knows for sure.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    },
+    {
+      "narration": "Even today, music is not allowed on one street in Hamelin, where the children were last seen. Would you walk down it?",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: the piper front and centre, children following behind him.
+let h = svg() + `<defs><radialGradient id="bg" cx=".5" cy=".7" r=".8"><stop offset="0" stop-color="#F4A261"/><stop offset="1" stop-color="#5A2E1E"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/><g transform="translate(0 700)">${houses(1000, ['#8A6A4E', '#7A5C44', '#94745A'])}</g><rect y="1700" width="${W}" height="220" fill="#5A4A3A"/>`;
+for (let i = 0; i < 4; i++) h += person('k' + i, { coat: ['#2D5D8C', '#5E7A3B', '#F2B632', '#7A2E4A'][i], trousers: '#4A3A2A', hat: 'hair', hair: '#3A2A1E' });
+h += person('pp', { coat: '#C0392B', trousers: '#F2B632', hat: 'cap', hatColor: '#2E7D32' }) + pipe('pipe') + noteSvg(5) + `</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  [150, 300, 780, 930].forEach((x, i) => pose('k' + i, 1 + i * .3, { x, y: 1760, scale: 2.2, walk: 1.5, phase: i, dir: x < 540 ? 1 : -1 }));
+  pose('pp', 1.2, { x: 540, y: 1800, scale: 3.6, walk: 0, point: .62 });
+  $('pipe').setAttribute('transform', `translate(${540 + 28} ${1800 - 3.6 * 88}) rotate(12) scale(1.5)`); notes(1.3, 700, 1350);
+}
+</script></body></html>

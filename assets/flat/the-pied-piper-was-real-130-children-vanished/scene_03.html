@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// No rats in the original: a cartoon rat gets crossed out; "added in the 1500s".
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#F2E3C2"/>
+<g id="rat"><ellipse cx="0" cy="0" rx="170" ry="100" fill="#7D7F86"/><circle cx="150" cy="-40" r="80" fill="#8A8C93"/><circle cx="130" cy="-115" r="40" fill="#8A8C93"/><circle cx="130" cy="-115" r="22" fill="#E8A3A3"/>
+<circle cx="190" cy="-55" r="10" fill="#111"/><circle cx="232" cy="-30" r="12" fill="#E8A3A3"/><path id="tail" d="M-165 10 Q-300 -40 -330 60" stroke="#E8A3A3" stroke-width="14" fill="none" stroke-linecap="round"/>
+<rect x="-110" y="80" width="26" height="50" rx="10" fill="#6B6D74"/><rect x="60" y="80" width="26" height="50" rx="10" fill="#6B6D74"/></g>
+<g id="x" opacity="0"><path d="M300 380 L780 860 M780 380 L300 860" stroke="${PAL.red}" stroke-width="46" stroke-linecap="round"/></g>
+</g>${label('no', 'NO RATS IN 1284', W / 2, 170, 100, PAL.red)}${label('date', 'RATS ADDED: 1500s', W / 2, 1150, 90)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  const run = t < T * .35; const x = lerp(-300, 520, ease(t / (T * .35)));
+  $('rat').setAttribute('transform', `translate(${x} ${640 + (run ? 10 * Math.abs(Math.sin(t * 14)) : 0)}) rotate(${run ? 3 * Math.sin(t * 14) : 0})`);
+  $('tail').setAttribute('d', `M-165 10 Q-300 ${-40 + 30 * Math.sin(t * 5)} -330 ${60 + 20 * Math.sin(t * 4)}`);
+  const k = fade(t, T * .4, .25); $('x').setAttribute('opacity', k); $('x').setAttribute('transform', `translate(540 620) scale(${.5 + .5 * back(k)}) translate(-540 -620)`);
+  popLabel('no', t, .3); popLabel('date', t, T * .6);
+}
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1284: the piper walks out of town playing, a line of children follows.
+const kids = 7;
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4A261"/><stop offset="1" stop-color="#F6D7A7"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="820" cy="330" r="90" fill="#FFE6A8"/>${houses(1000)}
+<rect y="1000" width="${W}" height="350" fill="#8C7A64"/>`;
+for (let i = 0; i < 12; i++) h += `<rect x="${i * 95}" y="${1020 + (i % 2) * 40}" width="80" height="26" rx="10" fill="#7A6A56"/>`;
+for (let i = 0; i < kids; i++) h += person('k' + i, { coat: ['#E2552D', '#2D5D8C', '#5E7A3B', '#F2B632', '#7A2E4A', '#3E8E8E', '#B5462E'][i], trousers: '#4A3A2A', hat: 'hair', hair: ['#3A2A1E', '#C98E62', '#111', '#8A5A2A'][i % 4] });
+h += person('pp', { coat: '#C0392B', trousers: '#F2B632', hat: 'cap', hatColor: '#2E7D32' }) + pipe('pipe') + noteSvg() +
+  `<g id="cnt" opacity="0"><text id="n" x="${W / 2}" y="1310" text-anchor="middle" font-family="Anton" font-size="100" fill="${PAL.ink}">0</text></g>
+</g>${label('date', '1284', W / 2, 170)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  const px = lerp(150, 1250, t / T);
+  pose('pp', t, { x: px, y: 1150, scale: 2.3, walk: 1.1, point: .62 });
+  $('pipe').setAttribute('transform', `translate(${px + 18} ${1150 - 2.3 * 88}) rotate(${10 + 4 * Math.sin(t * 6)})`);
+  notes(t, px + 100, 1150 - 2.3 * 100);
+  for (let i = 0; i < kids; i++) pose('k' + i, t, { x: px - 170 - i * 125, y: 1150 + (i % 2) * 18, scale: 1.45, walk: 1.5, phase: i * .9, look: -4 });
+  $('cnt').setAttribute('opacity', fade(t, T * .35)); count('n', t, T * .35, T * .85, 0, 130, v => Math.round(v) + ' CHILDREN');
+  popLabel('date', t, .3);
+}
+</script></body></html>
