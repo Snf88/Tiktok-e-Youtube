@@ -1,6 +1,5 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. When empty, Gemini invents a new topic.
-The Hope Diamond: the "cursed" blue diamond that ended up mailed to the Smithsonian in 1958
 The Pied Piper is real: 130 children vanished from Hamelin on 26 June 1284
 The pig put on trial: Falaise, 1386, a pig dressed in clothes was executed for murder
 The Erfurt latrine disaster of 1184: a floor collapsed and dozens of nobles drowned in a cesspit
