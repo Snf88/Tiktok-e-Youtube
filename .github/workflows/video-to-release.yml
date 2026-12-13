@@ -40,4 +40,4 @@ jobs:
           d=$(dirname "$(find v -name final.mp4 | head -1)")
           gh release create "video-$RUN" --repo "$GITHUB_REPOSITORY" --prerelease --title "video $RUN (temporary)" \
             --notes "Temporary copy for manual upload; deleted afterwards." \
-            "$d/final.mp4" "$d/thumbnail.jpg" "$d/metadata.json"
+            "$d/final.mp4" "$d/thumbnail.jpg" "$d/metadata.json" $(ls "$d"/script.json "$d"/img_*.jpg 2>/dev/null)
