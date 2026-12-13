@@ -70,5 +70,10 @@
       "image_prompt": "flat 2D vector illustration",
       "graphic": null
     }
-  ]
+  ],
+  "voice": {
+    "name": "en-US-BrianMultilingualNeural",
+    "rate": "+15%",
+    "pitch": "+2Hz"
+  }
 }

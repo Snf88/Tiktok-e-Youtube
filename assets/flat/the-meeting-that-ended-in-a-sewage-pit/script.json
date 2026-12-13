@@ -68,5 +68,10 @@
       "graphic": null
     }
   ],
-  "previewed": true
+  "previewed": true,
+  "voice": {
+    "name": "en-US-BrianMultilingualNeural",
+    "rate": "+15%",
+    "pitch": "+2Hz"
+  }
 }
