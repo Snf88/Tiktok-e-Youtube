@@ -1,2 +1,12 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. When empty, Gemini invents a new topic.
+The Hope Diamond: the "cursed" blue diamond that ended up mailed to the Smithsonian in 1958
+The Pied Piper is real: 130 children vanished from Hamelin on 26 June 1284
+The pig put on trial: Falaise, 1386, a pig dressed in clothes was executed for murder
+The Erfurt latrine disaster of 1184: a floor collapsed and dozens of nobles drowned in a cesspit
+The Children's Crusade of 1212: thousands of children marched to free Jerusalem
+The Cadaver Synod of 897: a pope dug up a dead pope and put the corpse on trial
+King Charles VI of France believed he was made of glass
+Halley's Comet in 1066: the omen stitched into the Bayeux Tapestry before the Norman invasion
+Franklin's lost expedition of 1845: two ships and 129 men vanished in the Arctic; wrecks found in 2014 and 2016
+Shackleton's Endurance: crushed by ice in 1915, found 3,008 m deep in 2022
