@@ -37,13 +37,22 @@ def _tiktok_numbers(text: str) -> dict | None:
     import re
     if "tiktok" not in text.lower():
         return None
-    nums = [int(n.replace(".", "").replace(",", "")) for n in re.findall(r"\d[\d.,]*", text)]
-    if not nums:
-        return None
-    out = {"views": nums[0]}
-    m = re.search(r"(\d[\d.,]*)\s*(seguidores|followers)", text.lower())
-    if m:
-        out["followers"] = int(m.group(1).replace(".", "").replace(",", ""))
+    def num(label: str) -> int | None:
+        m = re.search(r"(\d[\d.,]*)\s*(?:" + label + ")", text.lower())
+        return int(m.group(1).replace(".", "").replace(",", "")) if m else None
+
+    views = num("views|visualiza")
+    if views is None:  # old short form: "tiktok 1200 ..." (first number)
+        nums = re.findall(r"\d[\d.,]*", text)
+        if not nums:
+            return None
+        views = int(nums[0].replace(".", "").replace(",", ""))
+    out = {"views": views}
+    for key, label in (("likes", "likes|gostos"), ("followers", "seguidores|followers|subs")):
+        v = num(label)
+        if v is not None:
+            out[key] = v
+    out["note"] = text.strip()[:120]
     return out
 
 
