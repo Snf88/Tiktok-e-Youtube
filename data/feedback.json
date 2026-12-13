@@ -1,5 +1,5 @@
 {
-  "offset": 165104638,
+  "offset": 165104639,
   "rules": [
     "ONE art style for the whole video: every scene and the thumbnail look like frames of the same animated series. Never mix drawing, photo, 3D or different illustration styles.",
     "Captions must never cover anything important: they live in their own band under the picture, the hook title in the band above it.",
@@ -43,6 +43,11 @@
     {
       "date": "2026-12-13",
       "text": "Muito muito bom este video",
+      "about": ""
+    },
+    {
+      "date": "2026-12-13",
+      "text": "Gostei novamento do video, vamos tentar fazer uma coisa, manda-me mais opções de audio de voz, para irmos mudando, em cada video.",
       "about": ""
     }
   ]
