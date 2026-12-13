@@ -63,7 +63,7 @@ def render_scene(html: Path, seconds: float, cfg: dict, out: Path) -> Path | Non
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(150)
             for f in range(frames):
-                pg.evaluate(f"draw({f / fps}, {seconds})")
+                pg.evaluate(f"(typeof frame === 'function' ? frame : draw)({f / fps}, {seconds})")
                 ff.stdin.write(pg.screenshot(type="jpeg", quality=92))
             b.close()
         ff.stdin.close()

@@ -144,3 +144,35 @@ const throneSvg = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s
 // Glass shine over a person at (x,y) scale k: diagonal highlights; returns svg group with id.
 const shineSvg = id => `<g id="${id}" opacity=".7"><path d="M-14 -60 L-4 -60 L-18 -10 L-28 -10 Z" fill="#FFFFFF"/><path d="M8 -128 L16 -124 L6 -104 L-2 -108 Z" fill="#FFFFFF"/><path d="M2 -40 L8 -40 L0 -20 L-6 -20 Z" fill="#FFFFFF"/></g>`;
 const GLASS = { coat: '#A8D8F0', trousers: '#8CC4E4', skin: '#D2EEFA', hat: 'crown' };
+// Comet with a flickering tail; head at (0,0), tail points along -x. Animate with comet(id,t,x,y,angleDeg,scale).
+const cometSvg = id => `<g id="${id}"><path class="ct" fill="#F5ECD7" opacity=".35"/><path class="ct2" fill="#FFF3C4" opacity=".75"/>
+  <circle r="26" fill="#FFF3C4"/><circle r="14" fill="#FFFFFF"/></g>`;
+function comet(id, t, x, y, ang = 20, s = 1) {
+  const g = $(id); if (!g) return; g.setAttribute('transform', `translate(${x} ${y}) rotate(${ang}) scale(${s})`);
+  const L = 420 + 30 * Math.sin(t * 3), f = 6 * Math.sin(t * 7);
+  g.querySelector('.ct').setAttribute('d', `M0 -30 Q${-L * .5} ${-60 + f} ${-L} ${-80 + f} Q${-L * .6} 0 ${-L} ${80 - f} Q${-L * .5} ${60 - f} 0 30 Z`);
+  g.querySelector('.ct2').setAttribute('d', `M0 -16 Q${-L * .4} ${-24 + f} ${-L * .7} ${-26} Q${-L * .45} 0 ${-L * .7} 26 Q${-L * .4} ${24 - f} 0 16 Z`);
+}
+// Norman longship with a striped square sail, facing right; bob it with ship(id,t,x,y,s,ph).
+const shipSvg = (id, c1 = PAL.red, c2 = PAL.cream) => `<g id="${id}"><rect x="-6" y="-260" width="12" height="250" fill="#4A2E1A"/>
+  ${[0, 1, 2, 3, 4].map(i => `<rect x="${-90 + i * 36}" y="-240" width="36" height="170" fill="${i % 2 ? c2 : c1}"/>`).join('')}
+  <path d="M-200 -20 L200 -20 Q190 40 120 50 L-120 50 Q-190 40 -200 -20 Z" fill="#6B3F27"/>
+  <path d="M200 -20 Q230 -60 220 -110 Q245 -70 214 -12 Z" fill="#6B3F27"/><path d="M-200 -20 Q-230 -60 -220 -100 Q-245 -60 -214 -12 Z" fill="#6B3F27"/>
+  ${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${-150 + i * 60}" cy="-14" r="18" fill="${i % 2 ? PAL.gold : PAL.blue}"/>`).join('')}</g>`;
+function ship(id, t, x, y, s = 1, ph = 0) { const g = $(id); if (!g) return;
+  g.setAttribute('transform', `translate(${x} ${y + 8 * Math.sin(t * 2 + ph)}) rotate(${2.5 * Math.sin(t * 1.6 + ph)}) scale(${s})`); }
+// Linen strip in tapestry style (cream band with stitched red/green borders). Returns svg; y = top, h = height.
+function linen(y, h, w = W * 3) {
+  let s = `<rect x="0" y="${y}" width="${w}" height="${h}" fill="#EADFC4"/><rect x="0" y="${y}" width="${w}" height="${h * .14}" fill="#DCCDA8"/><rect x="0" y="${y + h * .86}" width="${w}" height="${h * .14}" fill="#DCCDA8"/>`;
+  for (let x = 0; x < w; x += 70) s += `<path d="M${x} ${y + h * .02} L${x + 35} ${y + h * .12} L${x + 70} ${y + h * .02}" stroke="#8A3A2A" stroke-width="6" fill="none"/><path d="M${x} ${y + h * .98} L${x + 35} ${y + h * .88} L${x + 70} ${y + h * .98}" stroke="#4E6B3A" stroke-width="6" fill="none"/>`;
+  return s;
+}
+// Scene transition: a quick punch-in at the start of every scene (opt out with `const NO_INTRO = true`).
+// flat.py calls frame(t, T) when it exists; it runs the scene's draw and then the intro.
+function frame(t, T) {
+  draw(t, T);
+  const r = $('root'); if (!r || (typeof NO_INTRO !== 'undefined' && NO_INTRO)) return;
+  const k = ease(t / .35), s = 1.08 - .08 * k;
+  r.style.transformOrigin = '50% 45%'; r.style.transform = k < 1 ? `scale(${s.toFixed(4)})` : '';
+  r.style.filter = k < 1 ? `brightness(${(1.25 - .25 * k).toFixed(3)})` : '';
+}
