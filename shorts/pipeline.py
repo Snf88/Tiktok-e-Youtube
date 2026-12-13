@@ -134,10 +134,15 @@ def publish(meta: dict, cfg: dict) -> dict:
     elif pub["telegram"].get("enabled") and notify.configured():
         try:
             yt = f"\nYouTube: https://youtube.com/shorts/{results['youtube_id']}" if "youtube_id" in results else ""
-            notify.send_photo(meta["thumbnail"], "Capa / thumbnail")
-            notify.send_video(meta["video"], f"{meta['caption']}{yt}\n\n"
-                              "Feedback? Responde a este vídeo (ex.: 👍 / 👎 voz rápida / mais imagens) "
-                              "e o próximo já aplica.")
+            if meta.get("previewed"):  # owner already got this video as a preview: no duplicate, just today's reminder
+                notify.send_text(f"📅 Hoje sai: {meta['title']}\nO vídeo já te foi enviado antes como "
+                                 f"pré-visualização. Publica-o no TikTok com a legenda abaixo.{yt}")
+            else:
+                notify.send_photo(meta["thumbnail"], "Capa / thumbnail")
+            if not meta.get("previewed"):
+                notify.send_video(meta["video"], f"{meta['caption']}{yt}\n\n"
+                                  "Feedback? Responde a este vídeo (ex.: 👍 / 👎 voz rápida / mais imagens) "
+                                  "e o próximo já aplica.")
             if meta.get("tiktok_caption"):  # owner rule: TikTok caption always ready to copy
                 notify.send_text(meta["tiktok_caption"])
             results["telegram"] = "sent"
@@ -167,6 +172,7 @@ def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: 
     meta = make_video(cfg, topic=topic, revise=revise or ready)
     if ready:
         meta["queued"] = meta.get("queued") or meta["topic"]
+        meta["previewed"] = bool(json.loads((ready / "script.json").read_text(encoding="utf-8")).get("previewed"))
     results = publish(meta, cfg) if do_publish else {}
     if revise:
         return {**meta, **results}  # same story, already in history

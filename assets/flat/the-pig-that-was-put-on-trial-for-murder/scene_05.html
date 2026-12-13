@@ -18,7 +18,7 @@ function draw(t, T) {
   $('rat').setAttribute('transform', `translate(540 ${540 - 6 * Math.abs(Math.sin(t * 8))}) scale(${fade(t, .3 + T * .18)})`);
   $('bug').setAttribute('transform', `translate(840 ${520 + 10 * Math.sin(t * 4)}) scale(${fade(t, .3 + T * .36)})`);
   $('wing').setAttribute('transform', `rotate(${20 * Math.sin(t * 30)} -20 -30)`);
-  pose('j', t, { x: 540, y: 1050, scale: 2.2, point: .4 + .2 * Math.sin(t * 2), look: -4 });
+  pose('j', t, { x: 540, y: 990, scale: 2.2, point: .4 + .2 * Math.sin(t * 2), look: -4 });
   popLabel('l', t, .2); popLabel('e', t, T * .7);
 }
 </script></body></html>

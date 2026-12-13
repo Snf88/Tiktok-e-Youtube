@@ -12,7 +12,7 @@ ${person('j', { coat: '#1B1B1B', trousers: '#111', hat: 'bonnet', hatColor: '#B5
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .06 });
-  pose('j', t, { x: 620, y: 700, scale: 2.4, dir: -1, point: .35, look: -6 });
+  pose('j', t, { x: 620, y: 620, scale: 2.4, dir: -1, point: .35, look: -6 });
   const bang = Math.max(0, Math.sin(t * 5)) * (t > T * .4 ? 1 : 0);
   $('gav').setAttribute('transform', `translate(440 ${560 - 0}) rotate(${-30 + 30 * bang} 0 0) scale(-1 1)`);
   posePig('p', t, { x: 210, y: 960, scale: 1.25 }); popLabel('g', t, T * .55);
