@@ -45,6 +45,7 @@ voice:
   name: en-US-BrianMultilingualNeural    # energetic storyteller; pt-PT: pt-PT-DuarteNeural
   rate: "+15%"                 # owner rule: lively, never sad
   pitch: "+2Hz"
+  rotation: []                 # voices the owner picked (scripts/voice_samples.py); each video uses one, e.g. {name: en-US-AndrewMultilingualNeural, rate: "+12%", pitch: "+0Hz"}
   fallback: {lang: en, tld: com}   # gTTS backup voice if Edge fails; pt-PT: {lang: pt, tld: pt}
 
 subtitles:

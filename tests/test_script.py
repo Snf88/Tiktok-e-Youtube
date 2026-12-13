@@ -16,3 +16,13 @@ def test_fact_check_applies_corrections(monkeypatch):
         "ok": False, "problems": ["crew was found dead, not vanished"], "hook_text": "WHO KILLED THE OURANG MEDAN CREW?"})
     out = script.fact_check(sc, {})
     assert out["hook_text"] == "WHO KILLED THE OURANG MEDAN CREW?" and out["title"] == "Ghost ship"
+
+
+def test_pick_voice_is_stable_per_title():
+    from shorts.pipeline import pick_voice
+    rot = [{"name": "a"}, {"name": "b"}, {"name": "c"}]
+    cfg = {"voice": {"engine": "edge", "name": "x", "rotation": rot}}
+    sc = {"title": "Some story"}
+    first = pick_voice(cfg, sc)["voice"]["name"]
+    assert first in "abc" and pick_voice(cfg, sc)["voice"]["name"] == first
+    assert pick_voice({"voice": {"engine": "edge", "name": "x"}}, sc)["voice"]["name"] == "x"

@@ -18,6 +18,19 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50] or "video"
 
 
+def pick_voice(cfg: dict, sc: dict) -> dict:
+    """Owner wants different voices across videos: voice.rotation lists the ones he picked.
+    The choice depends only on the title, so a preview and the published video use the same voice."""
+    import zlib
+    rot = [r for r in (cfg["voice"].get("rotation") or []) if isinstance(r, dict) and r.get("name")]
+    fixed = sc.get("voice") if isinstance(sc.get("voice"), dict) else None
+    choice = fixed or (rot[zlib.crc32(sc["title"].encode()) % len(rot)] if rot else None)
+    if not choice or cfg["voice"].get("engine") == "silent":
+        return cfg
+    print(f"  voice: {choice['name']}")
+    return {**cfg, "voice": {**cfg["voice"], **{k: choice[k] for k in ("name", "rate", "pitch") if k in choice}}}
+
+
 def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_root: Path | None = None,
                revise: Path | None = None) -> dict:
     """revise = folder of an earlier video (its script.json, plus images/voice if kept): re-render THAT video
@@ -44,6 +57,7 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
     work.mkdir(parents=True, exist_ok=True)
 
     print("[2/5] voice")
+    cfg = pick_voice(cfg, sc)
     gap = cfg["video"].get("scene_gap", 0.15)
     t0, all_words, scenes = 0.0, [], []
     for i, s in enumerate(sc["scenes"]):
