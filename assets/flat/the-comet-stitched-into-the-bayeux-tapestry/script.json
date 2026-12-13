@@ -1,0 +1,83 @@
+{
+  "topic": "Halley's Comet in 1066: the omen stitched into the Bayeux Tapestry before the Norman invasion",
+  "title": "The Comet Stitched Into the Bayeux Tapestry",
+  "description": "In April 1066 a bright comet appeared over England, months after Harold was crowned. In October he was killed at the Battle of Hastings. The Normans stitched the comet into the Bayeux Tapestry. Today we know it was Halley's Comet, due back in 2061.",
+  "tags": [
+    "halleys comet",
+    "1066",
+    "bayeux tapestry",
+    "battle of hastings",
+    "medieval history",
+    "omen"
+  ],
+  "hook_text": "THE COMET BEFORE 1066",
+  "hashtags": [
+    "#MedievalHistory",
+    "#History",
+    "#HalleysComet",
+    "#1066",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "In 1066 a comet blazed over England... and months later King Harold was dead ☄️👑 The Normans stitched it into the Bayeux Tapestry. It was Halley's Comet, back in 2061. #history #1066 #halleyscomet #bayeuxtapestry #lostledger",
+  "scenes": [
+    {
+      "narration": "In April 1066, a blazing star with a long tail appeared in the sky over England.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "APRIL 1066"
+      }
+    },
+    {
+      "narration": "Just months before, on the sixth of January, Harold had been crowned King of England.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "6 JAN 1066"
+      }
+    },
+    {
+      "narration": "Night after night, people stared up at it. Many believed a comet meant a king would fall.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "A BAD OMEN"
+      }
+    },
+    {
+      "narration": "Across the sea, Duke William of Normandy was building a fleet to take Harold's crown.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "WILLIAM'S FLEET"
+      }
+    },
+    {
+      "narration": "On the fourteenth of October, at the Battle of Hastings, Harold was killed. William was crowned on Christmas Day.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "date",
+        "text": "14 OCT 1066"
+      }
+    },
+    {
+      "narration": "The Normans stitched the comet into the Bayeux Tapestry, about seventy metres long. Next to it, the words say: these men marvel at the star.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "ISTI MIRANT STELLA"
+      }
+    },
+    {
+      "narration": "Today we call it Halley's Comet. It comes back about every seventy-six years. Next time: 2061. Would you have seen it as an omen?",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "counter",
+        "from": 1066,
+        "to": 2061
+      }
+    }
+  ],
+  "previewed": true
+}

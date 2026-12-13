@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Hastings, 14 October 1066: Harold falls; William raises his banner. No gore.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#C98E62"/><path d="${wave(820, 30, 600, 1)}" fill="#7A8A4A"/><path d="${wave(980, 20, 400, 2)}" fill="#5E7A3B"/>
+${spearSvg('sp')}${person('hr', { coat: '#8A2A2A', trousers: '#3A2A1E', hat: 'crown', hair: '#C98E62' })}
+${bannerSvg('bn')}${person('wm', { coat: PAL.red, trousers: '#3A2A1E', hat: 'cap', hatColor: '#9AA4AE' })}</g>
+${label('date', '14 OCT 1066', W / 2, 160, 100)}${label('l', 'BATTLE OF HASTINGS', W / 2, 300, 70, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); const f = ease(fade(t, T * .3, .8));
+  const g = $('hr'); pose('hr', t, { x: 280, y: 1160, scale: 2.5, shock: f });
+  g.setAttribute('transform', g.getAttribute('transform') + ` rotate(${80 * f} 0 40)`);
+  $('sp').setAttribute('transform', `translate(${200 - 60 * f} 1200) rotate(${-70 * f})`);
+  pose('wm', t, { x: 800, y: 1160, scale: 2.5, dir: -1, point: fade(t, T * .5, .5) });
+  banner('bn', t, 880, 1060 - 100 * fade(t, T * .5, .5));
+  popLabel('date', t, .2); popLabel('l', t, T * .55);
+}
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The tapestry: camera pans along a linen strip; stitched men point at a stitched comet.
+const st = (x, c) => `<g transform="translate(${x} 860) scale(1.5)" opacity=".95">${person('m' + x, { coat: c, trousers: '#4E6B3A', hat: 'hair', hair: '#2A3A5A' })}</g>`;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A1E14"/><g id="strip">${linen(260, 780, 2600)}
+<g stroke="#8A3A2A" stroke-width="9" stroke-dasharray="16 8" fill="none"><path d="M1320 640 Q1520 540 1780 470"/><path d="M1320 680 Q1520 610 1780 510"/></g>
+<circle cx="1800" cy="490" r="52" fill="#C98E3A" stroke="#8A3A2A" stroke-width="6"/>
+${st(1300, '#4E6B3A')}${st(1480, '#8A3A2A')}${st(1660, '#2A3A5A')}
+<text x="1420" y="480" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="64" fill="#2A3A5A" letter-spacing="4">ISTI MIRANT STELLA</text>
+${[300, 600, 900, 2100, 2400].map(x => `<path d="M${x} 800 Q${x + 60} 700 ${x + 120} 800 Z" fill="#4E6B3A"/><rect x="${x + 50}" y="600" width="20" height="200" fill="#8A3A2A"/>`).join('')}</g></g>
+${label('l', 'ABOUT 70 METRES LONG', W / 2, 1200, 80)}${label('q', '"THESE MEN MARVEL AT THE STAR"', W / 2, 140, 56, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  const k = ease(t / (T * .7)); $('strip').setAttribute('transform', `translate(${lerp(-450, -1000, k)} 0)`);
+  [1300, 1480, 1660].forEach((x, i) => pose('m' + x, t, { x: 0, y: 0, scale: 1, point: i === 1 ? 0 : .95, shock: i === 1 ? .6 : 0, look: -12, phase: i }));
+  popLabel('l', t, .3); popLabel('q', t, T * .55);
+}
+</script></body></html>
