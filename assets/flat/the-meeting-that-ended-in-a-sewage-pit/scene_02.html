@@ -14,7 +14,7 @@ function draw(t, T) {
   let d = `M0 ${floorY(0, t, T)}`; for (let x = 0; x <= W; x += 30) d += ` L${x} ${floorY(x, t, T)}`; d += ` L${W} ${floorY(W, t, T) + 40}`; for (let x = W; x >= 0; x -= 30) d += ` L${x} ${floorY(x, t, T) + 40}`;
   $('floor').setAttribute('d', d + 'Z');
   for (let i = 0; i < N; i++) { const x = 70 + i * 118, arrive = clamp((t - i * .25) / .8);
-    pose('n' + i, t, { x: lerp(i < 5 ? -100 : 1180, x, ease(arrive)), y: floorY(x, t, T), scale: 1.6, dir: i < 5 ? 1 : -1, walk: arrive < 1 ? 1.4 : 0, phase: i, look: -10 * fade(t, T * .6) }); }
+    pose('n' + i, t, { x: lerp(i < 5 ? -100 : 1180, x, ease(arrive)), y: floorY(x, t, T) - 80, scale: 1.6, dir: i < 5 ? 1 : -1, walk: arrive < 1 ? 1.4 : 0, phase: i, look: -10 * fade(t, T * .6) }); }
   $('cr').setAttribute('opacity', fade(t, T * .6)); popLabel('c1', t, T * .35); popLabel('c2', t, T * .7);
 }
 </script></body></html>

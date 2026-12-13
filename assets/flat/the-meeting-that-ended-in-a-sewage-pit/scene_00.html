@@ -14,7 +14,7 @@ function draw(t, T) {
   cam(t, T, { zoom: .05 }); const drop = clamp((t - T * .45) / (T * .3)), g = drop * drop;
   $('floorL').setAttribute('transform', `rotate(${70 * g} 0 840)`); $('floorR').setAttribute('transform', `rotate(${-70 * g} 1080 840)`);
   for (let i = 0; i < N; i++) { const x = 120 + i * 168, fall = g * (300 + i * 20);
-    pose('n' + i, t, { x: x + (x < 540 ? 1 : -1) * 120 * g, y: 820 + fall, scale: 1.8, dir: i % 2 ? -1 : 1, shock: drop > 0 ? 1 : 0, look: 6 * Math.sin(t * 2 + i), point: drop ? 0 : .2 * Math.sin(t + i) }); }
+    pose('n' + i, t, { x: x + (x < 540 ? 1 : -1) * 120 * g, y: 820 - 90 + fall, scale: 1.8, dir: i % 2 ? -1 : 1, shock: drop > 0 ? 1 : 0, look: 6 * Math.sin(t * 2 + i), point: drop ? 0 : .2 * Math.sin(t + i) }); }
   $('pit').setAttribute('d', wave(1100, 10 + 20 * drop, 300, t * 3));
   document.querySelectorAll('.dr').forEach(d => { const i = +d.dataset.p, k = clamp((t - T * .7) / .8), a = -Math.PI * (i + .5) / 8;
     d.setAttribute('cx', 540 + Math.cos(a) * 400 * k); d.setAttribute('cy', 1100 + Math.sin(a) * 300 * k + 400 * k * k); d.setAttribute('opacity', k > 0 && k < 1 ? 1 : 0); });
