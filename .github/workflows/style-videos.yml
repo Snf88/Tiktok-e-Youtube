@@ -1,0 +1,54 @@
+name: Style demo videos (A vs B, sent to Telegram)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run id of the style-A video (animated illustrated version)"
+        default: "49011339126"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          pattern: video-*
+          path: v
+      - name: Build A and B with the same narration
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          A=$(find v -name final.mp4 | head -1)
+          mkdir -p out
+          cp "$A" out/estilo-A.mp4
+          # B: flat 2D vector demo (silent) + the first 12 s of A's narration and music
+          ffmpeg -y -v error -i branding/style-samples/estilo-B-mudo.mp4 -i "$A" -map 0:v -map 1:a \
+            -af "afade=t=out:st=11.3:d=0.7" -c:v copy -c:a aac -t 12 out/estilo-B.mp4
+          ls -la out
+      - name: Send to Telegram
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          api="https://api.telegram.org/bot$TOKEN"
+          curl -sf -o /dev/null "$api/sendVideo" -F chat_id="$CHAT" -F supports_streaming=true -F video=@out/estilo-A.mp4 \
+            --form-string caption="ESTILO A: o atual. Ilustração pintada com movimento 2.5D (camadas, pó, luz). As personagens não se mexem."
+          curl -sf -o /dev/null "$api/sendVideo" -F chat_id="$CHAT" -F supports_streaming=true -F video=@out/estilo-B.mp4 \
+            --form-string caption="ESTILO B: desenho plano 2D com animação a sério (marinheiros a andar, barco a balançar, ondas, luz a piscar, data e SOS a aparecer). Demo de 12 s com a mesma voz."
+          curl -sf -o /dev/null "$api/sendMessage" -d chat_id="$CHAT" \
+            --data-urlencode text="Qual preferes? Responde só A ou B."
+      - name: Copy to a temporary release (for the Claude project)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete estilos-demo --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create estilos-demo --repo "$GITHUB_REPOSITORY" --prerelease --title "Style demos (temporary)" \
+            --notes "Temporary; deleted after the owner picks a style." out/estilo-A.mp4 out/estilo-B.mp4

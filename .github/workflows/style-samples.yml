@@ -2,8 +2,6 @@ name: Style samples (sent to Telegram)
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "10 0 13 12 *"   # one-off: 13 Dec 00:10 UTC, after the Cloudflare free quota resets. Remove afterwards.
 
 permissions:
   contents: write
