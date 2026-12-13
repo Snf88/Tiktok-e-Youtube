@@ -39,11 +39,13 @@ jobs:
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           api="https://api.telegram.org/bot$TOKEN"
-          curl -sf -o /dev/null "$api/sendVideo" -F chat_id="$CHAT" -F supports_streaming=true -F video=@out/estilo-A.mp4 \
+          # print only Telegram's ok flag and error text, never the URL (it holds the token)
+          tg() { curl -s "$@" | python3 -c 'import json,sys; r=json.load(sys.stdin); print(r.get("ok"), r.get("description","")); sys.exit(0 if r.get("ok") else 1)'; }
+          tg "$api/sendVideo" -F chat_id="$CHAT" -F supports_streaming=true -F video=@out/estilo-A.mp4 \
             --form-string caption="ESTILO A: o atual. Ilustração pintada com movimento 2.5D (camadas, pó, luz). As personagens não se mexem."
-          curl -sf -o /dev/null "$api/sendVideo" -F chat_id="$CHAT" -F supports_streaming=true -F video=@out/estilo-B.mp4 \
+          tg "$api/sendVideo" -F chat_id="$CHAT" -F supports_streaming=true -F video=@out/estilo-B.mp4 \
             --form-string caption="ESTILO B: desenho plano 2D com animação a sério (marinheiros a andar, barco a balançar, ondas, luz a piscar, data e SOS a aparecer). Demo de 12 s com a mesma voz."
-          curl -sf -o /dev/null "$api/sendMessage" -d chat_id="$CHAT" \
+          tg "$api/sendMessage" -d chat_id="$CHAT" \
             --data-urlencode text="Qual preferes? Responde só A ou B."
       - name: Copy to a temporary release (for the Claude project)
         env:
