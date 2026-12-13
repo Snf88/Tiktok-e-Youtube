@@ -14,13 +14,18 @@ import requests  # noqa: E402
 from shorts import notify  # noqa: E402
 from shorts.tts import _edge  # noqa: E402
 
-TEXT = ("In 1518, a woman stepped into a street in Strasbourg and started dancing. "
-        "She could not stop. Within a month, four hundred people were dancing with her. "
-        "And nobody knows why.")
-VOICES = [  # (voice, rate, pitch, label)
+TEXT = ("In 1958, the most cursed diamond on Earth was dropped in the mail, wrapped in plain brown paper. "
+        "Insured for one million dollars, it cost just two dollars and forty-four cents to send.")
+VOICES = [  # (voice, rate, pitch, label) - all free Microsoft Edge voices
     ("en-US-BrianMultilingualNeural", "+15%", "+2Hz", "Brian - energetic storyteller (current)"),
     ("en-US-AndrewMultilingualNeural", "+12%", "+0Hz", "Andrew - warm, confident"),
-    ("en-US-GuyNeural", "+15%", "+3Hz", "Guy - punchy narrator"),
+    ("en-US-ChristopherNeural", "+10%", "+0Hz", "Christopher - deep documentary voice"),
+    ("en-US-EricNeural", "+12%", "+0Hz", "Eric - calm, clear"),
+    ("en-US-RogerNeural", "+10%", "+0Hz", "Roger - mature, serious"),
+    ("en-US-SteffanNeural", "+12%", "+0Hz", "Steffan - friendly, lively"),
+    ("en-GB-RyanNeural", "+10%", "+0Hz", "Ryan - British narrator"),
+    ("en-GB-ThomasNeural", "+10%", "+0Hz", "Thomas - British, dramatic"),
+    ("en-US-EmmaMultilingualNeural", "+12%", "+0Hz", "Emma - clear female voice"),
     ("en-US-AvaMultilingualNeural", "+12%", "+0Hz", "Ava - bright female voice"),
 ]
 
@@ -31,7 +36,7 @@ def main() -> int:
         return 1
     out = Path("voice_samples")
     out.mkdir(exist_ok=True)
-    notify.send_text("🎙️ Amostras de voz para o Lost Ledger. Ouve as 4 e diz qual preferes (1, 2, 3 ou 4).")
+    notify.send_text("🎙️ Vozes para o Lost Ledger. Ouve as 10 e responde com os números das que gostas (ex.: 1, 3, 7). Os vídeos vão alternar entre as escolhidas.")
     for i, (voice, rate, pitch, label) in enumerate(VOICES, 1):
         f = out / f"{i}.mp3"
         asyncio.run(_edge(TEXT, voice, rate, pitch, f))
