@@ -16,6 +16,7 @@ Code, comments and commit messages are in English.
 | Language model | `shorts/llm.py`: Groq (main) or Gemini, JSON output, model fallback. |
 | Voice | `shorts/tts.py`: Edge TTS with word timings; gTTS fallback. |
 | Images | `shorts/images.py`: Cloudflare Workers AI, then Pexels, Pollinations and a placeholder. |
+| Style B (chosen 13 Dec 2026) | `shorts/flat.py` renders hand-made flat 2D vector scenes (`assets/flat/<video-slug>/scene_NN.html`, `thumb.html`, `script.json`) with shared pieces in `assets/flat/lib.js` (people, poses, labels, counters, props). The daily run uses a ready folder when its `script.json` topic equals the next queued idea; `previewed: true` means the owner already got it, so publish day sends only a reminder and the TikTok caption. Preview a folder: `daily-video` with `mode=review`, `revise_run=assets/flat/<slug>`. |
 | Animation | `shorts/animate.py`: 2.5D parallax (subject cut-out, inpainted background, dust, light). `shorts/render.py`: ffmpeg assembly, captions and music. `shorts/media.py`: ffmpeg helpers. |
 | Captions | `shorts/subtitles.py`: ASS captions with word highlight, title band and brand. |
 | Thumbnail | `shorts/thumbnail.py`. |
@@ -56,7 +57,7 @@ Code, comments and commit messages are in English.
 6. **Retouches.** When he asks for a fix, change only what he named. Use revise mode, which re-renders the same story and reuses its images, voice and thumbnail art.
 7. **TikTok caption.** Every video comes with a ready-to-paste TikTok caption, sent as a separate Telegram message.
 8. **Facts first.** The title, thumbnail text and captions must match the story's facts (`script.fact_check`).
-9. **Animation.** The goal is to move from still images to real animation (flat 2D motion graphics: animated dates, counters and labels are live in `shorts/motion.py`; vector characters that move are next). The daily task researches free options, logs them in `docs/animation-research.md` and ships tested improvements (commit prefix `animation:`).
+9. **Animation.** Style B (flat 2D vector, real character animation) is the channel style since 13 December 2026; keep videos made ahead in `assets/flat/`, write the script yourself and check every fact. The goal is to move from still images to real animation (flat 2D motion graphics: animated dates, counters and labels are live in `shorts/motion.py`; vector characters that move are next). The daily task researches free options, logs them in `docs/animation-research.md` and ships tested improvements (commit prefix `animation:`).
 10. **Style.** One art style for every scene and the thumbnail. Captions never cover the picture. The voice is energetic (Brian). Main characters appear front and centre on thumbnails.
 11. **Next step: a Brazilian Portuguese channel.** Once Lost Ledger is well tuned, launch a second channel in pt-BR that reuses this system (separate config and secrets). Every weekly report says whether Lost Ledger is ready. Ready means: two weeks of daily videos with no failed runs, no owner corrections in the last 7 days, the YouTube audit approved, and stable views.
 
