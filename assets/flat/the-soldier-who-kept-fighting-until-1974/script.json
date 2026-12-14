@@ -1,0 +1,72 @@
+{
+  "topic": "Hiroo Onoda: the Japanese soldier who hid in the jungle and kept fighting World War II until 1974",
+  "title": "The Soldier Who Kept Fighting Until 1974",
+  "description": "World War II ended in 1945, but Lieutenant Hiroo Onoda kept fighting on Lubang Island in the Philippines until 1974. He thought the leaflets saying the war was over were fake, and only gave up when his old commander came to order him.",
+  "tags": [
+    "hiroo onoda",
+    "world war 2",
+    "lubang island",
+    "1974",
+    "japanese soldier",
+    "history facts"
+  ],
+  "hook_text": "WW2 ENDED. HE FOUGHT UNTIL 1974",
+  "hashtags": [
+    "#HirooOnoda",
+    "#WW2",
+    "#WarHistory"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "Hiroo Onoda kept fighting World War II in the jungle until 1974 🪖\nWould you have believed the leaflets? 👇\n\n#hirooonoda #ww2 #history #warhistory",
+  "scenes": [
+    {
+      "narration": "This soldier fought World War Two until 1974.",
+      "graphic": {
+        "type": "date",
+        "text": "1974"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In December 1944, Lieutenant Hiroo Onoda was sent to Lubang Island in the Philippines. His orders: never surrender.",
+      "graphic": {
+        "type": "label",
+        "text": "NEVER SURRENDER"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In 1945, leaflets fell from the sky: the war is over. Onoda decided they were fake, and hid in the jungle.",
+      "graphic": {
+        "type": "label",
+        "text": "FAKE?"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Year after year he stayed hidden. One by one, his three companions surrendered or were killed.",
+      "graphic": {
+        "type": "label",
+        "text": "ALONE"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In 1974, a young Japanese traveller set out to find Onoda, a panda and the Yeti. He found Onoda.",
+      "graphic": {
+        "type": "label",
+        "text": "FOUND HIM"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "But Onoda only gave up his sword when his old commander flew in and ordered him to stop. Would you have believed the leaflets?",
+      "graphic": {
+        "type": "label",
+        "text": "ORDER: STOP"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "previewed": true
+}

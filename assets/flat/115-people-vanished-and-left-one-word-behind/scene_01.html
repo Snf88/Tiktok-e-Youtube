@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1587: a ship in the bay, settlers walk ashore; a mother holds baby Virginia Dare. Labels on "1587" and "Virginia".
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB6D6"/><stop offset="1" stop-color="#F3E3C0"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<circle cx="880" cy="240" r="90" fill="#FFF2C8"/><path id="sea" fill="#2D5D8C"/>${barqueSvg('s')}<path d="M0 1000 Q300 960 620 1000 L1080 1010 L1080 1350 L0 1350 Z" fill="#D9C08A"/>
+<rect y="1060" width="${W}" height="300" fill="#C9AE76"/>${[0, 1, 2, 3].map(i => person('m' + i, KID(i + 4))).join('')}
+${person('mom', { dress: true, coat: '#7A2E4A', hat: 'bonnet', hatColor: '#F5ECD7' })}<g id="baby"><ellipse cx="0" cy="0" rx="20" ry="13" fill="#F5ECD7"/><circle cx="12" cy="-4" r="9" fill="${PAL.skin}"/></g></g>
+${label('d', '1587', W / 2, 170, 120)}${label('v', 'VIRGINIA DARE', W / 2, 1270, 92, PAL.gold)}${label('c', '115 SETTLERS', W / 2, 330, 70, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); $('sea').setAttribute('d', wave(900, 8, 260, t * 1.5));
+  barque('s', t, 230, 900, .6);
+  for (let i = 0; i < 4; i++) pose('m' + i, t, { x: lerp(120 + i * 70, 430 + i * 110, ease(fade(t, .2 + i * .2, 2.4))), y: 1060 - 50 * 1.5, scale: 1.5, walk: t < 2.6 + i * .2 ? 1.4 : 0, phase: i });
+  const k = 2.3, mx = 760; pose('mom', t, { x: mx, y: 1120 - 50 * k, scale: k, dir: -1, point: .25, look: 10 * fade(t, at('virginia', 0, 3), .5) });
+  $('baby').setAttribute('transform', `translate(${mx - 28} ${1120 - 50 * k - 40 * k}) scale(${k}) rotate(${4 * Math.sin(t * 2)})`);
+  popLabel('d', t, at('1587', 0, .2)); popLabel('c', t, at('115', 0, .9)); popLabel('v', t, at('virginia', 0, 3));
+}
+</script></body></html>

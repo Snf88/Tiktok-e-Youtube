@@ -26,8 +26,8 @@ function twinkle(t) { document.querySelectorAll('.st').forEach(s => s.setAttribu
 // A person. o: {coat, trousers, skin, hat: 'none'|'cap'|'top'|'crown'|'bonnet'|'hood'|'hair', hatColor, hair, dress, scale}
 function person(id, o = {}) {
   const c = Object.assign({ coat: '#3E4C5E', trousers: '#22262F', skin: PAL.skin, hat: 'hair', hatColor: '#2B2B2B', hair: '#3A2A1E', dress: false }, o);
-  const legs = c.dress ? '' : `<g class="legL"><line x1="-6" y1="0" x2="-6" y2="50" stroke="${c.trousers}" stroke-width="14" stroke-linecap="round"/></g>
-    <g class="legR"><line x1="6" y1="0" x2="6" y2="50" stroke="${c.trousers}" stroke-width="14" stroke-linecap="round"/></g>`;
+  const legs = c.dress ? '' : `<g class="legL"><path class="lp" data-x="-6" d="M-6 0 L-6 25 L-6 50" stroke="${c.trousers}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g class="legR"><path class="lp" data-x="6" d="M6 0 L6 25 L6 50" stroke="${c.trousers}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>`;
   const body = c.dress ? `<path d="M-20 -72 Q0 -80 20 -72 L34 50 L-34 50 Z" fill="${c.coat}"/>`
                        : `<rect x="-22" y="-74" width="44" height="80" rx="15" fill="${c.coat}"/>`;
   const hats = {
@@ -46,13 +46,16 @@ function person(id, o = {}) {
     <g class="head"><circle cx="0" cy="-96" r="23" fill="${c.skin}"/>${hats[c.hat] || ''}
       <circle class="eye" cx="10" cy="-96" r="3.5" fill="#1B1B1B"/><path class="mouth" d="M6 -84 Q11 -82 15 -85" stroke="#1B1B1B" stroke-width="2.5" fill="none"/></g></g>`;
 }
-// Pose a person. p: {x, y, dir (1 right / -1 left), scale, walk (steps per second, 0 = stand), phase, point (0..1 raises front arm), look (deg), shock (0..1)}
+// Pose a person. p: {x, y, dir (1 right / -1 left), scale, walk (steps per second, 0 = stand), phase, point (0..1 raises front arm), look (deg), shock (0..1),
+//   crouch (0..1: knees bend forward and the body drops, feet stay on the same ground line y + 50*scale)}
 function pose(id, t, p) {
   const g = $(id); if (!g) return;
-  const q = Object.assign({ dir: 1, scale: 1, walk: 0, phase: 0, point: 0, look: 0, shock: 0 }, p);
+  const q = Object.assign({ dir: 1, scale: 1, walk: 0, phase: 0, point: 0, look: 0, shock: 0, crouch: 0 }, p);
   const c = t * 2 * Math.PI * q.walk + q.phase, sw = q.walk ? 26 * Math.sin(c) : 0;
-  const breathe = 1.5 * Math.sin(t * 2.2 + q.phase);
-  g.setAttribute('transform', `translate(${q.x} ${q.y - (q.walk ? 3 * Math.abs(Math.sin(c)) : 0)}) scale(${q.dir * q.scale} ${q.scale})`);
+  const breathe = 1.5 * Math.sin(t * 2.2 + q.phase), drop = 22 * clamp(q.crouch);
+  g.setAttribute('transform', `translate(${q.x} ${q.y + drop * q.scale - (q.walk ? 3 * Math.abs(Math.sin(c)) : 0)}) scale(${q.dir * q.scale} ${q.scale})`);
+  const L = 50 - drop, knee = Math.sqrt(Math.max(0, 625 - L * L / 4)); // two 25-long segments, hip to foot = L
+  g.querySelectorAll('.lp').forEach(e => { const x = +e.dataset.x; e.setAttribute('d', `M${x} 0 L${(x + knee).toFixed(1)} ${(L / 2).toFixed(1)} L${x} ${L.toFixed(1)}`); });
   const set = (cls, tr) => { const e = g.querySelector('.' + cls); if (e) e.setAttribute('transform', tr); };
   set('legL', `rotate(${sw})`); set('legR', `rotate(${-sw})`);
   const arm = -sw * .8 - q.point * 120 - q.shock * 150;
@@ -215,3 +218,35 @@ const truckSvg = id => `<g id="${id}"><rect x="-170" y="-120" width="200" height
 // Machine gun on a tripod, muzzle to the right; feet at (0,0).
 const mgSvg = id => `<g id="${id}"><line x1="0" y1="-60" x2="-40" y2="0" stroke="#3A3A3A" stroke-width="7"/><line x1="0" y1="-60" x2="40" y2="0" stroke="#3A3A3A" stroke-width="7"/>
   <rect x="-50" y="-80" width="150" height="20" rx="6" fill="#2E2E2E"/><rect x="-20" y="-92" width="70" height="44" rx="10" fill="#4A4A40"/><circle cx="20" cy="-100" r="22" fill="#2E2E2E"/><path class="fl" d="M104 -70 l40 -16 l-10 16 l10 16 Z" fill="#F2B632" opacity="0"/></g>`;
+// Palm tree; trunk base at (0,0). Sway it with sway(id,t,x,y,s,ph).
+const palmSvg = (id, h = 520, c = '#2F6B3A') => `<g id="${id}"><path d="M-14 0 Q-30 ${-h * .5} 10 ${-h} L24 ${-h} Q-10 ${-h * .5} 14 0 Z" fill="#7A5A3A"/>
+  <g class="fr">${[-150, -110, -60, -10, 40, 90, 140].map((a, i) => `<path d="M17 ${-h} q${70 * Math.cos(a * Math.PI / 180) * 2.2} ${-60 + 50 * Math.abs(Math.sin(a * Math.PI / 180))} ${150 * Math.cos(a * Math.PI / 180) * 1.5} ${40 + 30 * (i % 2)} q${-40 * Math.cos(a * Math.PI / 180)} ${-30} ${-150 * Math.cos(a * Math.PI / 180) * 1.5} ${-40 - 30 * (i % 2)} Z" fill="${c}"/>`).join('')}</g></g>`;
+function sway(id, t, x, y, s = 1, ph = 0) { const g = $(id); if (!g) return; g.setAttribute('transform', `translate(${x} ${y}) scale(${s}) rotate(${1.2 * Math.sin(t * 1.1 + ph)})`);
+  const f = g.querySelector('.fr'); if (f) { const b = f.getBBox(); f.setAttribute('transform', `rotate(${3 * Math.sin(t * 1.7 + ph)} ${b.x + b.width / 2} ${b.y + b.height / 2})`); } }
+// Big jungle leaves framing the picture (foreground). side: 1 left edge, -1 right edge.
+const leafSvg = (id, x, y, s = 1, side = 1, c = '#1F5230') => `<g id="${id}" transform="translate(${x} ${y}) scale(${side * s} ${s})"><path d="M0 0 Q120 -90 260 -40 Q160 40 0 0 Z" fill="${c}"/><path d="M0 0 Q130 -40 250 -40" stroke="#163D23" stroke-width="5" fill="none"/></g>`;
+// Falling papers (leaflets): paperSvg(n) once, papers(t, t0) every frame; they tumble down from t0 and settle on the ground at y = floor.
+function paperSvg(n = 14, text = '') { let s = ''; for (let i = 0; i < n; i++) s += `<g class="pp" data-p="${i}"><rect x="-34" y="-24" width="68" height="48" rx="3" fill="#F7F1E1" stroke="#C9BFA6" stroke-width="2"/><path d="M-22 -8 L22 -8 M-22 4 L16 4 M-22 14 L10 14" stroke="#8A7F6A" stroke-width="4"/></g>`; return s; }
+function papers(t, t0 = 0, floor = 1250) { document.querySelectorAll('.pp').forEach(e => { const i = +e.dataset.p, k = t - t0 - (i % 7) * .18;
+  const x = (i * 157 + 60) % W + 60 * Math.sin(k * 1.8 + i), y = Math.min(floor - (i % 3) * 30, -80 + k * 260);
+  const rot = y >= floor - (i % 3) * 30 ? (i * 37) % 60 - 30 : 40 * Math.sin(k * 3 + i);
+  e.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(1 ${(.55 + .45 * Math.abs(Math.cos(k * 2.5 + i))).toFixed(3)})`);
+  e.setAttribute('opacity', k > 0 ? 1 : 0); }); }
+// Wooden post with a carved word (letters appear one by one with carve(id,t,a,b)). Base at (0,0).
+const postSvg = (id, word, h = 620) => `<g id="${id}"><rect x="-80" y="${-h}" width="160" height="${h}" fill="#9A7850"/><rect x="-80" y="${-h}" width="24" height="${h}" fill="#6F5235"/>
+  <path d="M-80 ${-h} L0 ${-h - 44} L80 ${-h} Z" fill="#6F5235"/>${[...word].map((ch, i) => `<text class="cv" data-p="${i}" x="10" y="${-h + 92 + i * 84}" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="82" fill="#24160A" opacity="0">${ch}</text>`).join('')}</g>`;
+function carve(id, t, a, b) { const g = $(id); if (!g) return; const L = g.querySelectorAll('.cv'); L.forEach(e => e.setAttribute('opacity', fade(t, a + (b - a) * +e.dataset.p / L.length, .12))); }
+// Rifle (bolt-action), muzzle to the right, centred on its grip.
+const rifleSvg = id => `<g id="${id}"><rect x="-70" y="-6" width="200" height="10" rx="3" fill="#2E2E2E"/><path d="M-120 -8 L-60 -8 L-50 6 L-70 22 L-124 14 Z" fill="#6B4A2A"/><rect x="-60" y="-10" width="120" height="16" rx="5" fill="#7A5A3A"/></g>`;
+// Thatched English cottage (1580s), door centre at (0,0) on the ground.
+const cottageSvg = (id, w = 260) => `<g id="${id}"><rect x="${-w / 2}" y="-170" width="${w}" height="170" fill="#C9B28A"/><path d="M${-w / 2 - 30} -160 L0 -300 L${w / 2 + 30} -160 Z" fill="#B08A4A"/>
+  <path d="M${-w / 2 - 30} -160 L${w / 2 + 30} -160" stroke="#8A6A35" stroke-width="10"/><rect x="-28" y="-110" width="56" height="110" fill="#5A3E26"/><rect x="${w / 2 - 70}" y="-130" width="40" height="40" fill="#F2C14E" class="cw"/></g>`;
+// Jungle backdrop: misty layered greens with trunks and palms; ground at y. Returns svg (call sway() on 'jp0'..'jp3' to move the palms).
+function jungle(y = 1080, night = false) {
+  const c = night ? ['#0F1F24', '#16302A', '#1C3B2C', '#0B1612'] : ['#9CC9A0', '#5E9A62', '#3C7A45', '#2A5A33'];
+  let s = `<rect width="${W}" height="${H}" fill="${c[0]}"/><path d="${wave(y - 420, 40, 380, 0)}" fill="${c[1]}"/>`;
+  for (let i = 0; i < 4; i++) s += palmSvg('jp' + i, 560 + (i % 2) * 120, night ? '#1E3A2A' : '#2F6B3A');
+  s += `<path d="${wave(y - 160, 30, 260, 2)}" fill="${c[2]}"/><rect y="${y}" width="${W}" height="${H - y}" fill="${c[3]}"/>`;
+  return s;
+}
+function jungleSway(t, y = 1080) { [[120, .9], [420, .7], [760, .8], [1000, 1]].forEach(([x, s], i) => sway('jp' + i, t, x, y - 120, s, i)); }

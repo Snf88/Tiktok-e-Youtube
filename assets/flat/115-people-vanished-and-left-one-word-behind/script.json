@@ -1,0 +1,72 @@
+{
+  "topic": "The Lost Colony of Roanoke: 115 English settlers vanished and left one carved word, CROATOAN",
+  "title": "115 People Vanished and Left One Word Behind",
+  "description": "In 1587 about 115 English settlers landed on Roanoke Island. When governor John White returned in August 1590, the colony was empty and only one word was carved on a post: CROATOAN. What happened to the Lost Colony of Roanoke?",
+  "tags": [
+    "roanoke",
+    "lost colony",
+    "croatoan",
+    "1590",
+    "unsolved mystery",
+    "history mystery"
+  ],
+  "hook_text": "115 PEOPLE VANISHED. 1 WORD LEFT",
+  "hashtags": [
+    "#Roanoke",
+    "#LostColony",
+    "#Croatoan"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "The Lost Colony of Roanoke: 115 people vanished and left one word carved on a post 🪵\nWhere do you think they went? 👇\n\n#roanoke #lostcolony #history #unsolvedmysteries",
+  "scenes": [
+    {
+      "narration": "115 people vanished and left behind one word.",
+      "graphic": {
+        "type": "label",
+        "text": "115 PEOPLE VANISHED"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In 1587, about 115 English settlers landed on Roanoke Island. A baby was born there: Virginia Dare, the first English child born in the Americas.",
+      "graphic": {
+        "type": "date",
+        "text": "1587"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Her grandfather, governor John White, sailed to England for supplies. Then war with Spain kept him away for three years.",
+      "graphic": {
+        "type": "label",
+        "text": "3 YEARS"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In August 1590, he finally came back. The settlement was empty. Not one person was left.",
+      "graphic": {
+        "type": "date",
+        "text": "AUGUST 1590"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Carved on a post was one word: Croatoan. Their agreed sign for danger was a cross. There was none.",
+      "graphic": {
+        "type": "label",
+        "text": "NO CROSS"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A storm drove White home before he could search. He never found them. So where did 115 people go?",
+      "graphic": {
+        "type": "label",
+        "text": "WHERE DID THEY GO?"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "previewed": true
+}

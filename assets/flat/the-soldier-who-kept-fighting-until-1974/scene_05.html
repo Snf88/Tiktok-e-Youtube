@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// His old commander arrives and orders him to stop; Onoda salutes and hands over his sword. Question on "would".
+const SOL = { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' };
+let h = svg() + `<g id="cam">${jungle(1080)}${person('cm', { coat: '#3E4C5E', trousers: '#22262F', hat: 'hair', hair: '#888' })}${person('o', SOL)}
+<g id="sw"><rect x="-6" y="-120" width="12" height="150" rx="4" fill="#C9D2DA"/><rect x="-22" y="26" width="44" height="10" rx="4" fill="${PAL.gold}"/><rect x="-7" y="34" width="14" height="40" rx="4" fill="#3A2A1E"/></g></g>
+${label('d', 'MARCH 1974', W / 2, 170, 110)}${label('o2', 'ORDER: STOP FIGHTING', W / 2, 330, 70, PAL.cream)}${label('q', 'WOULD YOU HAVE BELIEVED IT?', W / 2, 1270, 74, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); jungleSway(t);
+  const tc = at('commander', 0, 1.2), tq = at('would', 0, T * .65), k = 2.7;
+  pose('cm', t, { x: lerp(-80, 300, ease(fade(t, 0, tc + .4))), y: 1230 - 50 * k, scale: k, walk: t < tc + .4 ? 1.2 : 0, point: .7 * fade(t, tc + .5, .4) });
+  const give = fade(t, tc + 1.2, .8);
+  pose('o', t, { x: 760, y: 1230 - 50 * k, scale: k, dir: -1, point: .9 * span(t, tc + .3, tc + 1.2, .3) + .45 * give, look: 6 * give });
+  $('sw').setAttribute('transform', `translate(${lerp(760, 560, give)} ${1230 - 50 * k - 30 * k}) rotate(${lerp(10, 90, give)}) scale(${k * .8})`);
+  popLabel('d', t, .3); popLabel('o2', t, tc + .3); popLabel('q', t, tq);
+}
+</script></body></html>

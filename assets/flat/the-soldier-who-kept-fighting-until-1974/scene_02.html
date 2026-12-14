@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Leaflets flutter down through the jungle; Onoda reads one and shakes his head: "THE WAR IS OVER" then "FAKE?" on "fake".
+const SOL = { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' };
+let h = svg() + `<g id="cam">${jungle(1080)}${paperSvg(16)}${person('o', SOL)}${leafSvg('l1', -40, 1260, 2, 1)}</g>
+${label('d', '1945', W / 2, 170, 120)}${label('w', '"THE WAR IS OVER"', W / 2, 1270, 88, PAL.cream)}
+<g id="f" opacity="0"><rect x="640" y="430" width="330" height="150" rx="16" fill="none" stroke="${PAL.red}" stroke-width="12" transform="rotate(-12 805 505)"/><text x="805" y="545" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.red}" transform="rotate(-12 805 505)">FAKE?</text></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); jungleSway(t); papers(t, 0, 1180);
+  const tf = at('fake', 0, T * .55), k = 3;
+  pose('o', t, { x: lerp(380, 300, ease(fade(t, tf + .6, 1.5))), y: 1230 - 50 * k, scale: k, point: .45 * (1 - fade(t, tf + .4, .4)), look: 10 * Math.sin(t * 6) * span(t, tf, tf + 1.2, .2), walk: t > tf + .6 && t < tf + 2.1 ? 1.2 : 0, dir: t > tf + .6 ? -1 : 1 });
+  popLabel('d', t, at('1945', 0, .2)); popLabel('w', t, at('war', 0, 1.4), tf); popLabel('f', t, tf);
+}
+</script></body></html>

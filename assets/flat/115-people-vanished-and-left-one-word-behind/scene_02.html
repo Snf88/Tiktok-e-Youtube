@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// John White's ship sails for England; the year counter runs 1587 -> 1590 while Spanish warships block the sea. "3 YEARS" on "three".
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E7FA0"/><stop offset="1" stop-color="#CFD9E0"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<path id="sea" fill="#24496E"/>${barqueSvg('w')}<g transform="translate(${W} 0) scale(-1 1)">${barqueSvg('a1', '#E7C46A')}${barqueSvg('a2', '#E7C46A')}</g><path id="sea2" fill="#2D5D8C" opacity=".9"/></g>
+<g id="yc" opacity="0"><rect x="300" y="105" width="480" height="150" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/><text x="540" y="215" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.gold}" id="yr">1587</text></g>
+${label('y', 'STUCK FOR 3 YEARS', W / 2, 1270, 90, PAL.red)}${label('s', 'WAR WITH SPAIN', W / 2, 380, 72, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); $('sea').setAttribute('d', wave(860, 10, 300, t * 1.6)); $('sea2').setAttribute('d', wave(980, 14, 220, t * 2.2 + 1));
+  const ts = at('war', 0, T * .4);
+  barque('w', t, lerp(380, 220, ease(fade(t, 0, ts))), 900, .75);
+  barque('a1', t, lerp(-320, 360, ease(fade(t, ts - .2, 1.2))), 870, .55, 1); barque('a2', t, lerp(-520, 130, ease(fade(t, ts, 1.2))), 930, .5, 2); // mirrored group: x counts from the right
+  $('yc').setAttribute('opacity', fade(t, .2, .3)); count('yr', t, ts, ts + 1.8, 1587, 1590, v => String(Math.round(v)));
+  popLabel('s', t, ts); popLabel('y', t, at('three', 0, T * .7));
+}
+</script></body></html>

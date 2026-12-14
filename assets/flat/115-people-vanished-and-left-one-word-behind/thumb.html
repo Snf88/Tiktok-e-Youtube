@@ -1,0 +1,8 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: John White, shocked, big and front and centre beside the carved CROATOAN post in an empty village at dusk.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A55"/><stop offset=".6" stop-color="#C77D62"/><stop offset="1" stop-color="#E8A87C"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<path d="${wave(1080, 12, 500, 0)}" fill="#2F4A2E"/>${cottageSvg('c1')}<rect y="1150" width="${W}" height="800" fill="#4E6B34"/>${postSvg('p', 'CROATOAN', 1150)}${person('jw', { coat: '#2B3A55', trousers: '#1E2533', hat: 'top', hatColor: '#1E1E1E' })}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { $('c1').setAttribute('transform', 'translate(220 1120) scale(.8)'); $('p').setAttribute('transform', 'translate(820 1700)'); carve('p', 1, -1, 0);
+  pose('jw', 1, { x: 400, y: 1900 - 50 * 4.6, scale: 4.6, shock: .8, look: 6 }); }
+</script></body></html>

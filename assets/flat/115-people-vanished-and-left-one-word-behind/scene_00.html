@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Hook: an empty village at dusk; the carved CROATOAN post stands front and centre from frame one. "115 PEOPLE VANISHED" pops on "vanished".
+const BG = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A55"/><stop offset=".7" stop-color="#C77D62"/><stop offset="1" stop-color="#E8A87C"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+let h = svg() + `<g id="cam">${BG}${stars(25, 380)}<path d="${wave(1000, 10, 500, 0)}" fill="#2F4A2E"/>
+<g opacity=".85">${cottageSvg('c1')}${cottageSvg('c2')}${cottageSvg('c3')}</g><rect y="1060" width="${W}" height="300" fill="#4E6B34"/>
+${postSvg('p', 'CROATOAN', 900)}</g>
+${label('v', '115 PEOPLE VANISHED', W / 2, 170, 96, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .09, y: 40 }); twinkle(t);
+  $('c1').setAttribute('transform', 'translate(170 1020) scale(.8)'); $('c2').setAttribute('transform', 'translate(880 1010) scale(.75)'); $('c3').setAttribute('transform', 'translate(560 990) scale(.55)');
+  document.querySelectorAll('.cw').forEach(e => e.setAttribute('fill', '#3A2A1E')); // dark windows: nobody home
+  $('p').setAttribute('transform', `translate(${W / 2} 1240) rotate(${-2 + .6 * Math.sin(t * .7)})`); carve('p', t, -1, 0);
+  popLabel('v', t, at('vanished', 0, .5));
+}
+</script></body></html>
