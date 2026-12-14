@@ -61,6 +61,8 @@ Code, comments and commit messages are in English.
 10. **Style.** One art style for every scene and the thumbnail. Captions never cover the picture. Voices rotate between the four the owner picked (Edge Brian and Ava, Kokoro am_puck and af_heart; `voice.rotation`, chosen per title so a preview and its published video match). Main characters appear front and centre on thumbnails.
 11. **Next step: a Brazilian Portuguese channel.** Once Lost Ledger is well tuned, launch a second channel in pt-BR that reuses this system (separate config and secrets). Every weekly report says whether Lost Ledger is ready. Ready means: two weeks of daily videos with no failed runs, no owner corrections in the last 7 days, the YouTube audit approved, and stable views.
 
+12. **Every video improves (14 December 2026).** Each new video must be better than the earlier ones, in the niche or topic or in the look, until a pattern of success shows up. Every ready-made video carries at least one deliberate improvement, logged in `docs/growth-log.md` with the number it should move (views, likes, followers); later runs check the result and keep what works.
+
 ## Channel facts
 
 - YouTube: "Lost Ledger", @Lost-Ledger. TikTok: @_lostledger. Business email: losthedger.stories@gmail.com.
