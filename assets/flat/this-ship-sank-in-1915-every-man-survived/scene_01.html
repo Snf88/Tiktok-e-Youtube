@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Stuck in the Weddell Sea: the ship drifts slowly with the ice; month counter runs 0 to 10.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FA7C9"/><stop offset="1" stop-color="#D9E8F2"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><g id="icef"><rect y="860" width="3000" height="600" fill="#EAF4FA"/>
+${[0,1,2,3,4,5,6,7].map(i => floe(i * 330, 900 + (i % 3) * 120, 220, 30, '#F7FBFD')).join('')}</g>${barqueSvg('s')}
+${person('sh', { coat: '#5A3A2A', trousers: '#3A3228', hat: 'cap', hatColor: '#4A3A2A' })}</g>
+${label('st', 'STUCK: JAN 1915', W / 2, 170, 90)}<g id="cn" opacity="0"><rect x="240" y="1190" width="600" height="150" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/>
+<text x="540" y="1300" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.gold}"><tspan id="m">0</tspan> MONTHS</text></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); $('icef').setAttribute('transform', `translate(${-120 * t / T} 0)`);
+  barque('s', 0, 600, 960, 1.15, 0, 3); pose('sh', t, { x: 330, y: 1060 - 50 * 1.5, scale: 1.5, look: -10 + 6 * Math.sin(t), point: .4 });
+  popLabel('st', t, at('stuck', 0, .5)); const tm = at('drifted', 0, T * .6);
+  $('cn').setAttribute('opacity', fade(t, tm - .2, .3)); count('m', t, tm, T - .3, 0, 10);
+}
+</script></body></html>

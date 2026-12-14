@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Hook: the ice squeezes the ship; "1915" and "28 MEN" pop on the spoken words.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FA7C9"/><stop offset="1" stop-color="#D9E8F2"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="860" width="${W}" height="600" fill="#EAF4FA"/>
+${barqueSvg('s')}<path id="iL" fill="#F7FBFD" stroke="#9CC3DA" stroke-width="6"/><path id="iR" fill="#F7FBFD" stroke="#9CC3DA" stroke-width="6"/>${snowSvg(50)}</g>
+${label('y', '1915', W / 2, 180, 120)}${label('n', 'ALL 28 SURVIVED', W / 2, 1290, 96, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .09 }); snow(t, -60, 140);
+  const sq = ease(fade(t, .5, T * .6)); barque('s', t * (1 - sq), 540, 980, 1.2, 0, 7 * sq + 2 * Math.sin(t * 9) * sq);
+  $('iL').setAttribute('d', `M0 880 L${200 + 60 * sq} 860 L${300 + 60 * sq} 930 L${240 + 60 * sq} 1060 L0 1080 Z`);
+  $('iR').setAttribute('d', `M${W} 880 L${W - 200 - 60 * sq} 870 L${W - 300 - 60 * sq} 940 L${W - 230 - 60 * sq} 1070 L${W} 1080 Z`);
+  popLabel('y', t, at('1915', 0, .3)); popLabel('n', t, at('28', 0, T * .55));
+}
+</script></body></html>

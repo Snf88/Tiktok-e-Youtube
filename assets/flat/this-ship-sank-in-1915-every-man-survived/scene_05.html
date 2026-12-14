@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Deep sea: depth counter runs to 3,008 m, the wreck appears in a drone's light, ENDURANCE pops on the last word (loop to the hook).
+let h = svg() + `<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14425A"/><stop offset="1" stop-color="#030E16"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".6"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></radialGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sea)"/><rect y="1200" width="${W}" height="300" fill="#1E2626"/><g id="wr" opacity="0">${barqueSvg('w', '#55666A')}</g>
+<circle id="beam" r="320" fill="url(#lamp)"/><g id="dr"><rect x="-70" y="-30" width="140" height="60" rx="14" fill="#F2B632"/><circle cx="74" cy="0" r="16" fill="#FFF3C4"/></g></g>
+<g id="cn" opacity="0"><rect x="215" y="100" width="650" height="150" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/><text x="540" y="212" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.gold}"><tspan id="dp">0</tspan> M DEEP</text></g>
+${label('y', '2022', W / 2, 330, 90, PAL.cream)}${label('e', 'ENDURANCE', W / 2, 1300, 120)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 }); const tf = at('found', 0, .8), te = at('endurance', 0, T * .85);
+  const x = lerp(100, 820, ease(t / T)), y = 700 + 30 * Math.sin(t * 1.3);
+  $('dr').setAttribute('transform', `translate(${x} ${y})`); $('beam').setAttribute('cx', x + 90); $('beam').setAttribute('cy', y + 300);
+  $('wr').setAttribute('opacity', .2 + .8 * fade(t, tf + 1, 1)); barque('w', 0, 540, 1170, 1.25, 0, 4);
+  popLabel('y', t, at('2022', 0, .3)); $('cn').setAttribute('opacity', fade(t, tf - .2, .3)); count('dp', t, tf, tf + 2, 0, 3008);
+  popLabel('e', t, te);
+}
+</script></body></html>

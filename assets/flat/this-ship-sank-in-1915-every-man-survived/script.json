@@ -1,0 +1,77 @@
+{
+  "topic": "Shackleton's Endurance: crushed by ice in 1915, found 3,008 m deep in 2022",
+  "title": "This Ship Sank in 1915. Every Man Survived",
+  "description": "Ernest Shackleton's ship Endurance was trapped and crushed by Antarctic ice in 1915. All 28 men survived after an epic boat journey, and the wreck was found 3,008 metres deep in 2022.",
+  "tags": [
+    "shackleton",
+    "endurance",
+    "antarctica",
+    "shipwreck",
+    "survival",
+    "exploration history"
+  ],
+  "hook_text": "THE ICE CRUSHED IT. ALL 28 LIVED",
+  "hashtags": [
+    "#History",
+    "#Survival",
+    "#Shipwreck",
+    "#Antarctica",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "Their ship was crushed by Antarctic ice in 1915... and all 28 men still made it home 🧊🚣 The wreck was found 3,008 m deep in 2022. #history #survival #shackleton #shipwreck #lostledger",
+  "scenes": [
+    {
+      "narration": "In 1915, Antarctic ice crushed this ship. Yet all 28 men on board survived.",
+      "graphic": {
+        "type": "label",
+        "text": "28 MEN"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Ernest Shackleton's Endurance got stuck in the frozen Weddell Sea in January 1915, and drifted with the ice for ten months.",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 10
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In November, the ice crushed it, and it sank. The men camped on floating ice for months.",
+      "graphic": {
+        "type": "label",
+        "text": "SUNK"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In April 1916, they rowed three small boats to Elephant Island, a bare rock where no one would look for them.",
+      "graphic": {
+        "type": "label",
+        "text": "ELEPHANT ISLAND"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "So Shackleton and five men sailed a tiny boat about 1,300 kilometres to South Georgia, then crossed its mountains on foot. He came back for every man.",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 1300
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In 2022, the wreck was found 3,008 metres deep, with its name still on the back: Endurance.",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 3008
+      },
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "previewed": false
+}
