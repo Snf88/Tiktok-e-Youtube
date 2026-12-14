@@ -1,6 +1,5 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. When empty, Gemini invents a new topic.
-The Erfurt latrine disaster of 1184: a floor collapsed and dozens of nobles drowned in a cesspit
 The Children's Crusade of 1212: thousands of children marched to free Jerusalem
 The Cadaver Synod of 897: a pope dug up a dead pope and put the corpse on trial
 King Charles VI of France believed he was made of glass
