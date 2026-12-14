@@ -67,7 +67,7 @@ Code, comments and commit messages are in English.
 
 ## Known limits
 
-- YouTube API projects that have not passed Google's free audit can only upload private videos. The audit form has been submitted; until it is approved, videos also go to Telegram, and the owner publishes them by hand (or uploads them through YouTube Studio).
+- The YouTube API compliance review was approved on 14 Dec 2026: uploads go public (`publish.youtube.privacy: public`). The stored token only has the upload and readonly scopes, so the API cannot change an existing video's privacy; the owner does that in YouTube Studio.
 - The OAuth consent screen must stay "In production", otherwise the refresh token expires after 7 days.
 - TikTok API posts are `SELF_ONLY` until the TikTok app is audited, and TikTok says personal upload tools are not the intended use. The default path is Telegram, then posting from the phone. Never automate TikTok's website (terms of service); reading public pages is fine.
 - Pollinations without a key is unreliable from GitHub runners (503 errors). Cloudflare Workers AI is the main image source (10,000 free neurons per day, about 1,500 per video).
