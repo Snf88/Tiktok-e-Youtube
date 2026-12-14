@@ -1,0 +1,76 @@
+{
+  "topic": "Franklin's lost expedition of 1845: two ships and 129 men vanished in the Arctic; wrecks found in 2014 and 2016",
+  "title": "129 Men Sailed Into the Arctic and Vanished",
+  "description": "In 1845 Sir John Franklin sailed HMS Erebus and HMS Terror into the Arctic with 129 men to find the Northwest Passage. The ships froze in the ice, every man died, and the wrecks were only found in 2014 and 2016.",
+  "tags": [
+    "franklin expedition",
+    "hms erebus",
+    "hms terror",
+    "arctic",
+    "northwest passage",
+    "shipwreck",
+    "history mystery"
+  ],
+  "hook_text": "129 MEN SAILED IN. NONE CAME BACK",
+  "hashtags": [
+    "#History",
+    "#Mystery",
+    "#Shipwreck",
+    "#Arctic",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "129 men sailed into the Arctic in 1845. Not one came home 🧊⚓ Their ships were only found in 2014 and 2016. #history #mystery #shipwreck #arctic #lostledger",
+  "scenes": [
+    {
+      "narration": "In 1845, two ships and 129 men sailed into the Arctic. None of them came back.",
+      "graphic": {
+        "type": "label",
+        "text": "129 MEN"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Sir John Franklin led HMS Erebus and HMS Terror to find the Northwest Passage. Whalers saw them in July 1845. It was the last time.",
+      "graphic": {
+        "type": "label",
+        "text": "LAST SEEN"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In September 1846, both ships froze solid in the ice, near King William Island.",
+      "graphic": {
+        "type": "date",
+        "text": "1846"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A note left in a pile of stones said Franklin had died in June 1847. In April 1848, 105 survivors left the ships on foot.",
+      "graphic": {
+        "type": "counter",
+        "from": 129,
+        "to": 105
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "None of them made it home. Inuit hunters later told of men falling as they walked across the ice.",
+      "graphic": {
+        "type": "label",
+        "text": "NO SURVIVORS"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In 2014, divers found Erebus. In 2016, an Inuk hunter's tip led them to Terror, almost intact, as if its crew had just stepped out in 1845.",
+      "graphic": {
+        "type": "date",
+        "text": "2016"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "previewed": false
+}

@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// A line of men walks into a blizzard and fades; NO SURVIVORS pops on "none".
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#8FA6B8"/><rect y="980" width="${W}" height="600" fill="#E3EEF5"/>
+${[0,1,2,3,4].map(i => person('m' + i, { coat: ['#1D2A4A', '#3E4C5E', '#5A3A2A'][i % 3], trousers: '#22262F', hat: 'hood', hatColor: '#2B2B2B' })).join('')}
+<rect id="fog" width="${W}" height="${H}" fill="#DDE7EE" opacity="0"/>${snowSvg(120)}</g>
+${label('ns', 'NO SURVIVORS', W / 2, 200, 110, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); snow(t, -220, 320);
+  for (let i = 0; i < 5; i++) { pose('m' + i, t, { x: 900 - i * 170 - 60 * t, y: 1090 - 50 * 1.4, scale: 1.4, dir: -1, walk: .8, phase: i * 1.7 });
+    const fall = i === 2 ? ease(fade(t, at('falling', 0, T * .65), .6)) : 0; const g = $('m' + i); if (fall) g.setAttribute('transform', g.getAttribute('transform') + ` rotate(${-80 * fall} 0 40)`); }
+  $('fog').setAttribute('opacity', .55 * ease(t / T)); popLabel('ns', t, at('none', 0, .3));
+}
+</script></body></html>

@@ -184,3 +184,18 @@ function at(w, n = 0, d = 0) {
   const hits = (typeof WORDS === 'undefined' ? [] : WORDS).filter(x => String(x[0]).toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(k));
   return hits.length > n ? hits[n][1] : d;
 }
+// 1840s three-masted sailing ship (black hull, yellow stripe), facing right. barque(id,t,x,y,s,ph,tilt) bobs it.
+const barqueSvg = (id, sail = '#F2EAD8') => `<g id="${id}">
+  ${[-110, 0, 110].map((mx, i) => `<rect x="${mx - 5}" y="${-330 + i * 20}" width="10" height="${310 - i * 20}" fill="#3A2A1E"/>
+    <path d="M${mx - 70} ${-300 + i * 20} Q${mx} ${-280 + i * 20} ${mx + 70} ${-300 + i * 20} L${mx + 62} ${-200 + i * 20} Q${mx} ${-186 + i * 20} ${mx - 62} ${-200 + i * 20} Z" fill="${sail}"/>
+    <path d="M${mx - 60} ${-180 + i * 10} Q${mx} ${-162 + i * 10} ${mx + 60} ${-180 + i * 10} L${mx + 54} ${-90} Q${mx} ${-78} ${mx - 54} ${-90} Z" fill="${sail}"/>`).join('')}
+  <path d="M-230 -40 L240 -40 Q230 30 160 44 L-170 44 Q-226 30 -230 -40 Z" fill="#1C1E24"/><rect x="-226" y="-30" width="460" height="12" fill="${PAL.gold}"/>
+  <line x1="240" y1="-40" x2="330" y2="-110" stroke="#3A2A1E" stroke-width="8"/></g>`;
+function barque(id, t, x, y, s = 1, ph = 0, tilt = 0) { const g = $(id); if (!g) return;
+  g.setAttribute('transform', `translate(${x} ${y + 6 * Math.sin(t * 1.8 + ph)}) rotate(${tilt + 2 * Math.sin(t * 1.4 + ph)}) scale(${s})`); }
+// Ice floe (flat white slab with a blue edge). x, y = top-left.
+const floe = (x, y, w, h = 40, c = '#EAF4FA') => `<path d="M${x} ${y + h * .3} L${x + w * .2} ${y} L${x + w * .8} ${y + h * .1} L${x + w} ${y + h * .4} L${x + w * .9} ${y + h} L${x + w * .1} ${y + h} Z" fill="${c}"/><path d="M${x + w * .1} ${y + h} L${x + w * .9} ${y + h} L${x + w * .85} ${y + h + 14} L${x + w * .15} ${y + h + 14} Z" fill="#9CC3DA"/>`;
+// Falling snow: snowSvg(n) once, then snow(t) every frame (wind = sideways drift in px/s).
+function snowSvg(n = 70) { let s = ''; for (let i = 0; i < n; i++) s += `<circle class="sn" data-x="${(i * 137) % W}" data-p="${(i * 61) % 100 / 100}" r="${3 + (i % 4) * 2}" fill="#FFFFFF" opacity=".85"/>`; return s; }
+function snow(t, wind = -40, speed = 160) { document.querySelectorAll('.sn').forEach(e => { const p = +e.dataset.p, y = ((t * speed + p * H) % H);
+  e.setAttribute('cx', ((+e.dataset.x + wind * t + 30 * Math.sin(t + p * 9)) % W + W) % W); e.setAttribute('cy', y); }); }
