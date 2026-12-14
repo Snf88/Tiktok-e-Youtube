@@ -1,6 +1,5 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. When empty, Gemini invents a new topic.
-The Children's Crusade of 1212: thousands of children marched to free Jerusalem
 The Cadaver Synod of 897: a pope dug up a dead pope and put the corpse on trial
 King Charles VI of France believed he was made of glass
 Halley's Comet in 1066: the omen stitched into the Bayeux Tapestry before the Norman invasion
