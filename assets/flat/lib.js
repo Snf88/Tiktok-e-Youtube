@@ -176,3 +176,11 @@ function frame(t, T) {
   r.style.transformOrigin = '50% 45%'; r.style.transform = k < 1 ? `scale(${s.toFixed(4)})` : '';
   r.style.filter = k < 1 ? `brightness(${(1.25 - .25 * k).toFixed(3)})` : '';
 }
+// Voice sync: when is a word spoken in this scene? at('glass') -> start second of the first word that starts
+// with "glass" (case and punctuation ignored); n picks a later match; d is the fallback when timings are missing.
+// Example: popLabel('date', t, at('1392', 0, .2)). WORDS comes from flat.py ([[text, start, end], ...]).
+function at(w, n = 0, d = 0) {
+  const k = String(w).toLowerCase().replace(/[^a-z0-9']/g, '');
+  const hits = (typeof WORDS === 'undefined' ? [] : WORDS).filter(x => String(x[0]).toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(k));
+  return hits.length > n ? hits[n][1] : d;
+}

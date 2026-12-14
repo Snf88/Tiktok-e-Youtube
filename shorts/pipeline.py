@@ -65,7 +65,8 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
         secs, words = tts.synthesize(s["narration"], cfg, audio)  # Edge is deterministic: same text, same voice
         seconds = secs + gap
         all_words += [Word(w.start + t0, w.end + t0, w.text) for w in words]
-        scenes.append({"audio": audio, "seconds": seconds})
+        scenes.append({"audio": audio, "seconds": seconds,
+                       "words": [[w.text, round(w.start, 3), round(w.end, 3)] for w in words]})
         t0 += seconds
 
     print("[3/5] images")

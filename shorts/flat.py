@@ -8,6 +8,7 @@ Any failure returns None so the caller falls back to the illustrated picture.
 from __future__ import annotations
 
 import base64
+import json
 import subprocess
 from pathlib import Path
 
@@ -35,18 +36,22 @@ def ready_for(topic: str | None) -> Path | None:
     return None
 
 
-def _page(html: Path, w: int, h: int) -> str:
+def _page(html: Path, w: int, h: int, words: list | None = None) -> str:
     font = base64.b64encode((ROOT / "assets/fonts/Anton-Regular.ttf").read_bytes()).decode()
     lib = (FLAT / "lib.js").read_text(encoding="utf-8") if (FLAT / "lib.js").exists() else ""
     head = (f"<style>@font-face{{font-family:Anton;src:url(data:font/ttf;base64,{font})}}"
             f"html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:#0b0d12}}</style>"
-            f"<script>const W={w},H={h};{lib}</script>")
+            f"<script>const W={w},H={h},WORDS={json.dumps(words or [])};{lib}</script>")
     body = html.read_text(encoding="utf-8")
     return body.replace("<head>", "<head>" + head, 1) if "<head>" in body else head + body
 
 
-def render_scene(html: Path, seconds: float, cfg: dict, out: Path) -> Path | None:
-    """MP4 (no audio) of the scene, sized to the picture band."""
+def render_scene(html: Path, seconds: float, cfg: dict, out: Path, words: list | None = None) -> Path | None:
+    """MP4 (no audio) of the scene, sized to the picture band.
+
+    `words` are the narration's word timings for this scene, [[text, start, end], ...] in scene seconds;
+    the page sees them as WORDS, and lib.js `at("word")` returns when a word is spoken (sync labels to voice).
+    """
     try:
         from playwright.sync_api import sync_playwright
         from .motion import _browser
@@ -59,7 +64,7 @@ def render_scene(html: Path, seconds: float, cfg: dict, out: Path) -> Path | Non
         with sync_playwright() as p:
             b = _browser(p)
             pg = b.new_page(viewport={"width": w, "height": h})
-            pg.set_content(_page(html, w, h))
+            pg.set_content(_page(html, w, h, words))
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(150)
             for f in range(frames):
