@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Hook: soldier with a machine gun on the left, a row of emus on the right; 1932 and VS pop on the words.
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C77A"/><stop offset="1" stop-color="#FBE6B8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="860" cy="260" r="110" fill="#FFF2C8"/><rect y="900" width="${W}" height="600" fill="#C9A15F"/><path d="M0 900 L1080 900 L1080 930 L0 930 Z" fill="#B38B4A"/>${mgSvg('g')}${person('s', { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' })}${[0,1,2,3,4].map(i => emuSvg('e' + i)).join('')}</g>
+${label('y', '1932', W / 2, 180, 120)}${label('v', 'SOLDIERS VS EMUS', W / 2, 1290, 92, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); $('g').setAttribute('transform', 'translate(300 1060)'); pose('s', t, { x: 190, y: 1060 - 50 * 1.6, scale: 1.6, point: .35 });
+  for (let i = 0; i < 5; i++) poseEmu('e' + i, t, { x: 640 + i * 95, y: 1000 + (i % 2) * 70, s: 1.1, dir: -1, phase: i, peck: i === 1 ? .5 + .5 * Math.sin(t * 3) : 0 });
+  popLabel('y', t, at('1932', 0, .3)); popLabel('v', t, at('birds', 0, 1.6));
+}
+</script></body></html>

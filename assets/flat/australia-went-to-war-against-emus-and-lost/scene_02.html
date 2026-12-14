@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Major Meredith and two soldiers march in with two machine guns; labels pop on the words.
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C77A"/><stop offset="1" stop-color="#FBE6B8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="860" cy="260" r="110" fill="#FFF2C8"/><rect y="900" width="${W}" height="600" fill="#C9A15F"/><path d="M0 900 L1080 900 L1080 930 L0 930 Z" fill="#B38B4A"/>${mgSvg('g1')}${mgSvg('g2')}${person('mj', { hat: 'cap', hatColor: '#5E6B3A', coat: '#7A6A3A', trousers: '#5E6B3A' })}${person('s1', { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' })}${person('s2', { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' })}</g>
+${label('d', 'NOVEMBER 1932', W / 2, 170, 96)}${label('m', 'MAJOR MEREDITH', W / 2, 330, 80, PAL.cream)}${label('b', '10,000 BULLETS', W / 2, 1290, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); const k = ease(clamp(t / (T * .6)));
+  [['mj', 0], ['s1', 1], ['s2', 2]].forEach(([id, i]) => pose(id, t, { x: lerp(-200, 330 + i * 200, k), y: 1080 + (i % 2) * 40 - 50 * 1.6, scale: 1.6, walk: k < 1 ? 1.4 : 0, phase: i, point: id === 'mj' ? fade(t, T * .7, .4) * .5 : 0 }));
+  $('g1').setAttribute('transform', `translate(${lerp(-100, 600, k)} 1140) scale(1.2)`); $('g2').setAttribute('transform', `translate(${lerp(-300, 860, k)} 1100) scale(1.2)`);
+  popLabel('d', t, at('november', 0, .3), at('major', 0, 1.6)); popLabel('m', t, at('major', 0, 1.6)); popLabel('b', t, at('10000', 0, at('bullets', 0, T * .8) - .4));
+}
+</script></body></html>

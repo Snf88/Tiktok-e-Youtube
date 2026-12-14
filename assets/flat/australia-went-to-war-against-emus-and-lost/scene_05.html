@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Soldiers walk away left; emus take over the field and one struts in front. EMUS WIN pops on "birds".
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C77A"/><stop offset="1" stop-color="#FBE6B8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="860" cy="260" r="110" fill="#FFF2C8"/><rect y="900" width="${W}" height="600" fill="#C9A15F"/><path d="M0 900 L1080 900 L1080 930 L0 930 Z" fill="#B38B4A"/>${person('s1', { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' })}${person('s2', { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' })}${[0,1,2,3,4,5].map(i => emuSvg('e' + i)).join('')}</g>
+${label('g', 'THE ARMY GAVE UP', W / 2, 170, 96)}${label('w', 'WINNER: THE EMUS?', W / 2, 1290, 90, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 });
+  ['s1', 's2'].forEach((id, i) => pose(id, t, { x: 360 - i * 150 - 110 * t, y: 1060 - 50 * 1.5, scale: 1.5, dir: -1, walk: 1.2, phase: i }));
+  for (let i = 0; i < 6; i++) poseEmu('e' + i, t, { x: lerp(1200 + i * 60, 380 + i * 120, ease(fade(t, .6 + i * .12, 2))), y: 1000 + (i % 3) * 70, s: i === 2 ? 1.6 : 1, dir: -1, run: t < 2.4 ? 1.8 : 0, phase: i, peck: t > 2.6 && i !== 2 ? .5 + .5 * Math.sin(t * 3 + i) : 0 });
+  popLabel('g', t, at('army', 0, .3)); popLabel('w', t, at('birds', 0, T * .8));
+}
+</script></body></html>

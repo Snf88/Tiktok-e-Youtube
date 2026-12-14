@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Wheat field; emus pour in and the counter runs to 20,000; the wheat shrinks.
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C77A"/><stop offset="1" stop-color="#FBE6B8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="860" cy="260" r="110" fill="#FFF2C8"/><rect y="900" width="${W}" height="600" fill="#C9A15F"/><path d="M0 900 L1080 900 L1080 930 L0 930 Z" fill="#B38B4A"/><g id="wheat">${Array.from({ length: 22 }, (_, i) => `<path class="wt" data-p="${i}" d="M${20 + i * 48} 1300 Q${30 + i * 48} 1100 ${24 + i * 48} 1000" stroke="#E2B640" stroke-width="10" fill="none"/>`).join('')}</g>
+${[0,1,2,3,4,5,6,7].map(i => emuSvg('e' + i)).join('')}${person('f', { coat: '#8A6A45', trousers: '#4A3A2A', hat: 'top', hatColor: '#6B4A2A' })}</g>
+${label('l', 'WHEAT FARMS', W / 2, 170, 90)}<g id="cn" opacity="0"><rect x="240" y="1180" width="600" height="150" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/>
+<text x="540" y="1290" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.gold}"><tspan id="n">0</tspan> EMUS</text></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const te = at('emus', 0, T * .5);
+  pose('f', t, { x: 160, y: 1120 - 50 * 1.5, scale: 1.5, shock: fade(t, te + .6, .5) });
+  for (let i = 0; i < 8; i++) poseEmu('e' + i, t, { x: lerp(1300 + i * 60, 420 + (i % 4) * 160, ease(fade(t, te - .3 + i * .1, 1.5))), y: 1040 + (i % 3) * 90, s: 1, dir: -1, run: t < te + 1.5 ? 2 : 0, phase: i, peck: t > te + 1.6 ? .5 + .5 * Math.sin(t * 4 + i) : 0 });
+  document.querySelectorAll('.wt').forEach(e => e.setAttribute('transform', `translate(0 ${300 * fade(t, te + 1, 2) * (+e.dataset.p > 6 ? 1 : 0)})`));
+  popLabel('l', t, at('wheat', 0, .8)); $('cn').setAttribute('opacity', fade(t, te - .2, .3)); count('n', t, te, te + 1.6, 0, 20000);
+}
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Truck with a gun chases emus; the emus pull away. OUTRUN pops on "outran".
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C77A"/><stop offset="1" stop-color="#FBE6B8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="860" cy="260" r="110" fill="#FFF2C8"/><rect y="900" width="${W}" height="600" fill="#C9A15F"/><path d="M0 900 L1080 900 L1080 930 L0 930 Z" fill="#B38B4A"/><g id="dust">${[0,1,2,3,4].map(i => `<circle class="du" data-p="${i}" r="30" fill="#E8C98A"/>`).join('')}</g>${truckSvg('tr')}${person('s', { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' })}${mgSvg('g')}${[0,1,2,3].map(i => emuSvg('e' + i)).join('')}</g>
+${label('o', 'THE BIRDS OUTRAN IT', W / 2, 1290, 86, PAL.red)}${label('sp', 'SPLIT UP', W / 2, 170, 100)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const to = at('outran', 0, T * .75), tx = lerp(-60, 380, clamp(t / T));
+  const b = 3 * Math.sin(t * 18); $('tr').setAttribute('transform', `translate(${tx} ${1150 + b})`);
+  pose('s', t, { x: tx - 60, y: 1030 + b - 50 * 1.1, scale: 1.1, point: .4 }); $('g').setAttribute('transform', `translate(${tx + 10} ${1036 + b}) scale(.8)`);
+  document.querySelectorAll('.du').forEach(e => { const p = +e.dataset.p, k = (t * 1.5 + p / 5) % 1; e.setAttribute('cx', tx - 200 - k * 200); e.setAttribute('cy', 1130 - k * 60); e.setAttribute('opacity', .7 * (1 - k)); e.setAttribute('r', 20 + 40 * k); });
+  for (let i = 0; i < 4; i++) poseEmu('e' + i, t, { x: lerp(560 + i * 110, 1250 + i * 140, ease(fade(t, to - 1, 2.5))) + 20 * Math.sin(t * 3 + i), y: 1030 + (i % 2) * 100 + (i - 1.5) * 40 * fade(t, .3, 1), s: 1, run: 2.6, phase: i * 1.3 });
+  popLabel('sp', t, at('split', 0, .5)); popLabel('o', t, to);
+}
+</script></body></html>

@@ -1,0 +1,76 @@
+{
+  "topic": "The Great Emu War of 1932: Australian soldiers with machine guns lost to 20,000 emus",
+  "title": "Australia Went to War Against Emus and Lost",
+  "description": "In 1932 Australia sent Major Meredith, two soldiers and two machine guns to fight about 20,000 emus eating wheat farms in Western Australia. The birds scattered, outran the trucks, and the army gave up.",
+  "tags": [
+    "emu war",
+    "australia",
+    "1932",
+    "weird history",
+    "military history",
+    "history facts"
+  ],
+  "hook_text": "SOLDIERS VS BIRDS. THE BIRDS WON",
+  "hashtags": [
+    "#WeirdHistory",
+    "#History",
+    "#Australia",
+    "#EmuWar",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "In 1932 Australia sent soldiers with machine guns to fight 20,000 emus... and lost 🪖🐦 #history #weirdhistory #emuwar #australia #lostledger",
+  "scenes": [
+    {
+      "narration": "In 1932, Australia sent soldiers with machine guns to fight birds. The birds won.",
+      "graphic": {
+        "type": "date",
+        "text": "1932"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "After the First World War, veterans farmed wheat in Western Australia. Then about 20,000 emus arrived and ate their crops.",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 20000
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "So in November 1932, Major Meredith came with two soldiers, two machine guns and 10,000 bullets.",
+      "graphic": {
+        "type": "label",
+        "text": "10,000 BULLETS"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "But the emus split into small groups. When the soldiers chased them in a truck, the birds simply outran it.",
+      "graphic": {
+        "type": "label",
+        "text": "OUTRUN"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "After about a month, Meredith claimed 986 dead emus, using 9,860 bullets. That is ten bullets for every bird.",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 9860
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "The army gave up, and the emus stayed. So who really won the war: the soldiers, or the birds?",
+      "graphic": {
+        "type": "label",
+        "text": "EMUS WIN"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "previewed": false
+}

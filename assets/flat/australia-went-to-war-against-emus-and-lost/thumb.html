@@ -1,0 +1,6 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: a shocked soldier front and centre; a giant emu towers over him.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C77A"/><stop offset="1" stop-color="#FBE6B8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="860" cy="260" r="110" fill="#FFF2C8"/><rect y="900" width="${W}" height="600" fill="#C9A15F"/><path d="M0 900 L1080 900 L1080 930 L0 930 Z" fill="#B38B4A"/><rect y="1100" width="${W}" height="820" fill="#C9A15F"/>${emuSvg('e')}${person('s', { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' })}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { poseEmu('e', 1, { x: 700, y: 1250, s: 3.2, dir: -1 }); pose('s', 1, { x: 400, y: 1920 - 50 * 4, scale: 4, shock: .8, look: 8 }); }
+</script></body></html>

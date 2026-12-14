@@ -199,3 +199,19 @@ const floe = (x, y, w, h = 40, c = '#EAF4FA') => `<path d="M${x} ${y + h * .3} L
 function snowSvg(n = 70) { let s = ''; for (let i = 0; i < n; i++) s += `<circle class="sn" data-x="${(i * 137) % W}" data-p="${(i * 61) % 100 / 100}" r="${3 + (i % 4) * 2}" fill="#FFFFFF" opacity=".85"/>`; return s; }
 function snow(t, wind = -40, speed = 160) { document.querySelectorAll('.sn').forEach(e => { const p = +e.dataset.p, y = ((t * speed + p * H) % H);
   e.setAttribute('cx', ((+e.dataset.x + wind * t + 30 * Math.sin(t + p * 9)) % W + W) % W); e.setAttribute('cy', y); }); }
+// Emu facing right; feet at (0,0). poseEmu(id,t,{x,y,s,dir,run (strides/s),phase,peck (0..1)}).
+const emuSvg = id => `<g id="${id}"><g class="lL"><line x1="-6" y1="-90" x2="-6" y2="0" stroke="#7A6A4A" stroke-width="7" stroke-linecap="round"/><path d="M-6 0 l18 0" stroke="#7A6A4A" stroke-width="6" stroke-linecap="round"/></g>
+  <g class="lR"><line x1="6" y1="-90" x2="6" y2="0" stroke="#6A5A3A" stroke-width="7" stroke-linecap="round"/><path d="M6 0 l18 0" stroke="#6A5A3A" stroke-width="6" stroke-linecap="round"/></g>
+  <path d="M-70 -110 Q-60 -170 10 -160 Q60 -150 50 -110 Q30 -80 -30 -84 Q-66 -88 -70 -110 Z" fill="#4A3C2C"/><path d="M-60 -120 Q-30 -150 20 -140" stroke="#5E4D3A" stroke-width="6" fill="none"/>
+  <g class="nk"><path d="M30 -150 Q46 -200 40 -250" stroke="#5A6A7A" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="42" cy="-256" r="14" fill="#3A3A3A"/><path d="M54 -258 L74 -254 L54 -250 Z" fill="#2A2A2A"/><circle cx="46" cy="-260" r="3" fill="#F2B632"/></g></g>`;
+function poseEmu(id, t, p) { const g = $(id); if (!g) return; const q = Object.assign({ s: 1, dir: 1, run: 0, phase: 0, peck: 0 }, p);
+  const c = t * 2 * Math.PI * q.run + q.phase, sw = q.run ? 30 * Math.sin(c) : 0, bob = q.run ? 6 * Math.abs(Math.sin(c)) : 1.5 * Math.sin(t * 2 + q.phase);
+  g.setAttribute('transform', `translate(${q.x} ${q.y - bob}) scale(${q.dir * q.s} ${q.s})`);
+  g.querySelector('.lL').setAttribute('transform', `rotate(${sw} -6 -90)`); g.querySelector('.lR').setAttribute('transform', `rotate(${-sw} 6 -90)`);
+  g.querySelector('.nk').setAttribute('transform', `rotate(${q.peck * 95 + (q.run ? 12 : 3 * Math.sin(t * 1.7 + q.phase))} 30 -150)`); }
+// 1930s army truck facing right, wheels on y = 0.
+const truckSvg = id => `<g id="${id}"><rect x="-170" y="-120" width="200" height="80" fill="#5E6B3A"/><path d="M30 -150 L110 -150 L140 -100 L150 -40 L30 -40 Z" fill="#6E7B46"/><rect x="50" y="-140" width="50" height="40" fill="#BFD6E2"/>
+  <rect x="-180" y="-46" width="340" height="16" fill="#3A3A2A"/><g class="wh"><circle cx="-110" cy="-16" r="30" fill="#222"/><circle cx="-110" cy="-16" r="10" fill="#888"/></g><g class="wh2"><circle cx="90" cy="-16" r="30" fill="#222"/><circle cx="90" cy="-16" r="10" fill="#888"/></g></g>`;
+// Machine gun on a tripod, muzzle to the right; feet at (0,0).
+const mgSvg = id => `<g id="${id}"><line x1="0" y1="-60" x2="-40" y2="0" stroke="#3A3A3A" stroke-width="7"/><line x1="0" y1="-60" x2="40" y2="0" stroke="#3A3A3A" stroke-width="7"/>
+  <rect x="-50" y="-80" width="150" height="20" rx="6" fill="#2E2E2E"/><rect x="-20" y="-92" width="70" height="44" rx="10" fill="#4A4A40"/><circle cx="20" cy="-100" r="22" fill="#2E2E2E"/><path class="fl" d="M104 -70 l40 -16 l-10 16 l10 16 Z" fill="#F2B632" opacity="0"/></g>`;
