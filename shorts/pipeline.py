@@ -112,12 +112,13 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
             thumb_img = scenes[0]["image"]
     thumb = make_thumbnail(thumb_img, sc["hook_text"], cfg, work / "thumbnail.jpg")
 
-    hashtags = list(dict.fromkeys(sc["hashtags"] + cfg["channel"].get("hashtags", [])))
+    hashtags = script.youtube_hashtags(sc.get("hashtags", []), cfg["channel"].get("hashtags", []),
+                                       int(cfg["channel"].get("max_hashtags", 3)))
     tag_line = " ".join(hashtags)
     for s in sc["scenes"]:
         s.pop("_seed", None)
     meta = {**{k: sc[k] for k in ("topic", "title", "description", "tags", "hook_text")},
-            "tiktok_caption": sc.get("tiktok_caption", ""),
+            "tiktok_caption": script.tidy_caption(sc.get("tiktok_caption", "")),
             "hashtags": hashtags,
             "full_description": f"{sc['description']}\n\n{tag_line}",
             "caption": f"{sc['title']} {tag_line}",
@@ -157,7 +158,7 @@ def publish(meta: dict, cfg: dict) -> dict:
             if not meta.get("previewed"):
                 notify.send_video(meta["video"], f"{meta['caption']}{yt}\n\n"
                                   "Feedback? Responde a este vídeo (ex.: 👍 / 👎 voz rápida / mais imagens) "
-                                  "e o próximo já aplica.")
+                                  "e o próximo já aplica.", name=f"{slug(meta['title'])}.mp4")
             if meta.get("tiktok_caption"):  # owner rule: TikTok caption always ready to copy
                 notify.send_text(meta["tiktok_caption"])
             results["telegram"] = "sent"

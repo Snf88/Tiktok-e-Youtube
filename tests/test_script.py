@@ -26,3 +26,17 @@ def test_pick_voice_is_stable_per_title():
     first = pick_voice(cfg, sc)["voice"]["name"]
     assert first in "abc" and pick_voice(cfg, sc)["voice"]["name"] == first
     assert pick_voice({"voice": {"engine": "edge", "name": "x"}}, sc)["voice"]["name"] == "x"
+
+
+def test_tidy_caption_keeps_text_and_few_specific_hashtags():
+    from shorts.script import tidy_caption
+    cap = "The Emu War of 1932: soldiers lost to birds 🐦\nWho won? 👇 #history #fyp #emuwar #Viral #australia #ww1 #lostledger"
+    out = tidy_caption(cap)
+    assert out.startswith("The Emu War of 1932")
+    assert out.splitlines()[-1] == "#history #emuwar #australia #ww1"
+    assert "#fyp" not in out and "#viral" not in out.lower()
+
+
+def test_youtube_hashtags_specific_first_max_three():
+    from shorts.script import youtube_hashtags
+    assert youtube_hashtags(["#EmuWar", "#australia", "#1932"], ["#history", "#shorts"]) == ["#emuwar", "#australia", "#history"]

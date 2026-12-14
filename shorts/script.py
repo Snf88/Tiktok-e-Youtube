@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 from . import llm
 
@@ -82,9 +83,10 @@ Rules:
 - graphic (optional, per scene, use in 2-3 scenes at most): an animated on-screen graphic for a key fact said in
   that scene. One of {{"type": "date", "text": "1947"}}, {{"type": "counter", "from": 0, "to": 23, "unit": "",
   "label": "CREW FOUND DEAD"}}, {{"type": "label", "text": "NO SURVIVORS"}}. Only facts stated in the narration.
-- tiktok_caption: ready-to-paste TikTok caption: one curiosity line (max 100 characters, can use 1 emoji), one line
-  asking viewers what they think, then 4-6 hashtags (mix of specific and broad like #history #mystery
-  #unsolvedmysteries). Must match the narration's facts.
+- tiktok_caption: ready-to-paste TikTok caption. Line 1 starts with the words people would search for (the story's
+  name, e.g. "The Great Emu War of 1932:") and ends on a curiosity hook (max 100 characters, can use 1 emoji); line 2
+  asks viewers what they think; then 3-4 hashtags, mostly specific to the story plus #history (TikTok SEO 2026: the
+  first words of the caption weigh most; no #fyp/#viral). Must match the narration's facts.
 
 Reply with JSON only:
 {{"topic": "...", "title": "...", "description": "...", "tags": ["..."], "hook_text": "...", "hashtags": ["#..."], "thumbnail_prompt": "...", "tiktok_caption": "...",
@@ -119,8 +121,29 @@ def validate(script: dict, cfg: dict) -> dict:
         first = str(script.get("description", "")).split(".")[0].strip()
         cap = (f"{first}. What do you think happened? 👇\n\n"
                + " ".join(dict.fromkeys(script["hashtags"] + ["#history", "#mystery", "#unsolvedmysteries"])))
-    script["tiktok_caption"] = cap[:2200]
+    script["tiktok_caption"] = tidy_caption(cap)[:2200]
     return script
+
+
+GENERIC_TAGS = {"#fyp", "#foryou", "#foryoupage", "#viral", "#xyzbca", "#trending", "#fy", "#explore", "#shorts"}
+
+
+def tidy_caption(cap: str, max_tags: int = 4) -> str:
+    """TikTok caption: keep the text, then at most `max_tags` hashtags with generic ones (#fyp, #viral) removed.
+    2026 TikTok SEO guides: 1-4 specific hashtags beat long generic lists; the first line carries the keywords."""
+    cap = str(cap or "").strip()
+    tags = list(dict.fromkeys(h.lower() for h in re.findall(r"#\w+", cap)))
+    text = re.sub(r"[ \t]*#\w+", "", cap)
+    text = "\n".join(line.rstrip() for line in text.splitlines()).strip()
+    keep = [h for h in tags if h not in GENERIC_TAGS][:max_tags]
+    return f"{text}\n\n{' '.join(keep)}".strip() if keep else text
+
+
+def youtube_hashtags(specific: list, channel: list, n: int = 3) -> list:
+    """YouTube shows the first 3 hashtags above the title and guides advise 2-3: the story's own tags first,
+    then the channel's broad ones."""
+    out = list(dict.fromkeys(("#" + str(h).lstrip("#")).lower() for h in list(specific)[:max(1, n - 1)] + list(channel)))
+    return out[:n]
 
 
 REVIEW = """You are a strict editor for viral history Shorts. Improve this script and return the SAME JSON shape.

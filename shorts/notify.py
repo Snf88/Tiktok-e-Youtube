@@ -18,12 +18,13 @@ def _chat() -> str:
     return "".join(os.environ["TELEGRAM_CHAT_ID"].split())
 
 
-def send_video(path: str, caption: str) -> None:
+def send_video(path: str, caption: str, name: str = "short.mp4") -> None:
+    """name: the file name the owner sees and saves; TikTok reads it when indexing, so pass a descriptive one."""
     with open(path, "rb") as f:
         r = requests.post(_api("sendVideo"), timeout=300,
                           data={"chat_id": _chat(), "caption": caption[:1024],
                                 "supports_streaming": "true"},
-                          files={"video": ("short.mp4", f, "video/mp4")})
+                          files={"video": (name, f, "video/mp4")})
     r.raise_for_status()
 
 
