@@ -18,6 +18,12 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50] or "video"
 
 
+def per_day(cfg: dict, day: str) -> int:
+    """Scheduled videos allowed on `day`: publish.per_day, or publish.per_day_on[day] for a one-off change."""
+    pub = cfg.get("publish", {})
+    return int((pub.get("per_day_on") or {}).get(day, pub.get("per_day", 1)))
+
+
 def pick_voice(cfg: dict, sc: dict) -> dict:
     """Owner wants different voices across videos: voice.rotation lists the ones he picked.
     The choice depends only on the title, so a preview and the published video use the same voice."""
@@ -174,7 +180,7 @@ def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: 
     from datetime import datetime, timezone
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if (os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not revise
-            and sum(e.get("date") == today for e in history.load(cfg)) >= int(cfg.get("publish", {}).get("per_day", 1))):
+            and sum(e.get("date") == today for e in history.load(cfg)) >= per_day(cfg, today)):
         print(f"today's videos are already made ({today}); the scheduled run skips")
         return {"skipped": True}
     print(f"stats updated for {stats.refresh(cfg)} videos")
