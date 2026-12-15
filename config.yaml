@@ -91,7 +91,7 @@ images:
     no text, no letters, no watermark, not photographic, not 3D
 
 publish:
-  per_day: 2                   # owner, 13 Dec 2026: two videos a day when possible (scheduled runs at 10:17 and 16:17 UTC)
+  per_day: 2                   # owner, 13 Dec 2026: two videos a day when possible (scheduled runs at 16:17 and 19:47 UTC since 15 Dec, US afternoon)
   per_day_on:                  # one-off days with a different number of scheduled videos
     "2026-12-15": 1            # owner, 14 Dec: he makes the Children's Crusade public himself; the runs add only one
   youtube:

@@ -71,3 +71,13 @@ data/history.json on publish):**
 **Next:** a recurring format to test, "What if you lived in ...?" / "X vs history" (fits style B and the 'you'
 hook); a "NO AI" style line is not true for us (the voices are AI), so do not use it.
 Ask the owner to run TikTok's Account check for the Ourang Medan 0-view video.
+
+## 2026-12-15 (first 1,000 views)
+**YouTube (API, 07:45 UTC):** Erfurt "The Meeting That Ended in a Sewage Pit" 1,070 views / 19 likes in 12 h
+(39 s, public 19:49 UTC). Pied Piper 194 / 6 (48 s, 15:33 UTC), pig trial 62 / 0 (41 s, 09:51 UTC), Hope Diamond 5
+(54 s, 13:06 UTC), Ourang Medan 3 (45 s). Children's Crusade (19:47 UTC) and Green Children are still private.
+**What set Erfurt apart:** the shortest video (39 s); a gross, absurd, very visual hook ("NOBLES FELL INTO A SEWAGE
+PIT"); posted in the evening in Europe, which is the US afternoon. The pig (also absurd, 41 s) went out at 09:51 UTC
+and stalled, so posting time is the strongest candidate.
+**Changed:** E6, scheduled runs moved from 10:17/16:17 to 16:17/19:47 UTC (11:17 and 14:47 in New York). Measure:
+YouTube views at 24 h of the next 4 videos against the 10:17 ones. Keep short (under 40 s) and absurd-first hooks.
