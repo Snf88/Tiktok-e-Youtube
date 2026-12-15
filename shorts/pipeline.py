@@ -160,8 +160,11 @@ def publish(meta: dict, cfg: dict) -> dict:
             if meta.get("previewed"):  # owner already got this video as a preview: no duplicate, just today's reminder
                 notify.send_text(f"📅 Hoje sai: {meta['title']}\nO vídeo já te foi enviado antes como "
                                  f"pré-visualização. Publica-o no TikTok com a legenda abaixo.{yt}")
-            else:
-                notify.send_photo(meta["thumbnail"], "Capa / thumbnail")
+            cover_note = "Capa / thumbnail"
+            if "youtube_id" in results and not meta.get("youtube_thumbnail"):
+                cover_note = ("⚠️ O YouTube não aceitou esta capa. Põe-na à mão: YouTube Studio no computador > "
+                              "Conteúdo > Shorts > este vídeo > Miniatura > Carregar.")
+            notify.send_photo(meta["thumbnail"], cover_note)  # always: the TikTok cover, and the YouTube one if needed
             if not meta.get("previewed"):
                 notify.send_video(meta["video"], f"{meta['caption']}{yt}\n\n"
                                   "Feedback? Responde a este vídeo (ex.: 👍 / 👎 voz rápida / mais imagens) "

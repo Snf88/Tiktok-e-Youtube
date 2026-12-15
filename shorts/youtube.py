@@ -54,8 +54,23 @@ def upload(path: str, meta: dict, cfg: dict) -> str:
         _, resp = req.next_chunk()
     video_id = resp["id"]
     if meta.get("thumbnail"):
-        try:  # needs a phone-verified channel; harmless if it fails
-            _service().thumbnails().set(videoId=video_id, media_body=MediaFileUpload(meta["thumbnail"])).execute()
-        except Exception as e:
-            print(f"  youtube thumbnail skipped: {str(e)[:150]}")
+        meta["youtube_thumbnail"] = set_thumbnail(video_id, meta["thumbnail"])
     return video_id
+
+
+def set_thumbnail(video_id: str, image: str, tries: int = 3, wait: float = 20.0) -> bool:
+    """Upload the cover. Retries while the new video is still processing; logs the result either way, because a
+    silent miss left a Short with no cover (15 Dec 2026). Needs a phone-verified channel."""
+    import time
+    from googleapiclient.http import MediaFileUpload
+    for i in range(tries):
+        try:
+            resp = _service().thumbnails().set(videoId=video_id, media_body=MediaFileUpload(image, mimetype="image/jpeg")).execute()
+            urls = [v.get("url") for v in (resp.get("items") or [{}])[0].values() if isinstance(v, dict)]
+            print(f"  youtube thumbnail: set ({len(urls)} sizes)")
+            return True
+        except Exception as e:
+            print(f"  youtube thumbnail attempt {i + 1} failed: {str(e)[:200]}")
+            if i + 1 < tries:
+                time.sleep(wait)
+    return False

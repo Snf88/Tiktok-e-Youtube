@@ -84,7 +84,7 @@ jobs:
           TOPIC: ${{ inputs.topic }}
           MODE: ${{ inputs.mode }}
           REVISE_RUN: ${{ inputs.revise_run }}
-          NO_TELEGRAM: ${{ inputs.telegram == false && '1' || '' }}
+          NO_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && inputs.telegram == false && '1' || '' }}   # scheduled runs have no inputs: null == false was true, so they skipped Telegram
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}

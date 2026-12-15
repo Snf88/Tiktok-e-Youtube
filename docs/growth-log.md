@@ -114,3 +114,13 @@ A scheduled run failing there would cost a day's video, so the step now retries 
 
 **Test next:** if the loop videos (Mary Celeste, Voynich, Tunguska) beat the 35-40 s ones on YouTube views, make the
 loop seam and ~30 s the default for every new video.
+
+## 2026-12-15 (evening: missing cover)
+- The Cadaver Synod Short went out on YouTube without its cover (owner added it by hand). The upload code swallowed
+  any cover error silently, so the cause is unknown. Now the cover upload retries 3 times (20 s apart, in case
+  the new video is still processing), logs the result, and Telegram always gets the cover; if YouTube refused it,
+  the message says so and how to add it in YouTube Studio.
+- Bug found: scheduled runs never sent Telegram (`inputs.telegram == false` is true when there are no inputs),
+  so the publish-day reminder and TikTok caption were skipped. Fixed in daily-video.yml.
+- Pope video: 5 views after under 2 h (the 16:17 run started 80 min late, at 17:38 UTC). Judge it at 24-48 h;
+  Erfurt needed ~12 h to reach 1,070.
