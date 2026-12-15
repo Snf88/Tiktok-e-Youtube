@@ -3,6 +3,6 @@
 const SOL = { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' };
 let h = svg() + `${jungle(1500)}${person('o', SOL)}${rifleSvg('r')}${leafSvg('l1', -60, 1800, 2.6, 1)}${leafSvg('l2', 1140, 1700, 2.4, -1)}</svg>`;
 $('root').innerHTML = h;
-function draw(t, T) { jungleSway(1, 1500); const k = 4.8; pose('o', 1, { x: 520, y: 1920 - 50 * k, scale: k, point: .3, look: 4 });
+function draw(t, T) { jungleSway(1, 1500); const k = 3.8; pose('o', 1, { x: 520, y: 1920 - 50 * k, scale: k, point: .3, look: 4 });
   $('r').setAttribute('transform', `translate(${560} ${1920 - 94 * k}) rotate(-8) scale(${k * .8})`); }
 </script></body></html>
