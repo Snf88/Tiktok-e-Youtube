@@ -62,6 +62,7 @@ Code, comments and commit messages are in English.
 11. **Next step: a Brazilian Portuguese channel.** Once Lost Ledger is well tuned, launch a second channel in pt-BR that reuses this system (separate config and secrets). Every weekly report says whether Lost Ledger is ready. Ready means: two weeks of daily videos with no failed runs, no owner corrections in the last 7 days, the YouTube audit approved, and stable views.
 
 12. **Every video improves (14 December 2026).** Each new video must be better than the earlier ones, in the niche or topic or in the look, until a pattern of success shows up. Every ready-made video carries at least one deliberate improvement, logged in `docs/growth-log.md` with the number it should move (views, likes, followers); later runs check the result and keep what works.
+13. **Copy every video to the owner's PC (15 December 2026).** Every finished video and its cover also go to `Documentos\Lost Ledger\videos` on his computer, numbered in order (`08-<short-name>.mp4` and `08-<short-name>-thumbnail.jpg`, then 09, ...). A cloud session cannot reach that folder: publish a temporary release (`video-to-release.yml`) and send the download links and file names to the project's coordinator, which hands them to the session that has access. Covers must fit TikTok's 3:4 cover window (`shorts/thumbnail.py`, `thumbnail.safe_3x4`).
 
 ## Channel facts
 
