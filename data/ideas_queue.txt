@@ -1,6 +1,5 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. When empty, Gemini invents a new topic.
-The Cadaver Synod of 897: a pope dug up a dead pope and put the corpse on trial
 King Charles VI of France believed he was made of glass
 The Great Emu War of 1932: Australian soldiers with machine guns lost to 20,000 emus
 Hiroo Onoda: the Japanese soldier who hid in the jungle and kept fighting World War II until 1974
