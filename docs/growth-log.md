@@ -81,3 +81,35 @@ PIT"); posted in the evening in Europe, which is the US afternoon. The pig (also
 and stalled, so posting time is the strongest candidate.
 **Changed:** E6, scheduled runs moved from 10:17/16:17 to 16:17/19:47 UTC (11:17 and 14:47 in New York). Measure:
 YouTube views at 24 h of the next 4 videos against the 10:17 ones. Keep short (under 40 s) and absurd-first hooks.
+
+## 2026-12-15 (daily run, afternoon)
+**Health:** one failure in 2 days, the 14 Dec 10:59 UTC daily run: the Ubuntu mirror failed while installing ffmpeg.
+A scheduled run failing there would cost a day's video, so the step now retries 3 times (30 s apart).
+
+**Found (web):**
+- Loops: since 31 Mar 2025 every replay of a Short counts as a view. The loop works best when the ending echoes the
+  opening (callback line) and the last frame looks like the first (visual match cut), with no silence at the seam.
+  Shorts of 20-25 s finish most often; over ~35 s they rarely loop. Move the "follow" ask to the caption
+  ([Virvid, vendor source](https://virvid.ai/blog/looping-structure-shorts-retention-2026);
+  [vidIQ](https://vidiq.com/blog/post/double-youtube-watch-time-looping-shorts)).
+- Freshness: big Shorts channels report that videos older than ~28-30 days get far fewer impressions since Sep 2025
+  (analyst theory, not confirmed by YouTube) ([Search Engine Journal](https://www.searchenginejournal.com/youtube-shorts-algorithm-may-now-favor-fresh-over-evergreen/562661/)).
+  So a steady daily output matters more than back catalogue: keep the 2/day buffer full.
+- History TikTok: series and recurring formats build followers; comment-bait questions with set answers help
+  ([Metricool](https://metricool.com/tiktok-strategy); [fluxnote](https://fluxnote.io/guides/tiktok-history-strategy)).
+
+**Changed:**
+- Engine: `LOOP_OUT` in `lib.js`. The last scene ends on the hook's picture and its final 0.35 s mirrors the opening
+  punch-in, so the replay seam looks like one cut (E7). Test guards that it is used only in the last scene.
+- Three new ready-made videos, each about 28-32 s (shorter than the 35-40 s average), each with a logged experiment:
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| Mary Celeste ("This Ship Was Found With Nobody on Board") | E7: loop seam + ~30 s | YouTube views > 150 (replays count), % viewed |
+| Voynich ("Nobody Can Read This 600-Year-Old Book") | E8: 7-word "you can't" hook; ending with 3 answers to pick (language, code, hoax) | comments > 0 (every video so far: 0) |
+| Tunguska ("Something Exploded Over Siberia and Left No Crater") | E9: new topic family (disaster from the sky), whole forest falls on frame one | 3-s hold, views > 150 |
+- Facts: the queued Tunguska line said "80 million trees"; Wikipedia calls that figure an overestimate, so the line
+  and the video use the measured area (about 2,150 km², bigger than Greater London's 1,572 km²).
+- Queue: 5 new high-curiosity topics (Molasses Flood, SS Baychimo, Dyatlov Pass, Mad Jack Churchill, Acoustic Kitty).
+
+**Test next:** if the loop videos (Mary Celeste, Voynich, Tunguska) beat the 35-40 s ones on YouTube views, make the
+loop seam and ~30 s the default for every new video.

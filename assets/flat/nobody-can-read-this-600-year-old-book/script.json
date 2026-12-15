@@ -1,0 +1,76 @@
+{
+  "topic": "The Voynich manuscript: a 600-year-old book written in a language nobody can read",
+  "title": "Nobody Can Read This 600-Year-Old Book",
+  "description": "The Voynich manuscript's pages were carbon-dated to 1404-1438. About 240 handwritten pages survive, in an alphabet found nowhere else, with plants nobody can name for sure, star charts and bathing women. Even William Friedman, the codebreaker who helped crack Japan's Purple cipher, failed. It is kept at Yale, still unread.",
+  "tags": [
+    "voynich manuscript",
+    "unsolved mystery",
+    "codes",
+    "medieval",
+    "codebreakers",
+    "history facts"
+  ],
+  "hook_text": "NOBODY ON EARTH CAN READ IT",
+  "hashtags": [
+    "#Mystery",
+    "#History",
+    "#Voynich",
+    "#Unsolved",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "This 600-year-old book is written in an alphabet nobody can read 📜🔍 Even WW2 codebreakers failed. Language, code... or hoax? #mystery #history #voynichmanuscript #unsolved #lostledger",
+  "scenes": [
+    {
+      "narration": "Nobody on Earth can read this book.",
+      "graphic": {
+        "type": "label",
+        "text": "UNREADABLE"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Its pages were made between 1404 and 1438. About 240 survive, handwritten in an alphabet found nowhere else.",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 240
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "It is full of drawings: plants nobody can name for sure, star charts, and tiny women bathing in pools linked by pipes.",
+      "graphic": {
+        "type": "label",
+        "text": "PLANTS? STARS? POOLS?"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In 1912, a book dealer named Wilfrid Voynich bought it, and the book still carries his name.",
+      "graphic": {
+        "type": "label",
+        "text": "1912"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Then codebreakers tried. Even William Friedman, who helped crack Japan's secret Purple code, failed.",
+      "graphic": {
+        "type": "label",
+        "text": "CODEBREAKERS: 0"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Today it sits at Yale, still unread. So is it a lost language, a secret code, or a 600-year-old hoax?",
+      "graphic": {
+        "type": "label",
+        "text": "LANGUAGE? CODE? HOAX?"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "experiment": "E8: 7-word hook with no date or name (pure 'you cannot do this' challenge) plus the loop seam; comment-bait ending with three answers to pick from. Should move: comments per view above 0 (all earlier videos had 0 comments) and views past 150.",
+  "previewed": true
+}

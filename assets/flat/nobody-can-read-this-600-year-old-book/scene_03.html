@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1912: the dealer Wilfrid Voynich, in a bowler-like top hat, lifts the book from a pile of old manuscripts.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#6E5A44"/>${[0,1,2,3,4].map(i => `<rect x="0" y="${180 + i * 170}" width="${W}" height="18" fill="#4A3A2A"/>${Array.from({length: 14}, (_, j) => `<rect x="${20 + j * 76}" y="${60 + i * 170}" width="${48 + (j * 7) % 20}" height="${110 + (j * 13) % 10}" fill="${['#7A2E2E','#2D5D8C','#5E7A3B','#8A6A45','#3E3A5A'][(i + j) % 5]}"/>`).join('')}`).join('')}
+<rect y="1060" width="${W}" height="400" fill="#4A3A2A"/>${person('v', { coat: '#2B2B2B', trousers: '#22262F', hat: 'top', hatColor: '#1B1B1B' })}
+<g id="bk"><rect x="-70" y="-50" width="140" height="100" rx="8" fill="#C9A15F" stroke="#8A6A45" stroke-width="6"/><path d="M-50 -20 L50 -20 M-50 0 L40 0 M-50 20 L30 20" stroke="#8A6A45" stroke-width="5"/></g></g>
+${label('y', '1912', W / 2, 190, 130)}${label('nm', 'WILFRID VOYNICH', W / 2, 1270, 96, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); const s = 2.4, x = 480;
+  pose('v', t, { x, y: 1060 - 50 * s, scale: s, point: .9 * ease(fade(t, at('bought', 0, 1.2), .6)), look: -4 });
+  const k = ease(fade(t, at('bought', 0, 1.2), .6)); $('bk').setAttribute('transform', `translate(${x + 140} ${lerp(1010, 680, k)}) rotate(${-8 + 4 * Math.sin(t * 2)}) scale(1.3)`);
+  popLabel('y', t, at('1912', 0, .3)); popLabel('nm', t, at('voynich', 0, T * .5));
+}
+</script></body></html>

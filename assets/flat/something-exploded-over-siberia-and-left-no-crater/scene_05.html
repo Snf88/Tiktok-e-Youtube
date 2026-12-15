@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1927: Kulik's team walks through fallen trees; no crater; WHAT WAS IT? Last 1.5 s return to the standing forest of the hook (loop).
+const LOOP_OUT = true;
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#FBE0B0"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="860" width="${W}" height="600" fill="#6F7A45"/>
+${taiga(860, 16, 1.1, 0, '#2F5A3A')}${taiga(980, 16, 1.4, 3, '#24482E')}
+${[0,1].map(i => person('s' + i, { coat: ['#3E4C5E', '#5A3A2A'][i], trousers: '#22262F', hat: 'cap', hatColor: '#2B2B2B' })).join('')}</g>
+${label('y', '1927', W / 2, 180, 120)}${label('w', 'WHAT WAS IT?', W / 2, 1270, 110, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  const up = ease(fade(t, T - 1.5, 1.1)); cam(t, T, { zoom: .07 * (1 - up) });
+  // trees lie flat (blast already happened), then stand back up for the loop into the hook
+  document.querySelectorAll('.tr').forEach(e => { const x = +e.dataset.x, y = +e.dataset.y, s = +e.dataset.s, dx = x - 540;
+    e.setAttribute('transform', `translate(${x} ${y}) rotate(${(Math.abs(dx) < 60 ? 0 : Math.sign(dx) * 86) * (1 - up)}) scale(${s})`); });
+  for (let i = 0; i < 2; i++) { pose('s' + i, t, { x: 200 + i * 150 + 60 * t, y: 1150 - 50 * 2, scale: 2, walk: .7, phase: i * 2, look: 6 }); $('s' + i).setAttribute('opacity', 1 - up); }
+  popLabel('y', t, at('1927', 0, .5), T - 1.5); popLabel('w', t, at('what', 0, T * .6), T - .6);
+}
+</script></body></html>

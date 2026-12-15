@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Ten dark silhouettes stand on the deck and fade one by one over the empty ship; WHY? pops; the last frame returns to the hook's picture (loop).
+const LOOP_OUT = true;
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B4A63"/><stop offset="1" stop-color="#9FB1C2"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="860" width="${W}" height="600" fill="#24415C"/>
+${wave(880, 14, 240, 0)}${barqueSvg('s', '#E8E0CC', 2)}<rect id="fog" width="${W}" height="${H}" fill="#DDE5EC" opacity=".25"/>
+<g id="crew">${[0,1,2,3,4,5,6,7,8,9].map(i => person('p' + i, { coat: '#0E1A2B', trousers: '#0E1A2B', skin: '#0E1A2B', hair: '#0E1A2B', hat: i === 0 ? 'cap' : 'hair', hatColor: '#0E1A2B', dress: i === 1 || i === 2 })).join('')}</g></g>
+${label('w', 'WHY?', W / 2, 1260, 140, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 * (1 - ease(fade(t, T - 1.6, 1.4))) }); barque('s', t, lerp(600, 470, ease(fade(t, T - 1.6, 1.4))), 900, 1.45, 0, 4);
+  const tg = at('never', 0, 1.2); $('crew').setAttribute('transform', $('s').getAttribute('transform'));
+  for (let i = 0; i < 10; i++) { const sc = i === 2 ? .5 : .75; pose('p' + i, t, { x: -200 + i * 44, y: -40 - 50 * sc, scale: sc, phase: i });
+    $('p' + i).setAttribute('opacity', .8 * (1 - fade(t, tg + i * .16, .3))); }
+  popLabel('w', t, at('why', 0, T * .45), T - .6);
+}
+</script></body></html>

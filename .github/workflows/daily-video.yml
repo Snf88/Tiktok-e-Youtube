@@ -41,7 +41,14 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install ffmpeg and fonts
-        run: sudo rm -f /etc/apt/sources.list.d/*microsoft* && (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
+        # Retries: a flaky Ubuntu mirror failed this step once (14 Dec run 49270714214) and would cost a day's video.
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/*microsoft*
+          for i in 1 2 3; do
+            (sudo apt-get update -qq || true) && sudo apt-get install -y -qq --fix-missing ffmpeg fonts-dejavu-core espeak-ng && exit 0
+            echo "::warning::apt attempt $i failed; retrying in 30 s"; sleep 30
+          done
+          exit 1
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU build for Kokoro voices (small, no CUDA)
       - run: pip install -r requirements.txt
       - name: Install Chromium for motion graphics

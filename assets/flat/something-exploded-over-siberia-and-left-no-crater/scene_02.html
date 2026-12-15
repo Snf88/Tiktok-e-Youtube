@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Airburst high above the trees: rings of light grow in the sky; height marker; 200x HIROSHIMA.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#FBE0B0"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="1000" width="${W}" height="500" fill="#6F7A45"/>${taiga(960, 18, .7, 2, '#2F5A3A')}
+${[0,1,2,3].map(i => `<circle class="rg" data-p="${i}" cx="540" cy="360" r="10" fill="none" stroke="#FFF3C4" stroke-width="18"/>`).join('')}<circle id="core" cx="540" cy="360" r="0" fill="#FFF6D8"/>
+<line x1="930" y1="380" x2="930" y2="960" stroke="${PAL.ink}" stroke-width="6" stroke-dasharray="20 14"/><path d="M910 400 L930 370 L950 400 M910 940 L930 970 L950 940" stroke="${PAL.ink}" stroke-width="6" fill="none"/></g>${flashSvg()}
+${label('k', '5-10 KM UP', 760, 680, 70, PAL.cream)}${label('x', '200x HIROSHIMA', W / 2, 1270, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const tb = .2; flash(t, tb, 'flash', .5);
+  $('core').setAttribute('r', 140 * back(fade(t, tb, .5)) + 8 * Math.sin(t * 9));
+  document.querySelectorAll('.rg').forEach(e => { const p = ((t - tb) * .6 + +e.dataset.p / 4) % 1; e.setAttribute('r', 140 + 520 * p); e.setAttribute('opacity', t > tb ? 1 - p : 0); });
+  popLabel('k', t, at('kilometres', 0, .9)); popLabel('x', t, at('200', 0, T * .6));
+}
+</script></body></html>

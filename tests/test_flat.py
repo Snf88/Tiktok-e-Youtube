@@ -29,3 +29,13 @@ def test_lib_has_scene_transition():
     lib = (FLAT / "lib.js").read_text(encoding="utf-8")
     assert "function frame(t, T)" in lib
     assert "typeof frame" in (ROOT / "shorts" / "flat.py").read_text(encoding="utf-8")
+
+
+def test_loop_seam_only_in_last_scene():
+    # LOOP_OUT punches out at the end of a scene; anywhere but the last scene it would flash mid-video.
+    assert "LOOP_OUT" in (FLAT / "lib.js").read_text(encoding="utf-8")
+    for d in FOLDERS:
+        n = len(json.loads((d / "script.json").read_text(encoding="utf-8"))["scenes"])
+        for i in range(n - 1):
+            assert "LOOP_OUT" not in (d / f"scene_{i:02d}.html").read_text(encoding="utf-8"), f"{d.name} scene {i}"
+

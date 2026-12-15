@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Hook: the open manuscript fills the frame, strange letters ink themselves in, question marks pop; UNREADABLE.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A2A1E"/>${[0,1,2,3,4,5,6,7,8,9].map(i => `<rect x="0" y="${i * 140}" width="${W}" height="5" fill="#2E2016"/>`).join(``)}<radialGradient id="cl"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".35"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient><circle cx="540" cy="680" r="700" fill="url(#cl)"/><g id="bk">${codexSvg('cx')}</g>
+${['q1','q2','q3'].map(id => label(id, '?', 0, 0, 120, PAL.red)).join('')}</g>
+${label('u', 'UNREADABLE', W / 2, 1270, 110, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1 }); $('bk').setAttribute('transform', `translate(540 640) scale(1.1) rotate(${-2 + .6 * Math.sin(t)})`);
+  writeLines('cx', .6 + t, 0, 2.2, '.gl');
+  [[230, 260], [860, 300], [780, 1000]].forEach(([x, y], i) => { const g = $('q' + (i + 1)); g.setAttribute('opacity', fade(t, .5 + i * .35, .25)); g.setAttribute('transform', `translate(${x} ${y + 10 * Math.sin(t * 2 + i)}) scale(${.7 + .3 * back(fade(t, .5 + i * .35, .4))})`); });
+  popLabel('u', t, at('read', 0, .8));
+}
+</script></body></html>

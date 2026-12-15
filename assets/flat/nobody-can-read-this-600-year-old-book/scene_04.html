@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Codebreakers at a table with the book; a big red X stamps over each attempt; CODEBREAKERS: 0.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2E3A4A"/><rect y="980" width="${W}" height="500" fill="#1E2834"/>
+${person('f', { coat: '#3E4C5E', trousers: '#22262F', hair: '#5A4A3A' })}${person('a', { coat: '#5A3A2A', trousers: '#22262F', hat: 'cap', hatColor: '#2B2B2B' })}
+<rect x="140" y="860" width="800" height="30" fill="#7A5A3A"/><rect x="180" y="890" width="24" height="90" fill="#5A3E26"/><rect x="876" y="890" width="24" height="90" fill="#5A3E26"/>
+<g transform="translate(540 815) scale(.22)">${codexSvg('cx', 9)}</g>
+${[0,1,2].map(i => `<g id="x${i}" opacity="0"><path d="M-60 -60 L60 60 M60 -60 L-60 60" stroke="${PAL.red}" stroke-width="26" stroke-linecap="round"/></g>`).join('')}</g>
+${label('fr', 'WILLIAM FRIEDMAN', W / 2, 180, 90, PAL.cream)}${label('z', 'CODEBREAKERS: 0', W / 2, 1270, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); writeLines('cx', 9, 0, 1, '.gl'); const tf = at('failed', 0, T * .75);
+  pose('f', t, { x: 330, y: 980 - 50 * 2.2, scale: 2.2, look: 10 + 6 * Math.sin(t * 1.5), point: .3 + .2 * Math.sin(t * 3), shock: .7 * fade(t, tf, .3) });
+  pose('a', t, { x: 760, y: 980 - 50 * 2.2, scale: 2.2, dir: -1, look: 8, phase: 2, shock: .7 * fade(t, tf, .3) });
+  [[230, 450], [540, 380], [850, 450]].forEach(([x, y], i) => { const a = at('codebreakers', 0, .6) + i * .7; $('x' + i).setAttribute('opacity', fade(t, a, .15)); $('x' + i).setAttribute('transform', `translate(${x} ${y}) scale(${1.6 - .6 * ease(fade(t, a, .25))})`); });
+  popLabel('fr', t, at('william', 0, 1.2)); popLabel('z', t, tf);
+}
+</script></body></html>

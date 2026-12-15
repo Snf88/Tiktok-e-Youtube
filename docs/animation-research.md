@@ -39,3 +39,17 @@ entry every day; the weekly report lists the resulting `animation:` commits.
   invalid SVG `scaleY()` transform.
 - Next: a "sit" pose and head-turn toward another character; then test an ffmpeg `xfade` between scenes on one
   video.
+
+## 2026-12-15
+- Shipped: a loop seam. A last scene with `const LOOP_OUT = true` scales up and brightens over its final 0.35 s,
+  the mirror of the opening punch-in, and the scene's camera returns to the hook's framing, so the replay looks like
+  one continuous move (YouTube counts each replay as a view). Old scenes are unchanged.
+- `barqueSvg(id, sail, masts)`: `masts = 2` draws a brigantine (Mary Celeste); default 3 keeps the Franklin ships.
+- New shared pieces: `barrelSvg`, `rowboatSvg`, `slateSvg` + `writeLines` (chalk or ink lines that write themselves,
+  also used for the manuscript), `codexSvg` (open manuscript: strange plant + rows of unknown letters),
+  `conifer`/`taiga` + `blast` (a forest that falls flat away from a centre point, trees under the blast stay up),
+  `flashSvg`/`flash` (full-picture flash).
+- Three new videos use them: Mary Celeste, Voynich, Tunguska (contact sheets checked: feet on the ground or deck,
+  labels clear of the art, camera never shows the page edge).
+- Next: `xfade` test between two scenes on one video; a seated pose; a "throw" helper (the Tunguska porch flight is
+  hand-written and could be shared).

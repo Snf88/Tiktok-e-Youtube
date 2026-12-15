@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Morning by the Tunguska River: a reindeer herder looks up as a fireball crosses the sky.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#FBE0B0"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="860" width="${W}" height="600" fill="#6F7A45"/>
+${taiga(780, 14, .8, 5, '#3E6B45')}<path d="M0 900 Q300 870 540 910 Q800 950 1080 900 L1080 960 Q800 1010 540 970 Q300 930 0 960 Z" fill="#5D8FB0"/>
+${person('m', { coat: '#7A4A2A', trousers: '#4A3A2A', hat: 'hood', hatColor: '#5A3A22' })}${cometSvg('fb')}</g>
+${label('d', '30 JUNE 1908', W / 2, 180, 110)}${label('r', 'TUNGUSKA RIVER', W / 2, 1270, 90, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); const tf = at('ball', 0, T * .35), k = clamp((t - tf) / (T - tf));
+  comet('fb', t, lerp(-100, 1200, k), lerp(260, 520, k), 18, 1.1); $('fb').setAttribute('opacity', t > tf ? 1 : 0);
+  pose('m', t, { x: 300, y: 1260 - 50 * 2.4, scale: 2.4, look: -14 * fade(t, tf, .4), point: .7 * fade(t, tf + .4, .4), shock: .5 * fade(t, tf + .6, .3) });
+  popLabel('d', t, at('june', 0, .5)); popLabel('r', t, at('tunguska', 0, T * .7));
+}
+</script></body></html>

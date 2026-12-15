@@ -1,0 +1,76 @@
+{
+  "topic": "The Tunguska event of 1908: a blast in the sky flattened 2,150 km² of Siberian forest and left no crater",
+  "title": "Something Exploded Over Siberia and Left No Crater",
+  "description": "On the morning of 30 June 1908 a fireball exploded several kilometres above the Tunguska River in Siberia, at least 200 times stronger than the Hiroshima bomb. It flattened about 2,150 square kilometres of forest and threw a man off his porch 60 km away. When scientists finally reached the spot in 1927, they found no crater.",
+  "tags": [
+    "tunguska event",
+    "1908",
+    "siberia",
+    "asteroid",
+    "unsolved mystery",
+    "history facts"
+  ],
+  "hook_text": "A HUGE BLAST. NO CRATER",
+  "hashtags": [
+    "#Mystery",
+    "#History",
+    "#Tunguska",
+    "#Space",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "1908: something exploded over Siberia, flattened a forest bigger than London... and left no crater 💥🌲 What was it? #mystery #history #tunguska #space #lostledger",
+  "scenes": [
+    {
+      "narration": "Something exploded over Siberia and left no crater.",
+      "graphic": {
+        "type": "label",
+        "text": "NO CRATER"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "On the morning of June 30th, 1908, a ball of fire raced across the sky above the Tunguska River.",
+      "graphic": {
+        "type": "date",
+        "text": "30 JUNE 1908"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "It burst several kilometres up in the air, at least 200 times stronger than the Hiroshima bomb.",
+      "graphic": {
+        "type": "label",
+        "text": "200x HIROSHIMA"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "The blast flattened about 2,150 square kilometres of forest. That is bigger than London.",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 2150
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Sixty kilometres away, a man was thrown off his porch, and windows shattered.",
+      "graphic": {
+        "type": "label",
+        "text": "60 KM AWAY"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Scientists only reached the spot in 1927. Trees lay flat for miles, but there was no crater. So what exploded?",
+      "graphic": {
+        "type": "label",
+        "text": "WHAT WAS IT?"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "experiment": "E9: new 'disaster from the sky' topic family (not history-of-people) with the strongest motion we have: the whole forest falls on the hook frame. Should move: 3-second hold (YouTube 'viewed vs swiped') and views past 150.",
+  "previewed": true
+}

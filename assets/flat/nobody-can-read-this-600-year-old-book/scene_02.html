@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Three drawings from the book pop in turn: a strange plant, a star wheel, and small bathers in a pool joined by pipes.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#EFE2C2"/><rect x="30" y="30" width="${W - 60}" height="${H - 60}" fill="none" stroke="#C9B28A" stroke-width="8"/>
+<g id="pl" transform="translate(270 640)"><path d="M0 260 Q-10 60 6 -200" stroke="#4E6B3A" stroke-width="12" fill="none"/>
+${[-150, -60, 30, 120].map((y, i) => `<path d="M2 ${y} Q${i % 2 ? 140 : -140} ${y - 70} ${i % 2 ? 170 : -170} ${y + 10} Q${i % 2 ? 70 : -70} ${y + 24} 2 ${y} Z" fill="#7FA35A"/>`).join('')}
+<circle cx="6" cy="-230" r="56" fill="#3D7BE0"/><circle cx="6" cy="-230" r="24" fill="#E2552D"/>${[-70,-25,25,70].map(x => `<path d="M0 260 Q${x} 300 ${x * 1.7} 360" stroke="#8A5A32" stroke-width="8" fill="none"/>`).join('')}</g>
+<g id="st" transform="translate(790 420)"><circle r="170" fill="#F5ECD7" stroke="#4A3220" stroke-width="6"/><circle r="70" fill="#F2B632"/>${Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${80 * Math.cos(a)}" y1="${80 * Math.sin(a)}" x2="${165 * Math.cos(a)}" y2="${165 * Math.sin(a)}" stroke="#4A3220" stroke-width="4"/><circle cx="${125 * Math.cos(a + .26)}" cy="${125 * Math.sin(a + .26)}" r="9" fill="#2D5D8C"/>`; }).join('')}</g>
+<g id="po" transform="translate(680 960)"><path d="M-230 0 Q0 60 230 0 L210 120 Q0 160 -210 120 Z" fill="#5FA36A"/><path d="M230 30 L320 30 L320 -120" stroke="#8A7A62" stroke-width="18" fill="none"/>
+${[-120, 0, 120].map((x, i) => `<g transform="translate(${x} 20)"><circle cy="-46" r="22" fill="${PAL.skin}"/><path d="M-20 -24 Q0 -34 20 -24 L22 20 L-22 20 Z" fill="${PAL.skin}"/><path d="M-20 -24 Q0 -34 20 -24 L22 20 L-22 20 Z" fill="#5FA36A" opacity="0"/></g>`).join('')}
+<path d="M-230 30 Q0 80 230 30 L210 120 Q0 160 -210 120 Z" fill="#4E8F5A"/></g></g>
+${label('a', 'PLANTS?', 270, 170, 90)}${label('b', 'STARS?', 790, 700, 80)}${label("c", "POOLS?", 680, 1250, 90, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function pop(id, t, a, x, y, s = 1) { const k = back(fade(t, a, .45)); $(id).setAttribute('opacity', fade(t, a, .2)); $(id).setAttribute('transform', `translate(${x} ${y}) scale(${s * (.4 + .6 * k)}) rotate(${1.5 * Math.sin(t * 1.4 + x)})`); }
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const a = at('plants', 0, .3), b = at('star', 0, T * .4), c = at('women', 0, T * .65);
+  pop('pl', t, a, 270, 640, 1); pop('st', t, b, 790, 420, 1); pop("po", t, c, 680, 960, .85);
+  popLabel('a', t, a + .2); popLabel('b', t, b + .2); popLabel('c', t, c + .2);
+}
+</script></body></html>

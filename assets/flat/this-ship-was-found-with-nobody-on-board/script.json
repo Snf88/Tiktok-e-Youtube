@@ -1,0 +1,76 @@
+{
+  "topic": "The Mary Celeste, 1872: a ship found drifting in the Atlantic with nobody on board",
+  "title": "This Ship Was Found With Nobody on Board",
+  "description": "In November 1872 the Mary Celeste left New York for Genoa with ten people, including the captain's wife and two-year-old daughter. Four weeks later she was found drifting in the Atlantic: cargo, food and water still on board, lifeboat gone. None of the ten was ever seen again.",
+  "tags": [
+    "mary celeste",
+    "ghost ship",
+    "1872",
+    "unsolved mystery",
+    "maritime history",
+    "history facts"
+  ],
+  "hook_text": "FOUND DRIFTING. NOBODY ON BOARD",
+  "hashtags": [
+    "#Mystery",
+    "#History",
+    "#GhostShip",
+    "#MaryCeleste",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "1872: the Mary Celeste was found drifting with food, water and cargo on board... and nobody on it 👻⚓ Why would 10 people leave a ship that never sank? #mystery #history #ghostship #maryceleste #lostledger",
+  "scenes": [
+    {
+      "narration": "A ship was found drifting with nobody aboard. The year was 1872.",
+      "graphic": {
+        "type": "label",
+        "text": "NOBODY ON BOARD"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "The Mary Celeste had left New York with ten people: the captain, his wife, their two-year-old daughter and seven crew.",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 10
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Four weeks later, sailors found her in the open Atlantic. Her 1,700 barrels of alcohol were still in the hold.",
+      "graphic": {
+        "type": "label",
+        "text": "1,700 BARRELS"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "So was six months of food and water. But the lifeboat was gone.",
+      "graphic": {
+        "type": "label",
+        "text": "LIFEBOAT: GONE"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "The last note on the log slate was from November 25th. After that, nothing.",
+      "graphic": {
+        "type": "label",
+        "text": "25 NOV 1872"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "None of the ten was ever seen again. So why did they leave a ship that never sank?",
+      "graphic": {
+        "type": "label",
+        "text": "WHY?"
+      },
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "experiment": "E7: loop seam (the last scene ends on the hook's picture and the new LOOP_OUT punch mirrors the opening) and a shorter cut, about 30 s. Should move: YouTube views past the 150 baseline (each replay counts as a view) and average percentage viewed.",
+  "previewed": true
+}

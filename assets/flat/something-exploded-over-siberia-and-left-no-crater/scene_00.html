@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Hook: a big fireball is on screen from frame one, then flashes in the sky and the whole forest falls away from the blast; NO CRATER pops.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#FBE0B0"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="860" width="${W}" height="600" fill="#6F7A45"/>
+${taiga(860, 16, 1.1, 0, '#2F5A3A')}${taiga(980, 16, 1.4, 3, '#24482E')}${cometSvg('fb')}</g>${flashSvg()}
+${label('n', 'NO CRATER', W / 2, 1270, 120, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); const tb = .7;
+  comet('fb', t, lerp(760, 540, clamp(t / tb)), lerp(220, 380, clamp(t / tb)), 35, 1.9); $('fb').setAttribute('opacity', 1 - fade(t, tb, .2));
+  flash(t, tb, 'flash', .7); blast(t, tb, 540, .55); popLabel('n', t, at('crater', 0, T * .6));
+}
+</script></body></html>

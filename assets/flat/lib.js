@@ -176,8 +176,12 @@ function frame(t, T) {
   draw(t, T);
   const r = $('root'); if (!r || (typeof NO_INTRO !== 'undefined' && NO_INTRO)) return;
   const k = ease(t / .35), s = 1.08 - .08 * k;
-  r.style.transformOrigin = '50% 45%'; r.style.transform = k < 1 ? `scale(${s.toFixed(4)})` : '';
-  r.style.filter = k < 1 ? `brightness(${(1.25 - .25 * k).toFixed(3)})` : '';
+  // Loop seam (set `const LOOP_OUT = true` in the last scene): the final 0.35 s mirrors the intro punch-in
+  // (scale up to 1.08, brighten to 1.25), so the cut from the end back to the first frame of scene 1 reads as one move.
+  const lo = (typeof LOOP_OUT !== 'undefined' && LOOP_OUT && T) ? ease(clamp((t - (T - .35)) / .35)) : 0;
+  const sc = k < 1 ? s : 1 + .08 * lo, br = k < 1 ? 1.25 - .25 * k : 1 + .25 * lo;
+  r.style.transformOrigin = '50% 45%'; r.style.transform = sc !== 1 ? `scale(${sc.toFixed(4)})` : '';
+  r.style.filter = br !== 1 ? `brightness(${br.toFixed(3)})` : '';
 }
 // Voice sync: when is a word spoken in this scene? at('glass') -> start second of the first word that starts
 // with "glass" (case and punctuation ignored); n picks a later match; d is the fallback when timings are missing.
@@ -188,8 +192,8 @@ function at(w, n = 0, d = 0) {
   return hits.length > n ? hits[n][1] : d;
 }
 // 1840s three-masted sailing ship (black hull, yellow stripe), facing right. barque(id,t,x,y,s,ph,tilt) bobs it.
-const barqueSvg = (id, sail = '#F2EAD8') => `<g id="${id}">
-  ${[-110, 0, 110].map((mx, i) => `<rect x="${mx - 5}" y="${-330 + i * 20}" width="10" height="${310 - i * 20}" fill="#3A2A1E"/>
+const barqueSvg = (id, sail = '#F2EAD8', masts = 3) => `<g id="${id}">
+  ${(masts === 2 ? [-80, 80] : [-110, 0, 110]).map((mx, i) => `<rect x="${mx - 5}" y="${-330 + i * 20}" width="10" height="${310 - i * 20}" fill="#3A2A1E"/>
     <path d="M${mx - 70} ${-300 + i * 20} Q${mx} ${-280 + i * 20} ${mx + 70} ${-300 + i * 20} L${mx + 62} ${-200 + i * 20} Q${mx} ${-186 + i * 20} ${mx - 62} ${-200 + i * 20} Z" fill="${sail}"/>
     <path d="M${mx - 60} ${-180 + i * 10} Q${mx} ${-162 + i * 10} ${mx + 60} ${-180 + i * 10} L${mx + 54} ${-90} Q${mx} ${-78} ${mx - 54} ${-90} Z" fill="${sail}"/>`).join('')}
   <path d="M-230 -40 L240 -40 Q230 30 160 44 L-170 44 Q-226 30 -230 -40 Z" fill="#1C1E24"/><rect x="-226" y="-30" width="460" height="12" fill="${PAL.gold}"/>
@@ -250,3 +254,42 @@ function jungle(y = 1080, night = false) {
   return s;
 }
 function jungleSway(t, y = 1080) { [[120, .9], [420, .7], [760, .8], [1000, 1]].forEach(([x, s], i) => sway('jp' + i, t, x, y - 120, s, i)); }
+
+// --- 15 Dec 2026: Mary Celeste, Voynich, Tunguska pieces ---
+// Wooden barrel standing on its base (x, y = bottom centre).
+const barrelSvg = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-34 0 Q-44 -50 -34 -100 L34 -100 Q44 -50 34 0 Z" fill="#9A6A3A"/>
+  <rect x="-40" y="-82" width="80" height="8" fill="#4A3A2A"/><rect x="-40" y="-26" width="80" height="8" fill="#4A3A2A"/><ellipse cx="0" cy="-100" rx="34" ry="8" fill="#7A5230"/></g>`;
+// Small rowing boat (lifeboat), x, y = keel centre.
+const rowboatSvg = id => `<g id="${id}"><path d="M-120 -30 L120 -30 Q100 20 60 24 L-60 24 Q-100 20 -120 -30 Z" fill="#8A5A32"/><rect x="-118" y="-36" width="236" height="10" rx="4" fill="#C9A15F"/>
+  <line x1="-40" y1="-30" x2="-40" y2="16" stroke="#6B3F27" stroke-width="6"/><line x1="40" y1="-30" x2="40" y2="16" stroke="#6B3F27" stroke-width="6"/></g>`;
+// Slate with chalk lines (a ship's log). Lines with class "lg" are written in by writeLines(id, t, a, b).
+const slateSvg = (id, n = 5) => `<g id="${id}"><rect x="-200" y="-140" width="400" height="280" rx="12" fill="#7A5A3A"/><rect x="-180" y="-120" width="360" height="240" rx="6" fill="#2F3A3A"/>
+  ${Array.from({ length: n }, (_, i) => `<path class="lg" data-p="${i}" d="M-150 ${-80 + i * 42} ${Array.from({ length: 9 }, (_, j) => `q${12} ${j % 2 ? 10 : -10} ${30} 0`).join(' ')}" stroke="#EDEDE4" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+function writeLines(id, t, a, b, cls = '.lg') { const g = $(id); if (!g) return; const L = g.querySelectorAll(cls);
+  L.forEach(e => { const i = +e.dataset.p, len = e.getTotalLength ? e.getTotalLength() : 300, k = clamp((t - a - (b - a) * i / L.length) / ((b - a) / L.length));
+    e.setAttribute('stroke-dasharray', len); e.setAttribute('stroke-dashoffset', len * (1 - k)); }); }
+// Open manuscript: left page a strange plant, right page rows of unknown curly letters (class "gl", ink them with writeLines(id,t,a,b,'.gl')).
+function codexSvg(id, rows = 9) {
+  const glyph = (x, y, k) => ['o', 'c', '9', '8', 'q'][k % 5] === 'o' ? `a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 m22 0` : ['', 'q-10 -12 0 -14 m12 14', 'a7 7 0 1 1 10 -4 l-2 18 m16 -14', 'a6 6 0 1 1 0 -12 a6 6 0 1 1 0 12 m16 0', 'a7 7 0 1 1 12 0 l0 14 m10 -14'][k % 5];
+  let rowsSvg = '';
+  for (let r = 0; r < rows; r++) { let d = `M40 ${-300 + r * 62}`; for (let j = 0; j < 11; j++) d += ' ' + glyph(0, 0, (r * 7 + j * 3) % 5) + (j % 4 === 3 ? ' m16 0' : ' m4 0');
+    rowsSvg += `<path class="gl" data-p="${r}" d="${d}" stroke="#4A3220" stroke-width="4" fill="none" stroke-linecap="round"/>`; }
+  return `<g id="${id}"><path d="M-420 -380 Q-210 -410 0 -370 Q210 -410 420 -380 L420 380 Q210 350 0 390 Q-210 350 -420 380 Z" fill="#6B3F27"/>
+    <path d="M-400 -360 Q-200 -390 0 -352 L0 370 Q-200 334 -400 362 Z" fill="#EFE2C2"/><path d="M400 -360 Q200 -390 0 -352 L0 370 Q200 334 400 362 Z" fill="#F3E8CC"/>
+    <g transform="translate(-200 40)"><path d="M0 220 Q-10 60 6 -160" stroke="#4E6B3A" stroke-width="10" fill="none"/>
+      ${[-120, -40, 40, 120].map((y, i) => `<path d="M2 ${y} Q${i % 2 ? 120 : -120} ${y - 60} ${i % 2 ? 150 : -150} ${y + 10} Q${i % 2 ? 60 : -60} ${y + 20} 2 ${y} Z" fill="#7FA35A"/>`).join('')}
+      <circle cx="6" cy="-190" r="44" fill="#3D7BE0"/><circle cx="6" cy="-190" r="20" fill="#E2552D"/>
+      ${[-60, -20, 20, 60].map(x => `<path d="M0 220 Q${x} 250 ${x * 1.6} 300" stroke="#8A5A32" stroke-width="7" fill="none"/>`).join('')}</g>
+    <g transform="translate(0 0)">${rowsSvg}</g></g>`;
+}
+// Simple conifer (x, y = base), class "tr" so blast(t, t0, cx, cy) can knock trees flat away from a centre point.
+const conifer = (i, x, y, s = 1, c = '#2F5A3A') => `<g class="tr" data-x="${x}" data-y="${y}" data-s="${s}" transform="translate(${x} ${y}) scale(${s})"><rect x="-7" y="-40" width="14" height="40" fill="#5A3A22"/>
+  <path d="M0 -200 L46 -110 L26 -110 L60 -40 L-60 -40 L-26 -110 L-46 -110 Z" fill="${c}"/></g>`;
+function taiga(y, n = 14, s = 1, seed = 0, c) { let o = ''; for (let i = 0; i < n; i++) o += conifer(i, ((i * 173 + seed * 97) % (W + 120)) - 60, y + (i * 37 % 60), s * (.8 + (i * 13 % 5) / 10), c); return o; }
+// Knock every .tr tree flat, pointing away from (cx), starting at t0; stripped = trees right under the blast stay up but lose needles.
+function blast(t, t0, cx, d = .5) { document.querySelectorAll('.tr').forEach(e => { const x = +e.dataset.x, y = +e.dataset.y, s = +e.dataset.s, dx = x - cx;
+  const k = ease(clamp((t - t0 - Math.abs(dx) / 2500) / d)), ang = (Math.abs(dx) < 60 ? 0 : Math.sign(dx) * 86) * k;
+  e.setAttribute('transform', `translate(${x} ${y}) rotate(${ang}) scale(${s})`); if (Math.abs(dx) < 60) e.setAttribute('opacity', 1); }); }
+// Full-picture flash: <rect id="flash"> in the svg, flash(t, t0) brightens it for ~0.6 s.
+const flashSvg = (id = 'flash', c = '#FFF6D8') => `<rect id="${id}" width="${W}" height="${H}" fill="${c}" opacity="0"/>`;
+function flash(t, t0, id = 'flash', d = .6) { const e = $(id); if (e) e.setAttribute('opacity', t < t0 ? 0 : Math.max(0, 1 - (t - t0) / d)); }
