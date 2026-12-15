@@ -101,10 +101,11 @@ A scheduled run failing there would cost a day's video, so the step now retries 
 **Changed:**
 - Engine: `LOOP_OUT` in `lib.js`. The last scene ends on the hook's picture and its final 0.35 s mirrors the opening
   punch-in, so the replay seam looks like one cut (E7). Test guards that it is used only in the last scene.
-- Three new ready-made videos, each about 28-32 s (shorter than the 35-40 s average), each with a logged experiment:
+- Three new ready-made videos with a logged experiment each. Preview renders: Mary Celeste 33.3 s, Voynich 39.7 s,
+  Tunguska 37.5 s (the voice is slower than my word-count estimate; the next scripts need ~70 words for 30 s):
 | Video | Improvement | Measure at 48 h |
 | --- | --- | --- |
-| Mary Celeste ("This Ship Was Found With Nobody on Board") | E7: loop seam + ~30 s | YouTube views > 150 (replays count), % viewed |
+| Mary Celeste ("This Ship Was Found With Nobody on Board") | E7: loop seam, 33 s | YouTube views > 150 (replays count), % viewed |
 | Voynich ("Nobody Can Read This 600-Year-Old Book") | E8: 7-word "you can't" hook; ending with 3 answers to pick (language, code, hoax) | comments > 0 (every video so far: 0) |
 | Tunguska ("Something Exploded Over Siberia and Left No Crater") | E9: new topic family (disaster from the sky), whole forest falls on frame one | 3-s hold, views > 150 |
 - Facts: the queued Tunguska line said "80 million trees"; Wikipedia calls that figure an overestimate, so the line
