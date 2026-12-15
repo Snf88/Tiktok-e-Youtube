@@ -29,3 +29,45 @@ Owner liked the style B videos ("Muito muito bom este video") and asked for rota
 **Test next:** compare TikTok views of the next 4 videos (tidy captions + descriptive file name) with the 150-153
 baseline; try one 25-30 s video against the usual 35-40 s; ask the owner for YouTube Studio's "viewed vs swiped
 away" figure once a Short is public.
+
+## 2026-12-15 (midnight analysis the owner asked for)
+**Our numbers (TikTok, owner screenshot 14 Dec 22:27 UTC).** Erfurt 149 views / 7 likes (38 s), pig trial 149 / 13
+(40 s), Pied Piper 153 / 11 (47 s), Hope Diamond 153 / 1 (53 s), Ourang Medan 0 / 0 (44 s). YouTube: pig 59 views,
+Erfurt 0, Children's Crusade just published. Every TikTok stopped at the ~150-view first test batch, whatever its
+length. Like rate: pig 8.7%, Piper 7.2%, Erfurt 4.7%, Diamond 0.7%.
+
+**Found (web):**
+- A stall at 100-500 views is the normal first test, not a penalty; videos lose it on the first 1-3 s (swipe) and on
+  completion. Shares are a rising signal: make the clip easy to send to a friend. One topic per account; never
+  repost the same file; check Account status if a video gets 0 views
+  ([cut.pro](https://cut.pro/en/blog/tiktok-stuck-at-200-views-2026)). 96% of reach comes in the first 10 days, so
+  judge a video after 2-3 days.
+- Big faceless Shorts channels win with repeatable formulas and a recognisable recurring visual: "What if you were
+  raised by Spartans?", "X vs ancient Y", escalation timelines; personal "you" hooks; several formulas rotated so one
+  slowing down does not stall the channel ([AITuber case study, vendor source](https://aituber.app/blog/skeleton-channel-case-study-million-views/)).
+  A hand-drawn history channel tags titles "[NO AI]" and gets ~593K views per video, because viewers are tired of
+  AI history ([OutlierKit](https://outlierkit.com/channel/animatedhistoryy)).
+- History facts: low-medium competition, "most underrated" niche; scary stories and true crime are the bigger
+  neighbours ([GhostShorts, vendor estimates](https://ghostshorts.com/blog/best-niches-for-faceless-youtube-shorts-2026)).
+
+**Success pattern to test (hypothesis):** absurd true history (a trial, an animal, a royal delusion, a war lost to
+birds) beats sad or "cursed object" stories; the first sentence states the absurd fact in under 10 words; the
+ending invites a share or a "what would you do". Our pig (absurd) had the best like rate and the Diamond (curse) the
+worst. Older published videos opened with 20+ word sentences, which likely lost the first 3 s.
+
+**Changed (each upcoming video carries one logged improvement, `experiment` in script.json, copied to
+data/history.json on publish):**
+| Order | Video | Improvement (E = experiment) | Measure at 48 h |
+| --- | --- | --- | --- |
+| 1 | Cadaver Synod | E2: 8-word absurd-first hook (was 11 + teaser); share prompt in TikTok caption | views > 150, shares |
+| 2 | Glass king | E2 control: same short hook, question in caption | compare with 1 |
+| 3 | Emu War (moved up) | E3: absurd animal + war, 6 scenes, ~35 s | likes/views > 7% |
+| 4 | Onoda | E4: "would you" ending, big characters, year counter from frame one | comments, completion |
+| 5 | Roanoke | E5: pure mystery as control vs absurd | views vs 3 |
+- Queue reordered: the strongest absurd stories first; Halley's Comet (weakest curiosity) moved back.
+- The published voice for the Cadaver Synod and the glass king will start with the new short hook (their Telegram
+  previews had the old first sentence).
+
+**Next:** a recurring format to test, "What if you lived in ...?" / "X vs history" (fits style B and the 'you'
+hook); a "NO AI" style line is not true for us (the voices are AI), so do not use it.
+Ask the owner to run TikTok's Account check for the Ourang Medan 0-view video.

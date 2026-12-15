@@ -20,10 +20,10 @@
     "#HistoryFacts"
   ],
   "thumbnail_prompt": "flat 2D vector",
-  "tiktok_caption": "In 897 a pope dug up the dead body of another pope and put it on trial 💀⚖️ It's called the Cadaver Synod, maybe the strangest trial ever. #history #medieval #weirdhistory #rome #lostledger",
+  "tiktok_caption": "The Cadaver Synod of 897: a pope put a dead pope's corpse on trial 💀⚖️\nSend this to a friend who loves weird history 👇\n\n#cadaversynod #weirdhistory #history #medieval",
   "scenes": [
     {
-      "narration": "In January 897, a pope was put on trial in Rome. The strange part? He had been dead for months.",
+      "narration": "In 897, a dead pope was put on trial. He had been dead for months.",
       "image_prompt": "flat 2D vector illustration",
       "graphic": {
         "type": "date",
@@ -72,5 +72,6 @@
     "name": "en-US-BrianMultilingualNeural",
     "rate": "+15%",
     "pitch": "+2Hz"
-  }
+  },
+  "experiment": "E2: hook cut to 8 words with the absurd fact first (was 11 + a teaser) and a share prompt in the TikTok caption instead of a question. Should move: TikTok views past the ~150 first batch and shares."
 }

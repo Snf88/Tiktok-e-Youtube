@@ -19,10 +19,10 @@
     "#HistoryFacts"
   ],
   "thumbnail_prompt": "flat 2D vector",
-  "tiktok_caption": "The King of France was sure his body was made of glass 👑🫙 He reportedly had iron rods sewn into his clothes so he wouldn't shatter. #history #medieval #weirdhistory #france #lostledger",
+  "tiktok_caption": "King Charles VI of France believed he was made of glass 👑\nWould you have kept him on the throne? 👇\n\n#charlesvi #glassdelusion #weirdhistory #history",
   "scenes": [
     {
-      "narration": "In the 1390s, the King of France became convinced that his body was made of glass.",
+      "narration": "The King of France believed he was glass.",
       "image_prompt": "flat 2D vector illustration",
       "graphic": {
         "type": "label",
@@ -75,5 +75,6 @@
     "name": "en-US-BrianMultilingualNeural",
     "rate": "+15%",
     "pitch": "+2Hz"
-  }
+  },
+  "experiment": "E2 control: same 8-word absurd-first hook as the Cadaver Synod, but a question in the TikTok caption (no share prompt). Compare shares and views with the Cadaver Synod."
 }

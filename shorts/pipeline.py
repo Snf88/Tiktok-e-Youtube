@@ -125,6 +125,7 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
         s.pop("_seed", None)
     meta = {**{k: sc[k] for k in ("topic", "title", "description", "tags", "hook_text")},
             "tiktok_caption": script.tidy_caption(sc.get("tiktok_caption", "")),
+            "experiment": sc.get("experiment", ""),  # owner rule 12: the deliberate improvement this video tests
             "hashtags": hashtags,
             "full_description": f"{sc['description']}\n\n{tag_line}",
             "caption": f"{sc['title']} {tag_line}",
@@ -200,7 +201,8 @@ def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: 
         return {**meta, **results}  # same story, already in history
     if meta.get("queued") and not topic:
         history.pop_queued_idea(cfg, consume=True)
-    history.add(cfg, {"topic": meta["topic"], "title": meta["title"], **results})
+    history.add(cfg, {"topic": meta["topic"], "title": meta["title"], **results,
+                      **({"experiment": meta["experiment"]} if meta.get("experiment") else {})})
     if "(part 1)" in meta["title"].lower():
         history.queue_first(cfg, f'Part 2 of "{meta["title"].replace("(Part 1)", "").strip()}": continue and finish '
                                  "the same story; recap part 1 in one sentence; put (Part 2) in the title")
