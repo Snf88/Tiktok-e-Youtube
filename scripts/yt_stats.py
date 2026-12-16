@@ -21,7 +21,33 @@ def main() -> int:
             print(v["snippet"]["publishedAt"][:16], v["status"]["privacyStatus"], v["contentDetails"]["duration"],
                   "views", v["statistics"].get("viewCount"), "likes", v["statistics"].get("likeCount"),
                   "|", v["snippet"]["title"][:60])
+    retention(ids)
     return 0
+
+
+def retention(ids: list[str]) -> None:
+    """Average % viewed per video from the YouTube Analytics API. Needs the yt-analytics.readonly scope, which the
+    refresh token only has after scripts/youtube_auth.py is run again (and the Analytics API is enabled in the
+    Google Cloud project). Until then it prints why and changes nothing."""
+    import os
+    from datetime import date
+
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    try:
+        creds = Credentials(None, refresh_token="".join(os.environ["YOUTUBE_REFRESH_TOKEN"].split()),
+                            token_uri="https://oauth2.googleapis.com/token",
+                            client_id="".join(os.environ["YOUTUBE_CLIENT_ID"].split()),
+                            client_secret="".join(os.environ["YOUTUBE_CLIENT_SECRET"].split()))  # no scopes: keep the granted ones
+        ya = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+        r = ya.reports().query(ids="channel==MINE", startDate="2026-12-01", endDate=date.today().isoformat(),
+                               metrics="views,averageViewDuration,averageViewPercentage", dimensions="video",
+                               filters="video==" + ",".join(ids[:50]), sort="-views").execute()
+        print("retention (video, views, avg seconds watched, avg % viewed):")
+        for row in r.get("rows", []):
+            print("  ", *row)
+    except Exception as e:
+        print(f"retention: not available yet ({str(e)[:160]})")
 
 
 if __name__ == "__main__":
