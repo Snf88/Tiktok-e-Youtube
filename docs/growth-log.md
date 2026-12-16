@@ -124,3 +124,16 @@ loop seam and ~30 s the default for every new video.
   so the publish-day reminder and TikTok caption were skipped. Fixed in daily-video.yml.
 - Pope video: 5 views after under 2 h (the 16:17 run started 80 min late, at 17:38 UTC). Judge it at 24-48 h;
   Erfurt needed ~12 h to reach 1,070.
+
+## 2026-12-16 (morning check, owner: "last night's videos did not catch on")
+**YouTube (API, 06:40 UTC):** Pope / Cadaver Synod 254 views, 6 likes (38 s, public 17:42 UTC, ~13 h). Children's
+Crusade 60 views, 2 likes (39 s, the owner made it public 21:30 UTC, ~9 h). Erfurt 1,214 / 19; Pied Piper 199;
+pig 67; Hope Diamond 5; Ourang Medan 4. Channel: 1,570 views, 1 subscriber.
+**Reading:** the Pope is our second-best video (3.8x the pig), so the absurd-first hook helped. The Crusade is weak:
+its first sentence is 19 words and opens on a date ("In 1212, thousands of young people ... without any weapons"),
+and the story is sad, not absurd. It is the only recent video without the short absurd hook (it was made before E2).
+**Changed:** the topics made after the pause start with the absurd ones (Molasses Flood, Acoustic Kitty, Mad Jack
+Churchill), the darker mysteries (Dyatlov, Baychimo) after them. Rule for new scripts kept: first sentence under 10
+words, the absurd fact first, no date first.
+**Need from the owner:** TikTok views for the Pope and the Crusade, and YouTube Studio's "Viewed vs swiped away" for
+both (the API token cannot read retention).
