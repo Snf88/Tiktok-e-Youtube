@@ -1,0 +1,71 @@
+{
+  "topic": "[pt-BR] The Tunguska event of 1908: a blast in the sky flattened 2,150 km² of Siberian forest and left no crater",
+  "title": "Algo explodiu na Sibéria e não deixou cratera",
+  "description": "Na manhã de 30 de junho de 1908, uma bola de fogo explodiu a vários quilômetros de altura sobre o rio Tunguska, na Sibéria, pelo menos 200 vezes mais forte que a bomba de Hiroshima. Ela derrubou cerca de 2.150 quilômetros quadrados de floresta e jogou um homem da varanda a 60 km dali. Quando os cientistas finalmente chegaram ao local, em 1927, não encontraram nenhuma cratera.",
+  "tags": [
+    "tunguska",
+    "sibéria",
+    "1908",
+    "explosão",
+    "mistério",
+    "história"
+  ],
+  "hook_text": "UMA EXPLOSÃO GIGANTE. NENHUMA CRATERA",
+  "hashtags": [
+    "#Tunguska",
+    "#Misterio",
+    "#Historia"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "1908: algo explodiu sobre a Sibéria, derrubou uma floresta maior que Londres... e não deixou cratera 💥🌲 O que foi? #misterio #historia #tunguska #espaco",
+  "voice": {
+    "name": "pt-BR-FranciscaNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "engine": "edge"
+  },
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#shorts",
+        "#misterio"
+      ]
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      }
+    }
+  },
+  "order": 4,
+  "source": "assets/flat/something-exploded-over-siberia-and-left-no-crater",
+  "scenes": [
+    {
+      "narration": "Algo explodiu sobre a Sibéria e não deixou nenhuma cratera.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Na manhã de 30 de junho de 1908, uma bola de fogo cruzou o céu sobre o rio Tunguska.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Ela explodiu a vários quilômetros de altura, com uma força pelo menos 200 vezes maior que a da bomba de Hiroshima.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A explosão derrubou cerca de 2.150 quilômetros quadrados de floresta. É uma área maior que a cidade de Londres.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A sessenta quilômetros dali, um homem foi jogado da varanda, e janelas se estilhaçaram.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Os cientistas só chegaram ao local em 1927. As árvores estavam deitadas por quilômetros, mas não havia cratera. Então, o que explodiu?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

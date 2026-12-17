@@ -1,0 +1,7 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: King Harold front and centre, shocked, the huge comet blazing above him.
+let h = svg() + `<defs><radialGradient id="bg" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#2A3A6A"/><stop offset="1" stop-color="#080C1E"/></radialGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/>${stars(50, 900)}${cometSvg('c')}${person('hr', { coat: '#8A2A2A', trousers: '#3A2A1E', hat: 'crown', hair: '#C98E62' })}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { comet('c', 1, 820, 520, 20, 2.2); pose('hr', 1, { x: 540, y: 1900, scale: 4.4, shock: .7, look: -10 }); }
+</script></body></html>

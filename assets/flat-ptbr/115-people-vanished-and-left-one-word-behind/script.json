@@ -1,0 +1,70 @@
+{
+  "topic": "[pt-BR] The Lost Colony of Roanoke: 115 English settlers vanished and left one carved word, CROATOAN",
+  "title": "115 pessoas sumiram e deixaram só uma palavra",
+  "description": "Em 1587, cerca de 115 colonos ingleses chegaram à ilha de Roanoke. Quando o governador John White voltou, em agosto de 1590, a colônia estava vazia e só uma palavra estava gravada em um poste: CROATOAN. O que aconteceu com a Colônia Perdida de Roanoke?",
+  "tags": [
+    "roanoke",
+    "colônia perdida",
+    "croatoan",
+    "mistério",
+    "história"
+  ],
+  "hook_text": "115 PESSOAS SUMIRAM. SÓ 1 PALAVRA FICOU",
+  "hashtags": [
+    "#Roanoke",
+    "#Misterio",
+    "#Historia"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "A Colônia Perdida de Roanoke: 115 pessoas sumiram e deixaram uma palavra gravada em um poste 🪵\nPara onde você acha que eles foram? 👇\n\n#roanoke #coloniaperdida #historia #misterio",
+  "voice": {
+    "name": "pt-BR-AntonioNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "engine": "edge"
+  },
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#shorts",
+        "#misterio"
+      ]
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      }
+    }
+  },
+  "order": 5,
+  "source": "assets/flat/115-people-vanished-and-left-one-word-behind",
+  "scenes": [
+    {
+      "narration": "115 pessoas sumiram e deixaram para trás uma única palavra.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 1587, cerca de 115 colonos ingleses chegaram à ilha de Roanoke. Lá nasceu um bebê: Virginia Dare, a primeira criança inglesa nascida nas Américas.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "O avô dela, o governador John White, voltou à Inglaterra para buscar suprimentos. Então, a guerra com a Espanha o prendeu lá por três anos.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em agosto de 1590, ele finalmente voltou. O povoado estava vazio. Não sobrou ninguém.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em um poste estava gravada uma palavra: Croatoan. O sinal combinado para perigo era uma cruz. Não havia nenhuma.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Uma tempestade levou White de volta para casa antes que ele pudesse procurar. Ele nunca os encontrou. Então, para onde foram 115 pessoas?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

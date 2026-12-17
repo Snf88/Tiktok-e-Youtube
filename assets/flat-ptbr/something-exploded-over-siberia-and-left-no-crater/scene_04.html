@@ -1,0 +1,22 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Trading post: the shock wave hits, windows burst, a man flies off his porch and lands on the ground.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#FBE0B0"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="1060" width="${W}" height="400" fill="#6F7A45"/>
+<g transform="translate(330 1060)">${cottageSvg('hs', 360)}</g><rect x="140" y="1000" width="260" height="20" fill="#6B4A2A"/><rect x="150" y="1020" width="14" height="40" fill="#5A3E26"/><rect x="380" y="1020" width="14" height="40" fill="#5A3E26"/>
+<g id="win"><rect x="420" y="930" width="70" height="60" fill="#BFD6E2" stroke="#5A3E26" stroke-width="6"/></g>
+${Array.from({length: 10}, (_, i) => `<path class="sh" data-p="${i}" d="M0 -10 L10 6 L-8 8 Z" fill="#DDEEF6"/>`).join('')}
+<path id="wv" d="M1080 300 Q980 700 1080 1100" stroke="#FFF3C4" stroke-width="30" fill="none" opacity="0"/>${person('m', { coat: '#7A4A2A', trousers: '#4A3A2A', hair: '#3A2A1E' })}</g>
+${label('k', 'A 60 KM DALI', W / 2, 180, 110)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const th = at('jogado', 0, T * .4), k = clamp((t - th) / .8);
+  const wx = lerp(1100, -200, clamp((t - th + .5) / 1)); $('wv').setAttribute('transform', `translate(${wx - 1080} 0)`); $('wv').setAttribute('opacity', t > th - .5 && wx > -150 ? .8 : 0);
+  // flight from the porch (feet on porch y=1000) to the ground (feet y=1060), spinning once then lying flat
+  const x = lerp(270, 650, ease(k)), yFeet = lerp(1000, 1060, k) - 220 * Math.sin(Math.PI * k), s = 1.8;
+  pose('m', t, { x, y: yFeet - 50 * s, scale: s, dir: -1, shock: fade(t, th, .2) });
+  if (k > 0) { const g = $('m'); g.setAttribute('transform', g.getAttribute('transform') + ` rotate(${-80 * ease(k)} 0 50)`); }
+  const tw = at('janelas', 0, T * .7); $('win').setAttribute('opacity', 1 - fade(t, tw, .1));
+  document.querySelectorAll('.sh').forEach(e => { const i = +e.dataset.p, q = clamp((t - tw) / 1.2); e.setAttribute('opacity', t > tw ? 1 - q : 0);
+    e.setAttribute('transform', `translate(${455 - 60 * i * q - 30 * q} ${960 + (i - 5) * 30 * q + 300 * q * q}) rotate(${i * 40 + 400 * q})`); });
+  popLabel('k', t, at('sessenta', 0, .3));
+}
+</script></body></html>

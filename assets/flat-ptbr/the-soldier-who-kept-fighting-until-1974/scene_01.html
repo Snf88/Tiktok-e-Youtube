@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// December 1944: a palm beach on Lubang; an officer gives Onoda his order; "NUNCA SE RENDER" pops on "never".
+const SOL = { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' };
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FC4E0"/><stop offset="1" stop-color="#F3E8C8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<path id="sea" fill="#2E86A8"/><path d="M0 980 Q400 940 1080 990 L1080 1350 L0 1350 Z" fill="#E8D39A"/>${palmSvg('p1', 620)}${palmSvg('p2', 520)}
+${person('o', SOL)}${person('c', { hat: 'cap', hatColor: '#4A5530', coat: '#55603A', trousers: '#4A5530' })}</g>
+${label('d', 'DEZEMBRO DE 1944', W / 2, 170, 100)}${label('l', 'ILHA DE LUBANG', W / 2, 330, 70, PAL.cream)}${label('n', 'NUNCA SE RENDER', W / 2, 1270, 96, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); $('sea').setAttribute('d', wave(900, 8, 240, t * 1.5));
+  sway('p1', t, 120, 1010, 1); sway('p2', t, 960, 1000, .9, 2);
+  const tn = at('nunca', 0, T * .7), k = 2.6;
+  pose('c', t, { x: 330, y: 1200 - 50 * k, scale: k, point: .8 * fade(t, tn - .4, .4), look: 4 });
+  pose('o', t, { x: 720, y: 1200 - 50 * k, scale: k, dir: -1, point: fade(t, tn + .3, .3) * .9, look: -4 }); // salutes
+  popLabel('d', t, at('dezembro', 0, .3)); popLabel('l', t, at('lubang', 0, 2)); popLabel('n', t, tn);
+}
+</script></body></html>

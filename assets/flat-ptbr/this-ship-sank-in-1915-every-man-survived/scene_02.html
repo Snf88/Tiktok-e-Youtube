@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// The ship sinks through a crack in the ice; tents appear on the floe where the men camp.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FA7C9"/><stop offset="1" stop-color="#D9E8F2"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="860" width="${W}" height="600" fill="#2C4A66"/>
+${barqueSvg('s')}<path d="M0 860 L380 860 L340 1000 L0 1010 Z" fill="#EAF4FA"/><path d="M${W} 860 L700 860 L740 1000 L${W} 1010 Z" fill="#EAF4FA"/>
+<rect y="1000" width="${W}" height="460" fill="#EAF4FA"/>
+<g id="tents">${[0,1,2].map(i => `<path d="M${120 + i * 330} 1250 L${220 + i * 330} 1110 L${320 + i * 330} 1250 Z" fill="#E9D8A6" stroke="#8A7A52" stroke-width="5"/><path d="M${205 + i * 330} 1250 L${220 + i * 330} 1180 L${235 + i * 330} 1250 Z" fill="#5A4A2A"/>`).join('')}</g>${snowSvg(50)}</g>
+${label('d', 'NOVEMBRO DE 1915', W / 2, 170, 96)}${label('k', 'AFUNDOU', W / 2, 330, 110, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); snow(t, -40, 140); const ts = at('afundou', 0, T * .3), k = ease(fade(t, ts - .6, 2));
+  barque('s', t, 540, 900 + 520 * k, 1.05, 0, -6 - 22 * k);
+  $('tents').setAttribute('opacity', fade(t, at('acamparam', 0, T * .6), .5));
+  popLabel('d', t, at('novembro', 0, .3)); popLabel('k', t, ts);
+}
+</script></body></html>

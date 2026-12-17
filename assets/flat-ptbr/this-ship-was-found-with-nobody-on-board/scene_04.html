@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// The log slate: chalk lines write themselves, then stop; the date stamp pops; the last line is blank.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#5A3E26"/>${[0,1,2,3,4,5,6,7,8,9].map(i => `<rect x="0" y="${i * 140}" width="${W}" height="6" fill="#4A321E"/>`).join('')}
+<g transform="translate(540 680) scale(2)">${slateSvg('sl', 5)}</g><circle id="cl" r="10" fill="#EDEDE4"/></g>
+${label('d', '25 NOV 1872', W / 2, 190, 110)}${label('x', 'DEPOIS... NADA', W / 2, 1260, 96, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .09 }); const tn = at('nada', 0, T * .75);
+  writeLines('sl', t, .1, Math.min(tn - .3, at('depois', 0, T * .55)));
+  // chalk stub follows the writing, then drops
+  const k = clamp(t / Math.max(.5, at('depois', 0, T * .55))); $('cl').setAttribute('cx', 260 + 560 * ((k * 4) % 1)); $('cl').setAttribute('cy', 520 + 84 * Math.floor(k * 4) + 300 * ease(fade(t, at('depois', 0, T * .55), .5)));  $('cl').setAttribute('opacity', 1 - fade(t, at('depois', 0, T * .55) + .3, .4));
+  popLabel('d', t, at('novembro', 0, .6)); popLabel('x', t, tn);
+}
+</script></body></html>

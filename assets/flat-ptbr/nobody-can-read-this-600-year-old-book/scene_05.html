@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Yale: the book under a glass case; three answers pop; the last 1.5 s return to the hook's open book (loop).
+const LOOP_OUT = true;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A2A1E"/>${[0,1,2,3,4,5,6,7,8,9].map(i => `<rect x="0" y="${i * 140}" width="${W}" height="5" fill="#2E2016"/>`).join(``)}<radialGradient id="cl"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".35"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient><circle cx="540" cy="680" r="700" fill="url(#cl)"/><g id="bk">${codexSvg('cx')}</g><rect id="gl" x="60" y="220" width="960" height="900" rx="10" fill="#BFE3F2" opacity=".18" stroke="#DFF3FA" stroke-width="6"/></g>
+${label('y', 'YALE: AINDA ILEGÍVEL', W / 2, 180, 90, PAL.cream)}${label('l', 'LÍNGUA?', W / 2, 1010, 90)}${label('c', 'CÓDIGO?', W / 2, 1140, 90)}${label('hx', 'FARSA?', W / 2, 1280, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  const back2 = ease(fade(t, T - 1.5, 1.2)); cam(t, T, { zoom: .06 * (1 - back2) });
+  $('bk').setAttribute('transform', `translate(540 ${lerp(540, 640, back2)}) scale(${lerp(.85, 1.1, back2)}) rotate(${-2 * back2 + .6 * Math.sin(t) * back2})`);
+  $('gl').setAttribute('opacity', .18 * (1 - back2)); writeLines('cx', 9, 0, 1, '.gl');
+  const e = T - 1.5; popLabel('y', t, at('yale', 0, .3), e); popLabel('l', t, at('lingua', 0, T * .4), e); popLabel('c', t, at('codigo', 0, T * .55), e); popLabel('hx', t, at('farsa', 0, T * .7), e + .3);
+}
+</script></body></html>

@@ -1,0 +1,70 @@
+{
+  "topic": "[pt-BR] The Mary Celeste, 1872: a ship found drifting in the Atlantic with nobody on board",
+  "title": "Este navio foi achado sem ninguém a bordo",
+  "description": "Em novembro de 1872, o Mary Celeste saiu de Nova York rumo a Gênova com dez pessoas, incluindo a esposa do capitão e a filha de dois anos. Quatro semanas depois, foi encontrado à deriva no Atlântico: carga, comida e água ainda a bordo, e o bote salva-vidas tinha sumido. Nenhum dos dez foi visto de novo.",
+  "tags": [
+    "mary celeste",
+    "navio fantasma",
+    "1872",
+    "mistério",
+    "história"
+  ],
+  "hook_text": "À DERIVA. NINGUÉM A BORDO",
+  "hashtags": [
+    "#MaryCeleste",
+    "#NavioFantasma",
+    "#Misterio"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "1872: o Mary Celeste foi achado à deriva com comida, água e carga a bordo... e ninguém nele 👻⚓ Por que 10 pessoas deixariam um navio que nunca afundou? #misterio #historia #naviofantasma #maryceleste",
+  "voice": {
+    "name": "pt-BR-AntonioNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "engine": "edge"
+  },
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#shorts",
+        "#misterio"
+      ]
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      }
+    }
+  },
+  "order": 3,
+  "source": "assets/flat/this-ship-was-found-with-nobody-on-board",
+  "scenes": [
+    {
+      "narration": "Um navio foi encontrado à deriva sem ninguém a bordo. O ano era 1872.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "O Mary Celeste tinha saído de Nova York com dez pessoas: o capitão, a esposa dele, a filha de dois anos e sete tripulantes.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Quatro semanas depois, marinheiros encontraram o navio em pleno Atlântico. Os 1.700 barris de álcool ainda estavam no porão.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Seis meses de comida e água também. Mas o bote salva-vidas tinha sumido.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A última anotação na lousa do diário de bordo era de 25 de novembro. Depois disso, nada.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Nenhum dos dez foi visto de novo. Então, por que eles deixaram um navio que nunca afundou?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

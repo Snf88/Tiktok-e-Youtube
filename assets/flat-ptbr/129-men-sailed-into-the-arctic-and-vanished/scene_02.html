@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Sept 1846: the sea freezes around both ships; they tilt and stop. Labels pop on "September" and "froze".
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243F"/><stop offset="1" stop-color="#5D7E9E"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="820" width="${W}" height="700" fill="#2C4A66"/>
+<rect id="ice" y="820" width="${W}" height="700" fill="#E3EEF5"/>${barqueSvg('a')}${barqueSvg('b')}
+<g id="cr">${[0,1,2,3,4,5].map(i => `<path d="M${100 + i * 170} 1000 l40 60 l-30 50 l50 70" stroke="#9CC3DA" stroke-width="6" fill="none"/>`).join('')}</g>${snowSvg(80)}</g>
+${label('d', 'SET 1846', W / 2, 170, 110)}${label('f', 'PRESOS NO GELO', W / 2, 1300, 100, '#9CD3F2')}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); snow(t, -90, 220);
+  const fz = ease(fade(t, at('presos', 0, T * .4), 1.6));
+  $('ice').setAttribute('opacity', fz); $('cr').setAttribute('opacity', fz);
+  const bob = 1 - fz; barque('a', t * bob, 330, 1030, 1, 0, 6 * fz); barque('b', t * bob, 800, 1110, .8, 1.2, -4 * fz);
+  popLabel('d', t, at('setembro', 0, .3)); popLabel('f', t, at('presos', 0, T * .4));
+}
+</script></body></html>

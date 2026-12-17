@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// New York dock: captain, wife, small daughter and crew stand by the ship; a counter climbs to 10 people.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B4A63"/><stop offset="1" stop-color="#9FB1C2"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="700" width="${W}" height="300" fill="#24415C"/>
+${barqueSvg('s', '#F2EAD8', 2)}<rect y="1000" width="${W}" height="500" fill="#8A6A45"/>${[0,1,2,3,4,5,6,7,8].map(i => `<rect x="${i * 130}" y="1000" width="6" height="400" fill="#6B4A2A"/>`).join('')}
+${person('cap', { coat: '#1D2A4A', trousers: '#1D2A4A', hat: 'cap', hatColor: '#1D2A4A' })}${person('wife', { coat: '#7A2E4A', dress: true, hat: 'bonnet', hatColor: '#5A2A3A' })}${person('kid', { coat: '#F2B632', dress: true, hair: '#8A5A2A' })}
+${[0,1,2,3,4,5,6].map(i => person('c' + i, { coat: ['#3E4C5E', '#5A3A2A', '#2D5D8C'][i % 3], trousers: '#22262F', hat: i % 2 ? 'cap' : 'hair', hatColor: '#2B2B2B' })).join('')}</g>
+${label('ny', 'NOVA YORK - NOV 1872', W / 2, 170, 80, PAL.cream)}<g id="cnt" opacity="0"><rect x="240" y="1170" width="600" height="160" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/>
+<text id="n" x="540" y="1295" text-anchor="middle" font-family="Anton" font-size="120" fill="${PAL.gold}">0 A BORDO</text></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); barque('s', t, 600, 700, .9, 0);
+  const t0 = at('dez', 0, 1);
+  pose('cap', t, { x: 200, y: 1060 - 50 * 1.5, scale: 1.5, point: .4 * fade(t, at('capitao', 0, 2)), look: 4 });
+  pose('wife', t, { x: 320, y: 1060 - 50 * 1.4, scale: 1.4, phase: 1 }); pose('kid', t, { x: 420, y: 1060 - 50 * .8, scale: .8, phase: 2, look: -8 });
+  for (let i = 0; i < 7; i++) { const k = fade(t, at('sete', 0, T * .7) + i * .12, .3); pose('c' + i, t, { x: 560 + i * 75, y: 1100 - 50 * 1.1 + (i % 2) * 20, scale: 1.1, phase: i }); $('c' + i).setAttribute('opacity', k); }
+  popLabel('ny', t, at('nova', 0, .3));
+  $('cnt').setAttribute('opacity', fade(t, t0 - .2, .3)); count('n', t, t0, T * .9, 0, 10, v => Math.round(v) + ' A BORDO');
+}
+</script></body></html>

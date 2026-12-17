@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// A storm throws White's ship back to sea with rain and lightning; the empty island fades. Question on "where".
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#1E2838"/><rect id="flash" width="${W}" height="${H}" fill="#DDE6F0" opacity="0"/>
+<path d="M600 860 Q800 780 1080 820 L1080 900 L600 900 Z" fill="#2F4A2E"/>${postSvg('p', 'CROATOAN', 300)}
+<path id="sea" fill="#1B3A5A"/>${barqueSvg('sh')}<path id="sea2" fill="#24496E"/>
+${Array.from({ length: 50 }, (_, i) => `<line class="rn" data-p="${i}" stroke="#A8C0D8" stroke-width="4" opacity=".6"/>`).join('')}</g>
+${label('q', 'PARA ONDE FORAM AS 115?', W / 2, 1270, 80, PAL.gold)}${label('st', 'TEMPESTADE', W / 2, 170, 100, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  $('sea').setAttribute('d', wave(900, 30, 260, t * 2.5)); $('sea2').setAttribute('d', wave(1010, 36, 200, t * 3 + 1));
+  barque('sh', t, lerp(560, 260, ease(fade(t, 0, T))), 930, .7, 0, 9 * Math.sin(t * 2.4));
+  $('p').setAttribute('transform', 'translate(880 860) scale(.5)'); carve('p', t, -1, 0); $('p').setAttribute('opacity', 1 - .7 * fade(t, T * .5, T * .4));
+  $('flash').setAttribute('opacity', (Math.sin(t * 9) > .97 || (t > 1.1 && t < 1.2)) ? .5 : 0);
+  document.querySelectorAll('.rn').forEach(e => { const i = +e.dataset.p, y = ((t * 1400 + i * 97) % (H + 200)) - 100, x = (i * 131) % W - y * .2;
+    e.setAttribute('x1', x); e.setAttribute('y1', y); e.setAttribute('x2', x - 14); e.setAttribute('y2', y + 60); });
+  popLabel('st', t, at('tempestade', 0, .3)); popLabel('q', t, at('onde', 0, T * .7));
+}
+</script></body></html>

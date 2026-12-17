@@ -1,0 +1,71 @@
+{
+  "topic": "[pt-BR] Shackleton's Endurance: crushed by ice in 1915, found 3,008 m deep in 2022",
+  "title": "Este navio afundou em 1915. Todos sobreviveram",
+  "description": "O navio Endurance, de Ernest Shackleton, ficou preso e foi esmagado pelo gelo da Antártida em 1915. Os 28 homens sobreviveram depois de uma viagem de barco épica, e os destroços foram encontrados a 3.008 metros de profundidade em 2022.",
+  "tags": [
+    "shackleton",
+    "endurance",
+    "antártida",
+    "1915",
+    "naufrágio",
+    "história"
+  ],
+  "hook_text": "O GELO ESMAGOU O NAVIO. OS 28 VIVERAM",
+  "hashtags": [
+    "#Shackleton",
+    "#Endurance",
+    "#Historia"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "O navio deles foi esmagado pelo gelo da Antártida em 1915... e os 28 homens voltaram para casa 🧊🚣 Os destroços foram achados a 3.008 m de profundidade em 2022. Você teria sobrevivido? #historia #sobrevivencia #shackleton #naufragio",
+  "voice": {
+    "name": "pt-BR-FranciscaNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "engine": "edge"
+  },
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#shorts",
+        "#misterio"
+      ]
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      }
+    }
+  },
+  "order": 6,
+  "source": "assets/flat/this-ship-sank-in-1915-every-man-survived",
+  "scenes": [
+    {
+      "narration": "Em 1915, o gelo da Antártida esmagou este navio. Mesmo assim, os 28 homens a bordo sobreviveram.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "O Endurance, de Ernest Shackleton, ficou preso no mar de Weddell congelado em janeiro de 1915 e ficou à deriva com o gelo por dez meses.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em novembro, o gelo esmagou o navio, e ele afundou. Os homens acamparam sobre o gelo flutuante por meses.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em abril de 1916, eles remaram três botes pequenos até a ilha Elefante, uma rocha nua onde ninguém iria procurá-los.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Então, Shackleton e mais cinco homens navegaram cerca de 1.300 quilômetros em um barquinho até a Geórgia do Sul e atravessaram as montanhas a pé. Ele voltou para buscar cada um deles.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 2022, os destroços foram achados a 3.008 metros de profundidade, com o nome ainda na popa: Endurance.",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

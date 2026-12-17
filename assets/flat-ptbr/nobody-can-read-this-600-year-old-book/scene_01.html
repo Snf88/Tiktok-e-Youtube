@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Carbon dates: 1404 - 1438 stamp; pages flip past while a counter runs to 240.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A2A1E"/>${[0,1,2,3,4,5,6,7,8,9].map(i => `<rect x="0" y="${i * 140}" width="${W}" height="5" fill="#2E2016"/>`).join(``)}<radialGradient id="cl"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".35"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient><circle cx="540" cy="680" r="700" fill="url(#cl)"/><g id="bk">${codexSvg('cx')}</g>
+<g id="flip"><path d="M0 -352 Q200 -390 400 -360 L400 362 Q200 334 0 370 Z" fill="#F7EED8" stroke="#C9BFA6" stroke-width="3"/></g></g>
+${label('d', '1404 - 1438', W / 2, 180, 110)}<g id="cnt" opacity="0"><rect x="260" y="1180" width="560" height="160" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/>
+<text id="n" x="540" y="1305" text-anchor="middle" font-family="Anton" font-size="120" fill="${PAL.gold}">0 PÁGINAS</text></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); $('bk').setAttribute('transform', 'translate(540 700) scale(1.05)'); writeLines('cx', 9, 0, 1, '.gl');
+  const t0 = at('240', 0, T * .45), f = ((t - t0) * 2.5) % 1, on = t > t0 && t < T - .3;
+  $('flip').setAttribute('opacity', on ? 1 : 0); $('flip').setAttribute('transform', `translate(540 700) scale(${1.05 * Math.cos(Math.PI * f)} 1.05)`);
+  popLabel('d', t, at('1404', 0, .4)); $('cnt').setAttribute('opacity', fade(t, t0 - .2, .3)); count('n', t, t0, t0 + 1.6, 0, 240, v => Math.round(v) + ' PÁGINAS');
+}
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Night jungle: four soldiers; the year runs on and three companions fade away one by one; "ALONE" on "killed".
+const SOL = { hat: 'cap', hatColor: '#5E6B3A', coat: '#6E7B46', trousers: '#5E6B3A' };
+let h = svg() + `<g id="cam">${jungle(1080, true)}${stars(30, 300)}<circle cx="840" cy="200" r="70" fill="#F2EAD0"/>${[0, 1, 2, 3].map(i => person('s' + i, SOL)).join('')}</g>
+<g id="yc"><rect x="330" y="100" width="420" height="150" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/><text x="540" y="212" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.gold}" id="yr">1945</text></g>
+${label('a', 'SOZINHO', W / 2, 1270, 110, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); jungleSway(t); twinkle(t);
+  const t1 = at('um', 0, T * .3), tk = at('mortos', 0, T * .75), k = 2.2;
+  const gone = [t1, t1 + (tk - t1) * .5, tk]; // Akatsu 1950, Shimada 1954, Kozuka 1972
+  for (let i = 0; i < 4; i++) { const g = $('s' + i); pose('s' + i, t, { x: 240 + i * 200, y: 1200 - 50 * k, scale: k, crouch: .5, phase: i, look: 5 * Math.sin(t + i) });
+    g.setAttribute('opacity', i === 0 ? 1 : 1 - fade(t, gone[i - 1], .5)); }
+  count('yr', t, .2, tk + .2, 1945, 1972, v => String(Math.round(v)));
+  popLabel('a', t, tk + .4);
+}
+</script></body></html>

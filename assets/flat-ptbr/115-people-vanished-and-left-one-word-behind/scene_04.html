@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Close-up: CROATOAN is carved letter by letter on the post, CRO on a tree; a cross appears on "cross" and is struck out on "none".
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A55"/><stop offset="1" stop-color="#C77D62"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<rect y="1100" width="${W}" height="300" fill="#3E5A2A"/><path d="M820 1100 L840 300 L900 300 L940 1100 Z" fill="#5A4030"/><circle cx="800" cy="330" r="130" fill="#2F4A2E"/><circle cx="960" cy="280" r="150" fill="#2F4A2E"/><circle cx="1060" cy="380" r="110" fill="#2F4A2E"/>
+<text id="cro" x="880" y="760" text-anchor="middle" font-family="Anton" font-size="90" fill="#2A1A10" opacity="0" transform="rotate(-90 880 760)">C R O</text>
+${postSvg('p', 'CROATOAN', 980)}${person('jw', { coat: '#2B3A55', trousers: '#1E2533', hat: 'top', hatColor: '#1E1E1E' })}
+<g id="x" opacity="0"><path d="M560 470 L560 650 M470 560 L650 560" stroke="${PAL.gold}" stroke-width="26" stroke-linecap="round"/><path id="strike" d="M480 480 L640 640" stroke="${PAL.red}" stroke-width="22" stroke-linecap="round"/></g></g>
+${label('w', 'UMA PALAVRA', W / 2, 170, 100)}${label('n', 'NENHUMA CRUZ', W / 2, 1270, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06, x: -20 });
+  const tc = at('croatoan', 0, 1.2), tx = at('cruz', 0, T * .55), tn = at('nenhuma', 0, T * .8);
+  $('p').setAttribute('transform', 'translate(330 1240)'); carve('p', t, tc - .1, tc + .9);
+  $('cro').setAttribute('opacity', fade(t, tc + 1, .4));
+  pose('jw', t, { x: 90, y: 1260 - 50 * 2.2, scale: 2.2, point: .55 * fade(t, tc, .4), look: -6 });
+  $('x').setAttribute('opacity', span(t, tx, 1e9, .3)); $('x').setAttribute('transform', 'translate(110 -40)');
+  $('strike').setAttribute('opacity', fade(t, tn, .2));
+  popLabel('w', t, at('uma', 0, .3)); popLabel('n', t, tn);
+}
+</script></body></html>

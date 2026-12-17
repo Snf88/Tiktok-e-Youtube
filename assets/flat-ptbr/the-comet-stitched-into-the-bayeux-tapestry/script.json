@@ -1,0 +1,74 @@
+{
+  "topic": "[pt-BR] Halley's Comet in 1066: the omen stitched into the Bayeux Tapestry before the Norman invasion",
+  "title": "O cometa bordado na Tapeçaria de Bayeux",
+  "description": "Em abril de 1066, um cometa brilhante apareceu sobre a Inglaterra, meses depois de Haroldo ser coroado. Em outubro, ele foi morto na Batalha de Hastings. Os normandos bordaram o cometa na Tapeçaria de Bayeux. Hoje sabemos que era o cometa Halley, que volta em 2061.",
+  "tags": [
+    "cometa halley",
+    "1066",
+    "tapeçaria de bayeux",
+    "batalha de hastings",
+    "história"
+  ],
+  "hook_text": "O COMETA ANTES DE 1066",
+  "hashtags": [
+    "#CometaHalley",
+    "#1066",
+    "#Historia"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "Em 1066 um cometa brilhou sobre a Inglaterra... e meses depois o rei Haroldo estava morto ☄️👑 Os normandos o bordaram na Tapeçaria de Bayeux. Era o cometa Halley, que volta em 2061. Você veria isso como um presságio? #historia #1066 #cometahalley #curiosidades",
+  "voice": {
+    "name": "pt-BR-FranciscaNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "engine": "edge"
+  },
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#shorts",
+        "#misterio"
+      ]
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      }
+    }
+  },
+  "order": 8,
+  "source": "assets/flat/the-comet-stitched-into-the-bayeux-tapestry",
+  "scenes": [
+    {
+      "narration": "Em abril de 1066, uma estrela flamejante com uma longa cauda apareceu no céu da Inglaterra.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Poucos meses antes, em 6 de janeiro, Haroldo tinha sido coroado rei da Inglaterra.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Noite após noite, as pessoas olhavam para ela. Muitos acreditavam que um cometa anunciava a queda de um rei.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Do outro lado do mar, o duque Guilherme da Normandia construía uma frota para tomar a coroa de Haroldo.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 14 de outubro, na Batalha de Hastings, Haroldo foi morto. Guilherme foi coroado no dia de Natal.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Os normandos bordaram o cometa na Tapeçaria de Bayeux, que tem cerca de setenta metros. Ao lado dele, as palavras dizem: estes homens admiram a estrela.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Hoje nós o chamamos de cometa Halley. Ele volta mais ou menos a cada setenta e seis anos. Próxima vez: 2061. Você teria visto isso como um mau presságio?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

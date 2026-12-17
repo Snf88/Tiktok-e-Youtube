@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// On deck: food crates and water casks are fine; then the lifeboat's empty cradle, ropes hanging; LIFEBOAT: GONE.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B4A63"/><stop offset="1" stop-color="#9FB1C2"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/><rect y="980" width="${W}" height="500" fill="#8A5A32"/>${[0,1,2,3,4,5,6,7].map(i => `<rect x="0" y="${1000 + i * 50}" width="${W}" height="4" fill="#6B3F27"/>`).join('')}
+<rect x="40" y="640" width="12" height="340" fill="#4A2E1A"/><path d="M52 660 L300 660" stroke="#4A2E1A" stroke-width="8"/>
+<g id="food">${barrelSvg(160, 990, 1.2)}${barrelSvg(260, 990, 1.2)}<rect x="320" y="880" width="150" height="110" fill="#B08A4A" stroke="#6B4A2A" stroke-width="6"/><rect x="340" y="780" width="110" height="100" fill="#C9A15F" stroke="#6B4A2A" stroke-width="6"/></g>
+<g id="cradle"><rect x="560" y="940" width="20" height="40" fill="#4A2E1A"/><rect x="920" y="940" width="20" height="40" fill="#4A2E1A"/><path d="M540 940 Q750 990 960 940" stroke="#4A2E1A" stroke-width="12" fill="none"/>
+<rect x="600" y="560" width="10" height="380" fill="#4A2E1A"/><rect x="890" y="560" width="10" height="380" fill="#4A2E1A"/><path d="M600 560 L700 560 M800 560 L900 560" stroke="#4A2E1A" stroke-width="8"/>
+<line id="r1" x1="700" y1="560" x2="700" y2="820" stroke="#C9A15F" stroke-width="6"/><line id="r2" x1="800" y1="560" x2="800" y2="820" stroke="#C9A15F" stroke-width="6"/></g>
+${rowboatSvg('rb')}</g>
+${label('f', '6 MESES DE COMIDA', W / 2, 180, 90, PAL.cream)}${label('g', 'BOTE: SUMIU', W / 2, 1270, 110, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  const tb = at('bote', 0, T * .55); cam(t, T, { zoom: .07 });
+  const sw = 14 * Math.sin(t * 2.4); $('r1').setAttribute('x2', 700 + sw); $('r2').setAttribute('x2', 800 - sw);
+  const gone = ease(fade(t, tb, .9)); $('rb').setAttribute('transform', `translate(750 ${930 + 600 * gone}) rotate(${12 * gone})`); $('rb').setAttribute('opacity', 1 - gone);
+  popLabel('f', t, at('seis', 0, .3), tb); popLabel('g', t, tb + .2);
+}
+</script></body></html>
