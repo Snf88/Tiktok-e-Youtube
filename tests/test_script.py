@@ -40,3 +40,10 @@ def test_tidy_caption_keeps_text_and_few_specific_hashtags():
 def test_youtube_hashtags_specific_first_max_three():
     from shorts.script import youtube_hashtags
     assert youtube_hashtags(["#EmuWar", "#australia", "#1932"], ["#history", "#shorts"]) == ["#emuwar", "#australia", "#history"]
+
+
+def test_tidy_caption_adds_comment_question_only_when_missing():
+    from shorts.script import COMMENT_PROMPT, tidy_caption
+    out = tidy_caption("In 1932 Australia fought emus and lost 🐦 #history #emuwar")
+    assert COMMENT_PROMPT in out and out.splitlines()[-1] == "#history #emuwar"
+    assert COMMENT_PROMPT not in tidy_caption("Would you have kept him? 👇 #history")

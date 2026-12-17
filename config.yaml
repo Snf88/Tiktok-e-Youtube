@@ -106,6 +106,7 @@ publish:
     privacy: SELF_ONLY         # direct mode before audit can only be SELF_ONLY
   telegram:
     enabled: true              # sends the finished video to your phone for 1-tap posting
+    tiktok_tips: true          # one-line posting reminder after the TikTok caption (cover, reply to comments)
 
 history:
   file: data/history.json
