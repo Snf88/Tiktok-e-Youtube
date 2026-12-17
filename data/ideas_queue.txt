@@ -1,14 +1,13 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. When empty, Gemini invents a new topic.
-The Great Emu War of 1932: Australian soldiers with machine guns lost to 20,000 emus
 Hiroo Onoda: the Japanese soldier who hid in the jungle and kept fighting World War II until 1974
+The Voynich manuscript: a 600-year-old book written in a language nobody can read
+The Mary Celeste, 1872: a ship found drifting in the Atlantic with nobody on board
+The Tunguska event of 1908: a blast in the sky flattened 2,150 km² of Siberian forest and left no crater
 The Lost Colony of Roanoke: 115 English settlers vanished and left one carved word, CROATOAN
 Shackleton's Endurance: crushed by ice in 1915, found 3,008 m deep in 2022
 Franklin's lost expedition of 1845: two ships and 129 men vanished in the Arctic; wrecks found in 2014 and 2016
 Halley's Comet in 1066: the omen stitched into the Bayeux Tapestry before the Norman invasion
-The Voynich manuscript: a 600-year-old book written in a language nobody can read
-The Mary Celeste, 1872: a ship found drifting in the Atlantic with nobody on board
-The Tunguska event of 1908: a blast in the sky flattened 2,150 km² of Siberian forest and left no crater
 The Great Molasses Flood of 1919: a wave of syrup swept through Boston and killed 21 people
 Acoustic Kitty: in the 1960s the CIA wired a cat with a microphone to make it a spy
 Mad Jack Churchill: the World War II officer who went into battle with a longbow and a sword

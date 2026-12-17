@@ -128,6 +128,9 @@ def validate(script: dict, cfg: dict) -> dict:
 GENERIC_TAGS = {"#fyp", "#foryou", "#foryoupage", "#viral", "#xyzbca", "#trending", "#fy", "#explore", "#shorts"}
 
 
+COMMENT_PROMPT = "Did you know this one? Tell me below 👇"
+
+
 def tidy_caption(cap: str, max_tags: int = 4) -> str:
     """TikTok caption: keep the text, then at most `max_tags` hashtags with generic ones (#fyp, #viral) removed.
     2026 TikTok SEO guides: 1-4 specific hashtags beat long generic lists; the first line carries the keywords."""
@@ -136,6 +139,8 @@ def tidy_caption(cap: str, max_tags: int = 4) -> str:
     text = re.sub(r"[ \t]*#\w+", "", cap)
     text = "\n".join(line.rstrip() for line in text.splitlines()).strip()
     keep = [h for h in tags if h not in GENERIC_TAGS][:max_tags]
+    if text and "?" not in text:  # TikTok pushes videos people comment on: always end on a question
+        text = f"{text}\n{COMMENT_PROMPT}"
     return f"{text}\n\n{' '.join(keep)}".strip() if keep else text
 
 

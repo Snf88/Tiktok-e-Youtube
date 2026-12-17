@@ -20,6 +20,18 @@ import requests  # noqa: E402
 from shorts import notify  # noqa: E402
 
 
+def _download(file_id: str) -> str:
+    """Screenshots (TikTok numbers) come as photos: include them, encrypted like the text."""
+    try:
+        info = requests.get(notify._api("getFile"), params={"file_id": file_id}, timeout=30).json()
+        path = info["result"]["file_path"]
+        token = notify._api("getFile").rsplit("/", 1)[0]
+        data = requests.get(token.replace("/bot", "/file/bot", 1) + "/" + path, timeout=60).content
+        return base64.b64encode(data).decode()
+    except Exception as exc:  # noqa: BLE001
+        return f"error: {type(exc).__name__}"
+
+
 def main() -> int:
     pub = os.environ.get("PUBKEY", "").strip()
     if not pub or not notify.configured():
@@ -33,8 +45,12 @@ def main() -> int:
         if str(m.get("chat", {}).get("id")) != notify._chat():
             continue
         rep = m.get("reply_to_message") or {}
-        out.append({"date": m.get("date"), "text": m.get("text") or m.get("caption") or "",
-                    "reply_to": (rep.get("caption") or rep.get("text") or "")[:120]})
+        item = {"date": m.get("date"), "text": m.get("text") or m.get("caption") or "",
+                "reply_to": (rep.get("caption") or rep.get("text") or "")[:120]}
+        photo = (m.get("photo") or [None])[-1] or (m.get("document") or None)
+        if photo and photo.get("file_id"):
+            item["image_b64"] = _download(photo["file_id"])
+        out.append(item)
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         (d / "pub.pem").write_text(base64.b64decode(pub).decode())
