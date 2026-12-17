@@ -70,7 +70,7 @@ Code, comments and commit messages are in English.
 
 ## Known limits
 
-- The YouTube API compliance review was approved on 14 Dec 2026: uploads go public (`publish.youtube.privacy: public`). The stored token only has the upload and readonly scopes, so the API cannot change an existing video's privacy; the owner does that in YouTube Studio.
+- The YouTube API compliance review was approved on 14 Dec 2026: uploads go public (`publish.youtube.privacy: public`). The stored token has the upload, readonly and yt-analytics.readonly scopes (re-authorised 17 Dec 2026; `yt-stats.yml` prints average % viewed), so the API cannot change an existing video's privacy; the owner does that in YouTube Studio.
 - YouTube Shorts covers: `thumbnails.set` only changes the 16:9 thumbnail (search). The vertical cover in the Shorts grid and shelf (`i.ytimg.com/vi/<id>/oar2.jpg`) is a frame YouTube picks and no API can change it; Telegram sends the cover with the manual steps after every upload.
 - The OAuth consent screen must stay "In production", otherwise the refresh token expires after 7 days.
 - TikTok API posts are `SELF_ONLY` until the TikTok app is audited, and TikTok says personal upload tools are not the intended use. The default path is Telegram, then posting from the phone. Never automate TikTok's website (terms of service); reading public pages is fine.

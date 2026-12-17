@@ -137,3 +137,12 @@ Churchill), the darker mysteries (Dyatlov, Baychimo) after them. Rule for new sc
 words, the absurd fact first, no date first.
 **Need from the owner:** TikTok views for the Pope and the Crusade, and YouTube Studio's "Viewed vs swiped away" for
 both (the API token cannot read retention).
+
+## 2026-12-17 (retention unlocked)
+The refresh token now has yt-analytics.readonly (owner re-authorised 17 Dec); `yt-stats.yml` prints average % viewed.
+**Average % viewed (YouTube Analytics, 17 Dec 20:05 UTC):** Erfurt 68.9% (26 s of 39), Pope 54.4%, Pied Piper 54.3%,
+pig 47.8%, Children's Crusade 42.4%, Ourang Medan 37.5%. Views now: glass king 1,806 in ~27 h (best so far), Erfurt
+1,223, Emu War 363, Pope 313, Onoda 160 (3 h), Crusade 129.
+**Reading:** views follow retention. Our two hits are the absurd, very visual stories with a one-line hook
+(sewage pit, a king made of glass). Under ~50% viewed, a Short stalls near 100-300 views. Target for every new
+video: above 60% viewed.
