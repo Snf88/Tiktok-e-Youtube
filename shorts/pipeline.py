@@ -177,10 +177,9 @@ def publish(meta: dict, cfg: dict) -> dict:
             if meta.get("language") == "pt-BR":  # 17 Dec 2026: Brazilian versions are for TikTok only
                 n = f" n.º {meta['order']}" if meta.get("order") else ""
                 notify.send_text(f"🇧🇷 Vídeo em português do Brasil{n}, só para o TikTok: {meta['title']}")
-            cover_note = "Capa / thumbnail"
-            if "youtube_id" in results and not meta.get("youtube_thumbnail"):
-                cover_note = ("⚠️ O YouTube não aceitou esta capa. Põe-na à mão: YouTube Studio no computador > "
-                              "Conteúdo > Shorts > este vídeo > Miniatura > Carregar.")
+            cover_note = "Capa / thumbnail (TikTok)"
+            if "youtube_id" in results:
+                cover_note = shorts_cover_steps(results["youtube_id"], bool(meta.get("youtube_thumbnail")))
             notify.send_photo(meta["thumbnail"], cover_note)  # always: the TikTok cover, and the YouTube one if needed
             if not meta.get("previewed"):
                 notify.send_video(meta["video"], f"{meta['caption']}{yt}\n\n"
@@ -196,6 +195,21 @@ def publish(meta: dict, cfg: dict) -> dict:
             results["telegram_error"] = str(e)[:300]
             print(f"  telegram failed: {e}")
     return results
+
+
+def shorts_cover_steps(video_id: str, api_ok: bool) -> str:
+    """Telegram note sent with the cover after every YouTube upload.
+
+    The Data API's thumbnails.set only changes the 16:9 thumbnail (search, desktop home). The vertical cover in the
+    channel's Shorts grid and the Shorts shelf (i.ytimg.com/vi/<id>/oar2.jpg) stays a frame YouTube picks from the
+    video, and no API can change it (checked 16 Dec 2026: the API said "set" for tCR_vThtDbQ, the grid still showed a
+    video frame). So the owner sets it by hand every time, and the note must say so even when the API call worked."""
+    first = ("✅ Capa posta pela API nas pesquisas do YouTube." if api_ok
+             else "⚠️ O YouTube recusou a capa pela API.")
+    return (f"{first}\n👉 Falta 1 passo teu (a API não chega à grelha de Shorts): guarda esta imagem e põe-na à mão.\n"
+            "Telemóvel: app YouTube > abre o Short > ✏️ (lápis) > Editar capa > Galeria > escolhe esta imagem > Guardar.\n"
+            "Computador: studio.youtube.com > Conteúdo > Shorts > este vídeo > Miniatura > Carregar > Guardar.\n"
+            f"Vídeo: https://youtube.com/shorts/{video_id}")
 
 
 # Sent after the TikTok caption (17 Dec 2026: every TikTok stops near 150 views, the first test batch).

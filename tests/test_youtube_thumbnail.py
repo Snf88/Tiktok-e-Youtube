@@ -40,3 +40,10 @@ def test_thumbnail_reports_failure(monkeypatch, tmp_path):
     img = tmp_path / "t.jpg"; img.write_bytes(b"\xff\xd8\xff")
     monkeypatch.setattr(youtube, "_service", lambda: _Svc(fails=9))
     assert youtube.set_thumbnail("v", str(img), tries=2, wait=0) is False
+
+
+def test_cover_note_always_asks_for_the_manual_step():
+    from shorts.pipeline import shorts_cover_steps
+    ok = shorts_cover_steps("abc", True)
+    assert "Falta 1 passo" in ok and "abc" in ok  # the API never reaches the Shorts grid (16 Dec 2026)
+    assert "recusou" in shorts_cover_steps("abc", False)

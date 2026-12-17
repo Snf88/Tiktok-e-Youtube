@@ -60,7 +60,8 @@ def upload(path: str, meta: dict, cfg: dict) -> str:
 
 def set_thumbnail(video_id: str, image: str, tries: int = 3, wait: float = 20.0) -> bool:
     """Upload the cover. Retries while the new video is still processing; logs the result either way, because a
-    silent miss left a Short with no cover (15 Dec 2026). Needs a phone-verified channel."""
+    silent miss left a Short with no cover (15 Dec 2026). Needs a phone-verified channel. This only sets the 16:9
+    thumbnail: the vertical Shorts-grid cover cannot be set by any API, so the owner does it (pipeline.shorts_cover_steps)."""
     import time
     from googleapiclient.http import MediaFileUpload
     for i in range(tries):
