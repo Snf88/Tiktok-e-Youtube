@@ -1,6 +1,5 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. When empty, Gemini invents a new topic.
-The Voynich manuscript: a 600-year-old book written in a language nobody can read
 The Mary Celeste, 1872: a ship found drifting in the Atlantic with nobody on board
 The Tunguska event of 1908: a blast in the sky flattened 2,150 km² of Siberian forest and left no crater
 The Lost Colony of Roanoke: 115 English settlers vanished and left one carved word, CROATOAN
