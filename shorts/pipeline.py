@@ -171,12 +171,19 @@ def publish(meta: dict, cfg: dict) -> dict:
                                   "e o próximo já aplica.", name=f"{slug(meta['title'])}.mp4")
             if meta.get("tiktok_caption"):  # owner rule: TikTok caption always ready to copy
                 notify.send_text(meta["tiktok_caption"])
+                if pub["telegram"].get("tiktok_tips"):
+                    notify.send_text(TIKTOK_TIPS)
             results["telegram"] = "sent"
             print("  telegram: sent")
         except Exception as e:
             results["telegram_error"] = str(e)[:300]
             print(f"  telegram failed: {e}")
     return results
+
+
+# Sent after the TikTok caption (17 Dec 2026: every TikTok stops near 150 views, the first test batch).
+TIKTOK_TIPS = ("📱 TikTok: capa = a imagem acima (Editar capa > Carregar). Na 1.ª hora responde a cada "
+               "comentário e não apagues nem repostes vídeos fracos.")
 
 
 def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: Path | None = None) -> dict:
