@@ -18,7 +18,8 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googlea
 if len(sys.argv) != 2:
     sys.exit(__doc__)
 flow = InstalledAppFlow.from_client_secrets_file(sys.argv[1], SCOPES)
-creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
+# A "Web application" client needs this exact redirect URI registered: http://localhost:8080/
+creds = flow.run_local_server(port=8080, access_type="offline", prompt="consent")
 info = json.load(open(sys.argv[1]))
 info = info.get("installed") or info.get("web")
 print("\nCopy these into GitHub secrets:\n")
