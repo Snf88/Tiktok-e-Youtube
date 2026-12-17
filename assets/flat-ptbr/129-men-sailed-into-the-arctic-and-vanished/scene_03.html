@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// The cairn note, then the crew count falls from 129 to 105 as men leave on foot.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#AFC6D6"/><rect y="900" width="${W}" height="600" fill="#E3EEF5"/>
+<g transform="translate(240 900)">${[[-70,0,60],[0,-10,70],[70,0,60],[-35,-80,55],[35,-80,55],[0,-150,50]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .7}" fill="#7D7F86"/>`).join('')}</g>
+<g id="note"><rect x="-90" y="-60" width="180" height="120" fill="#F5ECD7"/>${[0,1,2,3].map(i => `<rect x="-70" y="${-40 + i * 24}" width="${140 - i * 20}" height="7" fill="#8A7A62"/>`).join('')}</g>
+${[0,1,2,3,4,5].map(i => person('m' + i, { coat: ['#1D2A4A', '#3E4C5E', '#5A3A2A'][i % 3], trousers: '#22262F', hat: i % 2 ? 'cap' : 'hood', hatColor: '#2B2B2B' })).join('')}</g>
+${label('d', 'FRANKLIN MORRE: 1847', W / 2, 170, 80, PAL.cream)}<g id="cnt" opacity="0"><rect x="290" y="1180" width="500" height="160" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/>
+<text id="n" x="540" y="1305" text-anchor="middle" font-family="Anton" font-size="130" fill="${PAL.gold}">129</text></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const t1 = at('abril', 0, T * .55);
+  const nk = back(fade(t, .4, .5)); $('note').setAttribute('transform', `translate(${lerp(240, 540, ease(fade(t, .4, .8)))} ${lerp(800, 560, ease(fade(t, .4, .8)))}) scale(${.4 + .9 * nk}) rotate(${-6 + 3 * Math.sin(t)})`);
+  $('note').setAttribute('opacity', 1 - fade(t, t1, .4));
+  for (let i = 0; i < 6; i++) pose('m' + i, t, { x: lerp(520 + i * 90, 1200 + i * 90, clamp((t - t1) / (T - t1 + .01)) * .9), y: 1010 - 50, scale: 1, walk: t > t1 ? 1.2 : 0, phase: i });
+  popLabel('d', t, at('morrido', 0, 1.5), t1);
+  const c = $('cnt'); c.setAttribute('opacity', fade(t, t1 - .2, .3)); count('n', t, t1, t1 + 1.6, 129, 105);
+}
+</script></body></html>

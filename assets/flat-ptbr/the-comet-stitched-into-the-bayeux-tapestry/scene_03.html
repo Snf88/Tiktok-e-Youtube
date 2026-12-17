@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Across the Channel: William's longships gather and sail, the comet still overhead.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A3A5A"/>${cometSvg('c')}
+<path id="w0" fill="#22476E"/>${shipSvg('s0')}${shipSvg('s2')}<path id="w1" fill="#2D5D8C"/>${shipSvg('s1', PAL.blue, PAL.gold)}
+${person('wm', { coat: PAL.red, trousers: '#3A2A1E', hat: 'cap', hatColor: '#9AA4AE' })}<path id="w2" fill="#3A72A8"/></g>
+${label('l', 'A FROTA DE GUILHERME', W / 2, 160, 100)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); comet('c', t, 860, 430, 14, .7);
+  $('w0').setAttribute('d', wave(860, 14, 300, t * 1.5)); $('w1').setAttribute('d', wave(1000, 18, 260, t * 2));
+  $('w2').setAttribute('d', wave(1150, 22, 220, t * 2.5 + 1));
+  const dx = 40 * t; ship('s0', t, 180 + dx * .6, 880, .9, 0); ship('s2', t, 900 + dx * .6, 880, .9, 2);
+  ship('s1', t, 380 + dx, 1050, 1.3, 1);
+  pose('wm', t, { x: 380 + dx + 150, y: 1050 - 30 + 8 * Math.sin(t * 2 + 1), scale: 1.6, point: .9, look: 4 });
+  popLabel('l', t, .4);
+}
+</script></body></html>

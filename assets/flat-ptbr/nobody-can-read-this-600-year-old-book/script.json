@@ -1,0 +1,70 @@
+{
+  "topic": "[pt-BR] The Voynich manuscript: a 600-year-old book written in a language nobody can read",
+  "title": "Ninguém consegue ler este livro de 600 anos",
+  "description": "As páginas do manuscrito Voynich foram datadas por carbono entre 1404 e 1438. Cerca de 240 páginas escritas à mão sobreviveram, em um alfabeto que não aparece em nenhum outro lugar, com plantas que ninguém identifica com certeza, mapas de estrelas e mulheres tomando banho. Até William Friedman, que ajudou a quebrar o código Purple do Japão, falhou. O livro está em Yale, ainda sem leitura.",
+  "tags": [
+    "manuscrito voynich",
+    "mistério",
+    "código",
+    "yale",
+    "história"
+  ],
+  "hook_text": "NINGUÉM CONSEGUE LER ESTE LIVRO",
+  "hashtags": [
+    "#ManuscritoVoynich",
+    "#Misterio",
+    "#Historia"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "Este livro de 600 anos está escrito em um alfabeto que ninguém consegue ler 📜🔍 Nem os decifradores da Segunda Guerra conseguiram. Língua, código... ou farsa? #misterio #historia #manuscritovoynich #curiosidades",
+  "voice": {
+    "name": "pt-BR-FranciscaNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "engine": "edge"
+  },
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#shorts",
+        "#misterio"
+      ]
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      }
+    }
+  },
+  "order": 2,
+  "source": "assets/flat/nobody-can-read-this-600-year-old-book",
+  "scenes": [
+    {
+      "narration": "Ninguém no mundo consegue ler este livro.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "As páginas dele foram feitas entre 1404 e 1438. Cerca de 240 sobreviveram, escritas à mão em um alfabeto que não existe em nenhum outro lugar.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Ele está cheio de desenhos: plantas que ninguém sabe identificar com certeza, mapas de estrelas e mulheres minúsculas tomando banho em piscinas ligadas por canos.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 1912, um livreiro chamado Wilfrid Voynich comprou o livro, e ele leva o nome dele até hoje.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Depois vieram os decifradores de códigos. Até William Friedman, que ajudou a quebrar o código secreto Purple do Japão, falhou.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Hoje ele está em Yale, ainda sem leitura. Então, é uma língua perdida, um código secreto ou uma farsa de 600 anos?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

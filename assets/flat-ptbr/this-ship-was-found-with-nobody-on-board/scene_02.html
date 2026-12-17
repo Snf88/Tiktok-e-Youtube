@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Sailors from the other ship climb into the hold with a lamp: rows of barrels, all still there.
+let h = svg() + `<defs><radialGradient id="lamp"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".7"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="#2A2018"/>${[0,1,2,3,4,5,6].map(i => `<rect x="0" y="${200 + i * 140}" width="${W}" height="10" fill="#3A2C20"/>`).join('')}
+${[0,1,2].map(r => [0,1,2,3,4,5,6,7].map(c => barrelSvg(80 + c * 135 + (r % 2) * 60, 760 + r * 150, 1.1 - r * .05)).join('')).join('')}
+<circle id="lp" r="420" fill="url(#lamp)"/><rect y="1150" width="${W}" height="300" fill="#3A2C20"/>
+${person('m', { coat: '#5A3A2A', trousers: '#22262F', hat: 'cap', hatColor: '#2B2B2B' })}</g>
+${label('b', '1.700 BARRIS', W / 2, 180, 110)}${label('a', 'AINDA A BORDO', W / 2, 1280, 90, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07, x: -20 }); const x = lerp(140, 760, ease(t / T));
+  pose('m', t, { x, y: 1150 - 50 * 1.8, scale: 1.8, walk: .9, point: .6, look: -6 });
+  $('lp').setAttribute('cx', x + 60); $('lp').setAttribute('cy', 820 + 10 * Math.sin(t * 3));
+  popLabel('b', t, at('1700', 0, at('barris', 0, 1.5))); popLabel('a', t, at('ainda', 0, T * .7));
+}
+</script></body></html>

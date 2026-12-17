@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Modern night sky: the comet returns; the year counter runs from 1066 to 2061.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050A20"/><stop offset="1" stop-color="#1A2A55"/></linearGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(70, 1000)}${cometSvg('c')}
+<path d="${wave(1150, 25, 500, 0)}" fill="#0E1626"/>${person('kid', KID(1))}</g>
+<g id="yr" opacity="0"><rect x="290" y="140" width="500" height="160" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/>
+<text id="n" x="540" y="265" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="130" fill="${PAL.gold}">1066</text></g>
+${label('l', 'COMETA HALLEY', W / 2, 1260, 90, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); twinkle(t); comet('c', t, lerp(500, 780, ease(t / T)), 520, 22, 1.2);
+  pose('kid', t, { x: 260, y: 1190, scale: 2.2, point: .95, look: -14 });
+  $('yr').setAttribute('opacity', fade(t, .2)); count('n', t, .4, T * .6, 1066, 2061, v => String(Math.round(v)));
+  popLabel('l', t, T * .3);
+}
+</script></body></html>

@@ -10,7 +10,7 @@ on:
         description: "Optional fixed topic for this video"
         required: false
       revise_run:
-        description: "Run id of an earlier video to FIX and re-render, or a repo folder (assets/flat/<video>) with a hand-made script and style-B scenes"
+        description: "Run id of an earlier video to FIX and re-render, or repo folders (assets/flat/<video> or assets/flat-ptbr/<video>, several separated by spaces) with a hand-made script and style-B scenes"
         required: false
       mode:
         description: "publish = YouTube/TikTok/Telegram, review = Telegram only (owner approves), none = just build"
@@ -33,7 +33,7 @@ permissions:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120   # a batch of ready-made folders renders one after another
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -78,12 +78,15 @@ jobs:
         run: |
           if [ -z "$GEMINI_API_KEY$GROQ_API_KEY" ]; then echo "::warning::No GROQ_API_KEY or GEMINI_API_KEY secret yet - skipping (see README)"; exit 0; fi
           NP=""; if [ "$MODE" = "none" ]; then NP="--no-publish"; elif [ "$MODE" = "review" ]; then NP="--review"; fi
-          if [ -n "$REVISE_RUN" ]; then R=revise; [ -d "$REVISE_RUN" ] && R="$REVISE_RUN"; python -m shorts make --revise "$R" $NP
+          if [ -n "$REVISE_RUN" ] && [ "${REVISE_RUN#assets/}" != "$REVISE_RUN" ]; then
+            for R in $REVISE_RUN; do python -m shorts make --revise "$R" $NP || echo "::warning::$R failed"; done   # one bad video never stops the batch
+          elif [ -n "$REVISE_RUN" ]; then python -m shorts make --revise revise $NP
           elif [ -n "$TOPIC" ]; then python -m shorts make --topic "$TOPIC" $NP; else python -m shorts make $NP; fi
         env:
           TOPIC: ${{ inputs.topic }}
           MODE: ${{ inputs.mode }}
           REVISE_RUN: ${{ inputs.revise_run }}
+          NO_LEARNING: ${{ github.ref != 'refs/heads/main' && '1' || '' }}   # branch test runs leave stats and Telegram messages to main
           NO_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && inputs.telegram == false && '1' || '' }}   # scheduled runs have no inputs: null == false was true, so they skipped Telegram
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -114,7 +117,7 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
       - name: Save history (avoids repeated topics, keeps the schedule alive)
-        if: success()
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           git config user.name "shorts-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

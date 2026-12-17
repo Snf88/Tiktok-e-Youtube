@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// August 1590: White walks into the overgrown, empty settlement and freezes. "AUGUST 1590" on "August", "NOBODY LEFT" on "empty".
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B4A66"/><stop offset="1" stop-color="#D99A72"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<path d="${wave(980, 12, 420, 1)}" fill="#2F4A2E"/>${cottageSvg('c1')}${cottageSvg('c2')}<rect y="1060" width="${W}" height="300" fill="#4E6B34"/>
+${Array.from({ length: 16 }, (_, i) => `<path class="gr" data-p="${i}" d="M${i * 70 + 10} 1070 q8 -50 -6 -90 M${i * 70 + 24} 1070 q-4 -40 12 -70" stroke="#3E5A2A" stroke-width="8" fill="none"/>`).join('')}
+${person('jw', { coat: '#2B3A55', trousers: '#1E2533', hat: 'top', hatColor: '#1E1E1E' })}</g>
+${label('d', 'AGOSTO DE 1590', W / 2, 170, 110)}${label('n', 'NINGUÉM FICOU', W / 2, 1270, 96, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08, y: 30 });
+  $('c1').setAttribute('transform', 'translate(260 1010) scale(.9)'); $('c2').setAttribute('transform', 'translate(800 1000) scale(.8)');
+  document.querySelectorAll('.cw').forEach(e => e.setAttribute('fill', '#2A1E14'));
+  document.querySelectorAll('.gr').forEach(e => e.setAttribute('transform', `rotate(${3 * Math.sin(t * 1.4 + +e.dataset.p)} ${+e.dataset.p * 70 + 10} 1070)`));
+  const te = at('vazio', 0, T * .45), k = 2.4;
+  pose('jw', t, { x: lerp(-80, 520, ease(fade(t, 0, te))), y: 1180 - 50 * k, scale: k, walk: t < te ? 1.3 : 0, shock: fade(t, te, .4), look: -8 * fade(t, te, .5) });
+  popLabel('d', t, at('agosto', 0, .2)); popLabel('n', t, at('nao', 0, te + .6));
+}
+</script></body></html>

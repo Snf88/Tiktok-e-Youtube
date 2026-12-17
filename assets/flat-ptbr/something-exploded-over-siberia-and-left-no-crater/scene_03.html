@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Seen from above: a ring of fallen trees spreads out from the centre while a counter runs to 2,150 km2; London's outline for scale.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#4F6B3A"/>
+${Array.from({length: 150}, (_, i) => { const a = i * 2.399, r = 60 + (i * 37 % 460); return `<g class="ft" data-a="${a}" data-r="${r}" transform="translate(${540 + r * Math.cos(a)} ${640 + r * Math.sin(a)})"><circle r="16" fill="#2F5A3A"/><rect class="tk" x="-4" y="-4" width="0" height="8" fill="#8A6A45"/></g>`; }).join('')}
+<path id="ldn" transform="translate(540 640) scale(2.3) translate(-550 -640)" d="M380 560 Q450 470 560 500 Q690 470 720 580 Q760 700 650 760 Q540 820 440 760 Q340 690 380 560 Z" fill="none" stroke="${PAL.cream}" stroke-width="4" stroke-dasharray="10 6" opacity="0"/></g>
+<g id="cnt" opacity="0"><rect x="200" y="1170" width="680" height="160" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/><text id="n" x="540" y="1295" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.gold}">0 KM²</text></g>
+${label('l', 'MAIOR QUE LONDRES', W / 2, 170, 86, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const t0 = .2, tl = at('londres', 0, T * .7);
+  document.querySelectorAll('.ft').forEach(e => { const a = +e.dataset.a, r = +e.dataset.r, k = ease(clamp((t - t0 - r / 300) / .4));
+    e.querySelector('circle').setAttribute('r', 16 * (1 - .5 * k)); const tk = e.querySelector('.tk'); tk.setAttribute('width', 70 * k);
+    e.setAttribute('transform', `translate(${540 + r * Math.cos(a)} ${640 + r * Math.sin(a)}) rotate(${a * 180 / Math.PI})`); });
+  $('cnt').setAttribute('opacity', fade(t, t0, .3)); count('n', t, t0, t0 + 2, 0, 2150, v => Math.round(v).toLocaleString('pt-BR') + ' KM²');
+  $('ldn').setAttribute('opacity', fade(t, tl, .3)); popLabel('l', t, tl);
+}
+</script></body></html>

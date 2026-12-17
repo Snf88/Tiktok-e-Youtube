@@ -1,0 +1,71 @@
+{
+  "topic": "[pt-BR] Franklin's lost expedition of 1845: two ships and 129 men vanished in the Arctic; wrecks found in 2014 and 2016",
+  "title": "129 homens entraram no Ártico e sumiram",
+  "description": "Em 1845, Sir John Franklin levou o HMS Erebus e o HMS Terror para o Ártico com 129 homens para achar a Passagem do Noroeste. Os navios ficaram presos no gelo, todos os homens morreram, e os destroços só foram encontrados em 2014 e 2016.",
+  "tags": [
+    "expedição franklin",
+    "erebus",
+    "terror",
+    "ártico",
+    "mistério",
+    "história"
+  ],
+  "hook_text": "129 HOMENS PARTIRAM. NENHUM VOLTOU",
+  "hashtags": [
+    "#ExpedicaoFranklin",
+    "#Misterio",
+    "#Historia"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "129 homens entraram no Ártico em 1845. Nenhum voltou para casa 🧊⚓ Os navios só foram achados em 2014 e 2016. O que você acha que aconteceu? #historia #misterio #naufragio #artico",
+  "voice": {
+    "name": "pt-BR-AntonioNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "engine": "edge"
+  },
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#shorts",
+        "#misterio"
+      ]
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      }
+    }
+  },
+  "order": 7,
+  "source": "assets/flat/129-men-sailed-into-the-arctic-and-vanished",
+  "scenes": [
+    {
+      "narration": "Em 1845, dois navios e 129 homens entraram no Ártico. Nenhum deles voltou.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Sir John Franklin comandava o HMS Erebus e o HMS Terror para achar a Passagem do Noroeste. Baleeiros viram os navios em julho de 1845. Foi a última vez.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em setembro de 1846, os dois navios ficaram presos no gelo, perto da ilha do Rei Guilherme.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Um bilhete deixado em um monte de pedras dizia que Franklin tinha morrido em junho de 1847. Em abril de 1848, 105 sobreviventes deixaram os navios a pé.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Nenhum deles chegou em casa. Caçadores inuítes contaram depois que viram homens caindo enquanto andavam pelo gelo.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 2014, mergulhadores acharam o Erebus. Em 2016, a dica de um caçador inuíte levou ao Terror, quase intacto, como se a tripulação tivesse acabado de sair em 1845.",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

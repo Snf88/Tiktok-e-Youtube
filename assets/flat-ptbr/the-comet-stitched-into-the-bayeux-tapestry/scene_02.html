@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// People in the street stare and point at the comet; fear spreads.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#101A3A"/>${stars(50, 650)}${cometSvg('c')}
+<rect y="1080" width="${W}" height="300" fill="#2A2A3A"/>
+${[0, 1, 2, 3, 4].map(i => person('p' + i, KID(i + 1))).join('')}</g>
+${label('l', 'MAU PRESSÁGIO', W / 2, 1250, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+const X = [170, 360, 560, 760, 940], Y = [1110, 1140, 1100, 1150, 1120];
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); twinkle(t); comet('c', t, 760, 300, 18, 1.1);
+  X.forEach((x, i) => { const s = fade(t, .3 + i * .25, .4);
+    pose('p' + i, t, { x, y: Y[i], scale: 2.1 + (i % 2) * .2, dir: x < 540 ? 1 : -1, point: i % 2 ? .95 : 0, shock: i % 2 ? 0 : s, look: -14, phase: i }); });
+  popLabel('l', t, T * .4);
+}
+</script></body></html>

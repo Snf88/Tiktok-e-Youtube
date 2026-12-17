@@ -1,0 +1,8 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: Shackleton front and centre, shocked; behind him the ship tilting in the crushing ice.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FA7C9"/><stop offset="1" stop-color="#D9E8F2"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>${barqueSvg('s')}<rect y="930" width="${W}" height="1000" fill="#EAF4FA"/>
+<path d="M0 940 L260 900 L380 1000 L0 1040 Z" fill="#F7FBFD" stroke="#9CC3DA" stroke-width="8"/><path d="M${W} 940 L820 910 L700 1010 L${W} 1040 Z" fill="#F7FBFD" stroke="#9CC3DA" stroke-width="8"/>
+${person('sh', { coat: '#5A3A2A', trousers: '#3A3228', hat: 'cap', hatColor: '#4A3A2A' })}${snowSvg(60)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { snow(3); barque('s', 0, 560, 960, 1.4, 0, 14); pose('sh', 1, { x: 540, y: 1920 - 50 * 4.2, scale: 4.2, shock: .7, look: -8 }); }
+</script></body></html>

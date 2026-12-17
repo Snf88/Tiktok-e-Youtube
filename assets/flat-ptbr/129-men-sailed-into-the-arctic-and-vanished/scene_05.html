@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+// Underwater: the wreck on the seabed, a diver's lamp sweeps over it; 2014 then 2016, then 1845 (loop back to the hook).
+let h = svg() + `<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E5A72"/><stop offset="1" stop-color="#06202E"/></linearGradient>
+<radialGradient id="lamp"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".55"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></radialGradient></defs>
+<g id="cam"><rect width="${W}" height="${H}" fill="url(#sea)"/><rect y="1200" width="${W}" height="300" fill="#2E3A3A"/>
+<g opacity=".8">${barqueSvg('w', '#6A7C7E')}</g><circle id="beam" r="260" fill="url(#lamp)"/>
+<g id="dv"><ellipse cx="0" cy="0" rx="70" ry="22" fill="#F2B632"/><circle cx="-80" cy="-6" r="22" fill="#2B2B2B"/><rect x="40" y="-10" width="70" height="14" rx="7" fill="#2B2B2B"/></g>
+${[0,1,2,3,4,5,6,7].map(i => `<circle class="bb" data-p="${i}" r="${5 + i % 3 * 3}" fill="none" stroke="#BFE3F0" stroke-width="3"/>`).join('')}</g>
+${label('a', '2014: EREBUS', W / 2, 170, 90)}${label('b', '2016: TERROR', W / 2, 330, 90, PAL.cream)}${label('c', 'PERDIDO DESDE 1845', W / 2, 1320, 90, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); barque('w', 0, 540, 1180, 1.25, 0, -9);
+  const x = lerp(-120, 1150, t / T), y = 800 + 40 * Math.sin(t * 1.2);
+  $('dv').setAttribute('transform', `translate(${x} ${y}) rotate(${4 * Math.sin(t * 2)})`); $('beam').setAttribute('cx', x + 60); $('beam').setAttribute('cy', y + 260);
+  document.querySelectorAll('.bb').forEach(e => { const p = +e.dataset.p, k = (t * .6 + p / 8) % 1; e.setAttribute('cx', x - 80 + 20 * Math.sin(p + t * 3)); e.setAttribute('cy', y - 30 - k * 500); e.setAttribute('opacity', 1 - k); });
+  const tb = at('2016', 0, T * .4), tc = at('1845', 0, T * .85);
+  popLabel('a', t, at('2014', 0, .3)); popLabel('b', t, tb); popLabel('c', t, tc);
+}
+</script></body></html>

@@ -66,6 +66,7 @@ function pose(id, t, p) {
 }
 // Big date or label that pops in (y = centre). Returns svg; animate with popLabel.
 function label(id, text, x, y, size = 110, color = PAL.gold, box = true) {
+  size = Math.min(size, (W - 140) / (text.length * .52));  // longer translated labels shrink to fit the width
   const w = text.length * size * .52 + 80, h = size * 1.3;
   return `<g id="${id}" opacity="0">${box ? `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="20" fill="${PAL.ink}" stroke="${color}" stroke-width="9"/>` : ''}
     <text x="${x}" y="${y + size * .36}" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="${size}" fill="${color}" ${box ? '' : `stroke="${PAL.ink}" stroke-width="7" paint-order="stroke"`}>${text}</text></g>`;
@@ -76,7 +77,7 @@ function popLabel(id, t, a, b = 1e9) {
   g.setAttribute('opacity', k); g.setAttribute('transform', `translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`);
 }
 // Counter text that runs from a to b between t0 and t1.
-function count(id, t, t0, t1, a, b, fmt = v => Math.round(v).toLocaleString('en-US')) { const e = $(id); if (e) e.textContent = fmt(lerp(a, b, ease((t - t0) / (t1 - t0)))); }
+function count(id, t, t0, t1, a, b, fmt = v => Math.round(v).toLocaleString(typeof LOCALE === 'undefined' ? 'en-US' : LOCALE)) { const e = $(id); if (e) e.textContent = fmt(lerp(a, b, ease((t - t0) / (t1 - t0)))); }
 // Gentle camera: wrap the scene in <g id="cam"> and call cam(t,T,{zoom, x, y}).
 function cam(t, T, o = {}) { const g = $('cam'); if (!g) return; const k = ease(t / T), z = 1 + (o.zoom || .06) * k;
   g.setAttribute('transform', `translate(${W / 2 + (o.x || 0) * k} ${H / 2 + (o.y || 0) * k}) scale(${z}) translate(${-W / 2} ${-H / 2})`); }
@@ -187,8 +188,9 @@ function frame(t, T) {
 // with "glass" (case and punctuation ignored); n picks a later match; d is the fallback when timings are missing.
 // Example: popLabel('date', t, at('1392', 0, .2)). WORDS comes from flat.py ([[text, start, end], ...]).
 function at(w, n = 0, d = 0) {
-  const k = String(w).toLowerCase().replace(/[^a-z0-9']/g, '');
-  const hits = (typeof WORDS === 'undefined' ? [] : WORDS).filter(x => String(x[0]).toLowerCase().replace(/[^a-z0-9']/g, '').startsWith(k));
+  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9']/g, '');
+  const k = norm(w);  // accents dropped, so at('nao') finds "não" in a Portuguese voice
+  const hits = (typeof WORDS === 'undefined' ? [] : WORDS).filter(x => norm(x[0]).startsWith(k));
   return hits.length > n ? hits[n][1] : d;
 }
 // 1840s three-masted sailing ship (black hull, yellow stripe), facing right. barque(id,t,x,y,s,ph,tilt) bobs it.

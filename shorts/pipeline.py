@@ -15,7 +15,17 @@ from .tts import Word
 
 
 def slug(text: str) -> str:
+    import unicodedata
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()  # "Sibéria" -> "siberia"
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50] or "video"
+
+
+def merge(base: dict, extra: dict) -> dict:
+    """Copy of `base` with `extra` laid over it, nested dicts merged key by key."""
+    out = dict(base)
+    for k, v in extra.items():
+        out[k] = merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
 
 
 def per_day(cfg: dict, day: str) -> int:
@@ -50,7 +60,9 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
 
     if revise:
         print(f"[1/5] script (revising {revise.name})")
-        sc = script.fix_hook(json.loads((revise / "script.json").read_text(encoding="utf-8")), cfg)
+        sc = json.loads((revise / "script.json").read_text(encoding="utf-8"))
+        cfg = merge(cfg, sc.get("config_overrides") or {})  # e.g. a pt-BR version: language, hashtags, voice fallback
+        sc = script.fix_hook(sc, cfg)
     else:
         print(f"[1/5] script (topic: {topic or 'AI choice'})")
         winners = [] if offline else stats.top_topics(cfg)
@@ -77,7 +89,8 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
 
     print("[3/5] images")
     from . import flat
-    flat_dir = flat.scene_dir(slug(sc["title"]))
+    # A folder with its own scenes (assets/flat/<slug> or a translated copy in assets/flat-ptbr/<slug>) uses them.
+    flat_dir = revise if revise and (revise / "scene_00.html").exists() else flat.scene_dir(slug(sc["title"]))
     video_seed = sc.get("seed") or int(datetime.now(timezone.utc).strftime("%Y%m%d")) % 100000
     sc["seed"] = video_seed
     for i, s in enumerate(sc["scenes"]):
@@ -129,6 +142,7 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
             "hashtags": hashtags,
             "full_description": f"{sc['description']}\n\n{tag_line}",
             "caption": f"{sc['title']} {tag_line}",
+            "language": cfg["channel"].get("language", "en"), "order": sc.get("order"),
             "seconds": round(t0, 1), "video": str(final), "thumbnail": str(thumb), "queued": queued}
     (work / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"done: {final} ({meta['seconds']}s)")
@@ -160,6 +174,9 @@ def publish(meta: dict, cfg: dict) -> dict:
             if meta.get("previewed"):  # owner already got this video as a preview: no duplicate, just today's reminder
                 notify.send_text(f"📅 Hoje sai: {meta['title']}\nO vídeo já te foi enviado antes como "
                                  f"pré-visualização. Publica-o no TikTok com a legenda abaixo.{yt}")
+            if meta.get("language") == "pt-BR":  # 17 Dec 2026: Brazilian versions are for TikTok only
+                n = f" n.º {meta['order']}" if meta.get("order") else ""
+                notify.send_text(f"🇧🇷 Vídeo em português do Brasil{n}, só para o TikTok: {meta['title']}")
             cover_note = "Capa / thumbnail"
             if "youtube_id" in results and not meta.get("youtube_thumbnail"):
                 cover_note = ("⚠️ O YouTube não aceitou esta capa. Põe-na à mão: YouTube Studio no computador > "
@@ -194,8 +211,9 @@ def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: 
             and sum(e.get("date") == today for e in history.load(cfg)) >= per_day(cfg, today)):
         print(f"today's videos are already made ({today}); the scheduled run skips")
         return {"skipped": True}
-    print(f"stats updated for {stats.refresh(cfg)} videos")
-    print(f"feedback notes added: {feedback.collect(ack=True)}")
+    if not os.environ.get("NO_LEARNING"):  # test-branch runs leave stats and Telegram messages to the main runs
+        print(f"stats updated for {stats.refresh(cfg)} videos")
+        print(f"feedback notes added: {feedback.collect(ack=True)}")
     ready = None
     if not revise and not topic:  # a style-B video already made by hand for the next queued topic
         from . import flat

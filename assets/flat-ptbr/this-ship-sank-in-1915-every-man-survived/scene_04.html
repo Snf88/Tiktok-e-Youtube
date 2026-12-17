@@ -1,0 +1,21 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR';
+const boatSvg = id => `<g id="${id}"><path d="M-110 0 L110 0 Q100 40 60 46 L-60 46 Q-100 40 -110 0 Z" fill="#8A5A2A"/><rect x="-110" y="-6" width="220" height="10" fill="#5A3A1E"/></g>`;
+// The tiny boat crosses a huge sea; a km counter runs to 1,300; then mountains and Shackleton walking.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#4A6178"/><g id="mt" opacity="0"><path d="M300 880 L520 420 L640 600 L800 360 L1080 880 Z" fill="#E3EEF5"/><path d="M520 420 L560 520 L470 520 Z" fill="#FFFFFF"/></g>
+<rect y="860" width="${W}" height="600" fill="#1F3446"/><path id="w1" fill="#2E4A60"/><path id="w2" fill="#294257"/>${boatSvg('b')}<rect id="mast" x="-4" y="-170" width="8" height="170" fill="#5A3A1E"/><path id="sail" fill="#F2EAD8"/>
+${person('sh', { coat: '#5A3A2A', trousers: '#3A3228', hat: 'cap', hatColor: '#4A3A2A' })}</g>
+<g id="cn" opacity="0"><rect x="240" y="100" width="600" height="150" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/><text x="540" y="212" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.gold}"><tspan id="k">0</tspan> KM</text></g>
+${label('ev', 'ELE VOLTOU POR CADA HOMEM', W / 2, 1300, 66, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const tg = at('georgia', 0, T * .45), sea = 1 - fade(t, tg, .6);
+  $('w1').setAttribute('d', wave(900, 40, 260, t * 3)); $('w2').setAttribute('d', wave(1000, 30, 200, -t * 2.4));
+  const x = lerp(150, 700, clamp(t / tg)), y = 950 + 25 * Math.sin(t * 3), r = 8 * Math.sin(t * 2.6);
+  ['b', 'mast'].forEach(id => $(id).setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(.8)`)); $('sail').setAttribute('transform', `translate(${x} ${y}) rotate(${r}) scale(.8)`);
+  $('sail').setAttribute('d', 'M6 -160 Q70 -100 90 -20 L6 -20 Z'); ['b', 'mast', 'sail'].forEach(id => $(id).setAttribute('opacity', sea));
+  $('mt').setAttribute('opacity', fade(t, tg, .6));
+  pose('sh', t, { x: lerp(200, 520, clamp((t - tg) / (T - tg + .01))), y: 1100 - 50 * 1.6, scale: 1.6, walk: t > tg ? 1.1 : 0 }); $('sh').setAttribute('opacity', fade(t, tg, .5));
+  $('cn').setAttribute('opacity', span(t, at('1300', 0, .6) - .2, tg + 1.5, .3)); count('k', t, at('1300', 0, .6), tg, 0, 1300);
+  popLabel('ev', t, at('cada', 0, T * .8));
+}
+</script></body></html>

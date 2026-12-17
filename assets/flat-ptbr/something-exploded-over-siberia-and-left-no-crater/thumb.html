@@ -1,0 +1,7 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: a shocked herder front and centre; a huge fireball bursts over the falling forest behind him.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2A65A"/><stop offset="1" stop-color="#FBE0B0"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="540" cy="420" r="260" fill="#FFF6D8"/><circle cx="540" cy="420" r="380" fill="#FFF3C4" opacity=".45"/>
+<rect y="900" width="${W}" height="1100" fill="#6F7A45"/>${taiga(880, 16, 1.2, 0, '#2F5A3A')}${person('m', { coat: '#7A4A2A', trousers: '#4A3A2A', hat: 'hood', hatColor: '#5A3A22' })}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { blast(1, 0, 540, .1); document.querySelectorAll('.tr').forEach(e => e.setAttribute('transform', e.getAttribute('transform').replace(/rotate\(([-\d.]+)\)/, (m, a) => `rotate(${a * .45})`))); pose('m', 1, { x: 540, y: 1700 - 50 * 4, scale: 4, shock: .9, look: -8 }); }
+</script></body></html>

@@ -1,0 +1,71 @@
+{
+  "topic": "[pt-BR] Hiroo Onoda: the Japanese soldier who hid in the jungle and kept fighting World War II until 1974",
+  "title": "O soldado que lutou a Segunda Guerra até 1974",
+  "description": "A Segunda Guerra Mundial acabou em 1945, mas o tenente Hiroo Onoda continuou lutando na ilha de Lubang, nas Filipinas, até 1974. Ele achou que os panfletos dizendo que a guerra tinha acabado eram falsos, e só se rendeu quando o antigo comandante dele foi até lá dar a ordem.",
+  "tags": [
+    "hiroo onoda",
+    "segunda guerra mundial",
+    "ilha de lubang",
+    "1974",
+    "soldado japonês",
+    "história"
+  ],
+  "hook_text": "A GUERRA ACABOU. ELE LUTOU ATÉ 1974",
+  "hashtags": [
+    "#HirooOnoda",
+    "#SegundaGuerra",
+    "#Historia"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "Hiroo Onoda continuou lutando a Segunda Guerra na selva até 1974 🪖\nVocê teria acreditado nos panfletos? 👇\n\n#hirooonoda #segundaguerra #historia #curiosidades",
+  "voice": {
+    "name": "pt-BR-AntonioNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "engine": "edge"
+  },
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#shorts",
+        "#misterio"
+      ]
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      }
+    }
+  },
+  "order": 1,
+  "source": "assets/flat/the-soldier-who-kept-fighting-until-1974",
+  "scenes": [
+    {
+      "narration": "Este soldado lutou a Segunda Guerra Mundial até 1974.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em dezembro de 1944, o tenente Hiroo Onoda foi enviado para a ilha de Lubang, nas Filipinas. A ordem dele: nunca se render.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 1945, panfletos caíram do céu: a guerra acabou. Onoda achou que eram falsos e se escondeu na selva.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Ano após ano, ele continuou escondido. Um por um, os três companheiros dele se renderam ou foram mortos.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 1974, um jovem viajante japonês saiu para procurar Onoda, um panda e o Yeti. Ele achou Onoda.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Mas Onoda só se rendeu quando o antigo comandante dele voou até lá e deu a ordem de parar. Você teria acreditado nos panfletos?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}
