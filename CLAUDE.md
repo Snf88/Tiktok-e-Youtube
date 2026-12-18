@@ -63,10 +63,11 @@ Code, comments and commit messages are in English.
 
 12. **Every video improves (14 December 2026).** Each new video must be better than the earlier ones, in the niche or topic or in the look, until a pattern of success shows up. Every ready-made video carries at least one deliberate improvement, logged in `docs/growth-log.md` with the number it should move (views, likes, followers); later runs check the result and keep what works.
 13. **Copy every video to the owner's PC (15 December 2026).** Every finished video and its cover also go to `Documentos\Lost Ledger\videos` on his computer, numbered in order (`08-<short-name>.mp4` and `08-<short-name>-thumbnail.jpg`, then 09, ...). A cloud session cannot reach that folder: publish a temporary release (`video-to-release.yml`) and send the download links and file names to the project's coordinator, which hands them to the session that has access. Covers must fit TikTok's 3:4 cover window (`shorts/thumbnail.py`, `thumbnail.safe_3x4`).
+14. **Check before proposing (18 December 2026).** The channel must stand out from generic AI "digital junk", not look like it. Before proposing any name, topic, title, hook, art style or idea, check that other channels have not already used it up: search YouTube, TikTok and Instagram (handles and channel names, similar titles) and say what you checked. Never propose a name that many channels already use ("Lost Ledger" is shared by 20+ YouTube channels). Prefer surprising, specific, well-researched angles over generic ones.
 
 ## Channel facts
 
-- YouTube: "Lost Ledger", @Lost-Ledger. TikTok: @_lostledger. Business email: losthedger.stories@gmail.com.
+- YouTube: "Lost Ledger", @Lost-Ledgerr (two r; @Lost-Ledger does not exist). A new channel name is being chosen (list due 20 Dec 2026). TikTok: @_lostledger. Business email: losthedger.stories@gmail.com.
 
 ## Known limits
 
