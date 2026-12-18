@@ -1,6 +1,5 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. When empty, Gemini invents a new topic.
-The Tunguska event of 1908: a blast in the sky flattened 2,150 km² of Siberian forest and left no crater
 The Lost Colony of Roanoke: 115 English settlers vanished and left one carved word, CROATOAN
 Shackleton's Endurance: crushed by ice in 1915, found 3,008 m deep in 2022
 Franklin's lost expedition of 1845: two ships and 129 men vanished in the Arctic; wrecks found in 2014 and 2016
