@@ -31,7 +31,7 @@
     "title": "The Pied Piper Was Real: 130 Children Vanished",
     "youtube_id": "1Se3rf7as-A",
     "telegram": "sent",
-    "views": 201,
+    "views": 203,
     "likes": 6,
     "comments": 0
   },
@@ -40,7 +40,7 @@
     "topic": "The pig put on trial: Falaise, 1386, a pig dressed in clothes was executed for murder",
     "title": "The Pig That Was Put on Trial for Murder",
     "youtube_id": "0KltJxhHiHQ",
-    "views": 71,
+    "views": 72,
     "likes": 0,
     "comments": 0
   },
@@ -49,7 +49,7 @@
     "topic": "The Erfurt latrine disaster of 1184: a floor collapsed and dozens of nobles drowned in a cesspit",
     "title": "The Meeting That Ended in a Sewage Pit",
     "youtube_id": "YCZUNPDJK5s",
-    "views": 1227,
+    "views": 1228,
     "likes": 18,
     "comments": 0
   },
@@ -58,7 +58,7 @@
     "topic": "The Children's Crusade of 1212: thousands of children marched to free Jerusalem",
     "title": "The Children Who Marched to Free Jerusalem",
     "youtube_id": "uqB3sTIoO20",
-    "views": 135,
+    "views": 137,
     "likes": 3,
     "comments": 0
   },
@@ -68,7 +68,7 @@
     "title": "The Pope Who Put a Corpse on Trial",
     "youtube_id": "-eSyxKhACdM",
     "experiment": "E2: hook cut to 8 words with the absurd fact first (was 11 + a teaser) and a share prompt in the TikTok caption instead of a question. Should move: TikTok views past the ~150 first batch and shares.",
-    "views": 313,
+    "views": 314,
     "likes": 8,
     "comments": 0
   },
@@ -79,7 +79,7 @@
     "youtube_id": "tCR_vThtDbQ",
     "telegram": "sent",
     "experiment": "E2 control: same 8-word absurd-first hook as the Cadaver Synod, but a question in the TikTok caption (no share prompt). Compare shares and views with the Cadaver Synod.",
-    "views": 1825,
+    "views": 1828,
     "likes": 12,
     "comments": 2
   },
@@ -90,7 +90,7 @@
     "youtube_id": "4lulGW9TNgM",
     "telegram": "sent",
     "experiment": "E3: absurd animal + war topic (the pig trial had our best like rate, 8.7%), 6 scenes, about 35 s. Should move: likes/views above 7% and views past 150.",
-    "views": 384,
+    "views": 389,
     "likes": 3,
     "comments": 0
   },
@@ -101,8 +101,8 @@
     "youtube_id": "FzJtKgVz96g",
     "telegram": "sent",
     "experiment": "E4: 'what would you do' ending question about the viewer, bigger characters (scale 2.4-3.2) and a running year counter on screen from frame one. Should move: comments and completion.",
-    "views": 950,
-    "likes": 9,
+    "views": 1071,
+    "likes": 12,
     "comments": 0
   },
   {
@@ -112,7 +112,7 @@
     "youtube_id": "r2sYcyQanNA",
     "telegram": "sent",
     "experiment": "E8: 7-word hook with no date or name (pure 'you cannot do this' challenge) plus the loop seam; comment-bait ending with three answers to pick from. Should move: comments per view above 0 (all earlier videos had 0 comments) and views past 150.",
-    "views": 1031,
+    "views": 1035,
     "likes": 18,
     "comments": 0
   },
@@ -123,8 +123,8 @@
     "youtube_id": "cdMSc50fEWA",
     "telegram": "sent",
     "experiment": "E7: loop seam (the last scene ends on the hook's picture and the new LOOP_OUT punch mirrors the opening) and a shorter cut (33 s in the preview). Should move: YouTube views past the 150 baseline (each replay counts as a view) and average percentage viewed.",
-    "views": 837,
-    "likes": 5,
+    "views": 882,
+    "likes": 6,
     "comments": 0
   },
   {
@@ -133,6 +133,17 @@
     "title": "Something Exploded Over Siberia and Left No Crater",
     "youtube_id": "36RuuYn8k8I",
     "telegram": "sent",
-    "experiment": "E9: new 'disaster from the sky' topic family (not history-of-people) with the strongest motion we have: the whole forest falls on the hook frame. Should move: 3-second hold (YouTube 'viewed vs swiped') and views past 150."
+    "experiment": "E9: new 'disaster from the sky' topic family (not history-of-people) with the strongest motion we have: the whole forest falls on the hook frame. Should move: 3-second hold (YouTube 'viewed vs swiped') and views past 150.",
+    "views": 1011,
+    "likes": 15,
+    "comments": 0
+  },
+  {
+    "date": "2026-12-19",
+    "topic": "The Lost Colony of Roanoke: 115 English settlers vanished and left one carved word, CROATOAN",
+    "title": "115 People Vanished and Left One Word Behind",
+    "youtube_id": "noX-V5Ztacw",
+    "telegram": "sent",
+    "experiment": "E5: pure mystery topic as a control against the absurd ones (E3), same short-hook format. Should move: views; tells us if mystery or absurd wins."
   }
 ]
