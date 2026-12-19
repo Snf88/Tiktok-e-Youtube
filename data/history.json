@@ -101,7 +101,7 @@
     "youtube_id": "FzJtKgVz96g",
     "telegram": "sent",
     "experiment": "E4: 'what would you do' ending question about the viewer, bigger characters (scale 2.4-3.2) and a running year counter on screen from frame one. Should move: comments and completion.",
-    "views": 1071,
+    "views": 1072,
     "likes": 12,
     "comments": 0
   },
@@ -123,7 +123,7 @@
     "youtube_id": "cdMSc50fEWA",
     "telegram": "sent",
     "experiment": "E7: loop seam (the last scene ends on the hook's picture and the new LOOP_OUT punch mirrors the opening) and a shorter cut (33 s in the preview). Should move: YouTube views past the 150 baseline (each replay counts as a view) and average percentage viewed.",
-    "views": 882,
+    "views": 878,
     "likes": 6,
     "comments": 0
   },
@@ -144,6 +144,16 @@
     "title": "115 People Vanished and Left One Word Behind",
     "youtube_id": "noX-V5Ztacw",
     "telegram": "sent",
-    "experiment": "E5: pure mystery topic as a control against the absurd ones (E3), same short-hook format. Should move: views; tells us if mystery or absurd wins."
+    "experiment": "E5: pure mystery topic as a control against the absurd ones (E3), same short-hook format. Should move: views; tells us if mystery or absurd wins.",
+    "views": 350,
+    "likes": 2,
+    "comments": 0
+  },
+  {
+    "date": "2026-12-19",
+    "topic": "Shackleton's Endurance: crushed by ice in 1915, found 3,008 m deep in 2022",
+    "title": "This Ship Sank in 1915. Every Man Survived",
+    "youtube_id": "hmj0DAdmx4c",
+    "telegram": "sent"
   }
 ]
