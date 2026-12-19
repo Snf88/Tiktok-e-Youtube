@@ -6,7 +6,7 @@ google-auth-oauthlib==1.*
 requests==2.*
 PyYAML==6.*
 Pillow>=11
-pytest==8.*
+pytest==9.*
 gTTS==2.*
 rembg==2.0.92
 onnxruntime>=1.20
