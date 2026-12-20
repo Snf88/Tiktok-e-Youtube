@@ -62,7 +62,7 @@ def analyse(path: Path, tag: str) -> None:
 
 
 def main() -> int:
-    for i, url in enumerate(sys.argv[1:], 1):
+    for i, url in enumerate((a.strip("'\"") for a in sys.argv[1:]), 1):
         p = Path(f"ref{i}.mp3")
         p.write_bytes(requests.get(url, timeout=60, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://www.tiktok.com/"}).content)
         try:  # owner, 20 Dec: also send him the downloaded audio (private Telegram chat)
