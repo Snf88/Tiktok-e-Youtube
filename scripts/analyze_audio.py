@@ -65,6 +65,16 @@ def main() -> int:
     for i, url in enumerate(sys.argv[1:], 1):
         p = Path(f"ref{i}.mp3")
         p.write_bytes(requests.get(url, timeout=60, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://www.tiktok.com/"}).content)
+        try:  # owner, 20 Dec: also send him the downloaded audio (private Telegram chat)
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+            from shorts import notify
+            if notify.configured():
+                with open(p, "rb") as fh:
+                    requests.post(notify._api("sendAudio"), timeout=120, data={"chat_id": notify._chat(), "caption": f"Referência {i}", "title": f"Referência {i}"},
+                                  files={"audio": (f"referencia-{i}.mp3", fh, "audio/mpeg")}).raise_for_status()
+                print(f"reference {i}: sent to Telegram")
+        except Exception as e:
+            print(f"reference {i}: Telegram failed ({e})")
         try:
             analyse(p, f"reference {i}")
         except Exception as e:
