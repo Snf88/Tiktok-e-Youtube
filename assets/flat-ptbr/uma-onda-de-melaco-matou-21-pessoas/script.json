@@ -30,7 +30,8 @@
         "#historia",
         "#curiosidades",
         "#historiasabsurdas"
-      ]
+      ],
+      "name": "Torto no Tempo"
     },
     "voice": {
       "fallback": {
