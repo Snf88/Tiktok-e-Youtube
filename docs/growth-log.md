@@ -182,3 +182,6 @@ grow steadily, so volume matters ([vidIQ](https://vidiq.com/blog/post/youtube-sh
 | Dyatlov Pass ("9 Hikers Cut Their Tent Open From Inside") | E13: the owner's own example cover line "9 HIKERS FLED THEIR TENT. WHY?" and a hook that moves in frame one | views vs Mary Celeste at 48 h |
 **Test next:** on 22 Dec read retention for Mary Celeste and Tunguska (loop) and for Roanoke and Shackleton; if
 absurd beats mystery again, make 2 of every 3 new videos absurd-first.
+**TikTok pt-BR (owner screenshot, 20 Dec 13:21 UTC; same account, 1 follower, 62 likes):** Roanoke 285, Shackleton 191,
+Tunguska 182, Mary Celeste 182, Voynich 65, Onoda 61; 0 comments everywhere. The pt-BR versions run 40-51 s, longer
+than the English ones; the shortest (Tunguska, 40 s) got the most likes (6).
