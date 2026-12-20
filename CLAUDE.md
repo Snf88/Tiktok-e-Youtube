@@ -67,7 +67,7 @@ Code, comments and commit messages are in English.
 
 ## Channel facts
 
-- Channel name: **Wonky Yore** since 20 Dec 2026 (owner's choice; was "Lost Ledger", @Lost-Ledgerr). YouTube handle @WonkyYore; logo A (tilted explorer with lantern) and banner in `branding/wonky-yore/`. The planned pt-BR channel will be called **Torto no Tempo** (handle checked free on YouTube, TikTok and Instagram on 20 Dec 2026). TikTok: @_lostledger. Business email: losthedger.stories@gmail.com.
+- Channel name: **Wonky Yore** since 20 Dec 2026 (owner's choice; was "Lost Ledger", @Lost-Ledgerr). YouTube handle @WonkyYore; logo A (tilted explorer with lantern) and banner in `branding/wonky-yore/`. The TikTok account already posts in pt-BR and is renamed **Torto no Tempo**, @tortonotempo (was @_lostledger; handle checked free on YouTube, TikTok and Instagram on 20 Dec 2026; same logo A). Business email: losthedger.stories@gmail.com.
 
 ## Known limits
 
