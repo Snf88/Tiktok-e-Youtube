@@ -16,7 +16,7 @@
     {"narration": "For decades, locals said the street smelled of molasses on hot days. All from one wave of syrup.", "image_prompt": "flat 2D vector illustration", "graphic": {"type": "label", "text": "WAVE OF SYRUP"}}
   ],
   "config_overrides": {
-    "video": {"music_dir": "assets/music-lib", "music_file": "referencia-simao.mp3", "music_volume": 0.25, "music_duck": true, "sfx_volume": 0}
+    "video": {"music_dir": "assets/music-lib", "music_file": "referencia-simao.mp3", "music_volume": 0.31, "music_duck": true, "sfx_volume": 0}
   },
   "experiment": "TEST for owner approval (20 Dec): background music made from scratch with ducking under the voice, a whoosh on every cut, a camera reframe every ~2.4 s (RECUT) and expressive faces (EXPRESSIVE); about 80 words. Should move: average % viewed above 60% (the channel average is about 55%)."
 }
