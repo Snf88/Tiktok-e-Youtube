@@ -45,6 +45,9 @@ def upload(path: str, meta: dict, cfg: dict) -> str:
             "containsSyntheticMedia": bool(yt_cfg.get("ai_disclosure", True)),
         },
     }
+    if meta.get("publish_at"):  # morning delivery: uploaded private now, YouTube makes it public at this UTC time
+        body["status"]["privacyStatus"] = "private"
+        body["status"]["publishAt"] = meta["publish_at"]
     req = _service().videos().insert(
         part="snippet,status", body=body,
         media_body=MediaFileUpload(path, mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True),

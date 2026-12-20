@@ -116,7 +116,7 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
     print("[4/5] render")
     ass = work / "subs.ass"
     ass.write_text(subtitles.build_ass(all_words, cfg, sc["hook_text"]), encoding="utf-8")
-    final = render(scenes, ass, cfg, work, work / "final.mp4")
+    final = render(scenes, ass, {**cfg, "_title": sc["title"]}, work, work / "final.mp4")
     thumb_img = work / "thumb_art.jpg"
     if flat_dir and (flat_dir / "thumb.html").exists() and flat.still(flat_dir / "thumb.html", cfg, thumb_img):
         pass
@@ -140,13 +140,46 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
             "tiktok_caption": script.tidy_caption(sc.get("tiktok_caption", "")),
             "experiment": sc.get("experiment", ""),  # owner rule 12: the deliberate improvement this video tests
             "hashtags": hashtags,
-            "full_description": f"{sc['description']}\n\n{tag_line}",
+            "full_description": f"{sc['description']}\n\n{tag_line}" + music_credit({**cfg, "_title": sc["title"]}),
             "caption": f"{sc['title']} {tag_line}",
             "language": cfg["channel"].get("language", "en"), "order": sc.get("order"),
+            "day": sc.get("day"), "slot_label": sc.get("slot"),  # day-before delivery (shorts/dayplan.py)
             "seconds": round(t0, 1), "video": str(final), "thumbnail": str(thumb), "queued": queued}
     (work / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"done: {final} ({meta['seconds']}s)")
     return meta
+
+
+def music_credit(cfg: dict) -> str:
+    """CC BY music must be credited in the description: the credit line of the track this title uses (same pick as render)."""
+    from .render import pick_music
+    m = pick_music(cfg)
+    if not m:
+        return ""
+    cf = m.parent / "CREDITS.json"
+    credits = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {}
+    return f"\n\nMusic: {credits[m.name]}" if m.name in credits else ""
+
+
+def slot_time(cfg: dict, index: int, now=None) -> str | None:
+    """Owner, 20 Dec 2026: both of the day's videos must be in Telegram by 08:00 Lisbon. The morning run makes them
+    all and schedules each YouTube upload for its afternoon slot (publish.youtube.slots, UTC). None = publish now."""
+    from datetime import datetime, timezone
+    slots = cfg["publish"]["youtube"].get("slots") or []
+    if not cfg["publish"].get("morning") or index >= len(slots):
+        return None
+    now = now or datetime.now(timezone.utc)
+    hh, mm = (int(x) for x in str(slots[index]).split(":"))
+    at = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    return at.strftime("%Y-%m-%dT%H:%M:%SZ") if at > now else None
+
+
+def lisbon(iso: str) -> str:
+    """'2026-12-21T16:17:00Z' -> '16:17' in Lisbon time (the owner's clock)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=ZoneInfo("UTC")).astimezone(
+        ZoneInfo("Europe/Lisbon")).strftime("%H:%M")
 
 
 def publish(meta: dict, cfg: dict) -> dict:
@@ -168,10 +201,24 @@ def publish(meta: dict, cfg: dict) -> dict:
     import os
     if os.environ.get("NO_TELEGRAM"):
         print("  telegram: skipped (already sent earlier)")
+    elif pub["telegram"].get("enabled") and notify.configured() and meta.get("day") and meta.get("slot_label"):
+        from . import dayplan
+        try:
+            dayplan.announce(meta, cfg)
+            results["telegram"] = "sent"
+            print("  telegram: sent")
+        except Exception as e:
+            results["telegram_error"] = str(e)[:300]
+            print(f"  telegram failed: {e}")
     elif pub["telegram"].get("enabled") and notify.configured():
         try:
             yt = f"\nYouTube: https://youtube.com/shorts/{results['youtube_id']}" if "youtube_id" in results else ""
-            if meta.get("previewed"):  # owner already got this video as a preview: no duplicate, just today's reminder
+            if meta.get("publish_at"):
+                when = lisbon(meta["publish_at"])
+                notify.send_text(f"🕗 Vídeo {meta.get('slot', 1)} de hoje: {meta['title']}\n"
+                                 f"YouTube: fica público sozinho às {when} (hora de Lisboa); até lá podes pôr a capa.\n"
+                                 f"TikTok: publica-o às {when} com a legenda que vem a seguir.")
+            if meta.get("previewed") and not meta.get("publish_at"):  # owner already got this video as a preview: no duplicate, just today's reminder
                 notify.send_text(f"📅 Hoje sai: {meta['title']}\nO vídeo já te foi enviado antes como "
                                  f"pré-visualização. Publica-o no TikTok com a legenda abaixo.{yt}")
             if meta.get("language") == "pt-BR":  # 17 Dec 2026: Brazilian versions are for TikTok only
@@ -181,7 +228,7 @@ def publish(meta: dict, cfg: dict) -> dict:
             if "youtube_id" in results:
                 cover_note = shorts_cover_steps(results["youtube_id"], bool(meta.get("youtube_thumbnail")))
             notify.send_photo(meta["thumbnail"], cover_note)  # always: the TikTok cover, and the YouTube one if needed
-            if not meta.get("previewed"):
+            if not meta.get("previewed") or meta.get("publish_at"):  # the morning run always sends the file itself
                 notify.send_video(meta["video"], f"{meta['caption']}{yt}\n\n"
                                   "Feedback? Responde a este vídeo (ex.: 👍 / 👎 voz rápida / mais imagens) "
                                   "e o próximo já aplica.", name=f"{slug(meta['title'])}.mp4")
@@ -235,6 +282,10 @@ def daily(cfg: dict, topic: str | None = None, do_publish: bool = True, revise: 
         if ready:
             print(f"using the ready-made video in {ready}")
     meta = make_video(cfg, topic=topic, revise=revise or ready)
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and not revise:
+        made = sum(e.get("date") == today for e in history.load(cfg))
+        meta["slot"] = made + 1
+        meta["publish_at"] = slot_time(cfg, made)
     if ready:
         meta["queued"] = meta.get("queued") or meta["topic"]
         meta["previewed"] = bool(json.loads((ready / "script.json").read_text(encoding="utf-8")).get("previewed"))

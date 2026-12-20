@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// A slab of snow slides down the slope (AVALANCHE? 2020); then the camera returns to the slashed tent at night (loop).
+const LOOP_OUT = true;
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070D1C"/><stop offset="1" stop-color="#233A5C"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(50, 600)}<path d="${ridge(640, 200, 360, 2)}" fill="#3A5272"/><path d="M-40 1460 L-40 880 Q500 760 1120 640 L1120 1460 Z" fill="#DCE6F0"/><path d="M-40 1460 L-40 1000 Q520 900 1120 820 L1120 1460 Z" fill="#C5D3E2"/><g transform="translate(540 960) rotate(-8)">${tentSvg('tn', 560, 250, '#D9CFA8', 3)}</g><path id="slab" d="M300 560 L1120 400 L1120 520 L330 680 Z" fill="#F2F6FA" stroke="#9FB4C8" stroke-width="6"/>${snowSvg(60)}</g>
+${label('y', '2020: AVALANCHE?', W / 2, 170, 100)}${label('q', 'WHAT MADE THEM RUN?', W / 2, 1265, 96, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .09 * fade(t, T - 1.4, 1.2), y: 20 * fade(t, T - 1.4, 1.2) }); twinkle(t); snow(t, -120, 200); writeLines('tn', t, -2, -1, '.cut');
+  const ts = at('avalanche', 0, T * .3), k = ease(fade(t, ts - .2, 1)); $('slab').setAttribute('transform', `translate(${-90 * k} ${120 * k})`); $('slab').setAttribute('opacity', 1 - fade(t, at('not', 0, T * .55), .5));
+  popLabel('y', t, at('2020', 0, .3), T - 1.4); popLabel('q', t, at('what', 0, T * .65), T - .4);
+}
+</script></body></html>

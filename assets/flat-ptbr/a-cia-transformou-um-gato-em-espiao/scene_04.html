@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #2', RECUT = true, EXPRESSIVE = true;
+// The problem: the spy cat leaves its post and trots to a food bowl with a fish; FOME! pops, then MISSÃO ABANDONADA.
+let h = svg() + `<g id="cam"><defs><radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#1C2638"/><rect x="0" y="0" width="${W}" height="${H}" fill="#22304A" opacity=".5"/>${[0,1,2,3].map(i => `<rect x="${60 + i * 260}" y="140" width="180" height="240" fill="#2A3A58"/>`).join("")}<path d="M540 160 L120 1050 L960 1050 Z" fill="url(#lamp)"/><rect x="510" y="60" width="60" height="100" fill="#3A3A3A"/><path d="M470 160 L610 160 L580 120 L500 120 Z" fill="#4A4A4A"/><rect y="1050" width="${W}" height="400" fill="#5A3E26"/><rect y="1050" width="${W}" height="20" fill="#6B4A2E"/><g id="bw"><ellipse cx="0" cy="0" rx="90" ry="22" fill="#C0392B"/><rect x="-90" y="-40" width="180" height="40" fill="#C0392B"/><ellipse cx="0" cy="-40" rx="90" ry="20" fill="#E2552D"/><path d="M-50 -60 Q0 -95 40 -60 L70 -80 L66 -40 L40 -56 Q0 -25 -50 -60 Z" fill="#9FC3DA"/></g>${cat('c', { wire: true, mic: true })}</g>
+${label('f', 'FOME!', W / 2, 220, 140, PAL.red)}${label('m', 'MISSÃO ABANDONADA', W / 2, 1265, 84, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); $('bw').setAttribute('transform', 'translate(820 1150)');
+  const k = ease(fade(t, at('fome', 0, .6), T * .5)); poseCat('c', t, { x: lerp(300, 640, k), y: 1150, s: 2.4, walk: k > 0 && k < 1 ? 1.4 : 0, tail: .8 });
+  popLabel('f', t, at('fome', 0, .6)); popLabel('m', t, at('missao', 0, T * .6));
+}
+</script></body></html>

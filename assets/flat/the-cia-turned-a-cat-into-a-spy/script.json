@@ -1,0 +1,87 @@
+{
+  "topic": "Acoustic Kitty: in the 1960s the CIA wired a cat with a microphone to make it a spy",
+  "title": "The CIA Turned a Cat Into a Spy",
+  "description": "In the 1960s the CIA tried to turn a cat into a listening device: a microphone in its ear, a radio transmitter at the base of its skull and a thin wire in its fur as the antenna. Former CIA officer Victor Marchetti said it cost about $20 million and that a taxi hit the cat on its first mission; a former head of the CIA's technical office later said the cat lived a long, happy life. A 1967 memo ended the project: not practical. Declassified in 2001.",
+  "tags": [
+    "acoustic kitty",
+    "cia",
+    "spy cat",
+    "cold war",
+    "weird history",
+    "history facts"
+  ],
+  "hook_text": "THE CIA MADE A CAT A SPY",
+  "hashtags": [
+    "#WeirdHistory",
+    "#History",
+    "#CIA",
+    "#ColdWar",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "In the 1960s the CIA put a microphone in a cat's ear and sent it to spy on the Soviets 🐈🎙️ One officer says a taxi hit it. Another says it lived a happy life. Which story do you believe? #history #cia #coldwar #spycat #wonkyyore",
+  "experiment": "E11: animal hero plus a 'two versions' ending (taxi or happy life) that asks viewers to pick a side. Should move: comments above 0 (still 0 on every video) and likes per 1,000 views.",
+  "scenes": [
+    {
+      "narration": "The CIA once turned a cat into a spy.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "A SPY CAT"
+      }
+    },
+    {
+      "narration": "In the 1960s, a vet put a microphone in its ear and a radio at the base of its skull.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "1960s"
+      }
+    },
+    {
+      "narration": "A wire in its fur was the antenna. The bill, one ex-officer said: 20 million dollars.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 20000000
+      }
+    },
+    {
+      "narration": "First mission: listen to two men in a park near the Soviet embassy.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "MISSION: LISTEN"
+      }
+    },
+    {
+      "narration": "That officer said a taxi hit it right away. Another says it lived a long, happy life.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "TAXI?"
+      }
+    },
+    {
+      "narration": "In 1967, the CIA called it not practical. Which story do you believe?",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "NOT PRACTICAL"
+      }
+    }
+  ],
+  "previewed": true,
+  "day": "2026-12-21",
+  "slot": "YT2",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  }
+}

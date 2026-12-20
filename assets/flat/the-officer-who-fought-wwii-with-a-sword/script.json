@@ -1,0 +1,76 @@
+{
+  "topic": "Mad Jack Churchill: the World War II officer who went into battle with a longbow and a sword",
+  "title": "The Officer Who Fought WWII With a Sword",
+  "description": "Jack Churchill, nicknamed Mad Jack, fought in the Second World War with a broadsword, a longbow and a set of bagpipes. He shot for Britain at the 1939 World Archery Championships, played the bagpipes as his commandos landed in Norway on 27 December 1941, and in Italy in 1943, with one corporal, took 42 prisoners. A common story says he killed a German with a longbow; Churchill said a lorry had crushed his bows.",
+  "tags": [
+    "mad jack churchill",
+    "jack churchill",
+    "world war 2",
+    "ww2",
+    "weird history",
+    "history facts"
+  ],
+  "hook_text": "HE FOUGHT WWII WITH A SWORD",
+  "hashtags": [
+    "#WW2",
+    "#History",
+    "#MadJack",
+    "#WeirdHistory",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "Mad Jack Churchill fought World War II with a sword, a longbow and bagpipes ⚔️🏹 He even played the pipes while landing in Norway. Legend or the coolest soldier ever? #history #ww2 #madjack #weirdhistory #lostledger",
+  "experiment": "E12: one larger-than-life character carries the whole video (the glass-king pattern: a person doing something absurd), with props that move with his body (new engine feature). Should move: views at 48 h above the ~1,000 floor and average % viewed above 60%.",
+  "scenes": [
+    {
+      "narration": "He fought World War Two with a sword.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "WITH A SWORD"
+      }
+    },
+    {
+      "narration": "His name was Jack Churchill. They called him Mad Jack.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "MAD JACK"
+      }
+    },
+    {
+      "narration": "He also carried a longbow. In 1939, he shot for Britain at the world archery championships.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "1939"
+      }
+    },
+    {
+      "narration": "In 1941, in Norway, he leapt off the landing boat playing the bagpipes.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "27 DEC 1941"
+      }
+    },
+    {
+      "narration": "In Italy, with just one corporal, he slipped into a town and took 42 prisoners.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "counter",
+        "from": 0,
+        "to": 42
+      }
+    },
+    {
+      "narration": "A famous story says he killed a German soldier with an arrow. Jack said a truck had already crushed his bows.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "LEGEND?"
+      }
+    }
+  ],
+  "previewed": true
+}

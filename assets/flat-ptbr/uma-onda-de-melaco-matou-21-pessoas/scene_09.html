@@ -1,0 +1,21 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #1', RECUT = true, EXPRESSIVE = true;
+// Years later, a calm sunny street; a man sniffs the air as sweet smell lines rise. Then the wave rolls back in (loop to the hook).
+const LOOP_OUT = true;
+let h = svg() + `<g id="cam">${bostonStreet(1060)}<circle cx="900" cy="140" r="70" fill="#F2C14E"/>`;
+for (let i = 0; i < 5; i++) h += `<path class="sm" data-p="${i}" stroke="#7A4420" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+h += `${person('m', { coat: '#4A4A6A', trousers: '#22262F', hat: 'top', hatColor: '#1B1B1B' })}${person('a', { coat: '#2D5D8C', trousers: '#22262F', hat: 'cap', hatColor: '#2B2B2B' })}
+${syrupSvg2('wv')}</g>
+${label('d', 'POR DÉCADAS', W / 2, 180, 96)}${label('n', 'ONDA DE MELAÇO', W / 2, 1230, 104, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  const r = at('onda', 0, T * .7), k = clamp((t - r + .3) / (T - r + .3));
+  cam(t, T, { zoom: .04 });
+  document.querySelectorAll('.sm').forEach(e => { const i = +e.dataset.p, p = (t * .4 + i / 5) % 1, x = 300 + i * 120, y = 1000 - p * 500;
+    e.setAttribute('d', `M${x} ${y} q20 -30 0 -60 q-20 -30 0 -60`); e.setAttribute('opacity', Math.sin(p * Math.PI) * (1 - k)); });
+  pose('m', t, { x: 640, y: 1060 - 150, scale: 3, dir: -1, look: -14 + 8 * Math.sin(t * 3), shock: .4 * k });
+  const fx = lerp(-300, 520, ease(k));
+  syrup2('wv', fx, 1080, k > .01 ? 640 : 0, t);
+  pose('a', t, { x: k > .01 ? fx + 380 : -400, y: 1060 - 150, scale: 3, walk: 2.6, look: -8, shock: .6 });
+  popLabel('d', t, at('decadas', 0, .3), r); popLabel('n', t, r + .2);
+}
+</script></body></html>

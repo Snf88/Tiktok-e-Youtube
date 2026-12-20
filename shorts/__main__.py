@@ -51,6 +51,11 @@ def main(argv: list[str] | None = None) -> int:
     rp = sub.add_parser("report", help="weekly report to Telegram + reports/<date>.md")
     rp.add_argument("--config")
     rp.add_argument("--no-send", action="store_true")
+    po = sub.add_parser("post", help="publish today's YT<slot> from the dia-<date> release (day-before plan)")
+    po.add_argument("--slot", type=int, required=True)
+    po.add_argument("--config")
+    st = sub.add_parser("stash", help="upload finished day/slot videos to their dia-<date> release")
+    st.add_argument("--config")
     sm = sub.add_parser("smoke", help="test every free service without publishing anything")
     sm.add_argument("--config")
     a = ap.parse_args(argv)
@@ -64,6 +69,14 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "report":
         from .report import run as report
         report(cfg, send=not a.no_send)
+        return 0
+    if a.cmd == "post":
+        from .dayplan import post
+        post(cfg, a.slot)
+        return 0
+    if a.cmd == "stash":
+        from .dayplan import stash
+        print(f"stashed: {stash()}")
         return 0
     if a.cmd == "smoke":
         from .smoke import run

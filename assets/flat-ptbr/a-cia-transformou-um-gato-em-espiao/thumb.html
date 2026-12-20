@@ -1,0 +1,7 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: the spy cat big, front and centre under the lamp, looking at the viewer, red antenna wire on its back; TOP SECRET folder behind.
+let h = svg() + `<defs><radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#1C2638"/>
+<path d="M540 700 L60 1700 L1020 1700 Z" fill="url(#lamp)"/><rect y="1700" width="${W}" height="220" fill="#5A3E26"/>${cat('c', { wire: true, mic: true })}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { poseCat('c', 1, { x: 470, y: 1710, s: 4.6, tail: .9, look: 6 }); }
+</script></body></html>

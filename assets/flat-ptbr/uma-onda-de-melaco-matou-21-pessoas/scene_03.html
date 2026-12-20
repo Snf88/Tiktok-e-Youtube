@@ -1,0 +1,22 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #1', RECUT = true, EXPRESSIVE = true;
+// Close-up: syrup drips run down the tank; a worker on a ladder paints it brown, and the drips vanish into the colour.
+const ND = 7;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#C9D9E2"/><rect y="1120" width="${W}" height="230" fill="#7A746C"/>
+<g transform="translate(540 1140)">${tankSvg2('tk', 1000, 1100, '#8E9298')}</g><rect id="paint" x="40" width="1000" fill="#7A4A2A"/>`;
+for (let i = 0; i < ND; i++) h += `<path class="dr" data-p="${i}" fill="#3E1E0A"/>`;
+h += `<g id="lad"><rect x="-50" y="-700" width="12" height="700" fill="#6B3F27"/><rect x="38" y="-700" width="12" height="700" fill="#6B3F27"/>${[...Array(10)].map((_, i) => `<rect x="-44" y="${-660 + i * 70}" width="88" height="10" fill="#6B3F27"/>`).join('')}</g>
+${person('p', { coat: '#5E7A3B', trousers: '#3A3A2A', hat: 'cap', hatColor: '#3A3A2A' })}<rect id="br" width="24" height="50" rx="6" fill="#7A4A2A"/></g>
+${label('n', 'PINTADO DE MARROM', W / 2, 1250, 100, PAL.gold)}${label('l', 'VAZANDO', W / 2, 170, 90, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05, y: 30 });
+  const pa = at('pintaram', 0, T * .45), k = ease(clamp((t - pa + .2) / (T - pa)));
+  const top = lerp(1140, 60, k); $('paint').setAttribute('y', top); $('paint').setAttribute('height', 1140 - top);
+  document.querySelectorAll('.dr').forEach(e => { const i = +e.dataset.p, x = 120 + i * 135, y0 = 120 + (i * 97) % 300, len = 120 + 260 * ((t * .35 + i * .17) % 1);
+    e.setAttribute('d', `M${x - 9} ${y0} L${x + 9} ${y0} L${x + 7} ${y0 + len} Q${x} ${y0 + len + 26} ${x - 7} ${y0 + len} Z`); e.setAttribute('opacity', y0 + len < top ? 1 : 0); });
+  const py = top + 40; $('lad').setAttribute('transform', `translate(820 1140)`);
+  pose('p', t, { x: 790, y: Math.max(520, py), scale: 2.3, dir: -1, point: .8 + .15 * Math.sin(t * 9) });
+  $('br').setAttribute('transform', `translate(${710 + 10 * Math.sin(t * 9)} ${Math.max(520, py) - 150})`);
+  popLabel('l', t, at('vazava', 0, .2), pa); popLabel('n', t, pa);
+}
+</script></body></html>

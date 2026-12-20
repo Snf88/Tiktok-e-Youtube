@@ -2,8 +2,10 @@ name: Daily video
 
 on:
   schedule:
-    - cron: "17 16 * * *"   # first video (~16:17 UTC = 11:17 New York); publish.per_day in config.yaml caps the count
-    - cron: "47 19 * * *"   # second video (~19:47 UTC, when the Erfurt video took off: 1,070 views in 12 h)
+    # Owner's plan (20 Dec 2026): videos are made and sent to Telegram the evening before (Claude's daily task
+    # dispatches the review runs and they are kept in the dia-<date> release); these runs only publish them.
+    - cron: "17 16 * * *"   # YT1 of today (publish.youtube.slots[0])
+    - cron: "47 19 * * *"   # YT2 of today
   workflow_dispatch:
     inputs:
       topic:
@@ -49,10 +51,12 @@ jobs:
             echo "::warning::apt attempt $i failed; retrying in 30 s"; sleep 30
           done
           exit 1
-      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU build for Kokoro voices (small, no CUDA)
+      - run: pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu   # CPU build for Kokoro voices (small, no CUDA); <2.16 because 2.16 removed torch.jit.script, which Kokoro calls
       - run: pip install -r requirements.txt
       - name: Install Chromium for motion graphics
         run: python -m playwright install --with-deps chromium || echo "::warning::no Chromium; graphics skipped"
+      - name: Get the background music (Kevin MacLeod, CC BY 4.0) if it is not in the repo
+        run: ls assets/music-lib/*.mp3 >/dev/null 2>&1 || python scripts/fetch_music.py || echo "::warning::no music downloaded"
       - name: Check configuration
         run: python -m shorts check || true
         env:
@@ -67,7 +71,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Get the earlier video to revise
-        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/')
+        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/') && inputs.revise_run != 'music-samples' && inputs.revise_run != 'analyze-audio' && !startsWith(inputs.revise_run, 'post-')
         uses: actions/download-artifact@v4
         with:
           run-id: ${{ inputs.revise_run }}
@@ -77,15 +81,27 @@ jobs:
       - name: Make and publish video
         run: |
           if [ -z "$GEMINI_API_KEY$GROQ_API_KEY" ]; then echo "::warning::No GROQ_API_KEY or GEMINI_API_KEY secret yet - skipping (see README)"; exit 0; fi
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then   # day-before plan: publish today's YT slot from its release
+            if [ "$CRON" = "47 19 * * *" ]; then python -m shorts post --slot 2; else python -m shorts post --slot 1; fi; exit $?; fi
+          case "$REVISE_RUN" in post-1|post-2) python -m shorts post --slot "${REVISE_RUN#post-}"; exit $?;; esac
+          if [ "$REVISE_RUN" = "music-samples" ]; then python scripts/music_samples.py; exit $?; fi   # owner picks the music
+          if [ "$REVISE_RUN" = "analyze-audio" ]; then pip install -q librosa demucs && python scripts/analyze_audio.py $TOPIC; exit $?; fi
           NP=""; if [ "$MODE" = "none" ]; then NP="--no-publish"; elif [ "$MODE" = "review" ]; then NP="--review"; fi
           if [ -n "$REVISE_RUN" ] && [ "${REVISE_RUN#assets/}" != "$REVISE_RUN" ]; then
             for R in $REVISE_RUN; do python -m shorts make --revise "$R" $NP || echo "::warning::$R failed"; done   # one bad video never stops the batch
+            python -m shorts stash || echo "::warning::could not keep the videos in the dia-<date> release"
           elif [ -n "$REVISE_RUN" ]; then python -m shorts make --revise revise $NP
-          elif [ -n "$TOPIC" ]; then python -m shorts make --topic "$TOPIC" $NP; else python -m shorts make $NP; fi
+          elif [ -n "$TOPIC" ]; then python -m shorts make --topic "$TOPIC" $NP
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            # morning run: one video per publish.per_day (each call skips once today's count is reached)
+            FAIL=0; for i in 1 2 3; do python -m shorts make $NP || FAIL=1; done; exit $FAIL
+          else python -m shorts make $NP; fi
         env:
           TOPIC: ${{ inputs.topic }}
           MODE: ${{ inputs.mode }}
           REVISE_RUN: ${{ inputs.revise_run }}
+          CRON: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
           NO_LEARNING: ${{ github.ref != 'refs/heads/main' && '1' || '' }}   # branch test runs leave stats and Telegram messages to main
           NO_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && inputs.telegram == false && '1' || '' }}   # scheduled runs have no inputs: null == false was true, so they skipped Telegram
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
