@@ -81,6 +81,7 @@ jobs:
       - name: Make and publish video
         run: |
           if [ -z "$GEMINI_API_KEY$GROQ_API_KEY" ]; then echo "::warning::No GROQ_API_KEY or GEMINI_API_KEY secret yet - skipping (see README)"; exit 0; fi
+          if [ "$REVISE_RUN" = "music-samples" ]; then python scripts/music_samples.py; exit $?; fi   # owner picks the music
           NP=""; if [ "$MODE" = "none" ]; then NP="--no-publish"; elif [ "$MODE" = "review" ]; then NP="--review"; fi
           if [ -n "$REVISE_RUN" ] && [ "${REVISE_RUN#assets/}" != "$REVISE_RUN" ]; then
             for R in $REVISE_RUN; do python -m shorts make --revise "$R" $NP || echo "::warning::$R failed"; done   # one bad video never stops the batch
