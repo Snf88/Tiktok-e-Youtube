@@ -37,14 +37,27 @@ def send_video(path: str, caption: str, name: str = "short.mp4", tries: int = 3)
             time.sleep(20)
 
 
+def _retry(fn, tries: int = 3, wait: float = 20.0):
+    """Telegram sometimes resets the connection (20 Dec 2026: two of four day-before videos lost): try again."""
+    for i in range(tries):
+        try:
+            return fn()
+        except (requests.ConnectionError, requests.Timeout):
+            if i == tries - 1:
+                raise
+            time.sleep(wait)
+
+
 def send_text(text: str) -> None:
-    requests.post(_api("sendMessage"), timeout=30,
-                  data={"chat_id": _chat(), "text": text[:4000]}).raise_for_status()
+    _retry(lambda: requests.post(_api("sendMessage"), timeout=30,
+                                 data={"chat_id": _chat(), "text": text[:4000]}).raise_for_status())
 
 
 def send_photo(path: str, caption: str = "") -> None:
-    with open(path, "rb") as f:
-        r = requests.post(_api("sendPhoto"), timeout=120,
-                          data={"chat_id": _chat(), "caption": caption[:1024]},
-                          files={"photo": ("thumbnail.jpg", f, "image/jpeg")})
-    r.raise_for_status()
+    def go():
+        with open(path, "rb") as f:
+            r = requests.post(_api("sendPhoto"), timeout=120,
+                              data={"chat_id": _chat(), "caption": caption[:1024]},
+                              files={"photo": ("thumbnail.jpg", f, "image/jpeg")})
+        r.raise_for_status()
+    _retry(go)
