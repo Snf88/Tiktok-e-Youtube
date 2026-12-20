@@ -2,9 +2,9 @@
 # Change niche/language here; no code changes needed.
 
 channel:
-  name: "Lost Ledger"
-  youtube_handle: "@Lost-Ledgerr"
-  tiktok_handle: "@_lostledger"
+  name: "Wonky Yore"              # renamed 20 Dec 2026 (was "Lost Ledger", shared by 20+ channels)
+  youtube_handle: "@WonkyYore"
+  tiktok_handle: "@tortonotempo"   # pt-BR TikTok, renamed 20 Dec 2026 (was @_lostledger)
   language: en                 # language of narration, titles and subtitles (en, pt-PT, es, ...)
   niche: "history and unsolved mysteries"
   style: >-
