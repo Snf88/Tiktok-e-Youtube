@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "music-lib"
 # Light, curious, a little mysterious: fits absurd history stories under a narrator.
-TRACKS = ["Investigations", "Sneaky Snitch", "Hidden Agenda", "Cipher"]  # not the overused comedy ones (Monkeys Spinning Monkeys...)
+TRACKS = ["Investigations", "Sneaky Snitch", "Hidden Agenda"]  # not the overused comedy ones (Monkeys Spinning Monkeys...)
 BASE = "https://incompetech.com/music/royalty-free/mp3-royaltyfree/"
 CREDIT = ('"{t}" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License '
           "http://creativecommons.org/licenses/by/4.0/")
