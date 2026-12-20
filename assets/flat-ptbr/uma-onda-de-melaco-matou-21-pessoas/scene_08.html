@@ -1,0 +1,21 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'DESASTRES ABSURDOS #1', RECUT = true, EXPRESSIVE = true;
+// Courtroom: the company man points at a sign "BOMBA?", it gets crossed out, the judge's gavel falls, US$ 628 MIL.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#6E5A48"/><rect y="980" width="${W}" height="370" fill="#3E2A1E"/>
+<rect x="320" y="560" width="440" height="300" fill="#5A3E26"/><rect x="300" y="540" width="480" height="30" fill="#4A2E1A"/>
+${person('j', { coat: '#1B1B1B', trousers: '#1B1B1B', hat: 'hair', hair: '#DDDDDD' })}
+<g id="gv"><rect x="-6" y="-70" width="12" height="70" fill="#6B3F27"/><rect x="-30" y="-90" width="60" height="30" rx="8" fill="#6B3F27"/></g>
+<rect x="300" y="830" width="480" height="40" fill="#4A2E1A"/>
+${person('c', { coat: '#4A4A6A', trousers: '#22262F', hat: 'top', hatColor: '#1B1B1B' })}
+<g id="sg"><rect x="-150" y="-80" width="300" height="160" rx="12" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="8"/><text x="0" y="30" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="90" fill="${PAL.ink}">BOMBA?</text><path id="x" d="M-140 -70 L140 70 M140 -70 L-140 70" stroke="${PAL.red}" stroke-width="16" stroke-linecap="round" opacity="0"/></g></g>
+${label('m', 'US$ 628 MIL', W / 2, 1220, 110, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  const g = at('justica', 0, T * .45), pay = at('628', 0, T * .75);
+  pose('j', t, { x: 540, y: 560 - 30, scale: 2.4, look: -4, angry: fade(t, g, .3), phase: 1 });
+  const hit = Math.max(0, Math.sin(clamp((t - g) / .35) * Math.PI)); $('gv').setAttribute('transform', `translate(650 ${470 + 50 * hit}) rotate(${-30 + 40 * hit})`);
+  pose('c', t, { x: 220, y: 1100 - 50 * 2.8, scale: 2.8, point: t < g ? .9 : 0, talk: t < g ? 1 : 0, shock: fade(t, g, .3) * .8, phase: 2 });
+  $('sg').setAttribute('transform', `translate(730 ${330 + 6 * Math.sin(t * 3)}) scale(.85)`); $('x').setAttribute('opacity', fade(t, g, .25));
+  popLabel('m', t, pay);
+}
+</script></body></html>

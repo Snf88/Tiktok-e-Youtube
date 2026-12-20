@@ -1,0 +1,22 @@
+{
+  "topic": "[test] The Great Molasses Flood of 1919: a wave of syrup swept through Boston and killed 21 people",
+  "title": "A Wave of Syrup Killed 21 People",
+  "description": "On 15 January 1919, a giant tank in Boston's North End burst and released about 2.3 million US gallons of molasses. A wave up to 25 feet high raced through the streets at an estimated 35 mph. 21 people died and about 150 were injured. The tank had leaked since it was first filled, and it had been painted brown to hide the leaks.",
+  "tags": ["great molasses flood", "boston", "1919", "weird history", "disaster", "history facts"],
+  "hook_text": "A WAVE OF SYRUP KILLED 21",
+  "hashtags": ["#WeirdHistory", "#History", "#Boston", "#MolassesFlood", "#HistoryFacts"],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "1919: a tank of molasses burst in Boston and a wave of syrup raced down the street 🍯🌊 21 people died. Would you have outrun it? #weirdhistory #history #boston #molassesflood",
+  "scenes": [
+    {"narration": "A wave of syrup once killed 21 people.", "image_prompt": "flat 2D vector illustration", "graphic": {"type": "label", "text": "WAVE OF SYRUP"}},
+    {"narration": "Boston, 1919. A giant tank held 2.3 million gallons of molasses.", "image_prompt": "flat 2D vector illustration", "graphic": {"type": "counter", "from": 0, "to": 2300000}},
+    {"narration": "It leaked so much that the owners painted it brown to hide the drips.", "image_prompt": "flat 2D vector illustration", "graphic": {"type": "label", "text": "PAINTED BROWN"}},
+    {"narration": "On January 15th it burst. A wave up to 25 feet tall raced out at about 35 miles an hour.", "image_prompt": "flat 2D vector illustration", "graphic": {"type": "label", "text": "35 MPH"}},
+    {"narration": "It swept away people, horses and buildings. 21 people died and about 150 were hurt.", "image_prompt": "flat 2D vector illustration", "graphic": {"type": "label", "text": "21 DIED"}},
+    {"narration": "For decades, locals said the street smelled of molasses on hot days. All from one wave of syrup.", "image_prompt": "flat 2D vector illustration", "graphic": {"type": "label", "text": "WAVE OF SYRUP"}}
+  ],
+  "config_overrides": {
+    "video": {"music_dir": "assets/music-lib", "music_volume": 0.16, "music_duck": true, "sfx_volume": 0.5}
+  },
+  "experiment": "TEST for owner approval (20 Dec): background music made from scratch with ducking under the voice, a whoosh on every cut, a camera reframe every ~2.4 s (RECUT) and expressive faces (EXPRESSIVE); about 80 words. Should move: average % viewed above 60% (the channel average is about 55%)."
+}

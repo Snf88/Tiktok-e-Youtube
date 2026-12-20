@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'DESASTRES ABSURDOS #1', RECUT = true, EXPRESSIVE = true;
+// The wave sweeps the street: a cart and people are carried off, the elevated railway bends; 21 DIED, then 150 HURT.
+let h = svg() + `<g id="cam">${bostonStreet(1060)}<g id="cart"><rect x="-110" y="-110" width="220" height="70" fill="#8A5A32"/><circle cx="-70" cy="-30" r="34" fill="#4A2E1A"/><circle cx="70" cy="-30" r="34" fill="#4A2E1A"/></g>
+${person('a', { coat: '#2D5D8C', hat: 'cap', hatColor: '#2B2B2B' })}${person('b', { coat: '#B5462E', hat: 'hair' })}${person('c', { coat: '#3E8E8E', hat: 'top', hatColor: '#1B1B1B' })}
+<path id="wv" fill="#5A2E12"/><path id="wv2" fill="#7A4420" opacity=".8"/></g>
+${label('d', '21 MORTOS', W / 2, 1180, 120, PAL.red)}${label('i', '150 FERIDOS', W / 2, 180, 84, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  const fx = lerp(-200, 1250, ease(t / (T * .85)));
+  $('wv').setAttribute('d', syrupWave(fx, 1080, 560, t)); $('wv2').setAttribute('d', syrupWave(fx - 120, 1080, 340, t + 1));
+  const hit = (x0) => clamp((fx - x0) / 500);
+  [['a', 420, 0], ['b', 660, 1], ['c', 900, 2]].forEach(([id, x0, i]) => { const k = hit(x0 - 60);
+    pose(id, t, { x: x0 + 520 * k, y: 940 - 360 * Math.sin(Math.min(k, 1) * Math.PI * .5), scale: 2.4, dir: k > 0 ? 1 : -1, shock: k > 0 ? 1 : .2 + .3 * fade(t, .5), walk: k > 0 ? 0 : 0, phase: i }); });
+  const kc = hit(260); $('cart').setAttribute('transform', `translate(${300 + 560 * kc} ${1060 - 280 * Math.sin(kc * Math.PI * .5)}) rotate(${70 * kc})`);
+  popLabel('d', t, at('21', 0, T * .45)); popLabel('i', t, at('150', 0, T * .7));
+}
+</script></body></html>

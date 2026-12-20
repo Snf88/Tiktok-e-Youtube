@@ -1,0 +1,21 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'DESASTRES ABSURDOS #1', RECUT = true, EXPRESSIVE = true;
+// A fireboat sprays sea water on the brown street; the harbour water is brown. PORTO MARROM pops.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#C9D9E2"/>
+<path id="sea" fill="#4E7A96"/><path id="brown" fill="#6A3A1A" opacity="0"/>
+<g id="fb"><path d="M-200 -30 L200 -30 Q190 30 120 40 L-140 40 Q-200 30 -200 -30 Z" fill="#B5462E"/><rect x="-90" y="-110" width="150" height="80" fill="#F5ECD7"/><rect x="-60" y="-160" width="30" height="50" fill="#1B1B1B"/><rect x="60" y="-70" width="70" height="20" fill="#4A5560"/></g>
+<path id="jet" stroke="#DDEEFF" stroke-width="16" fill="none" stroke-linecap="round" opacity=".9"/>
+<rect y="1020" width="${W}" height="330" fill="#6E6A64"/><path id="street" fill="#5A2E12"/>
+${person('f', { coat: '#1D2A4A', trousers: '#1D2A4A', hat: 'cap', hatColor: '#1D2A4A' })}</g>
+${label('p', 'PORTO MARROM', W / 2, 180, 100, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  $('sea').setAttribute('d', wave(640, 12, 220, t * 2, W, 1020)); $('brown').setAttribute('d', wave(650, 12, 220, t * 2 + 1, W, 1020));
+  const pb = at('porto', 0, T * .6); $('brown').setAttribute('opacity', .9 * fade(t, pb - .3, .8));
+  ship('fb', t, 330, 760, 1, 0);
+  const k = .5 + .5 * Math.sin(t * 2); $('jet').setAttribute('d', `M450 690 Q${700 + 60 * k} 520 ${880 + 80 * k} 1040`);
+  const wash = clamp(t / T); $('street').setAttribute('d', `M${300 + 700 * wash} 1020 L${W} 1020 L${W} 1350 L${300 + 700 * wash} 1350 Z`);
+  pose('f', t, { x: 160, y: 1020 + 40 - 50 * 2.4, scale: 2.4, point: .7, angry: .5, phase: 2 });
+  popLabel('p', t, pb);
+}
+</script></body></html>

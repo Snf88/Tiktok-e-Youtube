@@ -44,7 +44,7 @@ function person(id, o = {}) {
     ${body}
     <g class="armF"><line x1="0" y1="-62" x2="0" y2="-18" stroke="${c.coat}" stroke-width="12" stroke-linecap="round"/><circle cx="0" cy="-14" r="7" fill="${c.skin}"/></g>
     <g class="head"><circle cx="0" cy="-96" r="23" fill="${c.skin}"/>${hats[c.hat] || ''}
-      <circle class="eye" cx="10" cy="-96" r="3.5" fill="#1B1B1B"/><path class="mouth" d="M6 -84 Q11 -82 15 -85" stroke="#1B1B1B" stroke-width="2.5" fill="none"/></g></g>`;
+      <path class="brow" d="M4 -106 L16 -107" stroke="#1B1B1B" stroke-width="3.5" stroke-linecap="round" opacity="0"/><circle class="eye" cx="10" cy="-96" r="3.5" fill="#1B1B1B"/><path class="mouth" d="M6 -84 Q11 -82 15 -85" stroke="#1B1B1B" stroke-width="2.5" fill="none"/></g></g>`;
 }
 // Pose a person. p: {x, y, dir (1 right / -1 left), scale, walk (steps per second, 0 = stand), phase, point (0..1 raises front arm), look (deg), shock (0..1),
 //   crouch (0..1: knees bend forward and the body drops, feet stay on the same ground line y + 50*scale)}
@@ -63,6 +63,15 @@ function pose(id, t, p) {
   set('head', `rotate(${q.look + breathe + 2 * Math.sin(c / 2)} 0 -96) translate(0 ${-q.shock * 4})`);
   const eye = g.querySelector('.eye'); if (eye) eye.setAttribute('r', (Math.floor(t * 10 + q.phase * 7) % 41 === 0) ? .8 : 3.5 + q.shock * 1.5);
   const m = g.querySelector('.mouth'); if (m) m.setAttribute('d', q.shock > .3 ? 'M7 -86 Q11 -78 15 -86 Q11 -82 7 -86' : 'M6 -84 Q11 -82 15 -85');
+  // Expressive faces (`const EXPRESSIVE = true` in a scene): brows that rise with shock and drop with anger, a mouth that
+  // talks (p.talk 0..1) or smiles (p.smile 0..1), and bigger eyes. Scenes without EXPRESSIVE look exactly as before.
+  if (typeof EXPRESSIVE !== 'undefined' && EXPRESSIVE) {
+    const b = g.querySelector('.brow'), up = 6 * q.shock - 4 * (q.angry || 0);
+    if (b) { b.setAttribute('opacity', 1); b.setAttribute('d', `M3 ${-106 - up + 3 * (q.angry || 0)} L17 ${-107 - up - 3 * (q.angry || 0)}`); }
+    if (eye && eye.getAttribute('r') !== '0.8') eye.setAttribute('r', 4.5 + q.shock * 2);
+    if (m && q.shock <= .3) { const o = (q.talk || 0) * Math.abs(Math.sin(t * 11 + q.phase)) * 7, sm = (q.smile || 0) * 5;
+      m.setAttribute('d', o > .5 ? `M6 -85 Q11 ${-85 + o * 1.4} 16 -85 Q11 ${-85 + o * .4} 6 -85` : `M5 -85 Q11 ${-82 + sm} 16 ${-86}`); }
+  }
 }
 // Big date or label that pops in (y = centre). Returns svg; animate with popLabel.
 function label(id, text, x, y, size = 110, color = PAL.gold, box = true) {
@@ -79,8 +88,20 @@ function popLabel(id, t, a, b = 1e9) {
 // Counter text that runs from a to b between t0 and t1.
 function count(id, t, t0, t1, a, b, fmt = v => Math.round(v).toLocaleString(typeof LOCALE === 'undefined' ? 'en-US' : LOCALE)) { const e = $(id); if (e) e.textContent = fmt(lerp(a, b, ease((t - t0) / (t1 - t0)))); }
 // Gentle camera: wrap the scene in <g id="cam"> and call cam(t,T,{zoom, x, y}).
-function cam(t, T, o = {}) { const g = $('cam'); if (!g) return; const k = ease(t / T), z = 1 + (o.zoom || .06) * k;
-  g.setAttribute('transform', `translate(${W / 2 + (o.x || 0) * k} ${H / 2 + (o.y || 0) * k}) scale(${z}) translate(${-W / 2} ${-H / 2})`); }
+function cam(t, T, o = {}) { const g = $('cam'); if (!g) return; const k = ease(t / T), r = recut(t, T), z = (1 + (o.zoom || .06) * k) * r.z;
+  g.setAttribute('transform', `translate(${W / 2 + (o.x || 0) * k + r.x} ${H / 2 + (o.y || 0) * k + r.y}) scale(${z}) translate(${-W / 2} ${-H / 2})`); }
+// Faster cuts (20 Dec 2026, owner approved "improve the animation"): with `const RECUT = true` in a scene, the camera
+// reframes every ~2.4 s (wide, close on the left, close on the right...), a quick 0.15 s move, so the picture changes
+// every 2-3 s instead of every ~6 s. Only the art inside #cam moves; labels stay put. Scenes without RECUT are unchanged.
+const RECUT_SHOTS = [{ z: 1, x: 0, y: 0 }, { z: 1.22, x: 120, y: 60 }, { z: 1.14, x: -110, y: -30 }, { z: 1.28, x: -40, y: 110 }];
+function recut(t, T) {
+  if (typeof RECUT === 'undefined' || !RECUT) return { z: 1, x: 0, y: 0 };
+  const L = typeof RECUT === 'number' ? RECUT : 2.4, i = Math.floor(t / L), k = ease(clamp((t - i * L) / .15));
+  const a = RECUT_SHOTS[Math.max(0, i - 1) % RECUT_SHOTS.length], b = RECUT_SHOTS[i % RECUT_SHOTS.length];
+  const pick = (T && t > T - .6) ? RECUT_SHOTS[0] : null;  // the last 0.6 s go back wide, so the next cut (and the loop seam) match
+  const e = pick ? ease(clamp((t - (T - .6)) / .15)) : 0, w = (p, q) => i === 0 ? b[p] : lerp(a[p], b[p], k);
+  return { z: lerp(w('z'), 1, e), x: lerp(w('x'), 0, e), y: lerp(w('y'), 0, e) };
+}
 // Sparkle on a gem: returns svg of 4-point star; animate with opacity/scale.
 const sparkle = (id, x, y, r = 30, color = '#FFFFFF') => `<path id="${id}" d="M${x} ${y - r} Q${x + r * .15} ${y - r * .15} ${x + r} ${y} Q${x + r * .15} ${y + r * .15} ${x} ${y + r} Q${x - r * .15} ${y + r * .15} ${x - r} ${y} Q${x - r * .15} ${y - r * .15} ${x} ${y - r} Z" fill="${color}"/>`;
 function twinkleAt(id, t, ph = 0) { const e = $(id); if (!e) return; const b = e.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2, s = Math.max(0, Math.sin(t * 3 + ph));
@@ -175,6 +196,7 @@ function linen(y, h, w = W * 3) {
 // flat.py calls frame(t, T) when it exists; it runs the scene's draw and then the intro.
 function frame(t, T) {
   draw(t, T);
+  seriesBadge();
   const r = $('root'); if (!r || (typeof NO_INTRO !== 'undefined' && NO_INTRO)) return;
   const k = ease(t / .35), s = 1.08 - .08 * k;
   // Loop seam (set `const LOOP_OUT = true` in the last scene): the final 0.35 s mirrors the intro punch-in
@@ -295,3 +317,58 @@ function blast(t, t0, cx, d = .5) { document.querySelectorAll('.tr').forEach(e =
 // Full-picture flash: <rect id="flash"> in the svg, flash(t, t0) brightens it for ~0.6 s.
 const flashSvg = (id = 'flash', c = '#FFF6D8') => `<rect id="${id}" width="${W}" height="${H}" fill="${c}" opacity="0"/>`;
 function flash(t, t0, id = 'flash', d = .6) { const e = $(id); if (e) e.setAttribute('opacity', t < t0 ? 0 : Math.max(0, 1 - (t - t0) / d)); }
+
+// --- 20 Dec 2026: Molasses Flood and Acoustic Kitty pieces ---
+// Cat facing right, paws on y = 0. poseCat(id,t,{x,y,s,dir,walk (steps/s),phase,sit (0..1),ears (0..1 flat)}).
+const catSvg = (id, c = '#8A8F99', c2 = '#5E636C') => `<g id="${id}"><path class="ctl" d="M-70 -50 Q-120 -70 -110 -140" stroke="${c}" stroke-width="14" stroke-linecap="round" fill="none"/>
+  ${[-50, -30, 30, 50].map((x, i) => `<g class="cl${i % 2}"><rect x="${x - 7}" y="-40" width="14" height="40" rx="7" fill="${i < 2 ? c2 : c}"/></g>`).join('')}
+  <ellipse class="cb" cx="0" cy="-58" rx="78" ry="34" fill="${c}"/>
+  <g class="ch"><circle cx="70" cy="-96" r="34" fill="${c}"/><path class="ce1" d="M48 -118 L54 -150 L72 -126 Z" fill="${c}"/><path class="ce2" d="M78 -126 L96 -150 L100 -116 Z" fill="${c}"/>
+  <path d="M82 -127 L94 -142 L96 -121 Z" fill="#E8A0A8"/><ellipse class="cey" cx="84" cy="-100" rx="5" ry="7" fill="#1B1B1B"/><path d="M98 -88 l6 4 l-6 2 Z" fill="#E8A0A8"/>
+  <path d="M100 -84 L130 -90 M100 -82 L130 -78" stroke="#EDEDED" stroke-width="2"/></g></g>`;
+function poseCat(id, t, p) { const g = $(id); if (!g) return; const q = Object.assign({ s: 1, dir: 1, walk: 0, phase: 0, sit: 0, ears: 0 }, p);
+  const c = t * 2 * Math.PI * q.walk + q.phase, sw = q.walk ? 22 * Math.sin(c) : 0, sit = clamp(q.sit);
+  g.setAttribute('transform', `translate(${q.x} ${q.y - (q.walk ? 3 * Math.abs(Math.sin(c)) : 0)}) scale(${q.dir * q.s} ${q.s})`);
+  g.querySelectorAll('.cl0').forEach(e => e.setAttribute('transform', `rotate(${sw} 0 -40)`)); g.querySelectorAll('.cl1').forEach(e => e.setAttribute('transform', `rotate(${-sw} 0 -40)`));
+  g.querySelector('.cb').setAttribute('transform', `rotate(${-24 * sit} 60 -58)`);
+  g.querySelector('.ch').setAttribute('transform', `translate(${-8 * sit} ${-22 * sit}) rotate(${3 * Math.sin(t * 1.5 + q.phase)} 70 -96)`);
+  g.querySelector('.ctl').setAttribute('d', `M-70 -50 Q${-120 + 20 * Math.sin(t * 2.4 + q.phase)} -70 ${-110 + 30 * Math.sin(t * 2 + q.phase)} -140`);
+  const ear = q.ears * 40; g.querySelector('.ce1').setAttribute('transform', `rotate(${-ear} 60 -122)`); g.querySelector('.ce2').setAttribute('transform', `rotate(${ear} 88 -122)`);
+  g.querySelector('.cey').setAttribute('ry', Math.floor(t * 10 + q.phase * 7) % 37 === 0 ? 1 : 7); }
+// 1960s yellow taxi facing right, wheels on y = 0; spin the wheels with taxi(id,t,x,y,s).
+const taxiSvg = id => `<g id="${id}"><path d="M-200 -40 L-190 -90 L-90 -96 L-50 -150 L80 -150 L130 -96 L200 -86 L210 -40 Z" fill="#F2B632"/>
+  <path d="M-40 -140 L-80 -98 L10 -98 L10 -140 Z M24 -140 L24 -98 L110 -98 L74 -140 Z" fill="#BFD6E2"/><rect x="-30" y="-170" width="60" height="20" rx="4" fill="#E2552D"/>
+  <rect x="-200" y="-60" width="410" height="12" fill="#1B1B1B" opacity=".5"/><g class="tw"><circle cx="-120" cy="-30" r="32" fill="#222"/><circle cx="-120" cy="-30" r="12" fill="#AAA"/></g>
+  <g class="tw"><circle cx="130" cy="-30" r="32" fill="#222"/><circle cx="130" cy="-30" r="12" fill="#AAA"/></g><circle cx="205" cy="-70" r="8" fill="#FFF3C4"/></g>`;
+function taxi(id, t, x, y, s = 1) { const g = $(id); if (!g) return; g.setAttribute('transform', `translate(${x} ${y + 1.5 * Math.sin(t * 20)}) scale(${s})`); }
+// Riveted steel storage tank (1919), base centre at (0,0); w wide, h tall. Cracks appear with tankCrack(id,t,a).
+const tankSvg = (id, w = 420, h = 360, c = '#7A4A2A') => `<g id="${id}"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="${c}"/><ellipse cx="0" cy="${-h}" rx="${w / 2}" ry="${w * .09}" fill="#8F5A34"/>
+  ${[1, 2, 3, 4].map(i => `<line x1="${-w / 2}" y1="${-h * i / 5}" x2="${w / 2}" y2="${-h * i / 5}" stroke="#5A341C" stroke-width="5"/>`).join('')}
+  ${[-1, 1].map(s => `<rect x="${s * w / 2 - (s > 0 ? w * .16 : 0)}" y="${-h}" width="${w * .16}" height="${h}" fill="#000" opacity=".14"/>`).join('')}
+  <path class="tc" d="M-30 ${-h * .6} L-10 ${-h * .45} L-34 ${-h * .3} L-6 ${-h * .1} M20 ${-h * .55} L42 ${-h * .35} L18 ${-h * .2}" stroke="#1B1B1B" stroke-width="7" fill="none" opacity="0"/></g>`;
+function tankCrack(id, t, a) { const g = $(id); if (g) g.querySelector('.tc').setAttribute('opacity', fade(t, a, .25)); }
+// Brown syrup wave sweeping right: front edge at fx, height hgt above ground y. Returns a path d string.
+function syrupWave(fx, y, hgt, t) { let d = `M-40 ${y + 40} L-40 ${y - hgt * .55}`;
+  for (let x = -40; x <= fx; x += 30) { const k = clamp((x + 40) / (fx + 40)); d += ` L${x} ${(y - hgt * (.55 + .45 * Math.pow(k, 3)) + 10 * Math.sin(x / 60 + t * 6)).toFixed(1)}`; }
+  return d + ` Q${fx + hgt * .55} ${y - hgt * .95} ${fx + hgt * .35} ${y - hgt * .2} L${fx + hgt * .5} ${y + 40} Z`; }
+// Boston street, 1919: brick buildings and the elevated railway on steel legs; ground at y. Returns svg.
+function bostonStreet(y = 1060, rail = true) {
+  let s = `<rect width="${W}" height="${H}" fill="#B8CBD6"/>`;
+  const c = ['#9A4E36', '#B5633F', '#8A4430', '#A85A3C', '#7E3E2C'];
+  for (let i = 0; i < 6; i++) { const x = i * 200 - 30, top = y - 860 + (i % 3) * 90;
+    s += `<rect x="${x}" y="${top}" width="190" height="${y - top}" fill="${c[i % 5]}"/><rect x="${x - 6}" y="${top - 16}" width="202" height="18" fill="#5A2E20"/>`;
+    for (let r = 0; r < 8; r++) for (let k = 0; k < 3; k++) if (top + 40 + r * 100 < y - 380) s += `<rect x="${x + 22 + k * 56}" y="${top + 40 + r * 100}" width="36" height="56" fill="#F3E3B8" opacity=".85"/>`;
+    s += `<rect x="${x + 70}" y="${y - 110}" width="50" height="110" fill="#3E2418"/>`; }
+  if (rail) { s += `<rect x="0" y="${y - 330}" width="${W}" height="34" fill="#4A5560"/><rect x="0" y="${y - 296}" width="${W}" height="10" fill="#36404A"/>`;
+    for (let x = 60; x < W; x += 240) s += `<rect x="${x}" y="${y - 296}" width="16" height="296" fill="#4A5560"/><path d="M${x - 30} ${y - 296} L${x + 8} ${y - 250} L${x + 46} ${y - 296}" stroke="#4A5560" stroke-width="8" fill="none"/>`; }
+  return s + `<rect y="${y}" width="${W}" height="${H - y}" fill="#6E6A64"/><rect y="${y}" width="${W}" height="14" fill="#8A857E"/>`;
+}
+// Series badge (20 Dec 2026, TikTok series test): `const SERIES = 'DESASTRES ABSURDOS #1'` in a scene puts a fixed tag in
+// the top-left corner of every frame, outside the camera, so a viewer knows it is an episode and follows for the next.
+function seriesBadge() {
+  if (typeof SERIES === 'undefined' || !SERIES || document.getElementById('series')) return;
+  const d = document.createElement('div'); d.id = 'series'; d.textContent = SERIES;
+  d.style.cssText = 'position:fixed;left:28px;top:28px;padding:10px 20px;background:#0E1A2B;color:#F2B632;border:5px solid #F2B632;' +
+    'border-radius:14px;font:44px Anton, Impact, sans-serif;letter-spacing:1px;z-index:9';
+  document.body.appendChild(d);
+}

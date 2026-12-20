@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+// The huge molasses tank by Boston harbour; 1919 pops, then a gallon counter runs up to 2,300,000.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#C9D9E2"/><path d="${wave(760, 8, 200, 0)}" fill="#4E7A96"/>
+${barqueSvg('s', '#E8E0CC', 2)}<rect y="900" width="${W}" height="450" fill="#7A746C"/>
+<g transform="translate(540 1000)">${tankSvg('tk', 600, 640, '#8E9298')}</g>
+${person('w', { coat: '#3E4C5E', trousers: '#22262F', hat: 'cap', hatColor: '#2B2B2B' })}</g>
+${label('y', 'BOSTON, 1919', W / 2, 170, 96)}
+<g id="cg" opacity="0"><rect x="150" y="1140" width="780" height="170" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/>
+<text id="cn" x="540" y="1228" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="92" fill="${PAL.gold}">0</text>
+<text x="540" y="1290" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="46" fill="${PAL.cream}">GALLONS OF MOLASSES</text></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); barque('s', t, 900, 800, .5, 0, 0);
+  pose('w', t, { x: lerp(120, 200, ease(t / T)), y: 950, scale: 1.3, walk: t < T * .8 ? 1 : 0, look: -14 });
+  popLabel('y', t, at('boston', 0, .2));
+  const a = at('million', 0, T * .4); $('cg').setAttribute('opacity', fade(t, a - .4));
+  count('cn', t, a - .4, a + .8, 0, 2300000);
+}
+</script></body></html>

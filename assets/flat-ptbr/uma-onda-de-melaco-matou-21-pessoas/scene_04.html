@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'DESASTRES ABSURDOS #1', RECUT = true, EXPRESSIVE = true;
+// Neighbours hold buckets under the dripping tank and smile; one child licks a finger.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#C9D9E2"/><rect y="1060" width="${W}" height="290" fill="#7A746C"/>
+<g transform="translate(540 1060)">${tankSvg('tk', 1100, 1000, '#7A4A2A')}</g>`;
+for (let i = 0; i < 4; i++) h += `<path class="dr" data-p="${i}" fill="#3E1E0A"/>`;
+for (let i = 0; i < 3; i++) h += person('p' + i, KID(i + 1)) + `<g id="bk${i}"><path d="M-34 -50 L34 -50 L26 0 L-26 0 Z" fill="#8A8F99"/><path d="M-30 -50 Q0 -90 30 -50" stroke="#5E636C" stroke-width="5" fill="none"/><rect class="lv" x="-30" y="-10" width="60" height="10" fill="#5A2E12"/></g>`;
+h += `</g>${label('b', 'BALDES DE MELAÇO', W / 2, 180, 90, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  [200, 540, 880].forEach((x, i) => { const s = i === 1 ? 2.6 : 2.4;
+    pose('p' + i, t, { x: x - 70, y: 1060 - 50 * s, scale: s, dir: 1, smile: 1, phase: i, point: .25 });
+    $('bk' + i).setAttribute('transform', `translate(${x + 20} 1060) scale(1.6)`);
+    const lv = $('bk' + i).querySelector('.lv'), f = 10 + 30 * clamp(t / T); lv.setAttribute('y', -f); lv.setAttribute('height', f); });
+  document.querySelectorAll('.dr').forEach(e => { const i = +e.dataset.p, x = [220, 560, 900, 380][i], y0 = 300, len = 200 + 360 * ((t * .5 + i * .27) % 1);
+    e.setAttribute('d', `M${x - 10} ${y0} L${x + 10} ${y0} L${x + 8} ${y0 + len} Q${x} ${y0 + len + 28} ${x - 8} ${y0 + len} Z`); });
+  popLabel('b', t, at('recolhiam', 0, .4));
+}
+</script></body></html>
