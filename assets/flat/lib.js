@@ -353,7 +353,7 @@ function syrupWave(fx, y, hgt, t) { let d = `M-40 ${y + 40} L-40 ${y - hgt * .55
   return d + ` Q${fx + hgt * .55} ${y - hgt * .95} ${fx + hgt * .35} ${y - hgt * .2} L${fx + hgt * .5} ${y + 40} Z`; }
 // Boston street, 1919: brick buildings and the elevated railway on steel legs; ground at y. Returns svg.
 function bostonStreet(y = 1060, rail = true) {
-  let s = `<rect width="${W}" height="${H}" fill="#B8CBD6"/>`;
+  let s = `<rect width="${W}" height="${H}" fill="#B8CBD6"/>${clouds(4, 200)}`;
   const c = ['#9A4E36', '#B5633F', '#8A4430', '#A85A3C', '#7E3E2C'];
   for (let i = 0; i < 6; i++) { const x = i * 200 - 30, top = y - 860 + (i % 3) * 90;
     s += `<rect x="${x}" y="${top}" width="190" height="${y - top}" fill="${c[i % 5]}"/><rect x="${x - 6}" y="${top - 16}" width="202" height="18" fill="#5A2E20"/>`;
@@ -372,3 +372,24 @@ function seriesBadge() {
     'border-radius:14px;font:44px Anton, Impact, sans-serif;letter-spacing:1px;z-index:9';
   document.body.appendChild(d);
 }
+// Glossy molasses wave (20 Dec 2026 redo: the flat brown blob read as mud). syrupSvg(id) once, then syrup(id, fx, y, hgt, t):
+// amber body with a darker base, a light gloss ribbon along the crest, and drops flying off the front.
+const syrupSvg = id => `<g id="${id}"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8611E"/><stop offset=".45" stop-color="#7A3A10"/><stop offset="1" stop-color="#3A1806"/></linearGradient></defs>
+  <path class="sb" fill="url(#${id}g)"/><path class="sg" fill="none" stroke="#F0A75A" stroke-width="12" stroke-linecap="round" opacity=".85"/><path class="sg2" fill="none" stroke="#FFE2B0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  ${[...Array(9)].map((_, i) => `<ellipse class="sd" data-p="${i}" rx="${9 + i % 3 * 5}" ry="${12 + i % 3 * 6}" fill="#8A4512"/>`).join('')}</g>`;
+function syrup(id, fx, y, hgt, t) {
+  const g = $(id); if (!g) return; if (hgt <= 0) { g.setAttribute('opacity', 0); return; } g.setAttribute('opacity', 1);
+  const top = x => { const k = clamp((x + 40) / (fx + 40)); return y - hgt * (.5 + .5 * Math.pow(k, 2.2)) + 12 * Math.sin(x / 70 + t * 5); };
+  let d = `M-40 ${y + 60} L-40 ${top(-40)}`, gl = '';
+  for (let x = -40; x <= fx; x += 24) { d += ` L${x} ${top(x).toFixed(1)}`; gl += `${gl ? ' L' : 'M'}${x} ${(top(x) + 16).toFixed(1)}`; }
+  const cx = fx + hgt * .28, cy = y - hgt * 1.02;  // the curling crest
+  d += ` C${fx + hgt * .2} ${y - hgt * 1.05} ${cx + hgt * .12} ${cy + hgt * .1} ${cx} ${y - hgt * .62} Q${fx + hgt * .45} ${y - hgt * .3} ${fx + hgt * .55} ${y + 60} Z`;
+  g.querySelector('.sb').setAttribute('d', d); g.querySelector('.sg').setAttribute('d', gl);
+  g.querySelector('.sg2').setAttribute('d', `M${fx - hgt * .3} ${top(fx - hgt * .3) + 30} Q${fx} ${y - hgt * .95} ${fx + hgt * .2} ${y - hgt * .9}`);
+  g.querySelectorAll('.sd').forEach(e => { const i = +e.dataset.p, k = (t * 1.3 + i / 9) % 1;
+    e.setAttribute('cx', fx + hgt * .2 + 40 * i % 160 + 200 * k); e.setAttribute('cy', y - hgt * (.9 - .1 * (i % 4)) + 420 * k * k - 120 * k);
+    e.setAttribute('opacity', 1 - k); });
+}
+// Soft flat clouds drifting in the sky band (0..maxY). clouds(n) once, drift(t) every frame.
+function clouds(n = 4, maxY = 360) { let s = ''; for (let i = 0; i < n; i++) s += `<g class="cl" data-p="${i}" data-y="${60 + (i * 97) % maxY}" transform="translate(${(i * 330) % W} ${60 + (i * 97) % maxY}) scale(${.8 + (i % 3) * .2})" opacity=".9"><ellipse cx="0" cy="0" rx="110" ry="38" fill="#F4F7FA"/><ellipse cx="-50" cy="-22" rx="60" ry="36" fill="#F4F7FA"/><ellipse cx="45" cy="-28" rx="70" ry="44" fill="#F4F7FA"/></g>`; return s; }
+function drift(t) { document.querySelectorAll('.cl').forEach(e => { const i = +e.dataset.p; e.setAttribute('transform', `translate(${((i * 330 + t * 18) % (W + 300)) - 150} ${e.dataset.y}) scale(${.8 + (i % 3) * .2})`); }); }

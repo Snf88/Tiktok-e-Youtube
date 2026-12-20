@@ -33,7 +33,7 @@ video:
   scenes: 6                    # number of scenes per video
   words_per_second: 2.6        # used to size the script
   music_volume: 0.10           # 0 disables music
-  music_dir: assets/music      # empty folder = no music. Kevin MacLeod tracks (CC BY 4.0, credited in the description): assets/music-lib (fetch-music.yml);
+  music_dir: assets/music      # empty folder = no music. Kevin MacLeod tracks (CC BY 4.0, credited in the description): assets/music-lib (scripts/fetch_music.py);
                                # owner, 20 Dec 2026: test them on two approval videos first (script.json config_overrides)
   music_duck: false            # true = music dips while the narrator speaks
   sfx_volume: 0                # whoosh on every scene cut (assets/sfx/whoosh.wav); 0 = off

@@ -1,4 +1,4 @@
-"""Download a few Kevin MacLeod tracks from incompetech.com into assets/music-lib (run by fetch-music.yml).
+"""Download a few Kevin MacLeod tracks from incompetech.com into assets/music-lib (daily-video.yml runs it when the folder has no tracks).
 
 The tracks are licensed Creative Commons Attribution 4.0: free, commercial use allowed, as long as every video
 description credits them. assets/music-lib/CREDITS.json maps each file to its credit line, and the pipeline adds

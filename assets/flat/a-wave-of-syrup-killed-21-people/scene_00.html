@@ -1,13 +1,13 @@
 <!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
 // Hook: a brown wave of syrup rolls down a Boston street under the elevated railway; two people run from it.
 let h = svg() + `<g id="cam">${bostonStreet(1060)}${person('a', { coat: '#2D5D8C', trousers: '#22262F', hat: 'cap', hatColor: '#2B2B2B' })}${person('b', { coat: '#7A2E4A', dress: true, hat: 'bonnet', hatColor: '#4A2E1A' })}
-<path id="wv" fill="#5A2E12"/><path id="wv2" fill="#7A4420" opacity=".8"/></g>
+${syrupSvg('wv')}</g>
 ${label('n', 'WAVE OF SYRUP', W / 2, 1230, 104, PAL.gold)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .07, y: -20 });
   const fx = lerp(60, 520, ease(t / T));
-  $('wv').setAttribute('d', syrupWave(fx, 1080, 640, t)); $('wv2').setAttribute('d', syrupWave(fx - 90, 1080, 400, t + 1));
+  syrup('wv', fx, 1080, 640, t);
   pose('a', t, { x: fx + 380 + 20 * t, y: 1060 - 150, scale: 3, walk: 2.6, look: -8, shock: .6 });
   pose('b', t, { x: fx + 200 + 20 * t, y: 1060 - 140, scale: 2.8, walk: 2.6, phase: 1.3, shock: .8 });
   popLabel('n', t, at('syrup', 0, .3));

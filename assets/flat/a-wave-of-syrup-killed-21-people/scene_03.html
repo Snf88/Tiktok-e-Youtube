@@ -3,7 +3,7 @@
 let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#C9D9E2"/><rect y="1000" width="${W}" height="350" fill="#7A746C"/>
 <g id="tg" transform="translate(540 1020)">${tankSvg('tk', 560, 620)}</g>
 <rect id="pL" x="-140" y="-560" width="140" height="300" fill="#7A4A2A"/><rect id="pR" x="0" y="-560" width="140" height="300" fill="#8F5A34"/>
-<path id="wv" fill="#5A2E12"/><path id="wv2" fill="#7A4420" opacity=".85"/></g>${flashSvg()}
+${syrupSvg('wv')}</g>${flashSvg()}
 ${label('f', '25 FEET', 290, 200, 100, PAL.gold)}${label('m', '35 MPH', 790, 200, 100, PAL.red)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
@@ -14,8 +14,7 @@ function draw(t, T) {
   $('pL').setAttribute('transform', t < b ? 'translate(9999 0)' : `translate(${470 - 600 * k} ${1020 - 200 * Math.sin(k * 3)}) rotate(${-200 * k})`);
   $('pR').setAttribute('transform', t < b ? 'translate(9999 0)' : `translate(${610 + 600 * k} ${1020 - 240 * Math.sin(k * 3)}) rotate(${220 * k})`);
   const hgt = t < b ? 0 : 700 * ease(k * 2.5);
-  $('wv').setAttribute('d', t < b ? '' : syrupWave(lerp(540, 1300, ease(k)), 1020, hgt, t));
-  $('wv2').setAttribute('d', t < b ? '' : syrupWave(lerp(400, 1100, ease(k)), 1020, hgt * .6, t + 1));
+  syrup('wv', lerp(540, 1100, ease(k)), 1020, t < b ? 0 : hgt, t);
   flash(t, b, 'flash', .5);
   popLabel('f', t, at('25', 0, b + .6)); popLabel('m', t, at('35', 0, b + 1.4));
 }

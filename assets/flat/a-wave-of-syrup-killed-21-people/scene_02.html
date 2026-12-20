@@ -15,7 +15,7 @@ function draw(t, T) {
   document.querySelectorAll('.dr').forEach(e => { const i = +e.dataset.p, x = 120 + i * 135, y0 = 120 + (i * 97) % 300, len = 120 + 260 * ((t * .35 + i * .17) % 1);
     e.setAttribute('d', `M${x - 9} ${y0} L${x + 9} ${y0} L${x + 7} ${y0 + len} Q${x} ${y0 + len + 26} ${x - 7} ${y0 + len} Z`); e.setAttribute('opacity', y0 + len < top ? 1 : 0); });
   const py = top + 40; $('lad').setAttribute('transform', `translate(820 1140)`);
-  pose('p', t, { x: 800, y: Math.max(520, py), scale: 1.6, dir: -1, point: .8 + .15 * Math.sin(t * 9) });
+  pose('p', t, { x: 790, y: Math.max(520, py), scale: 2.3, dir: -1, point: .8 + .15 * Math.sin(t * 9) });
   $('br').setAttribute('transform', `translate(${710 + 10 * Math.sin(t * 9)} ${Math.max(520, py) - 150})`);
   popLabel('l', t, at('leaked', 0, .2), pa); popLabel('n', t, pa);
 }
