@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Night: the hikers burst out of the torn tent and run downhill in socks; a thermometer reads minus 25.
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070D1C"/><stop offset="1" stop-color="#233A5C"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(50, 600)}<path d="${ridge(640, 200, 360, 2)}" fill="#3A5272"/><path d="M-40 1460 L-40 880 Q500 760 1120 640 L1120 1460 Z" fill="#DCE6F0"/><path d="M-40 1460 L-40 1000 Q520 900 1120 820 L1120 1460 Z" fill="#C5D3E2"/><g transform="translate(860 820) rotate(-8)">${tentSvg('tn', 420, 190, '#D9CFA8', 0)}</g><path d="M820 760 L840 830 L870 750 Z" fill="#0E1A2B"/>
+${Array.from({ length: 5 }, (_, i) => person('h' + i, { coat: ['#E2552D', '#2D5D8C', '#5E7A3B', '#F2B632', '#7A2E4A', '#3E8E8E', '#B5462E', '#8A6A45', '#4A4A8A'][i], trousers: '#2A2E3A', hat: 'hood', hatColor: ['#B5462E', '#1D3A5C', '#3E5A2A', '#C9902A', '#5A1E3A', '#2A6A6A', '#8A2E1E', '#6A4A2A', '#2A2A6A'][i] })).join('')}${snowSvg(60)}</g>
+${label('c', 'MINUS 25°C', W / 2, 170, 110, '#9FD4F2')}${label('s', 'IN SOCKS', W / 2, 1265, 110, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06, x: -40 }); twinkle(t); snow(t, -120, 200);
+  for (let i = 0; i < 5; i++) { const k = clamp((t - i * .45) / T * 1.3), x = lerp(820, 60, k), y = 900 + (820 - x) * .26;
+    pose('h' + i, t, { x, y: y - 50 * 1.5, scale: 1.5, dir: -1, walk: 2.4, phase: i, shock: .6 }); $('h' + i).setAttribute('opacity', fade(t, i * .45, .2) * (k < 1 ? 1 : 0)); }
+  popLabel('c', t, at('25', 0, .3)); popLabel('s', t, at('socks', 0, T * .5));
+}
+</script></body></html>

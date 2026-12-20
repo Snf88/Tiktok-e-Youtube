@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The red antenna wire draws itself along the cat's back to the tail; then a big money counter climbs to $20,000,000.
+let h = svg() + `<g id="cam"><defs><radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#1C2638"/><rect x="0" y="0" width="${W}" height="${H}" fill="#22304A" opacity=".5"/>${[0,1,2,3].map(i => `<rect x="${60 + i * 260}" y="140" width="180" height="240" fill="#2A3A58"/>`).join("")}<path d="M540 160 L120 1050 L960 1050 Z" fill="url(#lamp)"/><rect x="510" y="60" width="60" height="100" fill="#3A3A3A"/><path d="M470 160 L610 160 L580 120 L500 120 Z" fill="#4A4A4A"/><rect y="1050" width="${W}" height="400" fill="#5A3E26"/><rect y="1050" width="${W}" height="20" fill="#6B4A2E"/>${cat('c', { wire: true, mic: true })}</g>
+${label('a', 'ANTENNA', W / 2, 200, 100, PAL.red)}<g id="cnt" opacity="0"><rect x="160" y="1170" width="760" height="170" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/>
+<text id="n" x="540" y="1300" text-anchor="middle" font-family="Anton" font-size="120" fill="${PAL.gold}">$0</text></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1, x: 40, y: -40 }); poseCat('c', t, { x: 560, y: 1060, s: 3.4, tail: .9 });
+  const w = document.querySelector('.cw'), L = 260, k = ease(fade(t, .2, Math.max(.4, at('antenna', 0, 1.2))));
+  w.setAttribute('stroke-dasharray', `${L * k} 2000`); w.setAttribute('stroke-width', 5);
+  popLabel('a', t, at('antenna', 0, .8)); const t0 = at('20', 0, T * .6);
+  $('cnt').setAttribute('opacity', fade(t, t0 - .3, .3)); count('n', t, t0 - .2, Math.min(T * .97, t0 + 1.2), 0, 20000000, v => '$' + Math.round(v).toLocaleString('en-US'));
+}
+</script></body></html>

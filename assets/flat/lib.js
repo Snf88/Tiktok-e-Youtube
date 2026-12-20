@@ -24,6 +24,9 @@ function stars(n = 40, maxY = 500) {
 function twinkle(t) { document.querySelectorAll('.st').forEach(s => s.setAttribute('opacity', .35 + .65 * Math.abs(Math.sin(t * 1.5 + +s.dataset.p)))); }
 
 // A person. o: {coat, trousers, skin, hat: 'none'|'cap'|'top'|'crown'|'bonnet'|'hood'|'hair', hatColor, hair, dress, scale}
+//   Props that move with the body (20 Dec 2026): hold = svg in the front hand (drawn with the hand at 0,0 and the arm hanging along +y,
+//   so raising the arm swings it), back = svg behind the body (a bow across the back), front = svg over the body under the front arm
+//   (bagpipes under the arm), helmet: 'helmet' hat.
 function person(id, o = {}) {
   const c = Object.assign({ coat: '#3E4C5E', trousers: '#22262F', skin: PAL.skin, hat: 'hair', hatColor: '#2B2B2B', hair: '#3A2A1E', dress: false }, o);
   const legs = c.dress ? '' : `<g class="legL"><path class="lp" data-x="-6" d="M-6 0 L-6 25 L-6 50" stroke="${c.trousers}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
@@ -37,12 +40,14 @@ function person(id, o = {}) {
     crown: `<path d="M-20 -112 L-20 -140 L-10 -126 L0 -144 L10 -126 L20 -140 L20 -112 Z" fill="${PAL.gold}"/>`,
     bonnet: `<path d="M-28 -92 Q-28 -132 0 -132 Q28 -132 28 -92 Q14 -118 -28 -92 Z" fill="${c.hatColor}"/>`,
     mitre: `<path d="M-20 -114 L-20 -150 Q0 -176 20 -150 L20 -114 Z" fill="${PAL.cream}"/><rect x="-4" y="-160" width="8" height="46" fill="${PAL.gold}"/>`,
+    helmet: `<path d="M-30 -100 Q-28 -132 0 -132 Q28 -132 30 -100 Z" fill="${c.hatColor}"/><rect x="-36" y="-104" width="72" height="8" rx="4" fill="${c.hatColor}"/>`,
+    beret: `<path d="M-26 -108 Q-30 -128 2 -130 Q30 -128 26 -110 Q0 -102 -26 -108 Z" fill="${c.hatColor}"/>`,
     hood: `<path d="M-30 -70 Q-34 -134 0 -136 Q34 -134 30 -70 Q20 -112 0 -114 Q-20 -112 -30 -70 Z" fill="${c.hatColor}"/>`,
   };
-  return `<g id="${id}">${legs}
+  return `<g id="${id}">${c.back ? `<g class="back">${c.back}</g>` : ''}${legs}
     <g class="armB"><line x1="0" y1="-62" x2="0" y2="-18" stroke="${c.coat}" stroke-width="12" stroke-linecap="round" opacity=".75"/></g>
-    ${body}
-    <g class="armF"><line x1="0" y1="-62" x2="0" y2="-18" stroke="${c.coat}" stroke-width="12" stroke-linecap="round"/><circle cx="0" cy="-14" r="7" fill="${c.skin}"/></g>
+    ${body}${c.front ? `<g class="front">${c.front}</g>` : ''}
+    <g class="armF"><line x1="0" y1="-62" x2="0" y2="-18" stroke="${c.coat}" stroke-width="12" stroke-linecap="round"/>${c.hold ? `<g class="held" transform="translate(0 -14)">${c.hold}</g>` : ''}<circle cx="0" cy="-14" r="7" fill="${c.skin}"/></g>
     <g class="head"><circle cx="0" cy="-96" r="23" fill="${c.skin}"/>${hats[c.hat] || ''}
       <path class="brow" d="M4 -106 L16 -107" stroke="#1B1B1B" stroke-width="3.5" stroke-linecap="round" opacity="0"/><circle class="eye" cx="10" cy="-96" r="3.5" fill="#1B1B1B"/><path class="mouth" d="M6 -84 Q11 -82 15 -85" stroke="#1B1B1B" stroke-width="2.5" fill="none"/></g></g>`;
 }
@@ -318,15 +323,110 @@ function blast(t, t0, cx, d = .5) { document.querySelectorAll('.tr').forEach(e =
 const flashSvg = (id = 'flash', c = '#FFF6D8') => `<rect id="${id}" width="${W}" height="${H}" fill="${c}" opacity="0"/>`;
 function flash(t, t0, id = 'flash', d = .6) { const e = $(id); if (e) e.setAttribute('opacity', t < t0 ? 0 : Math.max(0, 1 - (t - t0) / d)); }
 
+// --- 20 Dec 2026: Molasses Flood, Acoustic Kitty, Mad Jack Churchill, Dyatlov Pass pieces ---
+// Props for person({hold, back, front}). Hand at (0,0); the arm hangs along +y.
+const swordSvg = (c = '#D6DEE6') => `<g transform="rotate(-25)"><rect x="-4" y="-26" width="8" height="30" rx="3" fill="#5A3A22"/><path d="M-20 4 Q0 -6 20 4 L20 12 Q0 2 -20 12 Z" fill="${PAL.gold}"/>
+  <path d="M-6 12 L6 12 L4 128 L0 142 L-4 128 Z" fill="${c}"/><line x1="0" y1="16" x2="0" y2="126" stroke="#FFFFFF" stroke-width="2" opacity=".7"/></g>`;
+const bowBackSvg = `<path d="M-46 -150 Q-2 -70 -40 20" stroke="#7A4A22" stroke-width="7" fill="none" stroke-linecap="round"/><line x1="-46" y1="-150" x2="-40" y2="20" stroke="#E8E0CC" stroke-width="2"/>`;
+const bowHoldSvg = `<g transform="rotate(90)"><path d="M-6 -90 Q46 0 -6 90" stroke="#7A4A22" stroke-width="7" fill="none" stroke-linecap="round"/><line class="bstr" x1="-6" y1="-90" x2="-6" y2="90" stroke="#E8E0CC" stroke-width="2"/></g>`;
+const pipesSvg = (bag = '#2F6B3A', tartan = '#B5462E') => `<g transform="translate(8 -40)"><ellipse cx="0" cy="0" rx="30" ry="22" fill="${bag}"/><path d="M-26 -6 L26 -6 M-24 8 L24 8 M-8 -20 L-8 20 M10 -20 L10 20" stroke="${tartan}" stroke-width="4"/>
+  ${[-14, 0, 14].map((x, i) => `<rect x="${x - 3}" y="${-90 + i * 12}" width="6" height="${80 - i * 12}" fill="#2A1A10"/><rect x="${x - 6}" y="${-96 + i * 12}" width="12" height="10" rx="3" fill="#E8E0CC"/>`).join('')}
+  <path d="M-18 14 L-30 60" stroke="#2A1A10" stroke-width="7" stroke-linecap="round"/><path d="M20 -10 Q36 -30 28 -56" stroke="#2A1A10" stroke-width="4" fill="none"/></g>`;
+// 1919 brick city block: buildings on ground line y (windows class "bw").
+function bricks(y = 1000, c = ['#8C3B2A', '#A0482F', '#7A3426', '#93412C']) { let s = '';
+  for (let i = 0; i < 6; i++) { const x = i * 190 - 20, top = y - 380 - (i % 3) * 70;
+    s += `<rect x="${x}" y="${top}" width="186" height="${y - top}" fill="${c[i % 4]}"/><rect x="${x - 4}" y="${top - 14}" width="194" height="16" fill="#5A2A1E"/>`;
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) if (top + 40 + r * 90 < y - 80) s += `<rect class="bw" x="${x + 24 + k * 54}" y="${top + 40 + r * 90}" width="30" height="50" fill="#F2D58A" opacity=".85"/>`;
+    s += `<rect x="${x + 70}" y="${y - 100}" width="46" height="100" fill="#3A1E14"/>`; }
+  return s; }
+// Riveted steel tank (x = centre, y = ground). Cracks class "ck" can be drawn in with writeLines(id, t, a, b, '.ck').
+const tankSvg = (id, w = 420, h = 520) => `<g id="${id}"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="#6E7378"/><rect x="${-w / 2}" y="${-h}" width="${w * .18}" height="${h}" fill="#5A5E63"/>
+  ${[1, 2, 3, 4].map(i => `<line x1="${-w / 2}" y1="${-h + i * h / 5}" x2="${w / 2}" y2="${-h + i * h / 5}" stroke="#4E5257" stroke-width="5" stroke-dasharray="3 14"/>`).join('')}
+  <ellipse cx="0" cy="${-h}" rx="${w / 2}" ry="30" fill="#83898E"/>
+  ${[0, 1, 2].map(i => `<path class="ck" data-p="${i}" d="M${-60 + i * 60} ${-h * .25} l${14 - i * 10} -40 l-18 -34 l22 -46 l-12 -40" stroke="#1E1A16" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+// Syrup wave: <path id> filled dark brown; syrup(id, t, front, ground, h) shapes it so its front edge reaches x = front with a curling crest h tall.
+const syrupSvg = id => `<g id="${id}g"><path id="${id}" fill="#4A230E"/><path id="${id}in" fill="#2E1406"/><path id="${id}hl" fill="none" stroke="#9A5A24" stroke-width="12" stroke-linecap="round"/>
+  ${[0, 1, 2, 3, 4].map(i => `<ellipse class="${id}dr" data-p="${i}" rx="9" ry="14" fill="#4A230E"/>`).join('')}</g>`;
+function syrup(id, t, front, ground, h) { const e = $(id); if (!e) return; const top = ground - h, f = 8 * Math.sin(t * 3), back = ground - h * .45;
+  // body rises from the back to a crest that curls forward over a hollow, then a bulging front foot on the ground
+  let d = `M-80 ${ground + 400} L-80 ${back}`; for (let x = -80; x < front - h * .55; x += 40) { const k = (x + 80) / Math.max(1, front - h * .55 + 80);
+    d += ` L${x} ${(back - (back - top - h * .08) * k * k + 10 * Math.sin(x / 60 + t * 2.5)).toFixed(1)}`; }
+  const cx = front - h * .2;
+  d += ` Q${cx - h * .2} ${top - 20 + f} ${cx + h * .12} ${top + 10} Q${cx + h * .3} ${top + h * .14} ${cx + h * .14} ${top + h * .26}`;
+  d += ` Q${cx + h * .02} ${top + h * .16} ${cx - h * .06} ${top + h * .28} Q${cx - h * .08} ${top + h * .55} ${front} ${ground - h * .22} Q${front + h * .14} ${ground - h * .06} ${front + h * .08} ${ground} L${front + h * .08} ${ground + 400} Z`;
+  e.setAttribute('d', d);
+  $(id + 'in').setAttribute('d', `M${cx + h * .1} ${top + h * .2} Q${cx - h * .02} ${top + h * .17} ${cx - h * .05} ${top + h * .3} Q${cx + h * .02} ${top + h * .24} ${cx + h * .1} ${top + h * .2} Z`);
+  $(id + 'hl').setAttribute('d', `M${Math.max(-80, front - h * 1.3)} ${top + h * .2} Q${cx - h * .3} ${top + h * .02 + f} ${cx + h * .08} ${top + h * .04}`);
+  document.querySelectorAll('.' + id + 'dr').forEach(r => { const i = +r.dataset.p, q = (t * 1.2 + i / 5) % 1;
+    r.setAttribute('cx', cx + h * (.06 + .04 * i)); r.setAttribute('cy', top + h * .2 + q * h * .35); r.setAttribute('opacity', 1 - q); }); }
+// Cat (side view, facing right), feet at (0,0). o: {fur, belly, wire (spy antenna along the back to the tail), mic (dot in the ear)}.
+// poseCat(id, t, {x, y, s, dir, walk (strides/s), phase, tail (0 down .. 1 up), look (deg)}).
+function cat(id, o = {}) { const c = Object.assign({ fur: '#8A8F98', belly: '#C9CDD3', wire: false, mic: false }, o);
+  const leg = (x, cl) => `<g class="${cl}"><rect x="${x - 7}" y="-34" width="14" height="36" rx="7" fill="${c.fur}"/></g>`;
+  return `<g id="${id}">${leg(-48, 'cl0')}${leg(34, 'cl1')}<g class="ctl"><path d="M-62 -40 Q-110 -60 -100 -120" stroke="${c.fur}" stroke-width="14" fill="none" stroke-linecap="round"/></g>
+    <ellipse cx="-8" cy="-48" rx="66" ry="30" fill="${c.fur}"/><ellipse cx="-4" cy="-36" rx="44" ry="14" fill="${c.belly}"/>${leg(-34, 'cl1')}${leg(48, 'cl0')}
+    ${c.wire ? `<path class="cw" d="M50 -78 Q0 -86 -50 -72 Q-96 -64 -100 -120" stroke="#E2552D" stroke-width="3" fill="none" stroke-dasharray="6 5"/>` : ''}
+    <g class="chd"><circle cx="58" cy="-82" r="30" fill="${c.fur}"/><path d="M36 -100 L40 -132 L60 -110 Z" fill="${c.fur}"/><path d="M66 -110 L84 -134 L86 -100 Z" fill="${c.fur}"/>
+      <path d="M42 -104 L44 -122 L54 -110 Z" fill="#E7A0A8"/>${c.mic ? `<circle cx="46" cy="-106" r="6" fill="#E2552D"/>` : ''}
+      <ellipse class="cey" cx="70" cy="-88" rx="5" ry="7" fill="#1B1B1B"/><path d="M84 -76 l4 4 l-6 2 Z" fill="#E7A0A8"/>
+      <path d="M80 -72 L108 -78 M80 -70 L108 -66" stroke="#2B2B2B" stroke-width="2"/></g></g>`; }
+function poseCat(id, t, p) { const g = $(id); if (!g) return; const q = Object.assign({ s: 1, dir: 1, walk: 0, phase: 0, tail: .5, look: 0 }, p);
+  const c = t * 2 * Math.PI * q.walk + q.phase, sw = q.walk ? 22 * Math.sin(c) : 0;
+  g.setAttribute('transform', `translate(${q.x} ${q.y - (q.walk ? 3 * Math.abs(Math.sin(c)) : 0)}) scale(${q.dir * q.s} ${q.s})`);
+  g.querySelectorAll('.cl0').forEach(e => e.setAttribute('transform', `rotate(${sw} ${e.firstChild.getAttribute('x') * 1 + 7} -34)`));
+  g.querySelectorAll('.cl1').forEach(e => e.setAttribute('transform', `rotate(${-sw} ${e.firstChild.getAttribute('x') * 1 + 7} -34)`));
+  g.querySelector('.ctl').setAttribute('transform', `rotate(${lerp(40, -10, q.tail) + 8 * Math.sin(t * 2.6 + q.phase)} -62 -40)`);
+  g.querySelector('.chd').setAttribute('transform', `rotate(${q.look + 2 * Math.sin(t * 1.9)} 58 -70)`);
+  const e = g.querySelector('.cey'); if (e) e.setAttribute('ry', Math.floor(t * 10 + q.phase * 5) % 43 === 0 ? 1 : 7); }
+// 1960s car facing right, wheels on y = 0 (wheels class "wh"/"wh2" like truckSvg).
+const carSvg = (id, c = '#F2B632') => `<g id="${id}"><path d="M-190 -40 L-180 -90 L-80 -96 L-40 -150 L80 -150 L120 -96 L190 -86 L196 -40 Z" fill="${c}"/><path d="M-30 -140 L20 -140 L20 -100 L-62 -100 Z M34 -140 L74 -140 L104 -100 L34 -100 Z" fill="#BFD6E2"/>
+  <rect x="-196" y="-46" width="398" height="12" rx="4" fill="#C9CDD3"/><rect x="-20" y="-170" width="60" height="20" rx="4" fill="${PAL.ink}"/><circle cx="190" cy="-70" r="10" fill="#FFF3C4"/>
+  <g class="wh"><circle cx="-110" cy="-16" r="28" fill="#222"/><circle cx="-110" cy="-16" r="10" fill="#999"/></g><g class="wh2"><circle cx="110" cy="-16" r="28" fill="#222"/><circle cx="110" cy="-16" r="10" fill="#999"/></g></g>`;
+// Park bench (x, y = ground, centre).
+const benchSvg = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-130" y="-60" width="260" height="14" rx="4" fill="#8A5A32"/><rect x="-130" y="-110" width="260" height="12" rx="4" fill="#8A5A32"/><rect x="-130" y="-90" width="260" height="12" rx="4" fill="#8A5A32"/>
+  <rect x="-116" y="-60" width="10" height="60" fill="#2B2B2B"/><rect x="106" y="-60" width="10" height="60" fill="#2B2B2B"/></g>`;
+// Round tree (park), base at (x, y).
+const roundTree = (x, y, s = 1, c = '#3C7A45') => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-160" width="28" height="160" fill="#6B4A2A"/><circle cx="0" cy="-230" r="110" fill="${c}"/><circle cx="-70" cy="-180" r="70" fill="${c}"/><circle cx="70" cy="-180" r="70" fill="${c}"/></g>`;
+// Rubber-stamp text (rotated, red outline). Animate like a label with popLabel.
+function stamp(id, text, x, y, size = 110, color = PAL.red, rot = -8) { const w = text.length * size * .56 + 60, h = size * 1.35;
+  return `<g id="${id}" opacity="0"><g transform="rotate(${rot} ${x} ${y})"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="10" fill="none" stroke="${color}" stroke-width="10"/>
+    <text x="${x}" y="${y + size * .36}" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="${size}" fill="${color}">${text}</text></g></g>`; }
+// WWII landing craft facing right, waterline y = 0; the front ramp (class "rp") drops with ramp(id, k).
+const landingSvg = id => `<g id="${id}"><path d="M-260 -90 L180 -90 L200 0 L-250 0 Z" fill="#6E7B6A"/><rect x="-260" y="-110" width="440" height="22" fill="#5A6656"/>
+  <g class="rp"><rect x="180" y="-130" width="26" height="130" fill="#59654F"/></g></g>`;
+function ramp(id, k) { const g = $(id); if (!g) return; const r = g.querySelector('.rp'); if (r) r.setAttribute('transform', `rotate(${80 * ease(k)} 193 0)`); }
+// Archery target on a stand (x, y = ground).
+const targetSvg = (x, y, r = 90) => `<g transform="translate(${x} ${y})"><path d="M-50 0 L0 ${-r * 2.2} L50 0" stroke="#6B4A2A" stroke-width="10" fill="none"/>
+  ${[1, .8, .6, .4, .2].map((k, i) => `<circle cx="0" cy="${-r * 1.6}" r="${r * k}" fill="${['#F5ECD7', '#2B2B2B', '#2D5D8C', '#E2552D', PAL.gold][i]}"/>`).join('')}</g>`;
+// Arrow flying from (x0,y0) to (x1,y1) between t0 and t1: <g id> made by arrowSvg, moved by arrow(id,t,...).
+const arrowSvg = id => `<g id="${id}" opacity="0"><line x1="-70" y1="0" x2="0" y2="0" stroke="#7A4A22" stroke-width="5"/><path d="M0 0 L-16 -8 L-16 8 Z" fill="#B8C2CC"/><path d="M-70 0 l-14 -10 M-70 0 l-14 10 M-62 0 l-14 -10 M-62 0 l-14 10" stroke="${PAL.red}" stroke-width="4"/></g>`;
+function arrow(id, t, t0, t1, x0, y0, x1, y1, arc = 60, s = 1) { const g = $(id); if (!g) return; const k = clamp((t - t0) / (t1 - t0));
+  const x = lerp(x0, x1, k), y = lerp(y0, y1, k) - arc * Math.sin(k * Math.PI), a = Math.atan2(y1 - y0 - arc * Math.PI * Math.cos(k * Math.PI), x1 - x0) * 180 / Math.PI;
+  g.setAttribute('opacity', t >= t0 ? 1 : 0); g.setAttribute('transform', `translate(${x} ${y}) rotate(${a}) scale(${s})`); }
+// Ridge of snowy mountains: returns a path d (fill it), peaks every ~step px.
+function ridge(y, amp = 260, step = 240, seed = 0) { let d = `M-40 ${H} L-40 ${y}`;
+  for (let x = -40, i = 0; x <= W + 280; x += step / 2, i++) d += ` L${x} ${y - (i % 2 ? amp * (.6 + ((i * 7 + seed) % 5) / 10) : 0)}`; return d + ` L${W + 280} ${H} Z`; }
+// Ridge tent (side view), x, y = ground centre; cuts (class "cut") are slashed in with writeLines(id, t, a, b, '.cut').
+const tentSvg = (id, w = 520, h = 230, c = '#D9CFA8', cuts = 0) => `<g id="${id}"><path d="M${-w / 2} 0 L${-w / 2 + 40} ${-h} L${w / 2 - 40} ${-h} L${w / 2} 0 Z" fill="${c}"/>
+  <path d="M${-w / 2 + 40} ${-h} L${w / 2 - 40} ${-h}" stroke="#8A7F5A" stroke-width="8"/><path d="M${-w / 2} 0 L${w / 2} 0" stroke="#8A7F5A" stroke-width="6"/>
+  ${Array.from({ length: cuts }, (_, i) => `<path class="cut" data-p="${i}" d="M${-w / 4 + i * w / 4} ${-h + 40} L${-w / 4 + i * w / 4 + 16} ${-30}" stroke="#0E1A2B" stroke-width="12" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+// Small campfire (x, y = ground); fire(id, t) flickers the flames.
+const fireSvg = id => `<g id="${id}"><path d="M-50 0 L40 -14 M-40 -14 L50 0" stroke="#5A3A22" stroke-width="12" stroke-linecap="round"/>
+  <path class="fl1" d="M-30 -6 Q-40 -60 0 -110 Q40 -60 30 -6 Z" fill="${PAL.red}"/><path class="fl2" d="M-16 -6 Q-20 -40 0 -70 Q20 -40 16 -6 Z" fill="${PAL.gold}"/></g>`;
+function fire(id, t) { const g = $(id); if (!g) return; const a = 1 + .12 * Math.sin(t * 13), b = 1 + .18 * Math.sin(t * 17 + 1);
+  g.querySelector('.fl1').setAttribute('transform', `scale(${2 - a} ${a})`); g.querySelector('.fl2').setAttribute('transform', `scale(${2 - b} ${b})`); }
+// Footprints across snow: n prints from (x0,y0) to (x1,y1), revealed in order between t0 and t1 (class "fp").
+const prints = (n, x0, y0, x1, y1) => Array.from({ length: n }, (_, i) => `<ellipse class="fp" data-p="${i}" cx="${lerp(x0, x1, i / (n - 1)) + (i % 2 ? 14 : -14)}" cy="${lerp(y0, y1, i / (n - 1))}" rx="${lerp(18, 9, i / n)}" ry="${lerp(9, 5, i / n)}" fill="#5A7290" opacity="0"/>`).join('');
+function stepPrints(t, t0, t1) { const L = document.querySelectorAll('.fp'); L.forEach(e => e.setAttribute('opacity', fade(t, lerp(t0, t1, +e.dataset.p / L.length), .1))); }
 // --- 20 Dec 2026: Molasses Flood and Acoustic Kitty pieces ---
-// Cat facing right, paws on y = 0. poseCat(id,t,{x,y,s,dir,walk (steps/s),phase,sit (0..1),ears (0..1 flat)}).
+// Cat facing right, paws on y = 0. poseCat2(id,t,{x,y,s,dir,walk (steps/s),phase,sit (0..1),ears (0..1 flat)}).
 const catSvg = (id, c = '#8A8F99', c2 = '#5E636C') => `<g id="${id}"><path class="ctl" d="M-70 -50 Q-120 -70 -110 -140" stroke="${c}" stroke-width="14" stroke-linecap="round" fill="none"/>
   ${[-50, -30, 30, 50].map((x, i) => `<g class="cl${i % 2}"><rect x="${x - 7}" y="-40" width="14" height="40" rx="7" fill="${i < 2 ? c2 : c}"/></g>`).join('')}
   <ellipse class="cb" cx="0" cy="-58" rx="78" ry="34" fill="${c}"/>
   <g class="ch"><circle cx="70" cy="-96" r="34" fill="${c}"/><path class="ce1" d="M48 -118 L54 -150 L72 -126 Z" fill="${c}"/><path class="ce2" d="M78 -126 L96 -150 L100 -116 Z" fill="${c}"/>
   <path d="M82 -127 L94 -142 L96 -121 Z" fill="#E8A0A8"/><ellipse class="cey" cx="84" cy="-100" rx="5" ry="7" fill="#1B1B1B"/><path d="M98 -88 l6 4 l-6 2 Z" fill="#E8A0A8"/>
   <path d="M100 -84 L130 -90 M100 -82 L130 -78" stroke="#EDEDED" stroke-width="2"/></g></g>`;
-function poseCat(id, t, p) { const g = $(id); if (!g) return; const q = Object.assign({ s: 1, dir: 1, walk: 0, phase: 0, sit: 0, ears: 0 }, p);
+function poseCat2(id, t, p) { const g = $(id); if (!g) return; const q = Object.assign({ s: 1, dir: 1, walk: 0, phase: 0, sit: 0, ears: 0 }, p);
   const c = t * 2 * Math.PI * q.walk + q.phase, sw = q.walk ? 22 * Math.sin(c) : 0, sit = clamp(q.sit);
   g.setAttribute('transform', `translate(${q.x} ${q.y - (q.walk ? 3 * Math.abs(Math.sin(c)) : 0)}) scale(${q.dir * q.s} ${q.s})`);
   g.querySelectorAll('.cl0').forEach(e => e.setAttribute('transform', `rotate(${sw} 0 -40)`)); g.querySelectorAll('.cl1').forEach(e => e.setAttribute('transform', `rotate(${-sw} 0 -40)`));
@@ -342,7 +442,7 @@ const taxiSvg = id => `<g id="${id}"><path d="M-200 -40 L-190 -90 L-90 -96 L-50 
   <g class="tw"><circle cx="130" cy="-30" r="32" fill="#222"/><circle cx="130" cy="-30" r="12" fill="#AAA"/></g><circle cx="205" cy="-70" r="8" fill="#FFF3C4"/></g>`;
 function taxi(id, t, x, y, s = 1) { const g = $(id); if (!g) return; g.setAttribute('transform', `translate(${x} ${y + 1.5 * Math.sin(t * 20)}) scale(${s})`); }
 // Riveted steel storage tank (1919), base centre at (0,0); w wide, h tall. Cracks appear with tankCrack(id,t,a).
-const tankSvg = (id, w = 420, h = 360, c = '#7A4A2A') => `<g id="${id}"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="${c}"/><ellipse cx="0" cy="${-h}" rx="${w / 2}" ry="${w * .09}" fill="#8F5A34"/>
+const tankSvg2 = (id, w = 420, h = 360, c = '#7A4A2A') => `<g id="${id}"><rect x="${-w / 2}" y="${-h}" width="${w}" height="${h}" fill="${c}"/><ellipse cx="0" cy="${-h}" rx="${w / 2}" ry="${w * .09}" fill="#8F5A34"/>
   ${[1, 2, 3, 4].map(i => `<line x1="${-w / 2}" y1="${-h * i / 5}" x2="${w / 2}" y2="${-h * i / 5}" stroke="#5A341C" stroke-width="5"/>`).join('')}
   ${[-1, 1].map(s => `<rect x="${s * w / 2 - (s > 0 ? w * .16 : 0)}" y="${-h}" width="${w * .16}" height="${h}" fill="#000" opacity=".14"/>`).join('')}
   <path class="tc" d="M-30 ${-h * .6} L-10 ${-h * .45} L-34 ${-h * .3} L-6 ${-h * .1} M20 ${-h * .55} L42 ${-h * .35} L18 ${-h * .2}" stroke="#1B1B1B" stroke-width="7" fill="none" opacity="0"/></g>`;
@@ -372,12 +472,12 @@ function seriesBadge() {
     'border-radius:14px;font:44px Anton, Impact, sans-serif;letter-spacing:1px;z-index:9';
   document.body.appendChild(d);
 }
-// Glossy molasses wave (20 Dec 2026 redo: the flat brown blob read as mud). syrupSvg(id) once, then syrup(id, fx, y, hgt, t):
+// Glossy molasses wave (20 Dec 2026 redo: the flat brown blob read as mud). syrupSvg2(id) once, then syrup2(id, fx, y, hgt, t):
 // amber body with a darker base, a light gloss ribbon along the crest, and drops flying off the front.
-const syrupSvg = id => `<g id="${id}"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8611E"/><stop offset=".45" stop-color="#7A3A10"/><stop offset="1" stop-color="#3A1806"/></linearGradient></defs>
+const syrupSvg2 = id => `<g id="${id}"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8611E"/><stop offset=".45" stop-color="#7A3A10"/><stop offset="1" stop-color="#3A1806"/></linearGradient></defs>
   <path class="sb" fill="url(#${id}g)"/><path class="sg" fill="none" stroke="#F0A75A" stroke-width="12" stroke-linecap="round" opacity=".85"/><path class="sg2" fill="none" stroke="#FFE2B0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
   ${[...Array(9)].map((_, i) => `<ellipse class="sd" data-p="${i}" rx="${9 + i % 3 * 5}" ry="${12 + i % 3 * 6}" fill="#8A4512"/>`).join('')}</g>`;
-function syrup(id, fx, y, hgt, t) {
+function syrup2(id, fx, y, hgt, t) {
   const g = $(id); if (!g) return; if (hgt <= 0) { g.setAttribute('opacity', 0); return; } g.setAttribute('opacity', 1);
   const top = x => { const k = clamp((x + 40) / (fx + 40)); return y - hgt * (.5 + .5 * Math.pow(k, 2.2)) + 12 * Math.sin(x / 70 + t * 5); };
   let d = `M-40 ${y + 60} L-40 ${top(-40)}`, gl = '';

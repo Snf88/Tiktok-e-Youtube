@@ -51,7 +51,7 @@ jobs:
             echo "::warning::apt attempt $i failed; retrying in 30 s"; sleep 30
           done
           exit 1
-      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU build for Kokoro voices (small, no CUDA)
+      - run: pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu   # CPU build for Kokoro voices (small, no CUDA); <2.16 because 2.16 removed torch.jit.script, which Kokoro calls
       - run: pip install -r requirements.txt
       - name: Install Chromium for motion graphics
         run: python -m playwright install --with-deps chromium || echo "::warning::no Chromium; graphics skipped"

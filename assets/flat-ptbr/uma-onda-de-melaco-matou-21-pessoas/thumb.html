@@ -1,8 +1,8 @@
 <!doctype html><html><head></head><body><div id="root"></div><script>
 // Thumbnail: a shocked man front and centre, a towering brown syrup wave and the burst tank behind him.
-let h = svg() + `${bostonStreet(1300)}<g transform="translate(300 1300)">${tankSvg('tk', 380, 520)}</g>${syrupSvg('wv')}
+let h = svg() + `${bostonStreet(1300)}<g transform="translate(300 1300)">${tankSvg2('tk', 380, 520)}</g>${syrupSvg2('wv')}
 <rect y="1300" width="${W}" height="620" fill="#6E6A64"/>${person('m', { coat: '#2D5D8C', trousers: '#22262F', hat: 'cap', hatColor: '#2B2B2B' })}</svg>`;
 $('root').innerHTML = h;
-function draw(t, T) { tankCrack('tk', 1, 0); syrup('wv', 620, 1320, 760, 1);
+function draw(t, T) { tankCrack('tk', 1, 0); syrup2('wv', 620, 1320, 760, 1);
   pose('m', 1, { x: 600, y: 1920 - 50 * 4 - 60, scale: 4, dir: -1, shock: .9, look: 8 }); }
 </script></body></html>

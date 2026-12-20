@@ -71,3 +71,24 @@ def test_llm_uses_groq_without_gemini(cfg, monkeypatch):
 def test_prompt_includes_owner_feedback(cfg):
     p = script.build_prompt(cfg, None, [], notes=["2026-12-12: voice too fast"])
     assert "voice too fast" in p and "feedback" in p.lower()
+
+
+def test_telegram_video_retries_a_dropped_connection(monkeypatch, tmp_path):
+    import requests
+    from shorts import notify
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "x"); monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    monkeypatch.setattr(notify.time, "sleep", lambda s: None)
+    calls = []
+
+    class Ok:
+        def raise_for_status(self): pass
+
+    def post(*a, **k):
+        calls.append(1)
+        if len(calls) == 1:
+            raise requests.ConnectionError("Connection reset by peer")
+        return Ok()
+    monkeypatch.setattr(notify.requests, "post", post)
+    v = tmp_path / "v.mp4"; v.write_bytes(b"0")
+    notify.send_video(str(v), "caption")
+    assert len(calls) == 2

@@ -53,3 +53,21 @@ entry every day; the weekly report lists the resulting `animation:` commits.
   labels clear of the art, camera never shows the page edge).
 - Next: `xfade` test between two scenes on one video; a seated pose; a "throw" helper (the Tunguska porch flight is
   hand-written and could be shared).
+
+## 2026-12-20
+- Shipped: props that move with the body. `person(id, {hold, back, front})`: `hold` is drawn in the front hand and
+  turns with the arm (a sword raised with `shock`, a bow held level with `point: .75`), `back` sits behind the body
+  (a longbow across the back), `front` sits over the body under the arm (bagpipes). New hats `helmet` and `beret`.
+  Old scenes are unchanged (all three default to empty).
+- First animal with a full rig after the pig and emu: `cat()`/`poseCat()` (walk cycle, tail up/down and sway, head
+  turn, blink, optional spy wire and ear microphone).
+- New shared pieces: `swordSvg`, `bowBackSvg`, `bowHoldSvg`, `pipesSvg`, `arrowSvg`/`arrow` (arrow on an arc that
+  turns with its flight, optional scale), `targetSvg`, `landingSvg`/`ramp` (landing craft with a dropping ramp),
+  `bricks` (1919 brick block), `tankSvg` (riveted tank with cracks drawn by `writeLines(.., '.ck')`),
+  `syrupSvg`/`syrup` (a curling wave with a hollow, highlight and drips), `carSvg`, `benchSvg`, `roundTree`,
+  `stamp` (rubber-stamp text), `ridge` (snowy peaks), `tentSvg` (knife cuts drawn in with `'.cut'`),
+  `fireSvg`/`fire`, `prints`/`stepPrints` (footprints that appear in order).
+- Four new videos use them (Molasses Flood, Acoustic Kitty, Mad Jack Churchill, Dyatlov Pass); contact sheets
+  checked. Bug caught on the sheet: `Array.from({length: n}, i => ...)` passes the value, not the index, as the
+  first argument, so every hiker got the id "hundefined"; use `(_, i) =>`.
+- Next: a seated pose (the two men on the park bench use `crouch`), and the `xfade` test between scenes.
