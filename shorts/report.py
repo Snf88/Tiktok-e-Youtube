@@ -74,10 +74,11 @@ def build(cfg: dict) -> str:
                      f"Vídeos no canal: {ch['videos']}"]
     best = sorted([h for h in week if h.get("views") is not None], key=lambda h: -h["views"])[:3]
     yt_lines += [f"Top: {h['title'][:60]} ({h['views']} views)" for h in best]
+    pcts = [h for h in items[-30:] if h.get("pct_viewed") is not None]
+    if pcts:
+        avg = sum(h["pct_viewed"] for h in pcts) / len(pcts)
+        yt_lines.append(f"% visto em média (últimos {len(pcts)} vídeos): {avg:.0f}% (meta: mais de 60%)")
     blockers = []
-    if any(h.get("youtube_id") for h in week) and ch and ch.get("views", 0) - prev.get("youtube", {}).get("views", 0) < 10:
-        blockers.append("Quase sem views no YouTube: os vídeos ainda sobem como PRIVADOS até a Google aprovar a "
-                        "auditoria. Publica-os à mão a partir do Telegram até lá.")
     if not any(h.get("youtube_id") for h in week):
         blockers.append("Nenhum vídeo foi enviado para o YouTube esta semana (ver erros abaixo).")
     if not tk or tk[-1]["date"] < f"{since:%Y-%m-%d}":
@@ -102,8 +103,13 @@ def build(cfg: dict) -> str:
     notes = [n["text"] for n in fb.get("notes", []) if n.get("date", "") >= f"{since:%Y-%m-%d}"]
     failed = _failed_runs(since)
 
-    L = [f"📊 Relatório semanal Lost Ledger ({today:%d/%m/%Y})", "",
-         f"🎬 Vídeos feitos esta semana: {len(week)}"]
+    facts = _facts(cfg, items, week, ch, prev, tk, failed)
+    sols = _solutions(cfg, facts)
+    L = [f"📊 Relatório semanal Lost Ledger ({today:%d/%m/%Y})", ""]
+    L += ["✅ O que proponho fazer esta semana (diz-me quais aprovas)"]
+    for i, x in enumerate(sols, 1):
+        L += [f"{i}. {x['solution']}", f"   Porquê: {x['why']}", f"   Como medimos: {x['measure']}"]
+    L += ["", f"🎬 Vídeos feitos esta semana: {len(week)}"]
     L += [f"  • {h['date']}: {h['title'][:70]}" for h in week]
     L += ["", "▶️ YouTube"] + [f"  • {x}" for x in yt_lines or ["sem dados (falta ligação à API)"]]
     L += ["", "🎵 TikTok"] + [f"  • {x}" for x in tk_lines or ["sem números (envia-mos no Telegram)"]]
@@ -127,8 +133,13 @@ def build(cfg: dict) -> str:
                                            ("7 vídeos na semana", len(week) < 7),
                                            ("auditoria do YouTube aprovada", not any(h.get("youtube_id") for h in week))]
                                            if bad) + ".")]
-    L += ["", "📈 1 ou 2 vídeos por dia? " + ("Os números já justificam testar 2 por dia." if views_now >= 5000 else
-                                            "Ainda 1 por dia (passamos a 2 quando houver ~5.000 views por semana).")]
+    per_day = int(cfg.get("publish", {}).get("per_day", 1))
+    if per_day >= 2:
+        L += ["", "📈 1 ou 2 vídeos por dia? Já estamos em 2. Mantemos enquanto houver pelo menos 8 vídeos estilo B "
+                  "prontos; se não houver, é melhor 1 por dia no estilo do canal do que 2 com um no estilo antigo."]
+    else:
+        L += ["", "📈 1 ou 2 vídeos por dia? " + ("Os números já justificam testar 2 por dia." if views_now >= 5000 else
+                                                "Ainda 1 por dia (passamos a 2 quando houver ~5.000 views por semana).")]
     past_ideas = [i for sn in snaps for i in sn.get("ideas", [])]
     ideas = _ideas(cfg, week, past_ideas)
     for key, title in (("monetization", "💰 Ideias de monetização"), ("platforms", "📱 Novas apps / plataformas"),
@@ -139,6 +150,93 @@ def build(cfg: dict) -> str:
                   "ideas": [x for v in ideas.values() for x in v]})
     SNAP.write_text(json.dumps(snaps[-60:], indent=2) + "\n", encoding="utf-8")
     return "\n".join(L)
+
+
+def _facts(cfg: dict, items: list[dict], week: list[dict], ch: dict, prev: dict, tk: list, failed: list) -> dict:
+    """The week's numbers in one place, for the solutions (LLM prompt and the offline rules)."""
+    yt = [h for h in items[-20:] if h.get("youtube_id") and h.get("views") is not None]
+    subs_gain = ch.get("subs", 0) - prev.get("youtube", {}).get("subs", 0) if ch else 0
+    views_gain = ch.get("views", 0) - prev.get("youtube", {}).get("views", 0) if ch else 0
+    music = [p for p in (ROOT / "assets" / "music").glob("*") if p.suffix.lower() in {".mp3", ".m4a", ".wav", ".ogg"}]
+    flat = ROOT / "assets" / "flat"
+    used = {h.get("topic", "").strip() for h in items}
+    ready = 0
+    if flat.is_dir():
+        for sj in flat.glob("*/script.json"):
+            try:
+                ready += json.loads(sj.read_text(encoding="utf-8")).get("topic", "").strip() not in used
+            except Exception:
+                pass
+    return {
+        "videos": [{"title": h["title"], "views": h["views"], "likes": h.get("likes"), "comments": h.get("comments"),
+                    "pct_viewed": h.get("pct_viewed")} for h in yt],
+        "views_week": views_gain, "subs_week": subs_gain, "subs_total": ch.get("subs") if ch else None,
+        "tiktok": tk[-8:], "failed_runs": len(failed), "music_tracks": len(music),
+        "ready_style_b": ready, "per_day": int(cfg.get("publish", {}).get("per_day", 1)),
+        "video_seconds": [h.get("seconds") for h in yt if h.get("seconds")],
+    }
+
+
+def _rules(f: dict) -> list[dict]:
+    """Offline solutions from simple thresholds: used when no language model is available, and to seed the prompt."""
+    out = []
+    pct = [v["pct_viewed"] for v in f["videos"] if v.get("pct_viewed") is not None]
+    if f["ready_style_b"] < 8:
+        out.append({"solution": f"Fazer vídeos estilo B prontos até haver 8 em reserva (agora: {f['ready_style_b']}).",
+                    "why": "Sem reserva, a execução diária faz sozinha um vídeo no estilo antigo.",
+                    "measure": "Número de vídeos prontos em assets/flat no próximo relatório."})
+    if f["music_tracks"] == 0:
+        out.append({"solution": "Pôr música de fundo baixinha e sons nas mudanças de cena e nos números que aparecem.",
+                    "why": "Os vídeos não têm música nenhuma (a pasta assets/music está vazia); o silêncio por baixo "
+                           "da voz faz as pessoas passar à frente mais depressa.",
+                    "measure": "% visto dos vídeos com som contra os de antes (meta: mais de 60%)."})
+    if pct and sum(pct) / len(pct) < 60:
+        best = max((v for v in f["videos"] if v.get("pct_viewed") is not None), key=lambda v: v["pct_viewed"])
+        out.append({"solution": "Escrever os próximos guiões como o vídeo mais visto até ao fim: uma imagem absurda "
+                                "no primeiro segundo, menos de 80 palavras.",
+                    "why": f"Em média as pessoas veem {sum(pct) / len(pct):.0f}% de cada vídeo; o melhor "
+                           f"(\"{best['title']}\") chega aos {best['pct_viewed']:.0f}%.",
+                    "measure": "% visto de cada vídeo novo."})
+    if f["views_week"] > 1000 and f["subs_week"] * 1000 < f["views_week"]:
+        out.append({"solution": "Fazer um vídeo longo por semana (5 a 8 minutos) a partir das histórias que já "
+                                "resultaram, e ligar cada Short a esse vídeo.",
+                    "why": f"{f['views_week']:,} visualizações e só {f['subs_week']} subscritores novos esta semana: "
+                           "quem vê Shorts quase nunca subscreve; vídeos longos é que fazem subscrever.",
+                    "measure": "Subscritores novos por semana e horas vistas."})
+    tk = [x.get("views", 0) for x in f["tiktok"] if isinstance(x, dict)]
+    if tk and max(tk) < 500:
+        out.append({"solution": "TikTok: série com número no ecrã e versões com mais de 1 minuto.",
+                    "why": f"Nenhum vídeo do TikTok passou as {max(tk)} visualizações; séries trazem seguidores e só "
+                           "vídeos com mais de 1 minuto entram no programa que paga.",
+                    "measure": "Seguidores e visualizações por vídeo no TikTok."})
+    return out[:5]
+
+
+def _solutions(cfg: dict, f: dict) -> list[dict]:
+    """Owner, 20 Dec 2026: the report must bring concrete solutions to approve, not only numbers.
+    Each item: the action, the evidence from this week's numbers, and how we will know it worked."""
+    base = _rules(f)
+    if not (os.environ.get("GROQ_API_KEY") or os.environ.get("GEMINI_API_KEY")):
+        return base
+    from . import llm
+    prompt = (
+        "You are the growth lead of a small automated faceless YouTube Shorts/TikTok channel (strange history "
+        "stories, flat 2D vector animation, English narration, zero budget, the owner is not technical). "
+        "Here are this week's numbers as JSON:\n" + json.dumps(f, ensure_ascii=False) +
+        "\nAnd the solutions our simple rules already suggest:\n" + json.dumps(base, ensure_ascii=False) +
+        "\nGive the 3 to 5 most useful ACTIONS for next week, best first. Each must be something we can do (change "
+        "the videos, the animation, the sound, the scripts, the format, the posting), never just a fact or a number. "
+        "Base every 'why' on the numbers above (quote them). Only free options; nothing that breaks platform rules. "
+        "Write in European Portuguese (pt-PT), simple words, one or two sentences per field. "
+        'Return JSON {"solutions": [{"solution": "...", "why": "...", "measure": "..."}]}')
+    try:
+        r = llm.generate_json(prompt, cfg)
+        out = [{k: str(x.get(k, "")).strip() for k in ("solution", "why", "measure")}
+               for x in r.get("solutions", []) if isinstance(x, dict) and str(x.get("solution", "")).strip()]
+        return out[:5] or base
+    except Exception as e:
+        print(f"  solutions skipped: {str(e)[:120]}")
+        return base
 
 
 def _pt(cfg: dict, changes: list[str]) -> list[str]:
