@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import time
 
 import requests
 
@@ -18,14 +19,22 @@ def _chat() -> str:
     return "".join(os.environ["TELEGRAM_CHAT_ID"].split())
 
 
-def send_video(path: str, caption: str, name: str = "short.mp4") -> None:
-    """name: the file name the owner sees and saves; TikTok reads it when indexing, so pass a descriptive one."""
-    with open(path, "rb") as f:
-        r = requests.post(_api("sendVideo"), timeout=300,
-                          data={"chat_id": _chat(), "caption": caption[:1024],
-                                "supports_streaming": "true"},
-                          files={"video": (name, f, "video/mp4")})
-    r.raise_for_status()
+def send_video(path: str, caption: str, name: str = "short.mp4", tries: int = 3) -> None:
+    """name: the file name the owner sees and saves; TikTok reads it when indexing, so pass a descriptive one.
+    A dropped connection (seen 20 Dec 2026: 'Connection reset by peer') is retried, 20 s apart."""
+    for i in range(tries):
+        try:
+            with open(path, "rb") as f:
+                r = requests.post(_api("sendVideo"), timeout=300,
+                                  data={"chat_id": _chat(), "caption": caption[:1024],
+                                        "supports_streaming": "true"},
+                                  files={"video": (name, f, "video/mp4")})
+            r.raise_for_status()
+            return
+        except (requests.ConnectionError, requests.Timeout):
+            if i == tries - 1:
+                raise
+            time.sleep(20)
 
 
 def send_text(text: str) -> None:
