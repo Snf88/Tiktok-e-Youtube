@@ -71,7 +71,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Get the earlier video to revise
-        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/')
+        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/') && inputs.revise_run != 'music-samples'
         uses: actions/download-artifact@v4
         with:
           run-id: ${{ inputs.revise_run }}
