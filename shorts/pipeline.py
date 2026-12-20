@@ -140,13 +140,24 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
             "tiktok_caption": script.tidy_caption(sc.get("tiktok_caption", "")),
             "experiment": sc.get("experiment", ""),  # owner rule 12: the deliberate improvement this video tests
             "hashtags": hashtags,
-            "full_description": f"{sc['description']}\n\n{tag_line}",
+            "full_description": f"{sc['description']}\n\n{tag_line}" + music_credit({**cfg, "_title": sc["title"]}),
             "caption": f"{sc['title']} {tag_line}",
             "language": cfg["channel"].get("language", "en"), "order": sc.get("order"),
             "seconds": round(t0, 1), "video": str(final), "thumbnail": str(thumb), "queued": queued}
     (work / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"done: {final} ({meta['seconds']}s)")
     return meta
+
+
+def music_credit(cfg: dict) -> str:
+    """CC BY music must be credited in the description: the credit line of the track this title uses (same pick as render)."""
+    from .render import pick_music
+    m = pick_music(cfg)
+    if not m:
+        return ""
+    cf = m.parent / "CREDITS.json"
+    credits = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {}
+    return f"\n\nMusic: {credits[m.name]}" if m.name in credits else ""
 
 
 def slot_time(cfg: dict, index: int, now=None) -> str | None:

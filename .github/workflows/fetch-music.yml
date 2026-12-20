@@ -1,0 +1,22 @@
+name: Fetch music (Kevin MacLeod, CC BY 4.0)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python scripts/fetch_music.py
+      - name: Commit the tracks to this branch
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/music-lib
+          git commit -m "music: Kevin MacLeod tracks (CC BY 4.0) [skip ci]" || echo "nothing to commit"
+          git push

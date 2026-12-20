@@ -78,6 +78,9 @@ def pick_music(cfg: dict) -> Path | None:
     files = sorted(p for p in folder.iterdir() if p.suffix.lower() in {".mp3", ".m4a", ".wav", ".ogg"}) if folder.is_dir() else []
     if not files:
         return None
+    fixed = folder / str(cfg["video"].get("music_file") or "")
+    if cfg["video"].get("music_file") and fixed.is_file():
+        return fixed  # a video's script.json can pick its track
     key = cfg.get("_title")  # same title -> same track, so a preview and its published video sound the same
     return files[sum(map(ord, key)) % len(files)] if key else random.choice(files)
 
