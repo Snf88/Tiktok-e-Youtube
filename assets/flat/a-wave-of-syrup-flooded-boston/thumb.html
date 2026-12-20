@@ -1,0 +1,6 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: a terrified man front and centre, the giant brown syrup wave curling over the brick street behind him.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FB8CC"/><stop offset="1" stop-color="#DCE6EC"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>${bricks(1500)}<rect y="1500" width="${W}" height="420" fill="#6E6A64"/>${syrupSvg('w')}${person('m', { coat: '#3E4C5E', trousers: '#22262F', hat: 'cap', hatColor: '#2B2B2B' })}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { syrup("w", 1, 980, 1650, 1000); pose('m', 1, { x: 540, y: 1720, scale: 4, shock: .8, look: -8 }); }
+</script></body></html>

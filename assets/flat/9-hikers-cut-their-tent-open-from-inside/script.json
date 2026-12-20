@@ -1,0 +1,75 @@
+{
+  "topic": "The Dyatlov Pass incident of 1959: nine hikers cut their tent open from inside and fled into the snow",
+  "title": "9 Hikers Cut Their Tent Open From Inside",
+  "description": "In February 1959 nine hikers in the Ural Mountains of the Soviet Union cut their way out of their tent and fled into temperatures around minus 25 °C, in socks, one shoe or barefoot. Their tracks led 1.5 km to the forest, where they lit a small fire. Six died of hypothermia and three of severe skull and chest injuries. In 2020 Russian prosecutors named an avalanche as the cause; not everyone agrees.",
+  "tags": [
+    "dyatlov pass",
+    "dyatlov pass incident",
+    "1959",
+    "unsolved mystery",
+    "ural mountains",
+    "history facts"
+  ],
+  "hook_text": "9 HIKERS FLED THEIR TENT. WHY?",
+  "hashtags": [
+    "#Mystery",
+    "#History",
+    "#DyatlovPass",
+    "#UnsolvedMysteries",
+    "#HistoryFacts"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "1959: nine hikers cut their tent open from the INSIDE and ran into the snow in their socks 🏔️⛺ Russia says avalanche. Not everyone agrees. What made them run? #mystery #history #dyatlovpass #unsolved #lostledger",
+  "experiment": "E13: the owner's own example title ('9 HIKERS FLED THEIR TENT. WHY?') as cover text, and a hook picture that moves in frame one (knife slashes ripping the tent). Should move: 3-second hold and views above the Mary Celeste mystery at 48 h.",
+  "scenes": [
+    {
+      "narration": "Nine hikers cut their tent open from inside.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "CUT FROM INSIDE"
+      }
+    },
+    {
+      "narration": "February 1959. A frozen slope in the Ural Mountains of the Soviet Union.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "FEB 1959"
+      }
+    },
+    {
+      "narration": "At about minus 25 degrees, they ran out in socks, one shoe, or barefoot.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "IN SOCKS"
+      }
+    },
+    {
+      "narration": "Their tracks led 1.5 kilometres down to the forest, where they lit a small fire.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "1.5 KM"
+      }
+    },
+    {
+      "narration": "Searchers found them weeks later. Six had frozen. Three had terrible injuries to the skull and chest.",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "6 FROZE"
+      }
+    },
+    {
+      "narration": "In 2020, Russia blamed an avalanche. Not everyone agrees. What made them run?",
+      "image_prompt": "flat 2D vector illustration",
+      "graphic": {
+        "type": "label",
+        "text": "AVALANCHE?"
+      }
+    }
+  ],
+  "previewed": true
+}

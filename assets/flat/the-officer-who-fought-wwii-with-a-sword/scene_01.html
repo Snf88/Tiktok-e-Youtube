@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Jack stands proud in front of his men, sword at his side; the men turn to stare; JACK CHURCHILL then a MAD JACK stamp.
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B48A"/><stop offset="1" stop-color="#E8D9B4"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><path d="${wave(860, 30, 420, 1)}" fill="#8A7A52"/><path d="${wave(1000, 20, 300, 2)}" fill="#6E5A3A"/>${[0,1,2,3,4].map(i => `<circle class="sm" data-p="${i}" r="${90 + i * 20}" fill="#B8AE9A" opacity=".55"/>`).join("")}${[0,1,2,3].map(i => person('s' + i, { coat: '#6B6A3A', trousers: '#5A5A32', hat: 'helmet', hatColor: '#4E5A3A', hold: rifleSvg('r' + i).replace('<g ', '<g transform="rotate(90)" ') })).join('')}${person('j', { coat: '#6B6A3A', trousers: '#5A5A32', hat: 'helmet', hatColor: '#4E5A3A', hold: swordSvg(), back: bowBackSvg, front: pipesSvg() })}</g>
+${label('n', 'JACK CHURCHILL', W / 2, 170, 100)}${stamp('m', 'MAD JACK', W / 2, 1250, 130, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); document.querySelectorAll('.sm').forEach(e => { const i = +e.dataset.p; e.setAttribute('cx', (i * 260 + 120 - t * 30) % 1300); e.setAttribute('cy', 760 - i * 40 + 20 * Math.sin(t + i)); });
+  for (let i = 0; i < 4; i++) pose('s' + i, t, { x: [140, 260, 820, 940][i], y: 1040 - 50 * 1.5, scale: 1.5, dir: i < 2 ? 1 : -1, phase: i, look: 10 * fade(t, at('mad', 0, T * .5)) });
+  pose('j', t, { x: 540, y: 1120 - 50 * 3, scale: 3, point: .15, look: 4 });
+  popLabel('n', t, at('jack', 0, .3)); popLabel('m', t, at('mad', 0, T * .55));
+}
+</script></body></html>

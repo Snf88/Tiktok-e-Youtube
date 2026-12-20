@@ -1,0 +1,7 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: a frightened hiker in a red hood front and centre, the slashed tent on the night slope behind.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070D1C"/><stop offset="1" stop-color="#233A5C"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(60, 900)}
+<path d="M-40 1920 L-40 1300 Q500 1180 1120 1060 L1120 1920 Z" fill="#DCE6F0"/><g transform="translate(760 1300) rotate(-8) scale(1.1)">${tentSvg('tn', 560, 250, '#D9CFA8', 3)}</g>${person('h', { coat: '#E2552D', trousers: '#2A2E3A', hat: 'hood', hatColor: '#B5462E' })}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { writeLines('tn', 5, 0, 1, '.cut'); pose('h', 1, { x: 400, y: 1720, scale: 4, shock: .8, look: 8 }); }
+</script></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail: Mad Jack front and centre, sword raised, bagpipes under his arm, longbow on his back, smoke behind him.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B48A"/><stop offset="1" stop-color="#E8D9B4"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<path d="${wave(1300, 40, 420, 1)}" fill="#8A7A52"/><path d="${wave(1560, 30, 300, 2)}" fill="#6E5A3A"/>${[0,1,2].map(i => `<circle cx="${200 + i * 340}" cy="${1150 - i * 60}" r="${160 + i * 30}" fill="#B8AE9A" opacity=".55"/>`).join('')}${person('j', { coat: '#6B6A3A', trousers: '#5A5A32', hat: 'helmet', hatColor: '#4E5A3A', hold: swordSvg(), back: bowBackSvg, front: pipesSvg() })}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { pose('j', 1, { x: 540, y: 1720, scale: 4, shock: .95, look: -4 }); }
+</script></body></html>

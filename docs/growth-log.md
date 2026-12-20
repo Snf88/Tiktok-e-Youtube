@@ -146,3 +146,39 @@ pig 47.8%, Children's Crusade 42.4%, Ourang Medan 37.5%. Views now: glass king 1
 **Reading:** views follow retention. Our two hits are the absurd, very visual stories with a one-line hook
 (sewage pit, a king made of glass). Under ~50% viewed, a Short stalls near 100-300 views. Target for every new
 video: above 60% viewed.
+
+## 2026-12-20 (quick review after the pause)
+**Health:** every scheduled run on 18 and 19 Dec published (4 of 4, no failures); the 07:12 UTC smoke test passed.
+**YouTube (API, 20 Dec 13:30 UTC):** channel 8,697 views, 5 subscribers, 15 videos. Glass king 1,827; Erfurt 1,228;
+Mary Celeste 1,120; Onoda 1,073; Voynich 1,036; Tunguska 1,011; Roanoke 921 and Shackleton 892 (both under a day old);
+Emus 389; Pope 314; Pied Piper 203; Crusade 137; pig 72.
+**Average % viewed (Analytics, lags ~2 days):** Erfurt 68.5%, glass king 67.8%, Pope 65.6%, Pied Piper 54.3%,
+Voynich 50.9%, Onoda 49.2%, Crusade 48.7%, pig 47.8%, Emus 45.4%. Mary Celeste and Tunguska have no retention yet.
+**TikTok:** no new numbers since 17 Dec (every video stuck near 150 views); asked the owner for a fresh screenshot.
+**Reading:**
+- Since 17 Dec almost every video gets ~900-1,100 views in its first two days: that is the new floor the feed gives
+  us. Breaking past it takes retention above ~65%, which only the absurd "a silly thing turns deadly or ridiculous"
+  stories reach (Erfurt, glass king, Pope). Serious mysteries (Voynich, Onoda) and sad stories sit near 50%.
+- Loop test (E7-E9): Mary Celeste (34 s, loop) 1,120 and Tunguska (35 s, loop) 1,011 in ~2 days, vs Voynich (38 s)
+  1,036 and Onoda (42 s) 1,073 in ~3 days: a small edge for the shorter loop videos, not yet clear. Keep the loop
+  seam as the default; judge again with retention data on 22 Dec.
+- Comments: still 0 on every video, so endings that ask a question are not working by themselves yet.
+**Found (web):** vidIQ's 2026 algorithm notes: every start or replay counts as a view, but reach is decided by the
+seed audience's viewed-vs-swiped share; the first 1-3 s must state the topic or payoff, and channels with 200+ Shorts
+grow steadily, so volume matters ([vidIQ](https://vidiq.com/blog/post/youtube-shorts-algorithm/)).
+**Small adjustments applied:**
+1. Topic order: the four new ready-made videos lead with three absurd ones (Molasses Flood, Acoustic Kitty, Mad Jack)
+   before the darker Dyatlov Pass; six new queued topics are all absurd-first (Emperor Norton, the 1904 marathon,
+   Mike the Headless Chicken, Timothy Dexter, Operation Mincemeat, the London Beer Flood).
+2. Word budget corrected with real numbers: the Mary Celeste script had 97 words and ran 33 s, so ~80-88 words land
+   near 30 s; the new scripts have 80-88.
+3. Endings: instead of an open question alone, two videos end on a concrete either-or the viewer can answer in one
+   word (Kitty: "taxi or happy life?"; Molasses: "could you have outrun it?").
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| Molasses Flood ("A Wave of Syrup Flooded Boston") | E10: absurd object as the villain + "could you outrun it?" over the loop seam | % viewed > 60%, comments > 0 |
+| Acoustic Kitty ("The CIA Turned a Cat Into a Spy") | E11: animal hero, two-versions ending (taxi or happy life) | comments > 0, likes per 1,000 views |
+| Mad Jack Churchill ("The Officer Who Fought WWII With a Sword") | E12: one larger-than-life character, props that move with him | views > 1,100 floor, % viewed > 60% |
+| Dyatlov Pass ("9 Hikers Cut Their Tent Open From Inside") | E13: the owner's own example cover line "9 HIKERS FLED THEIR TENT. WHY?" and a hook that moves in frame one | views vs Mary Celeste at 48 h |
+**Test next:** on 22 Dec read retention for Mary Celeste and Tunguska (loop) and for Roanoke and Shackleton; if
+absurd beats mystery again, make 2 of every 3 new videos absurd-first.
