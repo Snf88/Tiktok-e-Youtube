@@ -74,8 +74,32 @@ def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int, grap
 def pick_music(cfg: dict) -> Path | None:
     if cfg["video"].get("music_volume", 0) <= 0:
         return None
-    files = [p for p in (ROOT / "assets" / "music").iterdir() if p.suffix.lower() in {".mp3", ".m4a", ".wav", ".ogg"}]
-    return random.choice(files) if files else None
+    folder = ROOT / cfg["video"].get("music_dir", "assets/music")
+    files = sorted(p for p in folder.iterdir() if p.suffix.lower() in {".mp3", ".m4a", ".wav", ".ogg"}) if folder.is_dir() else []
+    if not files:
+        return None
+    key = cfg.get("_title")  # same title -> same track, so a preview and its published video sound the same
+    return files[sum(map(ord, key)) % len(files)] if key else random.choice(files)
+
+
+def sfx_track(scenes: list[dict], cfg: dict, work: Path) -> Path | None:
+    """A whoosh on every scene cut (video.sfx_volume > 0 and assets/sfx/whoosh.wav present), as one wav."""
+    vol = float(cfg["video"].get("sfx_volume", 0) or 0)
+    wh = ROOT / "assets" / "sfx" / "whoosh.wav"
+    if vol <= 0 or not wh.exists() or len(scenes) < 2:
+        return None
+    starts, t = [], 0.0
+    for s in scenes[:-1]:
+        t += s["seconds"]
+        starts.append(max(0.0, t - 0.22))  # the whoosh peaks right on the cut
+    total = sum(s["seconds"] for s in scenes)
+    ins = sum((["-i", str(wh)] for _ in starts), [])
+    f = [f"[{i}:a]aformat=channel_layouts=stereo,adelay={int(st * 1000)}|{int(st * 1000)}[w{i}]" for i, st in enumerate(starts)]
+    f.append("".join(f"[w{i}]" for i in range(len(starts))) + f"amix=inputs={len(starts)}:normalize=0,"
+             f"volume={vol},apad=whole_dur={total:.3f},atrim=0:{total:.3f}[s]")
+    out = work / "sfx.wav"
+    run(["ffmpeg", "-y", *ins, "-filter_complex", ";".join(f), "-map", "[s]", str(out)])
+    return out
 
 
 def render(scenes: list[dict], ass_path: Path, cfg: dict, work: Path, out: Path) -> Path:
@@ -101,12 +125,25 @@ def render(scenes: list[dict], ass_path: Path, cfg: dict, work: Path, out: Path)
     cmd = ["ffmpeg", "-y", "-i", "video.mp4", "-i", "narration.wav"]
     fonts = ROOT / "assets" / "fonts"
     vf = f"ass={ass_path.name}:fontsdir={fonts}"
+    sfx = sfx_track(scenes, cfg, work)
+    voice = "[1:a]"
+    n = 2
+    af = ""
+    if sfx:
+        cmd += ["-i", str(sfx)]
+        af += f"[1:a][{n}:a]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[vs];"
+        voice, n = "[vs]", n + 1
     if music:
         cmd += ["-stream_loop", "-1", "-i", str(music)]
-        af = (f"[2:a]volume={v['music_volume']},aformat=channel_layouts=stereo[m];"
-              "[1:a][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
+        if v.get("music_duck"):  # music dips while the narrator speaks and comes back up in the pauses
+            af += (f"[{n}:a]volume={v['music_volume']},aformat=channel_layouts=stereo[m0];{voice}asplit=2[vo][sc];"
+                   "[m0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[m];"
+                   "[vo][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
+        else:
+            af += (f"[{n}:a]volume={v['music_volume']},aformat=channel_layouts=stereo[m];"
+                   f"{voice}[m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
     else:
-        af = "[1:a]anull[a]"
+        af += f"{voice}anull[a]"
     cmd += ["-filter_complex", f"[0:v]{vf}[v];{af}", "-map", "[v]", "-map", "[a]",
             "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out.resolve())]

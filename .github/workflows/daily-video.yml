@@ -2,8 +2,10 @@ name: Daily video
 
 on:
   schedule:
-    - cron: "17 16 * * *"   # first video (~16:17 UTC = 11:17 New York); publish.per_day in config.yaml caps the count
-    - cron: "47 19 * * *"   # second video (~19:47 UTC, when the Erfurt video took off: 1,070 views in 12 h)
+    - cron: "30 5 * * *"    # owner, 20 Dec 2026: all of the day's videos in Telegram by 08:00 Lisbon (GitHub can start
+                            # runs up to ~1.5 h late). YouTube uploads are scheduled for publish.youtube.slots (16:17, 19:47 UTC).
+    - cron: "17 16 * * *"   # backup: skips when the morning run already made today's videos, else makes and publishes one
+    - cron: "47 19 * * *"   # backup, same
   workflow_dispatch:
     inputs:
       topic:
@@ -81,7 +83,11 @@ jobs:
           if [ -n "$REVISE_RUN" ] && [ "${REVISE_RUN#assets/}" != "$REVISE_RUN" ]; then
             for R in $REVISE_RUN; do python -m shorts make --revise "$R" $NP || echo "::warning::$R failed"; done   # one bad video never stops the batch
           elif [ -n "$REVISE_RUN" ]; then python -m shorts make --revise revise $NP
-          elif [ -n "$TOPIC" ]; then python -m shorts make --topic "$TOPIC" $NP; else python -m shorts make $NP; fi
+          elif [ -n "$TOPIC" ]; then python -m shorts make --topic "$TOPIC" $NP
+          elif [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            # morning run: one video per publish.per_day (each call skips once today's count is reached)
+            FAIL=0; for i in 1 2 3; do python -m shorts make $NP || FAIL=1; done; exit $FAIL
+          else python -m shorts make $NP; fi
         env:
           TOPIC: ${{ inputs.topic }}
           MODE: ${{ inputs.mode }}

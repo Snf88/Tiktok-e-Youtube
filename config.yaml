@@ -32,7 +32,11 @@ video:
   target_seconds: 35           # 13 Dec 2026: shorter for retention (new channel, low views); 30-40 s
   scenes: 6                    # number of scenes per video
   words_per_second: 2.6        # used to size the script
-  music_volume: 0.10           # 0 disables music; files go in assets/music/
+  music_volume: 0.10           # 0 disables music
+  music_dir: assets/music      # empty folder = no music. Made-from-scratch tracks: assets/music-lib (scripts/make_music.py);
+                               # owner, 20 Dec 2026: test them on two approval videos first (script.json config_overrides)
+  music_duck: false            # true = music dips while the narrator speaks
+  sfx_volume: 0                # whoosh on every scene cut (assets/sfx/whoosh.wav); 0 = off
   scene_gap: 0.15              # silence between scenes (seconds)
   # Layout (owner rule: captions must never cover the picture):
   # top band = hook title, middle = picture, bottom band = captions. Background = blurred picture.
@@ -92,11 +96,14 @@ images:
 
 publish:
   per_day: 2                   # owner, 13 Dec 2026: two videos a day when possible (scheduled runs at 16:17 and 19:47 UTC since 15 Dec, US afternoon)
+  morning: true                # owner, 20 Dec 2026: one run at ~05:30 UTC makes the day's videos and sends them all to
+                               # Telegram by 08:00 Lisbon; each YouTube upload is scheduled for its slot below
   per_day_on:                  # one-off days with a different number of scheduled videos
     "2026-12-15": 1            # owner, 14 Dec: he makes the Children's Crusade public himself; the runs add only one
   youtube:
     enabled: true
     privacy: public            # API compliance review approved 14 Dec 2026 (owner email): uploads can go public
+    slots: ["16:17", "19:47"]  # UTC times the morning run schedules the videos for (US afternoon; private until then)
     category_id: "27"          # 27 = Education
     made_for_kids: false
     ai_disclosure: true        # sets containsSyntheticMedia
