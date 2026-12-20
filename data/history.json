@@ -34,7 +34,7 @@
     "views": 203,
     "likes": 6,
     "comments": 0,
-    "pct_viewed": 54.3
+    "pct_viewed": 53.8
   },
   {
     "date": "2026-12-14",
@@ -64,7 +64,7 @@
     "views": 137,
     "likes": 3,
     "comments": 0,
-    "pct_viewed": 48.7
+    "pct_viewed": 48.1
   },
   {
     "date": "2026-12-15",
@@ -87,7 +87,7 @@
     "views": 1827,
     "likes": 12,
     "comments": 2,
-    "pct_viewed": 67.8
+    "pct_viewed": 67.7
   },
   {
     "date": "2026-12-16",
@@ -123,7 +123,7 @@
     "views": 1036,
     "likes": 18,
     "comments": 0,
-    "pct_viewed": 50.9
+    "pct_viewed": 50.7
   },
   {
     "date": "2026-12-18",
@@ -132,9 +132,10 @@
     "youtube_id": "cdMSc50fEWA",
     "telegram": "sent",
     "experiment": "E7: loop seam (the last scene ends on the hook's picture and the new LOOP_OUT punch mirrors the opening) and a shorter cut (33 s in the preview). Should move: YouTube views past the 150 baseline (each replay counts as a view) and average percentage viewed.",
-    "views": 1121,
+    "views": 1123,
     "likes": 9,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 54.5
   },
   {
     "date": "2026-12-18",
@@ -145,7 +146,8 @@
     "experiment": "E9: new 'disaster from the sky' topic family (not history-of-people) with the strongest motion we have: the whole forest falls on the hook frame. Should move: 3-second hold (YouTube 'viewed vs swiped') and views past 150.",
     "views": 1011,
     "likes": 15,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 51.1
   },
   {
     "date": "2026-12-19",
@@ -164,7 +166,7 @@
     "title": "This Ship Sank in 1915. Every Man Survived",
     "youtube_id": "hmj0DAdmx4c",
     "telegram": "sent",
-    "views": 893,
+    "views": 894,
     "likes": 11,
     "comments": 2
   },
@@ -173,6 +175,16 @@
     "topic": "Franklin's lost expedition of 1845: two ships and 129 men vanished in the Arctic; wrecks found in 2014 and 2016",
     "title": "129 Men Sailed Into the Arctic and Vanished",
     "youtube_id": "VF29lvLf-w0",
+    "telegram": "sent",
+    "views": 240,
+    "likes": 4,
+    "comments": 0
+  },
+  {
+    "date": "2026-12-20",
+    "topic": "Halley's Comet in 1066: the omen stitched into the Bayeux Tapestry before the Norman invasion",
+    "title": "The Comet Stitched Into the Bayeux Tapestry",
+    "youtube_id": "f-algUi10zE",
     "telegram": "sent"
   }
 ]
