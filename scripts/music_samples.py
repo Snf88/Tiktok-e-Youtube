@@ -18,10 +18,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from shorts import notify  # noqa: E402
 
 BASE = "https://incompetech.com/music/royalty-free/mp3-royaltyfree/"
-# Upbeat and playful, fits absurd history; leaves out the most overused ones (Monkeys Spinning Monkeys, Carefree...).
-OPTIONS = [("Run Amok", "agitado e cómico"), ("Funky Chunk", "funk com groove"), ("Hyperfun", "rápido e alegre"),
-           ("Pixel Peeker Polka - faster", "polka rápida e divertida"), ("Sneaky Adventure", "aventura marota"),
-           ("Galway", "celta, animado"), ("Spazzmatica Polka", "polka maluca"), ("Dances and Dames", "anos 20, swing")]
+# Round 2 (owner, 20 Dec: none of the Kevin MacLeod options; he wants a catchy, energetic melody that "wakes up" the
+# viewer). NCS (NoCopyrightSounds): free in monetised YouTube and TikTok videos; Shorts/TikTok credit = @nocopyrightsounds + #ncs.
+NCS = "https://ncs.io/api/download/"
+OPTIONS = [(NCS + "energy", "Elektronomia - Energy", "eletrónica, muito energética"),
+           (NCS + "SkyHigh2", "Elektronomia - Sky High pt. II", "eletrónica, melodia que fica no ouvido"),
+           (NCS + "MontagemToma", "MXZI, SK3TCH01, X972 - Montagem Toma", "phonk/funk, batida forte (está na moda no TikTok)"),
+           (NCS + "FAVELA", "MXZI, DENO - FAVELA", "phonk, batida forte"),
+           (NCS + "Boogie", "Zachz Winner - Boogie", "dançante e alegre"),
+           (NCS + "sixstars", "Amilo - Six Stars", "alegre, ritmo rápido")]
 
 
 def main() -> int:
@@ -30,17 +35,17 @@ def main() -> int:
         return 1
     out = Path("music_samples")
     out.mkdir(exist_ok=True)
-    notify.send_text("🎵 Opções de música mais viva (só música, 30 s de cada). Responde com os números das que gostas, "
-                     "ex.: 2, 5. Todas são de Kevin MacLeod, grátis com o nome dele na descrição.")
+    notify.send_text("🎵 Ronda 2: músicas com mais energia (30 s de cada). Responde com os números das que gostas, ex.: 1, 3. "
+                     "São da NCS (NoCopyrightSounds): grátis no YouTube e TikTok, mesmo com vídeos monetizados.")
     n = 0
-    for title, mood in OPTIONS:
+    for url, title, mood in OPTIONS:
         try:
-            req = urllib.request.Request(BASE + urllib.parse.quote(title) + ".mp3", headers={"User-Agent": "Mozilla/5.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             full = out / "full.mp3"
             full.write_bytes(urllib.request.urlopen(req, timeout=60).read())
             n += 1
             clip = out / f"{n}.mp3"
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "8", "-t", "30", "-i", str(full),
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "30", "-t", "30", "-i", str(full),
                             "-af", "afade=t=in:d=0.5,afade=t=out:st=28.5:d=1.5", "-b:a", "128k", str(clip)], check=True)
             with open(clip, "rb") as fh:
                 requests.post(notify._api("sendAudio"), timeout=120,
