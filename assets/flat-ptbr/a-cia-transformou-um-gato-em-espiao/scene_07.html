@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #2', RECUT = true, EXPRESSIVE = true;
+// Two versions, split screen: left, a yellow taxi speeds toward the cat crossing the street (TAXI?); right, the cat asleep on a cushion (HAPPY LIFE?).
+let h = svg() + `<g id="cam"><rect width="540" height="${H}" fill="#9FC3DA"/><rect y="900" width="540" height="540" fill="#4A4A50"/>${[0,1,2].map(i => `<rect x="${30 + i * 190}" y="1040" width="110" height="14" fill="#F5ECD7"/>`).join('')}
+<g clip-path="url(#lc)">${carSvg('tx', '#F2B632')}${cat('c1', { wire: true })}</g>
+<rect x="540" width="540" height="${H}" fill="#F2D8B0"/><rect x="540" y="900" width="540" height="540" fill="#B5462E"/><rect x="600" y="300" width="160" height="200" fill="#9FC3DA" stroke="#FFFFFF" stroke-width="12"/>
+<ellipse cx="810" cy="1000" rx="220" ry="60" fill="${PAL.blue}"/>${cat('c2', { fur: '#8A8F98' })}<g id="zz">${['Z', 'z', 'z'].map((s, i) => `<text class="z" data-p="${i}" font-family="Anton" font-size="${80 - i * 18}" fill="${PAL.ink}">${s}</text>`).join('')}</g>
+<rect x="532" width="16" height="${H}" fill="${PAL.ink}"/></g><defs><clipPath id="lc"><rect width="540" height="${H}"/></clipPath></defs>
+${label('a', 'TÁXI?', 270, 200, 100, PAL.red)}${label('b', 'VIDA FELIZ?', 810, 200, 86, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  const ta = at('taxi', 0, .4), tb = at('feliz', 0, T * .6);
+  const kx = ease(fade(t, ta - .2, 1.2)); $('tx').setAttribute('transform', `translate(${lerp(-260, 40, kx)} 1000) scale(.9)`);
+  poseCat('c1', t, { x: 360, y: 1010, s: 1.1, tail: .9 + .1 * Math.sin(t * 9), look: -20 * fade(t, ta, .3), walk: t < ta ? 1 : 0 });
+  poseCat('c2', t, { x: 800, y: 1010, s: 1.3, tail: .2, look: 30 });
+  const ey = document.querySelector('#c2 .cey'); if (ey) ey.setAttribute('ry', 1);
+  document.querySelectorAll('.z').forEach(e => { const i = +e.dataset.p, q = (t * .5 + i / 3) % 1; e.setAttribute('x', 880 + i * 40 + 20 * q); e.setAttribute('y', 860 - q * 260); e.setAttribute('opacity', fade(t, tb - .3) * Math.sin(q * Math.PI)); });
+  popLabel('a', t, ta); popLabel('b', t, tb);
+}
+</script></body></html>

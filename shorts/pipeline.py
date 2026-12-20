@@ -143,6 +143,7 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
             "full_description": f"{sc['description']}\n\n{tag_line}" + music_credit({**cfg, "_title": sc["title"]}),
             "caption": f"{sc['title']} {tag_line}",
             "language": cfg["channel"].get("language", "en"), "order": sc.get("order"),
+            "day": sc.get("day"), "slot_label": sc.get("slot"),  # day-before delivery (shorts/dayplan.py)
             "seconds": round(t0, 1), "video": str(final), "thumbnail": str(thumb), "queued": queued}
     (work / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"done: {final} ({meta['seconds']}s)")
@@ -200,6 +201,15 @@ def publish(meta: dict, cfg: dict) -> dict:
     import os
     if os.environ.get("NO_TELEGRAM"):
         print("  telegram: skipped (already sent earlier)")
+    elif pub["telegram"].get("enabled") and notify.configured() and meta.get("day") and meta.get("slot_label"):
+        from . import dayplan
+        try:
+            dayplan.announce(meta, cfg)
+            results["telegram"] = "sent"
+            print("  telegram: sent")
+        except Exception as e:
+            results["telegram_error"] = str(e)[:300]
+            print(f"  telegram failed: {e}")
     elif pub["telegram"].get("enabled") and notify.configured():
         try:
             yt = f"\nYouTube: https://youtube.com/shorts/{results['youtube_id']}" if "youtube_id" in results else ""

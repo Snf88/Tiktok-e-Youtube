@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #2', RECUT = true, EXPRESSIVE = true;
+// Cold War: an agent in a trench coat and hat stands in the dark office by the cat; GUERRA FRIA, then OUVIR OS SOVIÉTICOS.
+let h = svg() + `<g id="cam"><defs><radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#1C2638"/><rect x="0" y="0" width="${W}" height="${H}" fill="#22304A" opacity=".5"/>${[0,1,2,3].map(i => `<rect x="${60 + i * 260}" y="140" width="180" height="240" fill="#2A3A58"/>`).join("")}<path d="M540 160 L120 1050 L960 1050 Z" fill="url(#lamp)"/><rect x="510" y="60" width="60" height="100" fill="#3A3A3A"/><path d="M470 160 L610 160 L580 120 L500 120 Z" fill="#4A4A4A"/><rect y="1050" width="${W}" height="400" fill="#5A3E26"/><rect y="1050" width="${W}" height="20" fill="#6B4A2E"/>${cat('c')}${person('ag', { coat: '#6B5A3E', trousers: '#2A2A30', hat: 'top', hatColor: '#1E1E24' })}</g>
+${label('g', 'GUERRA FRIA', W / 2, 200, 110, PAL.red)}${label('o', 'OUVIR OS SOVIÉTICOS', W / 2, 1265, 80, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07, x: -20 }); poseCat('c', t, { x: 700, y: 1060, s: 2.6, tail: .6, look: -6 });
+  pose('ag', t, { x: 300, y: 1060 - 50 * 2.6, scale: 2.6, look: 10, point: .2 + .15 * Math.sin(t * 2) });
+  popLabel('g', t, at('guerra', 0, .2)); popLabel('o', t, at('ouvir', 0, T * .55));
+}
+</script></body></html>

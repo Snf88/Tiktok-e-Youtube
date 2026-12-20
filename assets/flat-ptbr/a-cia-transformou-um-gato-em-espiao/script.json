@@ -1,0 +1,103 @@
+{
+  "topic": "[pt-BR] Acoustic Kitty: in the 1960s the CIA wired a cat with a microphone to make it a spy (long TikTok episode)",
+  "title": "A CIA transformou um gato em espião",
+  "description": "Nos anos 1960, a CIA tentou transformar um gato num aparelho de escuta: um microfone no ouvido, um pequeno rádio na base do crânio e um fio fino no pelo como antena. O ex-agente Victor Marchetti disse que custou cerca de 20 milhões de dólares e que um táxi atropelou o gato na primeira missão. Robert Wallace, ex-diretor do serviço técnico da CIA, disse que tiraram os aparelhos e que o gato viveu uma vida longa e feliz. Um memorando de 1967 encerrou o projeto: não era prático. Os documentos foram revelados em 2001.",
+  "tags": [
+    "acoustic kitty",
+    "cia",
+    "gato espião",
+    "guerra fria",
+    "história bizarra"
+  ],
+  "hook_text": "A CIA TRANSFORMOU UM GATO EM ESPIÃO",
+  "hashtags": [
+    "#Historia",
+    "#CIA",
+    "#HistoriasAbsurdas"
+  ],
+  "thumbnail_prompt": "flat 2D vector",
+  "tiktok_caption": "Histórias Absurdas #2: nos anos 1960, a CIA colocou um microfone no ouvido de um gato para espionar os soviéticos 🐈🎙️\nUm ex-agente diz que um táxi o atropelou. Outro diz que ele viveu feliz. Em qual versão você acredita? 👇\n\n#historia #historiasabsurdas #cia #guerrafria #curiosidades",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ]
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "language": "pt-BR",
+  "order": 2,
+  "source": "assets/flat/the-cia-turned-a-cat-into-a-spy",
+  "scenes": [
+    {
+      "narration": "A CIA transformou um gato em espião.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Era a Guerra Fria, e a agência queria ouvir as conversas dos soviéticos sem levantar suspeitas.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Nos anos 1960, um veterinário operou o gato por cerca de uma hora: um microfone no ouvido e um pequeno rádio na base do crânio.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Um fio fino escondido no pelo servia de antena. A conta, segundo um ex-agente: 20 milhões de dólares.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Mas havia um problema: quando sentia fome, o gato largava a missão e ia atrás de comida.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Então fizeram uma segunda operação, para a fome não o distrair.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Primeira missão: escutar dois homens num parque perto da embaixada soviética, em Washington.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Segundo o ex-agente Victor Marchetti, um táxi atropelou o gato logo ali. Mas um ex-chefe da CIA diz que ele teve uma vida longa e feliz.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Nessa versão, tiraram os aparelhos e costuraram o gato de volta.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 1967, um memorando encerrou o projeto: não era prático. Os documentos só vieram a público em 2001. Em qual versão você acredita?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "experiment": "First production TikTok series episode pair (Histórias Absurdas #1 and #2), long version (>1 min) of the English Short with the owner's chosen music. Should move: TikTok followers and views past the ~150-280 first batch.",
+  "day": "2026-12-21",
+  "slot": "TT2"
+}

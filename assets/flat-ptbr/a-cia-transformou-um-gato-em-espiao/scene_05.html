@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #2', RECUT = true, EXPRESSIVE = true;
+// Back on the vet's table: the vet leans over the cat again; big 2ª OPERAÇÃO label and a red cross pulses on the wall.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#DDE6EA"/><rect y="0" width="${W}" height="120" fill="#C5D2D8"/>${[0,1,2,3,4,5,6,7].map(i => `<rect x="${i * 140}" y="120" width="4" height="880" fill="#C5D2D8"/>`).join('')}
+<rect x="80" y="900" width="920" height="40" rx="10" fill="#8A9BA6"/><rect x="140" y="940" width="20" height="200" fill="#6E7E88"/><rect x="920" y="940" width="20" height="200" fill="#6E7E88"/><rect y="1140" width="${W}" height="300" fill="#9AA8B0"/>${cat('c', { mic: true })}${person('v', { coat: '#F5F5F0', trousers: '#4A5A6A', hat: 'hair', hair: '#5A4030' })}
+<g id="rc"><rect x="830" y="230" width="60" height="180" fill="${PAL.red}"/><rect x="770" y="290" width="180" height="60" fill="${PAL.red}"/></g></g>
+${label('o', '2ª OPERAÇÃO', W / 2, 1265, 110, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); poseCat('c', t, { x: 600, y: 900, s: 2.4, tail: .3 });
+  pose('v', t, { x: 230, y: 1140 - 50 * 2.4, scale: 2.4, point: .45 + .1 * Math.sin(t * 3), look: 8 });
+  $('rc').setAttribute('opacity', .55 + .45 * Math.sin(t * 4)); popLabel('o', t, at('segunda', 0, .3));
+}
+</script></body></html>

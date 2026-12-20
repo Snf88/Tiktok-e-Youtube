@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #2', RECUT = true, EXPRESSIVE = true;
+// Hook: a grey cat under a desk lamp in a dark office, red wire along its back and a mic in its ear; TOP SECRET stamp slams on.
+let h = svg() + `<g id="cam"><defs><radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#1C2638"/><rect x="0" y="0" width="${W}" height="${H}" fill="#22304A" opacity=".5"/>${[0,1,2,3].map(i => `<rect x="${60 + i * 260}" y="140" width="180" height="240" fill="#2A3A58"/>`).join("")}<path d="M540 160 L120 1050 L960 1050 Z" fill="url(#lamp)"/><rect x="510" y="60" width="60" height="100" fill="#3A3A3A"/><path d="M470 160 L610 160 L580 120 L500 120 Z" fill="#4A4A4A"/><rect y="1050" width="${W}" height="400" fill="#5A3E26"/><rect y="1050" width="${W}" height="20" fill="#6B4A2E"/>${cat('c', { wire: true, mic: true })}</g>
+${stamp('ts', 'ULTRA SECRETO', W / 2, 330, 110)}${label('s', 'GATO ESPIÃO', W / 2, 1265, 104, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08, y: 30 }); poseCat('c', t, { x: 540, y: 1060, s: 3.2, tail: .8, look: -4 * Math.sin(t) });
+  popLabel('s', t, at('gato', 0, .2)); popLabel('ts', t, at('espiao', 0, T * .55));
+}
+</script></body></html>

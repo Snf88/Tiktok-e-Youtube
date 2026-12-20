@@ -1,31 +1,97 @@
 {
-  "topic": "[test pt-BR] The Great Molasses Flood of 1919, long TikTok series episode",
+  "topic": "[pt-BR] The Great Molasses Flood of 1919, long TikTok series episode",
   "title": "Uma onda de melaço matou 21 pessoas",
   "description": "Em 15 de janeiro de 1919, um tanque gigante em Boston estourou e soltou cerca de 8,7 milhões de litros de melaço. Uma onda de até 8 metros correu pelas ruas a uns 56 km/h. 21 pessoas morreram e cerca de 150 ficaram feridas. Depois de três anos de audiências, a empresa foi considerada culpada e pagou 628 mil dólares.",
-  "tags": ["inundação de melaço", "boston", "1919", "história bizarra", "desastre"],
+  "tags": [
+    "inundação de melaço",
+    "boston",
+    "1919",
+    "história bizarra",
+    "desastre"
+  ],
   "hook_text": "UMA ONDA DE MELAÇO MATOU 21 PESSOAS",
-  "hashtags": ["#Historia", "#Boston", "#DesastresAbsurdos"],
+  "hashtags": [
+    "#Historia",
+    "#Boston",
+    "#HistoriasAbsurdas"
+  ],
   "thumbnail_prompt": "flat 2D vector",
-  "tiktok_caption": "Desastres Absurdos #1: em 1919, uma onda de melaço varreu uma rua de Boston 🍯🌊\nVocê teria conseguido correr mais rápido que ela? 👇\n\n#historia #desastresabsurdos #boston #curiosidades",
-  "voice": {"name": "pt-BR-AntonioNeural", "rate": "+12%", "pitch": "+0Hz", "engine": "edge"},
+  "tiktok_caption": "Histórias Absurdas #1: em 1919, uma onda de melaço varreu uma rua de Boston 🍯🌊\nVocê teria conseguido correr mais rápido que ela? 👇\n\n#historia #historiasabsurdas #boston #curiosidades",
+  "voice": {
+    "name": "pt-BR-AntonioNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "engine": "edge"
+  },
   "config_overrides": {
-    "channel": {"language": "pt-BR", "hashtags": ["#historia", "#curiosidades", "#desastresabsurdos"]},
-    "voice": {"fallback": {"lang": "pt", "tld": "com.br"}},
-    "video": {"music_dir": "assets/music-lib", "music_file": "referencia-simao.mp3", "music_volume": 0.31, "music_duck": true, "sfx_volume": 0}
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ]
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      }
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
   },
   "order": 1,
   "source": "assets/flat/a-wave-of-syrup-killed-21-people",
   "scenes": [
-    {"narration": "Uma onda de melaço matou 21 pessoas.", "image_prompt": "flat 2D vector illustration"},
-    {"narration": "Boston, 1919. Um tanque gigante guardava 8,7 milhões de litros de melaço.", "image_prompt": "flat 2D vector illustration"},
-    {"narration": "Esse xarope grosso era transformado em álcool industrial.", "image_prompt": "flat 2D vector illustration"},
-    {"narration": "O tanque vazava tanto que os donos o pintaram de marrom para esconder os pingos.", "image_prompt": "flat 2D vector illustration"},
-    {"narration": "E os vizinhos recolhiam o melaço que escorria para usar em casa.", "image_prompt": "flat 2D vector illustration"},
-    {"narration": "No dia 15 de janeiro, ele explodiu. Uma onda de até 8 metros saiu a uns 56 quilômetros por hora.", "image_prompt": "flat 2D vector illustration"},
-    {"narration": "Ela arrastou pessoas, cavalos e prédios. 21 pessoas morreram e cerca de 150 ficaram feridas.", "image_prompt": "flat 2D vector illustration"},
-    {"narration": "Os bombeiros lavaram as ruas com água do mar, e o porto ficou marrom até o verão.", "image_prompt": "flat 2D vector illustration"},
-    {"narration": "A empresa culpou anarquistas. Mas, depois de três anos de audiências, a justiça decidiu que a culpa era dela, e ela pagou 628 mil dólares.", "image_prompt": "flat 2D vector illustration"},
-    {"narration": "Por décadas, os moradores diziam que a rua ainda cheirava a melaço nos dias quentes. Você teria conseguido correr mais rápido que essa onda?", "image_prompt": "flat 2D vector illustration"}
+    {
+      "narration": "Uma onda de melaço matou 21 pessoas.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Boston, 1919. Um tanque gigante guardava 8,7 milhões de litros de melaço.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Esse xarope grosso era transformado em álcool industrial.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "O tanque vazava tanto que os donos o pintaram de marrom para esconder os pingos.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "E os vizinhos recolhiam o melaço que escorria para usar em casa.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "No dia 15 de janeiro, ele explodiu. Uma onda de até 8 metros saiu a uns 56 quilômetros por hora.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Ela arrastou pessoas, cavalos e prédios. 21 pessoas morreram e cerca de 150 ficaram feridas.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Os bombeiros lavaram as ruas com água do mar, e o porto ficou marrom até o verão.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A empresa culpou anarquistas. Mas, depois de três anos de audiências, a justiça decidiu que a culpa era dela, e ela pagou 628 mil dólares.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Por décadas, os moradores diziam que a rua ainda cheirava a melaço nos dias quentes. Você teria conseguido correr mais rápido que essa onda?",
+      "image_prompt": "flat 2D vector illustration"
+    }
   ],
-  "experiment": "TEST for owner approval (20 Dec): first TikTok series episode (DESASTRES ABSURDOS #1 badge on every frame), over 1 minute (Creator Rewards needs 1 min+), music, whoosh on cuts, reframes every ~2.4 s, expressive faces. Should move: TikTok followers and views past the ~150-280 first batch."
+  "experiment": "TEST for owner approval (20 Dec): first TikTok series episode (DESASTRES ABSURDOS #1 badge on every frame), over 1 minute (Creator Rewards needs 1 min+), music, whoosh on cuts, reframes every ~2.4 s, expressive faces. Should move: TikTok followers and views past the ~150-280 first batch.",
+  "language": "pt-BR",
+  "day": "2026-12-21",
+  "slot": "TT1"
 }

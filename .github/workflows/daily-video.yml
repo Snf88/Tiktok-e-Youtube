@@ -2,10 +2,10 @@ name: Daily video
 
 on:
   schedule:
-    - cron: "30 5 * * *"    # owner, 20 Dec 2026: all of the day's videos in Telegram by 08:00 Lisbon (GitHub can start
-                            # runs up to ~1.5 h late). YouTube uploads are scheduled for publish.youtube.slots (16:17, 19:47 UTC).
-    - cron: "17 16 * * *"   # backup: skips when the morning run already made today's videos, else makes and publishes one
-    - cron: "47 19 * * *"   # backup, same
+    # Owner's plan (20 Dec 2026): videos are made and sent to Telegram the evening before (Claude's daily task
+    # dispatches the review runs and they are kept in the dia-<date> release); these runs only publish them.
+    - cron: "17 16 * * *"   # YT1 of today (publish.youtube.slots[0])
+    - cron: "47 19 * * *"   # YT2 of today
   workflow_dispatch:
     inputs:
       topic:
@@ -71,7 +71,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Get the earlier video to revise
-        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/') && inputs.revise_run != 'music-samples' && inputs.revise_run != 'analyze-audio'
+        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/') && inputs.revise_run != 'music-samples' && inputs.revise_run != 'analyze-audio' && !startsWith(inputs.revise_run, 'post-')
         uses: actions/download-artifact@v4
         with:
           run-id: ${{ inputs.revise_run }}
@@ -81,11 +81,15 @@ jobs:
       - name: Make and publish video
         run: |
           if [ -z "$GEMINI_API_KEY$GROQ_API_KEY" ]; then echo "::warning::No GROQ_API_KEY or GEMINI_API_KEY secret yet - skipping (see README)"; exit 0; fi
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then   # day-before plan: publish today's YT slot from its release
+            if [ "$CRON" = "47 19 * * *" ]; then python -m shorts post --slot 2; else python -m shorts post --slot 1; fi; exit $?; fi
+          case "$REVISE_RUN" in post-1|post-2) python -m shorts post --slot "${REVISE_RUN#post-}"; exit $?;; esac
           if [ "$REVISE_RUN" = "music-samples" ]; then python scripts/music_samples.py; exit $?; fi   # owner picks the music
           if [ "$REVISE_RUN" = "analyze-audio" ]; then pip install -q librosa demucs && python scripts/analyze_audio.py $TOPIC; exit $?; fi
           NP=""; if [ "$MODE" = "none" ]; then NP="--no-publish"; elif [ "$MODE" = "review" ]; then NP="--review"; fi
           if [ -n "$REVISE_RUN" ] && [ "${REVISE_RUN#assets/}" != "$REVISE_RUN" ]; then
             for R in $REVISE_RUN; do python -m shorts make --revise "$R" $NP || echo "::warning::$R failed"; done   # one bad video never stops the batch
+            python -m shorts stash || echo "::warning::could not keep the videos in the dia-<date> release"
           elif [ -n "$REVISE_RUN" ]; then python -m shorts make --revise revise $NP
           elif [ -n "$TOPIC" ]; then python -m shorts make --topic "$TOPIC" $NP
           elif [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
@@ -96,6 +100,8 @@ jobs:
           TOPIC: ${{ inputs.topic }}
           MODE: ${{ inputs.mode }}
           REVISE_RUN: ${{ inputs.revise_run }}
+          CRON: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
           NO_LEARNING: ${{ github.ref != 'refs/heads/main' && '1' || '' }}   # branch test runs leave stats and Telegram messages to main
           NO_TELEGRAM: ${{ github.event_name == 'workflow_dispatch' && inputs.telegram == false && '1' || '' }}   # scheduled runs have no inputs: null == false was true, so they skipped Telegram
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

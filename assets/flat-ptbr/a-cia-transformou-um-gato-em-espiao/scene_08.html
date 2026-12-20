@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #2', RECUT = true, EXPRESSIVE = true;
+// The other version: microphone and radio lie on the vet table, crossed out; the cat, free of wires, walks away.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#DDE6EA"/><rect y="0" width="${W}" height="120" fill="#C5D2D8"/>${[0,1,2,3,4,5,6,7].map(i => `<rect x="${i * 140}" y="120" width="4" height="880" fill="#C5D2D8"/>`).join('')}
+<rect x="80" y="900" width="920" height="40" rx="10" fill="#8A9BA6"/><rect x="140" y="940" width="20" height="200" fill="#6E7E88"/><rect x="920" y="940" width="20" height="200" fill="#6E7E88"/><rect y="1140" width="${W}" height="300" fill="#9AA8B0"/><g id="dev"><rect x="300" y="860" width="70" height="40" rx="8" fill="#5A5A5A"/><circle cx="440" cy="880" r="18" fill="#E2552D"/><path d="M370 880 Q400 840 430 880" stroke="#E2552D" stroke-width="4" fill="none"/></g>
+<g id="x" opacity="0"><line x1="270" y1="820" x2="480" y2="930" stroke="${PAL.red}" stroke-width="14"/><line x1="480" y1="820" x2="270" y2="930" stroke="${PAL.red}" stroke-width="14"/></g>${cat('c')}</g>
+${label('s', 'SEM APARELHOS', W / 2, 200, 104, PAL.red)}${label('l', 'LIVRE', W / 2, 1265, 120, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); const tx = at('tiraram', 0, .5); $('x').setAttribute('opacity', fade(t, tx, .3));
+  const k = ease(fade(t, at('costuraram', 0, T * .5), T * .4)); poseCat('c', t, { x: lerp(700, 980, k), y: 900, s: 2.2, walk: k > 0 && k < 1 ? 1.2 : 0, tail: .9 });
+  popLabel('s', t, tx); popLabel('l', t, at('costuraram', 0, T * .6));
+}
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #2', RECUT = true, EXPRESSIVE = true;
+// A park near a grey embassy building with a red flag; two men talk on a bench; the spy cat creeps in from the left.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC3DA"/><stop offset="1" stop-color="#E2EEF2"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<rect x="520" y="420" width="520" height="560" fill="#B8B4A8"/>${[0,1,2,3].map(r => [0,1,2,3,4].map(c => `<rect x="${550 + c * 98}" y="${460 + r * 120}" width="56" height="80" fill="#6E7A86"/>`).join('')).join('')}<rect x="520" y="400" width="520" height="30" fill="#9A968A"/>
+<rect x="776" y="220" width="8" height="180" fill="#5A5A5A"/><path id="fl" fill="#C0392B"/>
+<rect y="980" width="${W}" height="460" fill="#5E9A62"/>${roundTree(140, 1000, 1.1)}${benchSvg(640, 1160, 1.3)}
+${person('a', { coat: '#3A3A44', trousers: '#2A2A30', hat: 'top', hatColor: '#1E1E24' })}${person('b', { coat: '#5A4A3A', trousers: '#2A2A30', hat: 'cap', hatColor: '#2B2B2B' })}${cat('c', { wire: true })}</g>
+${label('m', 'MISSÃO: ESCUTAR', W / 2, 170, 100)}${label('e', 'EMBAIXADA SOVIÉTICA', 760, 1265, 68, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06, x: 20 });
+  let d = 'M784 226'; for (let i = 0; i <= 6; i++) d += ` L${784 + i * 22} ${226 + 6 * Math.sin(t * 5 + i * .8)}`; for (let i = 6; i >= 0; i--) d += ` L${784 + i * 22} ${306 + 6 * Math.sin(t * 5 + i * .8)}`; $('fl').setAttribute('d', d + 'Z');
+  pose('a', t, { x: 580, y: 1080 - 50 * 1.5, scale: 1.5, look: 8, point: .25 + .2 * Math.sin(t * 3), crouch: .7 }); pose('b', t, { x: 720, y: 1080 - 50 * 1.5, scale: 1.5, dir: -1, look: 6, crouch: .7, phase: 2 });
+  const k = ease(fade(t, .2, T * .8)); poseCat('c', t, { x: lerp(-100, 380, k), y: 1200, s: 1.3, walk: k < 1 ? 1.2 : 0, tail: .7 });
+  popLabel('m', t, at('missao', 0, .2)); popLabel('e', t, at('sovietica', 0, T * .6));
+}
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #2', RECUT = true, EXPRESSIVE = true;
+// The vet's table: a vet in a white coat points; tags with lines appear on the cat's ear (MICROPHONE) and skull (RADIO).
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#DDE6EA"/><rect y="0" width="${W}" height="120" fill="#C5D2D8"/>${[0,1,2,3,4,5,6,7].map(i => `<rect x="${i * 140}" y="120" width="4" height="880" fill="#C5D2D8"/>`).join('')}
+<rect x="80" y="900" width="920" height="40" rx="10" fill="#8A9BA6"/><rect x="140" y="940" width="20" height="200" fill="#6E7E88"/><rect x="920" y="940" width="20" height="200" fill="#6E7E88"/><rect y="1140" width="${W}" height="300" fill="#9AA8B0"/>
+${cat('c', { mic: true })}${person('v', { coat: '#F5F5F0', trousers: '#4A5A6A', hat: 'hair', hair: '#5A4030' })}
+<g id="m1" opacity="0"><line x1="640" y1="580" x2="760" y2="420" stroke="${PAL.red}" stroke-width="6"/><circle cx="640" cy="580" r="12" fill="${PAL.red}"/></g>
+<g id="r1" opacity="0"><line x1="640" y1="660" x2="420" y2="440" stroke="${PAL.gold}" stroke-width="6"/><circle cx="640" cy="660" r="16" fill="${PAL.gold}"/></g></g>
+${label('y', 'ANOS 1960', W / 2, 170, 110)}${label('mic', 'MICROFONE', 790, 380, 70, PAL.red)}${label('rad', 'RÁDIO', 330, 400, 70, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); poseCat('c', t, { x: 600, y: 900, s: 2.4, tail: .4 });
+  const tm = at('microfone', 0, T * .3), tr = at('radio', 0, T * .6);
+  pose('v', t, { x: 220, y: 1140 - 50 * 2.4, scale: 2.4, point: .35 + .1 * Math.sin(t * 2), look: 6 });
+  popLabel('y', t, at('1960', 0, .2)); $('m1').setAttribute('opacity', fade(t, tm)); popLabel('mic', t, tm);
+  $('r1').setAttribute('opacity', fade(t, tr)); popLabel('rad', t, tr);
+}
+</script></body></html>
