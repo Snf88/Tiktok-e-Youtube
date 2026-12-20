@@ -11,7 +11,7 @@
   "config_overrides": {
     "channel": {"language": "pt-BR", "hashtags": ["#historia", "#curiosidades", "#desastresabsurdos"]},
     "voice": {"fallback": {"lang": "pt", "tld": "com.br"}},
-    "video": {"music_dir": "assets/music-lib", "music_file": "investigations.mp3", "music_volume": 0.13, "music_duck": true, "sfx_volume": 0}
+    "video": {"music_dir": "assets/music-lib", "music_file": "ritmo-3-steel.mp3", "music_volume": 0.18, "music_duck": true, "sfx_volume": 0}
   },
   "order": 1,
   "source": "assets/flat/a-wave-of-syrup-killed-21-people",
