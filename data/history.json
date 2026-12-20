@@ -33,7 +33,8 @@
     "telegram": "sent",
     "views": 203,
     "likes": 6,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 54.3
   },
   {
     "date": "2026-12-14",
@@ -42,7 +43,8 @@
     "youtube_id": "0KltJxhHiHQ",
     "views": 72,
     "likes": 0,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 47.8
   },
   {
     "date": "2026-12-14",
@@ -51,7 +53,8 @@
     "youtube_id": "YCZUNPDJK5s",
     "views": 1228,
     "likes": 18,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 68.5
   },
   {
     "date": "2026-12-14",
@@ -60,7 +63,8 @@
     "youtube_id": "uqB3sTIoO20",
     "views": 137,
     "likes": 3,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 48.7
   },
   {
     "date": "2026-12-15",
@@ -70,7 +74,8 @@
     "experiment": "E2: hook cut to 8 words with the absurd fact first (was 11 + a teaser) and a share prompt in the TikTok caption instead of a question. Should move: TikTok views past the ~150 first batch and shares.",
     "views": 314,
     "likes": 8,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 65.6
   },
   {
     "date": "2026-12-16",
@@ -79,9 +84,10 @@
     "youtube_id": "tCR_vThtDbQ",
     "telegram": "sent",
     "experiment": "E2 control: same 8-word absurd-first hook as the Cadaver Synod, but a question in the TikTok caption (no share prompt). Compare shares and views with the Cadaver Synod.",
-    "views": 1828,
+    "views": 1827,
     "likes": 12,
-    "comments": 2
+    "comments": 2,
+    "pct_viewed": 67.8
   },
   {
     "date": "2026-12-16",
@@ -92,7 +98,8 @@
     "experiment": "E3: absurd animal + war topic (the pig trial had our best like rate, 8.7%), 6 scenes, about 35 s. Should move: likes/views above 7% and views past 150.",
     "views": 389,
     "likes": 3,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 45.4
   },
   {
     "date": "2026-12-17",
@@ -101,9 +108,10 @@
     "youtube_id": "FzJtKgVz96g",
     "telegram": "sent",
     "experiment": "E4: 'what would you do' ending question about the viewer, bigger characters (scale 2.4-3.2) and a running year counter on screen from frame one. Should move: comments and completion.",
-    "views": 1072,
+    "views": 1073,
     "likes": 12,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 49.2
   },
   {
     "date": "2026-12-17",
@@ -112,9 +120,10 @@
     "youtube_id": "r2sYcyQanNA",
     "telegram": "sent",
     "experiment": "E8: 7-word hook with no date or name (pure 'you cannot do this' challenge) plus the loop seam; comment-bait ending with three answers to pick from. Should move: comments per view above 0 (all earlier videos had 0 comments) and views past 150.",
-    "views": 1035,
+    "views": 1036,
     "likes": 18,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 50.9
   },
   {
     "date": "2026-12-18",
@@ -123,8 +132,8 @@
     "youtube_id": "cdMSc50fEWA",
     "telegram": "sent",
     "experiment": "E7: loop seam (the last scene ends on the hook's picture and the new LOOP_OUT punch mirrors the opening) and a shorter cut (33 s in the preview). Should move: YouTube views past the 150 baseline (each replay counts as a view) and average percentage viewed.",
-    "views": 878,
-    "likes": 6,
+    "views": 1121,
+    "likes": 9,
     "comments": 0
   },
   {
@@ -145,7 +154,7 @@
     "youtube_id": "noX-V5Ztacw",
     "telegram": "sent",
     "experiment": "E5: pure mystery topic as a control against the absurd ones (E3), same short-hook format. Should move: views; tells us if mystery or absurd wins.",
-    "views": 350,
+    "views": 920,
     "likes": 2,
     "comments": 0
   },
@@ -154,6 +163,16 @@
     "topic": "Shackleton's Endurance: crushed by ice in 1915, found 3,008 m deep in 2022",
     "title": "This Ship Sank in 1915. Every Man Survived",
     "youtube_id": "hmj0DAdmx4c",
+    "telegram": "sent",
+    "views": 893,
+    "likes": 11,
+    "comments": 2
+  },
+  {
+    "date": "2026-12-20",
+    "topic": "Franklin's lost expedition of 1845: two ships and 129 men vanished in the Arctic; wrecks found in 2014 and 2016",
+    "title": "129 Men Sailed Into the Arctic and Vanished",
+    "youtube_id": "VF29lvLf-w0",
     "telegram": "sent"
   }
 ]
