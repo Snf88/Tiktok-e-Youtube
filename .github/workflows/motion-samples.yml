@@ -1,0 +1,26 @@
+name: Motion samples (free image-to-video tests)
+
+on:
+  push:
+    paths: ["scripts/motion_probe.py", "scripts/motion_samples.py", ".github/workflows/motion-samples.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q gradio_client requests
+      - run: python scripts/motion_probe.py
+      - name: Samples
+        if: hashFiles('scripts/motion_samples.py') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/motion_samples.py
