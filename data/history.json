@@ -198,5 +198,14 @@
     "day": "2026-12-21",
     "slot": "YT1",
     "experiment": "First video of the day-before plan: owner's chosen upbeat music at 50% under the voice, camera reframes every ~2.4 s, expressive faces. Should move: average % viewed above 60% (channel average about 55%)."
+  },
+  {
+    "date": "2026-12-21",
+    "topic": "Acoustic Kitty: in the 1960s the CIA wired a cat with a microphone to make it a spy",
+    "title": "The CIA Turned a Cat Into a Spy",
+    "youtube_id": "H3oUpirDyCg",
+    "day": "2026-12-21",
+    "slot": "YT2",
+    "experiment": "E11: animal hero plus a 'two versions' ending (taxi or happy life) that asks viewers to pick a side. Should move: comments above 0 (still 0 on every video) and likes per 1,000 views."
   }
 ]
