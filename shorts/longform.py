@@ -76,7 +76,7 @@ def _image(scene: dict, cfg: dict, out: Path, index: int, fetch) -> str:
     return fetch(scene, cfg, out, index)
 
 
-def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path) -> Path:
+def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path, redo: list[int] | None = None) -> Path:
     from .images import fetch_image
     from .render import render
     from .subtitles import build_ass
@@ -88,7 +88,7 @@ def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path) -
     work = out_dir / "work"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
-    have = _cached_images(tag, work)
+    have = _cached_images(tag, work) - {f"img_{i:02d}.jpg" for i in (redo or [])}  # redo = draw again
     new_images, built, words, t = [], [], [], 0.0
     gap = cfg["video"]["scene_gap"]
     for i, s in enumerate(scenes):
@@ -124,8 +124,10 @@ def main() -> None:
     ap.add_argument("--send", action="store_true")
     ap.add_argument("--release", default="")
     ap.add_argument("--out", default="output/long")
+    ap.add_argument("--redo", default="", help="scene numbers (from 0) whose image is drawn again, e.g. 3,8")
     a = ap.parse_args()
-    make(ROOT / a.folder, a.limit or None, a.send, a.release, ROOT / a.out)
+    make(ROOT / a.folder, a.limit or None, a.send, a.release, ROOT / a.out,
+         [int(x) for x in a.redo.split(",") if x.strip()])
 
 
 if __name__ == "__main__":

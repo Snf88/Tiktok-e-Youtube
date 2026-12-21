@@ -1,1 +1,1 @@
-{"limit": 9, "send": false, "try": 2}
+{"limit": 9, "send": false, "redo": [3, 8]}
