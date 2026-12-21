@@ -73,7 +73,31 @@ def _image(scene: dict, cfg: dict, out: Path, index: int, fetch) -> str:
             return fetch(s, only_cf, out, index)
         except RuntimeError:
             pass
+    if _QUOTA_HIT:  # free daily quota used up: stop, keep what was drawn, run again after 00:00 UTC
+        raise QuotaExhausted(f"Cloudflare daily quota reached at scene {index + 1}")
     return fetch(scene, cfg, out, index)
+
+
+class QuotaExhausted(RuntimeError):
+    pass
+
+
+_QUOTA_HIT = False
+
+
+def _watch_quota() -> None:
+    """Notices Cloudflare's 'daily free allocation' error in the image module's log lines."""
+    import builtins
+    from . import images
+    real = builtins.print
+
+    def spy(*a, **k):
+        global _QUOTA_HIT
+        msg = " ".join(map(str, a)).lower()
+        if "cloudflare" in msg and any(w in msg for w in ("allocation", "neuron", " 429", "4006", "quota")):
+            _QUOTA_HIT = True
+        real(*a, **k)
+    images.print = spy
 
 
 def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path, redo: list[int] | None = None) -> Path:
@@ -88,6 +112,7 @@ def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path, r
     work = out_dir / "work"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
+    _watch_quota()
     have = _cached_images(tag, work) - {f"img_{i:02d}.jpg" for i in (redo or [])}  # redo = draw again
     new_images, built, words, t = [], [], [], 0.0
     gap = cfg["video"]["scene_gap"]
@@ -96,13 +121,19 @@ def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path, r
         secs, w = synthesize(s["narration"], cfg, audio)
         img = work / f"img_{i:02d}.jpg"
         if img.name not in have:
-            print(f"scene {i + 1}/{len(scenes)}: image from {_image(s, cfg, img, i, fetch_image)}")
+            try:
+                print(f"scene {i + 1}/{len(scenes)}: image from {_image(s, cfg, img, i, fetch_image)}")
+            except QuotaExhausted as e:
+                _keep_images(tag, new_images)
+                raise SystemExit(f"{e}; kept {len(new_images)} new images, run again after 00:00 UTC")
             new_images.append(img)
+            if len(new_images) % 10 == 0:
+                _keep_images(tag, new_images[-10:])  # save as we go
         seconds = secs + gap
         words += [Word(x.start + t, x.end + t, x.text) for x in w]
         built.append({"image": img, "audio": audio, "seconds": seconds, "graphic": s.get("graphic")})
         t += seconds
-    _keep_images(tag, new_images)
+    _keep_images(tag, new_images[len(new_images) // 10 * 10:])
     ass = work / "captions.ass"
     ass.write_text(build_ass(words, cfg, None))
     out = out_dir / "final.mp4"
