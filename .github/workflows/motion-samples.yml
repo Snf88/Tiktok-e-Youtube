@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q gradio_client requests
-      - run: python scripts/motion_probe.py
+      - run: python scripts/motion_probe.py Lightricks/ltx-video-distilled
       - name: Samples
         if: hashFiles('scripts/motion_samples.py') != ''
         env:
