@@ -1,0 +1,159 @@
+{
+ "title": "In 1951, Priests Burned Santa. A Priest Saved Him.",
+ "cast": {
+  "GIRL": "a small French girl about eight years old with big brown eyes, freckles, a red knitted beret and a navy wool coat",
+  "NOURISSAT": "a stern thin French Catholic priest in his forties with a long black cassock, round glasses and short dark hair",
+  "KIR": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash",
+  "EFFIGY": "a tall eight-foot straw-stuffed Father Christmas dummy with a red coat, a cotton white beard and straw sticking out of the sleeves",
+  "SANTA": "a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard",
+  "CATHEDRAL": "a Gothic stone cathedral with a tall pointed spire and black iron railings in front",
+  "DIJON": "an old French city street in 1951 with half-timbered houses and stone buildings, bicycles and a few old cars",
+  "LEVI": "a thoughtful French anthropologist in his forties with dark wavy hair, a tweed jacket and a tie"
+ },
+ "prompts": [
+  "wide shot of a crowd of 1950s French children in wool coats and berets gathered on a cobbled square in front of CATHEDRAL on a cold grey December afternoon, GIRL in the front row",
+  "close-up of GIRL looking up with excited wide eyes, warm light, blurred crowd behind",
+  "close-up of GIRL's face lit by orange firelight, shocked expression, sparks floating in the air",
+  "a 1951 French newspaper and an American magazine lying on a wooden table under a desk lamp, blank headlines, cosy warm light",
+  "night view of DIJON with snow and warm windows, a single lit window in the town hall, mysterious mood",
+  "GIRL holding a straw doll of Father Christmas in a dim room, curious expression, warm lamp light",
+  "workers rebuilding a damaged stone building in DIJON with scaffolding, wheelbarrows and bricks, soft morning light",
+  "a big cargo ship unloading wooden crates with stars and stripes onto a French harbour, tractors and machines on the dock, 1950s",
+  "two French men in berets in a cafe, one smiling and one frowning with crossed arms, over glass bottles of cola on the table",
+  "a 1950s red delivery truck full of cola bottles parked in a French street, a suspicious man in a trench coat peeking from behind a corner",
+  "a 1950s French department store window full of decorated Christmas trees, greeting cards and a cheerful Father Christmas figure, children pressing noses to the glass",
+  "an old vintage illustrated postcard style scene of SANTA in a red coat from the early 1900s next to a 1930s style poster of SANTA drinking from a glass bottle, side by side",
+  "a mysterious silhouette of SANTA standing in a doorway with light behind him, questioning mood",
+  "a kind old bishop in red and gold robes with a mitre secretly leaving a small bag of gold coins on a windowsill at night in an ancient Mediterranean town",
+  "a 17th century Dutch sailing ship arriving at a small harbour town of New Amsterdam with windmills, a bishop figure on deck, warm sunset",
+  "SANTA on a wooden sleigh pulled by eight reindeer flying over snowy rooftops under a full moon, 19th century American town",
+  "SANTA as a jolly round little man in a cosy toy workshop at the North Pole full of wooden toys, warm firelight",
+  "three versions of the same gift-giver side by side: a bishop with a mitre, a Dutch Sinterklaas on a white horse, and SANTA with a sack of toys",
+  "SANTA stepping off a ship onto a French dock in 1950s, carrying a sack, French children watching in surprise",
+  "a French family at a candlelit table with a nativity crib and a small figure of the baby Jesus, a little boy placing his shoes by the fireplace",
+  "split scene: on the left a quiet church nativity scene with no visitors, on the right a crowded toy shop with SANTA and many children",
+  "NOURISSAT standing in front of a shop window full of Father Christmas decorations, frowning with folded arms",
+  "an old French archbishop in white and gold vestments at a desk writing a letter by candlelight, serious expression, Paris 1951",
+  "a group of serious priests in black cassocks whispering together in a dark church corridor, dramatic side light",
+  "an old French city in Burgundy at dusk with many church spires and a mustard shop with jars in the window, DIJON",
+  "NOURISSAT in a church office leaning over a table with a sketch of a straw figure, other priests nodding, candlelight",
+  "a procession of 1950s French children in wool coats and berets walking down a cobbled street of DIJON, GIRL in front, grey winter light",
+  "children carrying EFFIGY on their shoulders down a cobbled street, half funny half eerie",
+  "the children's procession arriving at the square in front of CATHEDRAL, the straw Father Christmas carried high above their heads",
+  "a boy in a beret standing on a stone step raising his hand and asking the crowd of children a question, NOURISSAT behind him",
+  "a crowd of children shouting with raised fists in front of CATHEDRAL, dramatic low angle, grey sky",
+  "EFFIGY hanging by a rope from the black iron railings of CATHEDRAL, children watching from a distance, cold grey light",
+  "a small flame catching the straw legs of EFFIGY hanging from iron railings, close-up, sparks",
+  "EFFIGY engulfed in orange flames in front of CATHEDRAL, smoke rising, silhouettes of children watching, dramatic firelight",
+  "a typed notice pinned to the iron railings beside smoking ashes, a priest's hand pinning it, blank paper with no readable text",
+  "a warm Christmas nativity scene in a church with candles, Mary, Joseph and the baby Jesus in the manger",
+  "NOURISSAT smiling with satisfaction in front of CATHEDRAL, smoke drifting behind him",
+  "a 1950s newspaper boy in a cap shouting on a Paris street, holding up a newspaper, people turning their heads",
+  "close-up of a 1951 French newspaper front page on a table with a large blank headline and a photo of smoke in front of a cathedral, no readable text",
+  "a 1951 teletype machine printing a news story in a busy American newsroom, journalists in hats and suspenders",
+  "a French magazine cover illustration of SANTA standing in a courtroom dock in front of a judge, comic style, no readable text",
+  "a French family at the dinner table arguing, the father waving a newspaper, the mother upset, a little girl looking confused",
+  "a map of France with many small speech bubbles rising from different cities, all containing Father Christmas hats, no text",
+  "a tall wooden door of a grand French town hall opening, a warm light shining out, mysterious silhouette",
+  "KIR standing proudly on the steps of an old French town hall, smiling, winter light",
+  "KIR walking through a stone church cloister with a prayer book, warm afternoon light",
+  "KIR as a younger priest in 1940 secretly opening a gate at night to let French prisoners escape, moonlight, tense mood",
+  "KIR raising a stemmed wine glass with a pink-purple drink in a cosy French cafe, laughing friends around him",
+  "KIR giving bread and blankets to grateful families in a ruined French street in 1945, hopeful mood",
+  "KIR shaking hands with a bald Soviet leader in a dark suit in a grand reception hall, photographers flashing cameras",
+  "KIR with arms crossed and a stubborn smile, standing in front of a group of disapproving bishops",
+  "KIR standing between a smoking burnt patch in front of CATHEDRAL and a crowd of sad children, thinking with his hand on his chin",
+  "KIR winking and holding a Father Christmas hat behind his back, mischievous smile",
+  "crowd of families and children on a cobbled square at Christmas Eve looking up at the roof of an old French town hall, string lights, winter dusk",
+  "SANTA standing on the rooftop of a grand old French town hall waving, lit by warm lights, snow falling, crowd below",
+  "close-up of SANTA on a rooftop smiling and waving, a firefighter's ladder leaning behind him",
+  "split image: on the left smoking ashes in front of CATHEDRAL, on the right SANTA waving from a rooftop with fireworks",
+  "SANTA rising like a hero from swirling smoke, glowing warm light, triumphant pose",
+  "LEVI reading a newspaper at a cafe table in Paris with a cup of coffee, raising an eyebrow, 1951",
+  "LEVI sitting at a desk covered with books and notes in a Paris study, writing with a fountain pen, warm lamp",
+  "a 1952 French literary journal lying on a desk next to a fountain pen and glasses, plain cover with no readable text",
+  "a father in pyjamas sneaking downstairs at night with a wrapped present, a child peeking from the top of the stairs",
+  "masked Pueblo dancers in colourful katchina spirit costumes visiting a group of wide-eyed children in a sunlit adobe village, respectful and beautiful",
+  "GIRL asleep in bed on Christmas night, a shadowy figure placing a present at the foot of the bed, moonlight",
+  "LEVI smiling slyly and tapping his temple with a finger, warm light",
+  "EFFIGY burning on an ancient stone altar like a pagan sacrifice, dramatic firelight, ancient feel",
+  "SANTA glowing with a golden halo of light floating above a crowd of tiny priests looking up in surprise",
+  "modern day French Christmas market in DIJON at night with lights, stalls and a Father Christmas greeting children",
+  "the iron railings in front of CATHEDRAL today, decorated with a small Christmas wreath, peaceful snowy morning",
+  "split scene: on the left EFFIGY burning, on the right SANTA waving from a rooftop, GIRL in the middle looking from one to the other",
+  "KIR and NOURISSAT standing face to face on a snowy square, each holding a sign, GIRL between them shrugging toward the viewer",
+  "SANTA and GIRL waving goodbye in front of a decorated Christmas tree on a snowy square in DIJON, warm festive lights"
+ ],
+ "graphics": {
+  "0": {
+   "type": "date",
+   "text": "23 DEC 1951"
+  },
+  "3": {
+   "type": "date",
+   "text": "TRUE"
+  },
+  "7": {
+   "type": "label",
+   "text": "MARSHALL PLAN 1948-1952"
+  },
+  "9": {
+   "type": "label",
+   "text": "\"COCA-COLONISATION\""
+  },
+  "11": {
+   "type": "date",
+   "text": "WONKY"
+  },
+  "13": {
+   "type": "label",
+   "text": "SAINT NICHOLAS, 4TH CENTURY"
+  },
+  "15": {
+   "type": "date",
+   "text": "1823"
+  },
+  "23": {
+   "type": "label",
+   "text": "USURPER AND HERETIC"
+  },
+  "26": {
+   "type": "counter",
+   "from": 0,
+   "to": 250,
+   "label": "CHILDREN"
+  },
+  "30": {
+   "type": "date",
+   "text": "TRUE"
+  },
+  "34": {
+   "type": "label",
+   "text": "\"A LIE\""
+  },
+  "40": {
+   "type": "label",
+   "text": "ACCUSED, RISE!"
+  },
+  "44": {
+   "type": "label",
+   "text": "FELIX KIR, MAYOR"
+  },
+  "46": {
+   "type": "date",
+   "text": "TRUE"
+  },
+  "47": {
+   "type": "label",
+   "text": "KIR = WINE + CASSIS"
+  },
+  "55": {
+   "type": "date",
+   "text": "TRUE"
+  },
+  "60": {
+   "type": "date",
+   "text": "1952"
+  }
+ }
+}

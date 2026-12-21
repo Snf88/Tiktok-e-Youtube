@@ -1,0 +1,119 @@
+"""Long horizontal videos (16:9, ~10 min) for the weekly YouTube upload (owner, 21 Dec 2026).
+
+Reuses the Shorts parts: TTS with word timings, Cloudflare images, 2.5D parallax animation, motion-graphic
+stamps, ASS captions and the ffmpeg assembly. Differences: full-frame 1920x1080 pictures (captions sit low on the
+picture, like the owner's reference video), a 3D-cartoon look for the images, and a per-video image cache in a
+GitHub release, so a 72-scene video can be drawn over two days of the free Cloudflare quota (10,000 neurons/day).
+
+Usage: python -m shorts.longform assets/long/<slug> [--limit N] [--send] [--release TAG]"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+from .config import ROOT, load_config
+from .tts import Word
+
+STYLE = ("3D animated feature film still, stylized cartoon characters with big expressive eyes and soft rounded "
+         "shapes, warm cinematic lighting, shallow depth of field with a softly blurred background, rich textures, "
+         "wide 16:9 composition, no text, no letters, no watermark")
+
+
+def long_config(cfg: dict) -> dict:
+    c = copy.deepcopy(cfg)
+    v = c["video"]
+    v.update({"width": 1920, "height": 1080, "image_height": 1080, "top_band": 0, "fps": 24, "dust": 30,
+              "animation": "parallax", "scene_gap": 0.35, "graphic_seconds": 2.6, "sfx_volume": 0,
+              "music_dir": "assets/music-lib", "music_file": "referencia-simao.mp3", "music_volume": 0.16,
+              "music_duck": True})
+    c["subtitles"].update({"size": 62, "words_per_chunk": 6, "uppercase": False, "margin_v": 54,
+                           "title_seconds": 0, "brand": False})
+    c["voice"] = {**c["voice"], "engine": "edge", "name": "en-US-BrianMultilingualNeural", "rate": "+8%",
+                  "pitch": "+0Hz"}
+    c["images"] = {**c["images"], "style_prefix": "", "style_suffix": STYLE,
+                   "providers": ["cloudflare", "pollinations", "placeholder"],
+                   "request_size": [1344, 768]}
+    c["_title"] = "long"
+    return c
+
+
+def _gh(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["gh", *args], capture_output=True, text=True)
+
+
+def _cached_images(tag: str, dest: Path) -> set[str]:
+    """Downloads earlier images of this video from its release; returns the names it got."""
+    if not tag or not os.environ.get("GH_TOKEN"):
+        return set()
+    _gh("release", "download", tag, "--pattern", "img_*.jpg", "--dir", str(dest), "--clobber")
+    return {p.name for p in dest.glob("img_*.jpg")}
+
+
+def _keep_images(tag: str, files: list[Path]) -> None:
+    if not tag or not files or not os.environ.get("GH_TOKEN"):
+        return
+    if _gh("release", "view", tag).returncode != 0:
+        _gh("release", "create", tag, "--prerelease", "--title", f"Long video images ({tag})",
+            "--notes", "Image cache for a long video; safe to delete after it is published.")
+    _gh("release", "upload", tag, "--clobber", *map(str, files))
+
+
+def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path) -> Path:
+    from .images import fetch_image
+    from .render import render
+    from .subtitles import build_ass
+    from .tts import synthesize
+
+    cfg = long_config(load_config())
+    spec = json.loads((folder / "scenes.json").read_text())
+    scenes = spec["scenes"][:limit] if limit else spec["scenes"]
+    work = out_dir / "work"
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    have = _cached_images(tag, work)
+    new_images, built, words, t = [], [], [], 0.0
+    gap = cfg["video"]["scene_gap"]
+    for i, s in enumerate(scenes):
+        audio = work / f"voice_{i:02d}.mp3"
+        secs, w = synthesize(s["narration"], cfg, audio)
+        img = work / f"img_{i:02d}.jpg"
+        if img.name not in have:
+            print(f"scene {i + 1}/{len(scenes)}: image from {fetch_image(s, cfg, img, i)}")
+            new_images.append(img)
+        seconds = secs + gap
+        words += [Word(x.start + t, x.end + t, x.text) for x in w]
+        built.append({"image": img, "audio": audio, "seconds": seconds, "graphic": s.get("graphic")})
+        t += seconds
+    _keep_images(tag, new_images)
+    ass = work / "captions.ass"
+    ass.write_text(build_ass(words, cfg, None))
+    out = out_dir / "final.mp4"
+    render(built, ass, cfg, work, out)
+    print(f"done: {out} ({t / 60:.1f} min, {len(built)} scenes, {len(new_images)} new images)")
+    if send:
+        from . import notify
+        if notify.configured():
+            part = f"primeiros {len(built)} cenas, {t:.0f} s" if limit else f"vídeo completo, {t / 60:.1f} min"
+            notify.send_video(str(out), f"Vídeo longo de Natal (teste, {part}): {spec['title']}",
+                              name="video-longo-teste.mp4")
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("folder")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--send", action="store_true")
+    ap.add_argument("--release", default="")
+    ap.add_argument("--out", default="output/long")
+    a = ap.parse_args()
+    make(ROOT / a.folder, a.limit or None, a.send, a.release, ROOT / a.out)
+
+
+if __name__ == "__main__":
+    main()

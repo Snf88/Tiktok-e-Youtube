@@ -161,7 +161,7 @@ And Kir took the side of Father Christmas.
 
 ## 9. The resurrection (8:15)
 
-On the evening of the twenty-fourth of December, Christmas Eve, the people of Dijon looked up.
+On the twenty-fourth of December, Christmas Eve, the people of Dijon looked up.
 
 On the roof of the town hall, there he was.
 

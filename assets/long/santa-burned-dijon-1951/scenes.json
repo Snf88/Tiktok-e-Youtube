@@ -1,0 +1,383 @@
+{
+ "title": "In 1951, Priests Burned Santa. A Priest Saved Him.",
+ "scenes": [
+  {
+   "narration": "On the afternoon of the twenty-third of December, 1951, in the French city of Dijon, a crowd of children gathered in front of the cathedral.",
+   "image_prompt": "wide shot of a crowd of 1950s French children in wool coats and berets gathered on a cobbled square in front of a Gothic stone cathedral with a tall pointed spire and black iron railings in front on a cold grey December afternoon, a small French girl about eight years old with big brown eyes, freckles, a red knitted beret and a navy wool coat in the front row",
+   "graphic": {
+    "type": "date",
+    "text": "23 DEC 1951"
+   }
+  },
+  {
+   "narration": "They had come to see Father Christmas.",
+   "image_prompt": "close-up of a small French girl about eight years old with big brown eyes, freckles, a red knitted beret and a navy wool coat looking up with excited wide eyes, warm light, blurred crowd behind"
+  },
+  {
+   "narration": "And they watched him burn.",
+   "note": "stamp: TRUE · source: France-Soir, 24 Dec 1951",
+   "image_prompt": "close-up of a small French girl about eight years old with big brown eyes, freckles, a red knitted beret and a navy wool coat's face lit by orange firelight, shocked expression, sparks floating in the air"
+  },
+  {
+   "narration": "This is not a legend. It made the front pages in France, it was reported in TIME magazine and The New York Times, and one of the most famous thinkers of the twentieth century wrote an entire essay about it.",
+   "image_prompt": "a 1951 French newspaper and an American magazine lying on a wooden table under a desk lamp, blank headlines, cosy warm light",
+   "graphic": {
+    "type": "date",
+    "text": "TRUE"
+   }
+  },
+  {
+   "narration": "And the strangest part is what happened the next day.",
+   "image_prompt": "night view of an old French city street in 1951 with half-timbered houses and stone buildings, bicycles and a few old cars with snow and warm windows, a single lit window in the town hall, mysterious mood"
+  },
+  {
+   "narration": "To understand why anyone would set fire to Father Christmas, we have to go back a few years.",
+   "image_prompt": "a small French girl about eight years old with big brown eyes, freckles, a red knitted beret and a navy wool coat holding a straw doll of Father Christmas in a dim room, curious expression, warm lamp light"
+  },
+  {
+   "narration": "In 1951, France was still rebuilding after the Second World War.",
+   "image_prompt": "workers rebuilding a damaged stone building in an old French city street in 1951 with half-timbered houses and stone buildings, bicycles and a few old cars with scaffolding, wheelbarrows and bricks, soft morning light"
+  },
+  {
+   "narration": "And help was coming from across the Atlantic. Under the Marshall Plan, American money, American machines and American habits were pouring into Europe.",
+   "note": "label: MARSHALL PLAN · 1948-1952",
+   "image_prompt": "a big cargo ship unloading wooden crates with stars and stripes onto a French harbour, tractors and machines on the dock, 1950s",
+   "graphic": {
+    "type": "label",
+    "text": "MARSHALL PLAN 1948-1952"
+   }
+  },
+  {
+   "narration": "Some French people loved it. Others were horrified.",
+   "image_prompt": "two French men in berets in a cafe, one smiling and one frowning with crossed arms, over glass bottles of cola on the table"
+  },
+  {
+   "narration": "When Coca-Cola tried to open bottling plants in France, French communists warned that its delivery trucks could be used for spying, and invented a new word: \"coca-colonisation\".",
+   "note": "stamp: TRUE",
+   "image_prompt": "a 1950s red delivery truck full of cola bottles parked in a French street, a suspicious man in a trench coat peeking from behind a corner",
+   "graphic": {
+    "type": "label",
+    "text": "\"COCA-COLONISATION\""
+   }
+  },
+  {
+   "narration": "And then, every December, something else arrived from America. Christmas trees in shop windows. Greeting cards. And a jolly, round, white-bearded man in a red suit.",
+   "note": "stamp: WONKY · \"Coca-Cola invented Santa's red suit\"",
+   "image_prompt": "a 1950s French department store window full of decorated Christmas trees, greeting cards and a cheerful Father Christmas figure, children pressing noses to the glass"
+  },
+  {
+   "narration": "By the way, Coca-Cola did not invent the red suit. Santa wore red in pictures long before. But from 1931, its adverts made that version of him famous around the world.",
+   "image_prompt": "an old vintage illustrated postcard style scene of a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard in a red coat from the early 1900s next to a 1930s style poster of a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard drinking from a glass bottle, side by side",
+   "graphic": {
+    "type": "date",
+    "text": "WONKY"
+   }
+  },
+  {
+   "narration": "So who was this man the priests were so worried about?",
+   "image_prompt": "a mysterious silhouette of a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard standing in a doorway with light behind him, questioning mood"
+  },
+  {
+   "narration": "He started as a real bishop. Saint Nicholas lived in the fourth century in Myra, in what is now Turkey, and was famous for secretly giving gifts.",
+   "note": "label: SAINT NICHOLAS · 4TH CENTURY · MYRA",
+   "image_prompt": "a kind old bishop in red and gold robes with a mitre secretly leaving a small bag of gold coins on a windowsill at night in an ancient Mediterranean town",
+   "graphic": {
+    "type": "label",
+    "text": "SAINT NICHOLAS, 4TH CENTURY"
+   }
+  },
+  {
+   "narration": "For centuries, children in parts of Europe received presents on his feast day. Dutch settlers carried their Sinterklaas to New York.",
+   "image_prompt": "a 17th century Dutch sailing ship arriving at a small harbour town of New Amsterdam with windmills, a bishop figure on deck, warm sunset"
+  },
+  {
+   "narration": "Then, in 1823, an American poem changed everything: \"A Visit from St. Nicholas\", better known as \"The Night Before Christmas\". It gave him a sleigh, eight reindeer, and a trip down the chimney.",
+   "note": "stamp: TRUE · 1823",
+   "image_prompt": "a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard on a wooden sleigh pulled by eight reindeer flying over snowy rooftops under a full moon, 19th century American town",
+   "graphic": {
+    "type": "date",
+    "text": "1823"
+   }
+  },
+  {
+   "narration": "In the 1860s, the cartoonist Thomas Nast drew him for Harper's Weekly as a jolly, bearded, round little man with a workshop at the North Pole.",
+   "image_prompt": "a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard as a jolly round little man in a cosy toy workshop at the North Pole full of wooden toys, warm firelight"
+  },
+  {
+   "narration": "Saint, then Sinterklaas, then Santa Claus. By the twentieth century, he was no longer a bishop at all. He was a businessman's dream.",
+   "image_prompt": "three versions of the same gift-giver side by side: a bishop with a mitre, a Dutch Sinterklaas on a white horse, and a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard with a sack of toys"
+  },
+  {
+   "narration": "And now, after the war, he was coming back to Europe wearing an American coat.",
+   "image_prompt": "a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard stepping off a ship onto a French dock in 1950s, carrying a sack, French children watching in surprise"
+  },
+  {
+   "narration": "France already had a gift-bringer. In many families, presents came from the Christ Child himself, the Petit Jésus. In the east, Saint Nicholas visited in early December.",
+   "image_prompt": "a French family at a candlelit table with a nativity crib and a small figure of the baby Jesus, a little boy placing his shoes by the fireplace"
+  },
+  {
+   "narration": "And the Catholic Church had a growing problem. Every year, the children of France were talking a little less about the baby in the manger, and a little more about the man with the sleigh.",
+   "image_prompt": "split scene: on the left a quiet church nativity scene with no visitors, on the right a crowded toy shop with a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard and many children"
+  },
+  {
+   "narration": "Priests saw shop windows full of Father Christmas, and nativity scenes nowhere to be seen. Some bishops began to speak out.",
+   "image_prompt": "a stern thin French Catholic priest in his forties with a long black cassock, round glasses and short dark hair standing in front of a shop window full of Father Christmas decorations, frowning with folded arms"
+  },
+  {
+   "narration": "The Archbishop of Paris, Maurice Feltin, said the legend of Father Christmas debased the Christian meaning of Christmas.",
+   "note": "stamp: TRUE · source: TIME, 7 Jan 1952",
+   "image_prompt": "an old French archbishop in white and gold vestments at a desk writing a letter by candlelight, serious expression, Paris 1951"
+  },
+  {
+   "narration": "The clergy had a word for him. A usurper. A heretic.",
+   "note": "label: \"USURPER AND HERETIC\"",
+   "image_prompt": "a group of serious priests in black cassocks whispering together in a dark church corridor, dramatic side light",
+   "graphic": {
+    "type": "label",
+    "text": "USURPER AND HERETIC"
+   }
+  },
+  {
+   "narration": "And in Dijon, a city of churches and mustard in the heart of Burgundy, someone decided that words were not enough.",
+   "image_prompt": "an old French city in Burgundy at dusk with many church spires and a mustard shop with jars in the window, an old French city street in 1951 with half-timbered houses and stone buildings, bicycles and a few old cars"
+  },
+  {
+   "narration": "The idea came from a local priest, Father Jacques Nourissat. It was agreed with the clergy of the city.",
+   "image_prompt": "a stern thin French Catholic priest in his forties with a long black cassock, round glasses and short dark hair in a church office leaning over a table with a sketch of a straw figure, other priests nodding, candlelight"
+  },
+  {
+   "narration": "On Sunday, the twenty-third of December, the children of the parish youth clubs gathered for a procession. Some reports say two hundred and fifty children. Others say several hundred.",
+   "image_prompt": "a procession of 1950s French children in wool coats and berets walking down a cobbled street of an old French city street in 1951 with half-timbered houses and stone buildings, bicycles and a few old cars, a small French girl about eight years old with big brown eyes, freckles, a red knitted beret and a navy wool coat in front, grey winter light",
+   "graphic": {
+    "type": "counter",
+    "from": 0,
+    "to": 250,
+    "label": "CHILDREN"
+   }
+  },
+  {
+   "narration": "They carried a figure of Father Christmas, about eight feet tall and stuffed with straw.",
+   "note": "counter: 0 → 250 children",
+   "image_prompt": "children carrying a tall eight-foot straw-stuffed Father Christmas dummy with a red coat, a cotton white beard and straw sticking out of the sleeves on their shoulders down a cobbled street, half funny half eerie"
+  },
+  {
+   "narration": "They marched him to the square in front of Saint-Bénigne Cathedral.",
+   "image_prompt": "the children's procession arriving at the square in front of a Gothic stone cathedral with a tall pointed spire and black iron railings in front, the straw Father Christmas carried high above their heads"
+  },
+  {
+   "narration": "According to TIME, one child asked the crowd what should be done with Father Christmas.",
+   "image_prompt": "a boy in a beret standing on a stone step raising his hand and asking the crowd of children a question, a stern thin French Catholic priest in his forties with a long black cassock, round glasses and short dark hair behind him"
+  },
+  {
+   "narration": "And the children answered: burn him at the stake.",
+   "note": "stamp: TRUE · source: TIME, 7 Jan 1952",
+   "image_prompt": "a crowd of children shouting with raised fists in front of a Gothic stone cathedral with a tall pointed spire and black iron railings in front, dramatic low angle, grey sky",
+   "graphic": {
+    "type": "date",
+    "text": "TRUE"
+   }
+  },
+  {
+   "narration": "Father Christmas was hanged from the railings of the cathedral.",
+   "image_prompt": "a tall eight-foot straw-stuffed Father Christmas dummy with a red coat, a cotton white beard and straw sticking out of the sleeves hanging by a rope from the black iron railings of a Gothic stone cathedral with a tall pointed spire and black iron railings in front, children watching from a distance, cold grey light"
+  },
+  {
+   "narration": "Then he was set on fire.",
+   "image_prompt": "a small flame catching the straw legs of a tall eight-foot straw-stuffed Father Christmas dummy with a red coat, a cotton white beard and straw sticking out of the sleeves hanging from iron railings, close-up, sparks"
+  },
+  {
+   "narration": "In front of the children, the straw went up in flames, the red coat turned black, and the white beard disappeared into smoke.",
+   "image_prompt": "a tall eight-foot straw-stuffed Father Christmas dummy with a red coat, a cotton white beard and straw sticking out of the sleeves engulfed in orange flames in front of a Gothic stone cathedral with a tall pointed spire and black iron railings in front, smoke rising, silhouettes of children watching, dramatic firelight"
+  },
+  {
+   "narration": "The organisers then published a statement. They said this was not a stunt, but a symbolic protest against a lie. And they explained: a lie cannot awaken religious feeling in a child.",
+   "note": "quote card: \"A lie cannot awaken religious feeling in a child.\"",
+   "image_prompt": "a typed notice pinned to the iron railings beside smoking ashes, a priest's hand pinning it, blank paper with no readable text",
+   "graphic": {
+    "type": "label",
+    "text": "\"A LIE\""
+   }
+  },
+  {
+   "narration": "For them, Christmas had to remain the birthday of Jesus, and nothing else.",
+   "image_prompt": "a warm Christmas nativity scene in a church with candles, Mary, Joseph and the baby Jesus in the manger"
+  },
+  {
+   "narration": "They expected to win the argument.",
+   "image_prompt": "a stern thin French Catholic priest in his forties with a long black cassock, round glasses and short dark hair smiling with satisfaction in front of a Gothic stone cathedral with a tall pointed spire and black iron railings in front, smoke drifting behind him"
+  },
+  {
+   "narration": "Instead, they created a scandal.",
+   "image_prompt": "a 1950s newspaper boy in a cap shouting on a Paris street, holding up a newspaper, people turning their heads"
+  },
+  {
+   "narration": "The next morning, France-Soir carried the headline: Father Christmas has been burned in front of Dijon Cathedral.",
+   "note": "newspaper: LE PÈRE NOËL A ÉTÉ BRÛLÉ SUR LE PARVIS DE LA CATHÉDRALE DE DIJON",
+   "image_prompt": "close-up of a 1951 French newspaper front page on a table with a large blank headline and a photo of smoke in front of a cathedral, no readable text"
+  },
+  {
+   "narration": "The story crossed the Atlantic. The Associated Press sent it to American newspapers, and on Christmas Day, it was in The New York Times.",
+   "image_prompt": "a 1951 teletype machine printing a news story in a busy American newsroom, journalists in hats and suspenders"
+  },
+  {
+   "narration": "A French weekly put the case on its cover like a courtroom drama: \"Accused Father Christmas, rise!\"",
+   "note": "label: \"ACCUSÉ PÈRE NOËL, LEVEZ-VOUS !\"",
+   "image_prompt": "a French magazine cover illustration of a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard standing in a courtroom dock in front of a judge, comic style, no readable text",
+   "graphic": {
+    "type": "label",
+    "text": "ACCUSED, RISE!"
+   }
+  },
+  {
+   "narration": "Parents were furious. Children were confused. Newspapers took sides. Was Father Christmas a pagan invader, or a harmless friend of children?",
+   "image_prompt": "a French family at the dinner table arguing, the father waving a newspaper, the mother upset, a little girl looking confused"
+  },
+  {
+   "narration": "Across France, one question was everywhere: who would save Father Christmas?",
+   "image_prompt": "a map of France with many small speech bubbles rising from different cities, all containing Father Christmas hats, no text"
+  },
+  {
+   "narration": "The answer was the most surprising man in Dijon.",
+   "image_prompt": "a tall wooden door of a grand French town hall opening, a warm light shining out, mysterious silhouette"
+  },
+  {
+   "narration": "The mayor, Félix Kir.",
+   "note": "label: FÉLIX KIR · MAYOR OF DIJON 1945-1968",
+   "image_prompt": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash standing proudly on the steps of an old French town hall, smiling, winter light",
+   "graphic": {
+    "type": "label",
+    "text": "FELIX KIR, MAYOR"
+   }
+  },
+  {
+   "narration": "Kir was not an ordinary politician. He was a Catholic priest himself, a canon of the Church.",
+   "image_prompt": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash walking through a stone church cloister with a prayer book, warm afternoon light"
+  },
+  {
+   "narration": "In the Second World War he had helped prisoners escape from the Germans. He was sentenced to death twice. In 1944, collaborators shot him, and a bullet was stopped by his wallet.",
+   "note": "stamp: TRUE · source: Irish Times",
+   "image_prompt": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash as a younger priest in 1940 secretly opening a gate at night to let French prisoners escape, moonlight, tense mood",
+   "graphic": {
+    "type": "date",
+    "text": "TRUE"
+   }
+  },
+  {
+   "narration": "He was also the man whose favourite drink, white wine with blackcurrant liqueur, is still known all over France as a \"kir\".",
+   "note": "label: KIR = WHITE WINE + CASSIS",
+   "image_prompt": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash raising a stemmed wine glass with a pink-purple drink in a cosy French cafe, laughing friends around him",
+   "graphic": {
+    "type": "label",
+    "text": "KIR = WINE + CASSIS"
+   }
+  },
+  {
+   "narration": "He had been elected mayor in 1945 with a simple promise: to feed, clothe and house the people of Dijon. That same year, at almost seventy, he also became a member of the French parliament.",
+   "image_prompt": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash giving bread and blankets to grateful families in a ruined French street in 1945, hopeful mood"
+  },
+  {
+   "narration": "Years later, when the Soviet leader Khrushchev visited Dijon, Kir's own church superiors forbade him to welcome him. Kir did not give up. He met Khrushchev anyway, later, in Paris and in Moscow.",
+   "note": "stamp: TRUE · source: Irish Times",
+   "image_prompt": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash shaking hands with a bald Soviet leader in a dark suit in a grand reception hall, photographers flashing cameras"
+  },
+  {
+   "narration": "This was a man who did not like being told what to do. Not by the Germans. Not by his own superiors. And certainly not by the priests of his own city.",
+   "image_prompt": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash with arms crossed and a stubborn smile, standing in front of a group of disapproving bishops"
+  },
+  {
+   "narration": "So here was a priest, mayor of a city where priests had just burned Father Christmas.",
+   "image_prompt": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash standing between a smoking burnt patch in front of a Gothic stone cathedral with a tall pointed spire and black iron railings in front and a crowd of sad children, thinking with his hand on his chin"
+  },
+  {
+   "narration": "And Kir took the side of Father Christmas.",
+   "image_prompt": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash winking and holding a Father Christmas hat behind his back, mischievous smile"
+  },
+  {
+   "narration": "On the twenty-fourth of December, Christmas Eve, the people of Dijon looked up.",
+   "image_prompt": "crowd of families and children on a cobbled square at Christmas Eve looking up at the roof of an old French town hall, string lights, winter dusk"
+  },
+  {
+   "narration": "On the roof of the town hall, there he was.",
+   "image_prompt": "a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard standing on the rooftop of a grand old French town hall waving, lit by warm lights, snow falling, crowd below"
+  },
+  {
+   "narration": "Father Christmas. Alive. Played by a local firefighter.",
+   "note": "stamp: TRUE · source: macommune.info",
+   "image_prompt": "close-up of a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard on a rooftop smiling and waving, a firefighter's ladder leaning behind him",
+   "graphic": {
+    "type": "date",
+    "text": "TRUE"
+   }
+  },
+  {
+   "narration": "Burned on Sunday. Back on Monday.",
+   "image_prompt": "split image: on the left smoking ashes in front of a Gothic stone cathedral with a tall pointed spire and black iron railings in front, on the right a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard waving from a rooftop with fireworks"
+  },
+  {
+   "narration": "The church had tried to kill a myth. Instead, it had given him the most famous comeback in Christmas history.",
+   "image_prompt": "a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard rising like a hero from swirling smoke, glowing warm light, triumphant pose"
+  },
+  {
+   "narration": "The story might have ended there. But in Paris, an anthropologist was reading the newspapers with great interest.",
+   "image_prompt": "a thoughtful French anthropologist in his forties with dark wavy hair, a tweed jacket and a tie reading a newspaper at a cafe table in Paris with a cup of coffee, raising an eyebrow, 1951"
+  },
+  {
+   "narration": "His name was Claude Lévi-Strauss. He would become one of the most influential thinkers of the century.",
+   "image_prompt": "a thoughtful French anthropologist in his forties with dark wavy hair, a tweed jacket and a tie sitting at a desk covered with books and notes in a Paris study, writing with a fountain pen, warm lamp"
+  },
+  {
+   "narration": "In 1952 he published an essay about Dijon. Its title: \"Father Christmas Executed\".",
+   "note": "label: LE PÈRE NOËL SUPPLICIÉ · LES TEMPS MODERNES, 1952",
+   "image_prompt": "a 1952 French literary journal lying on a desk next to a fountain pen and glasses, plain cover with no readable text",
+   "graphic": {
+    "type": "date",
+    "text": "1952"
+   }
+  },
+  {
+   "narration": "He was fascinated by a simple question. Why do adults work so hard to make children believe in Father Christmas, when they know he is not real?",
+   "image_prompt": "a father in pyjamas sneaking downstairs at night with a wrapped present, a child peeking from the top of the stairs"
+  },
+  {
+   "narration": "To answer it, he compared Father Christmas with the rituals anthropologists study around the world. Among the Pueblo peoples of the American Southwest, for example, adults dress up as the katchina spirits and visit the children. The children believe. The adults keep the secret. One day, the children grow up and join the adults behind the mask.",
+   "image_prompt": "masked Pueblo dancers in colourful katchina spirit costumes visiting a group of wide-eyed children in a sunlit adobe village, respectful and beautiful"
+  },
+  {
+   "narration": "For Lévi-Strauss, Father Christmas worked the same way. A secret kept by adults, a belief given to children, at the darkest turning of the year.",
+   "image_prompt": "a small French girl about eight years old with big brown eyes, freckles, a red knitted beret and a navy wool coat asleep in bed on Christmas night, a shadowy figure placing a present at the foot of the bed, moonlight"
+  },
+  {
+   "narration": "His conclusion about Dijon was brilliant, and a little cheeky.",
+   "image_prompt": "a thoughtful French anthropologist in his forties with dark wavy hair, a tweed jacket and a tie smiling slyly and tapping his temple with a finger, warm light"
+  },
+  {
+   "narration": "By burning Father Christmas like a pagan idol, he said, the priests had treated him as something worth sacrificing. They had not proved he was a lie. They had proved he was powerful.",
+   "image_prompt": "a tall eight-foot straw-stuffed Father Christmas dummy with a red coat, a cotton white beard and straw sticking out of the sleeves burning on an ancient stone altar like a pagan sacrifice, dramatic firelight, ancient feel"
+  },
+  {
+   "narration": "The clergy wanted to destroy a rival. Instead, they confirmed that he had become a kind of god.",
+   "image_prompt": "a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard glowing with a golden halo of light floating above a crowd of tiny priests looking up in surprise"
+  },
+  {
+   "narration": "Today, Father Christmas is everywhere in France. In shop windows, on television, and yes, in the streets of Dijon every December.",
+   "image_prompt": "modern day French Christmas market in an old French city street in 1951 with half-timbered houses and stone buildings, bicycles and a few old cars at night with lights, stalls and a Father Christmas greeting children"
+  },
+  {
+   "narration": "Nobody hangs him from cathedral railings anymore.",
+   "image_prompt": "the iron railings in front of a Gothic stone cathedral with a tall pointed spire and black iron railings in front today, decorated with a small Christmas wreath, peaceful snowy morning"
+  },
+  {
+   "narration": "But for one afternoon in 1951, a crowd of children watched the most famous man in the world go up in smoke, and the next day watched him climb back onto a rooftop.",
+   "note": "stamp count: TRUE 7 · WONKY 1",
+   "image_prompt": "split scene: on the left a tall eight-foot straw-stuffed Father Christmas dummy with a red coat, a cotton white beard and straw sticking out of the sleeves burning, on the right a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard waving from a rooftop, a small French girl about eight years old with big brown eyes, freckles, a red knitted beret and a navy wool coat in the middle looking from one to the other"
+  },
+  {
+   "narration": "So, if you had been in Dijon that Christmas: would you have been on the side of the priests, or the priest who saved Father Christmas?",
+   "image_prompt": "a jolly elderly French priest about seventy-five years old, round face, white hair, small round glasses, long black cassock with a blue white and red mayor's sash and a stern thin French Catholic priest in his forties with a long black cassock, round glasses and short dark hair standing face to face on a snowy square, each holding a sign, a small French girl about eight years old with big brown eyes, freckles, a red knitted beret and a navy wool coat between them shrugging toward the viewer"
+  },
+  {
+   "narration": "Tell us in the comments. And merry Christmas from Wonky Yore.",
+   "image_prompt": "a cheerful plump Father Christmas with a red coat trimmed with white fur and a big white beard and a small French girl about eight years old with big brown eyes, freckles, a red knitted beret and a navy wool coat waving goodbye in front of a decorated Christmas tree on a snowy square in an old French city street in 1951 with half-timbered houses and stone buildings, bicycles and a few old cars, warm festive lights"
+  }
+ ]
+}

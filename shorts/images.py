@@ -122,13 +122,14 @@ def fetch_image(scene: dict, cfg: dict, out: Path, index: int) -> str:
     im = cfg["images"]
     prompt = f'{im.get("style_prefix", "").strip()} {scene["image_prompt"]}, {im.get("style_suffix", "").strip()}'.strip(", ")
     seed = scene.get("_seed") or int(hashlib.sha1(prompt.encode()).hexdigest()[:8], 16) + index
+    rw, rh = im.get("request_size") or (w, h)  # long videos ask for a smaller picture (free quota), then upscale
     for name in cfg["images"]["providers"]:
         try:
             if name == "placeholder":
                 img = placeholder(w, h, seed)
             else:
                 query = scene.get("stock_query") or " ".join(scene["image_prompt"].split()[:4])
-                data = PROVIDERS[name](query if name == "pexels" else prompt, w, h, seed)
+                data = PROVIDERS[name](query if name == "pexels" else prompt, rw, rh, seed)
                 img = _cover(Image.open(io.BytesIO(data)), w, h)
             img.save(out, "JPEG", quality=92)
             return name

@@ -1,0 +1,83 @@
+name: Long video (16:9, weekly)
+
+# Runs when a long video's request.json changes on a branch, or by hand.
+# request.json: {"limit": 9, "send": true}  (limit 0 = whole video)
+on:
+  push:
+    paths: ["assets/long/*/request.json"]
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "assets/long/<slug>"
+        required: true
+      limit:
+        description: "Only the first N scenes (0 = all)"
+        default: "0"
+      send:
+        description: "Send the result to Telegram"
+        type: boolean
+        default: true
+
+concurrency:
+  group: long-video
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/*microsoft*
+          for i in 1 2 3; do
+            (sudo apt-get update -qq || true) && sudo apt-get install -y -qq --fix-missing ffmpeg fonts-dejavu-core && exit 0
+            sleep 30
+          done
+          exit 1
+      - run: grep -v kokoro requirements.txt > /tmp/req.txt && pip install -r /tmp/req.txt
+      - run: python -m playwright install --with-deps chromium || echo "::warning::no Chromium; graphics skipped"
+      - name: Which video
+        id: pick
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            F="${{ inputs.folder }}"; L="${{ inputs.limit }}"; S="${{ inputs.send }}"
+          else
+            R=$(git diff --name-only HEAD~1 HEAD | grep -E '^assets/long/[^/]+/request.json$' | head -1)
+            F=$(dirname "$R")
+            L=$(python -c "import json;print(json.load(open('$R')).get('limit',0))")
+            S=$(python -c "import json;print(str(json.load(open('$R')).get('send',False)).lower())")
+          fi
+          echo "folder=$F" >> "$GITHUB_OUTPUT"; echo "limit=$L" >> "$GITHUB_OUTPUT"; echo "send=$S" >> "$GITHUB_OUTPUT"
+          echo "slug=$(basename "$F")" >> "$GITHUB_OUTPUT"
+      - name: Make the video
+        run: |
+          SEND=""; [ "${{ steps.pick.outputs.send }}" = "true" ] && SEND="--send"
+          python -m shorts.longform "${{ steps.pick.outputs.folder }}" --limit "${{ steps.pick.outputs.limit }}" \
+            --release "long-${{ steps.pick.outputs.slug }}" $SEND
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+      - name: Keep the result in the video's release
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N="preview-${{ steps.pick.outputs.limit }}.mp4"; [ "${{ steps.pick.outputs.limit }}" = "0" ] && N="final.mp4"
+          cp output/long/final.mp4 "/tmp/$N"
+          gh release upload "long-${{ steps.pick.outputs.slug }}" "/tmp/$N" --clobber
