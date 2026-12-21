@@ -3,7 +3,7 @@
 const RECUT = false;
 let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#24324A"/>
 <g id="c1">${calendarSvg('a', 'SUNDAY', '23')}</g><g id="c2">${calendarSvg('b', 'MONDAY', '24', '#2F5E3A')}</g>${flamesSvg('fl', 7)}<g id="sg">${santa('sa')}</g></g>
-${label('l1', 'BURNED', 520, 900, 90, PAL.red)}${label('l2', 'BACK', 1400, 900, 90, PAL.gold)}</svg>`;
+${label('l1', 'BURNED', 520, 820, 90, PAL.red)}${label('l2', 'BACK', 1400, 820, 90, PAL.gold)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .06 });

@@ -4,7 +4,7 @@ const RECUT = false;
 let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#24324A"/>
 <path d="M960 120 L1180 170 L1320 300 L1300 460 L1360 620 L1240 840 L1000 900 L760 860 L600 700 L640 520 L560 360 L700 240 Z" fill="#E3D3A8" stroke="${PAL.ink}" stroke-width="10"/>
 ${Array.from({ length: 12 }, (_, i) => `<g id="qm${i}">${qmarkSvg('qq' + i)}</g>`).join('')}<circle cx="1180" cy="430" r="16" fill="#C8202A"/><text x="1210" y="440" font-family="Anton" font-size="40" fill="${PAL.ink}">DIJON</text></g>
-${label('l', 'WHO WOULD SAVE FATHER CHRISTMAS?', 960, 980 - 20, 70)}</svg>`;
+${label('l', 'WHO WOULD SAVE FATHER CHRISTMAS?', 960, 72, 62)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .06 });

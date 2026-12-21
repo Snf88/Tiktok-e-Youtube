@@ -5,8 +5,8 @@ let h = svg() + `<g id="cam"><rect width="960" height="${H}" fill="#2A2238"/><re
 <g transform="translate(480 ${GROUND - 6}) scale(.75)">${effigySvg('ef')}</g>${smokeSvg(10)}${flamesSvg('fl', 7)}
 <rect x="960" y="700" width="960" height="${H - 700}" fill="#4A4E5C"/>${stars(30, 500)}${santa('sa')}</g>
 ${label('a', 'SUNDAY: SMOKE', 480, 130, 80, PAL.red)}${label('b', 'MONDAY: ROOFTOP', 1440, 130, 80)}
-<g id="tally" opacity="0"><rect x="660" y="840" width="600" height="110" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="7"/>
-<text x="960" y="915" text-anchor="middle" font-family="Anton" font-size="60" fill="${PAL.cream}">TRUE <tspan fill="${PAL.red}">×7</tspan>   ·   WONKY <tspan fill="${PAL.gold}">×1</tspan></text></g></svg>`;
+<g id="tally" opacity="0"><rect x="660" y="700" width="600" height="110" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="7"/>
+<text x="960" y="775" text-anchor="middle" font-family="Anton" font-size="60" fill="${PAL.cream}">TRUE <tspan fill="${PAL.red}">×7</tspan>   ·   WONKY <tspan fill="${PAL.gold}">×1</tspan></text></g></svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .05 });

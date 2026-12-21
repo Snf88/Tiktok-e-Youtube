@@ -3,7 +3,7 @@
 const RECUT = false;
 let h = svg() + `<g id="cam">${atlanticSvg('m')}<path id="route" d="M420 330 Q900 160 1440 420" stroke="${PAL.cream}" stroke-width="10" stroke-dasharray="1" pathLength="1" fill="none" stroke-linecap="round"/>
 ${shipSvg('sh', '#3A5A8A', PAL.cream)}${['DOLLARS', 'TRACTORS', 'JAZZ', 'NYLONS'].map((w, i) => `<g id="cr${i}" opacity="0">${crateSvg(w)}</g>`).join('')}</g>
-${label('l', 'MARSHALL PLAN', 960, 860, 110)}${label('y', '1948-1952', 960, 990, 60, PAL.cream, false)}</svg>`;
+${label('l', 'MARSHALL PLAN', 960, 700, 110)}${label('y', '1948-1952', 960, 830, 64, PAL.cream, false)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .08 });

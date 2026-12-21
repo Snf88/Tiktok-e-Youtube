@@ -35,7 +35,7 @@ def long_config(cfg: dict) -> dict:
               "animation": "parallax", "scene_gap": 0.5, "graphic_seconds": 2.6, "sfx_volume": 0,
               "music_dir": "assets/music-lib", "music_file": "referencia-simao.mp3", "music_volume": 0.16,
               "music_duck": True})
-    c["subtitles"].update({"size": 68, "words_per_chunk": 6, "uppercase": False, "margin_v": 54,
+    c["subtitles"].update({"size": 82, "words_per_chunk": 5, "uppercase": False, "margin_v": 54,
                            "title_seconds": 0, "brand": False})
     c["voice"] = {**c["voice"], "engine": "edge", "name": "en-US-BrianMultilingualNeural", "rate": "+0%",
                   "pitch": "+0Hz"}

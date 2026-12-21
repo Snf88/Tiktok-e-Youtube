@@ -5,7 +5,7 @@ let h = svg() + `<g id="cam">${room('#B7A68A', '#6B4A2A', 820)}<rect x="1300" y=
 <rect x="420" y="700" width="1080" height="40" fill="#5A3A22"/><rect x="460" y="740" width="30" height="160" fill="#4A2E1A"/><rect x="1430" y="740" width="30" height="160" fill="#4A2E1A"/>
 ${nourissat('no')}${priest('c1', { hair: '#6A5A4A' })}${priest('c2', { hair: '#AAAAAA' })}${priest('c3', { hair: '#3A2A1E' })}
 <g id="bulb" opacity="0">${raysSvg('br', 0, 0, 12, 140, '#F2B632', .5)}<circle r="46" fill="#F2D14E"/><rect x="-20" y="40" width="40" height="34" fill="#8A8A8A"/></g></g>
-${label('l', 'FATHER JACQUES NOURISSAT', 960, 130, 80)}${label('l2', 'AGREED WITH THE CLERGY', 960, 960 - 20, 60, PAL.cream)}</svg>`;
+${label('l', 'FATHER JACQUES NOURISSAT', 960, 130, 80)}${label('l2', 'AGREED WITH THE CLERGY', 960, 260, 60, PAL.cream)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .07 });

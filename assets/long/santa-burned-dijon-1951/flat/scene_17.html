@@ -8,7 +8,7 @@ ${santa('c', { hold: `<g transform="translate(0 40)"><rect x="-40" y="-24" width
 ${['SAINT', 'SINTERKLAAS', 'SANTA CLAUS'].map((w, i) => label('w' + i, w, 380 + i * 580, 220, 70, PAL.cream)).join('')}
 <path id="ar1" d="M560 600 L760 600" stroke="${PAL.gold}" stroke-width="14" marker-end="" pathLength="1" stroke-dasharray="1"/><path id="ar2" d="M1140 600 L1340 600" stroke="${PAL.gold}" stroke-width="14" pathLength="1" stroke-dasharray="1"/>
 ${Array.from({ length: 10 }, (_, i) => `<g class="bill" data-p="${i}"><rect x="-40" y="-22" width="80" height="44" fill="#5E8A4A" stroke="#3A6A3A" stroke-width="4"/><text y="12" text-anchor="middle" font-family="Anton" font-size="30" fill="#2A4A2A">$</text></g>`).join('')}</g>
-${label('l', "A BUSINESSMAN'S DREAM", 960, 980 - 60, 80, PAL.gold)}</svg>`;
+${label('l', "A BUSINESSMAN'S DREAM", 960, 370, 80, PAL.gold)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .05 });

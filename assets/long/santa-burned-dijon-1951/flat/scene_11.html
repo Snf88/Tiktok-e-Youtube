@@ -6,7 +6,7 @@ let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#24324A"/>
 <text x="0" y="310" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#5A4A2A">before 1931</text></g>
 <g id="globe"><circle r="230" fill="#2E6E9E"/><path d="M-160 -100 Q-60 -170 0 -120 Q40 -40 -40 0 Q-120 40 -170 0 Z M40 40 Q140 0 180 60 Q150 150 70 160 Q20 110 40 40 Z" fill="#E3D3A8"/></g>
 ${Array.from({ length: 8 }, (_, i) => `<g id="po${i}" opacity="0"><rect x="-70" y="-95" width="140" height="190" fill="#C8202A" stroke="${PAL.cream}" stroke-width="6"/><circle cy="-30" r="34" fill="${PAL.skin}"/><path d="M-30 -18 Q0 40 30 -18 Z" fill="#FFFFFF"/><path d="M-34 -50 Q0 -100 40 -60 Z" fill="#FFFFFF"/><g transform="translate(40 90)">${bottleSvg(.35)}</g></g>`).join('')}
-</g>${stamp('s', 'WONKY', 960, 150, 110, PAL.gold)}${label('y', 'FROM 1931', 1460, 900, 90)}</svg>`;
+</g>${stamp('s', 'WONKY', 960, 150, 110, PAL.gold)}${label('y', 'FROM 1931', 1460, 820, 90)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .05 }); popLabel('s', t, .2);

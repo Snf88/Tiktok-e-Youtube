@@ -7,7 +7,7 @@ let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#C9B79A"/>
 <g id="B" opacity="0"><rect width="${W}" height="${H}" fill="#9FC3E0"/><path d="M500 ${GROUND} L560 200 L620 ${GROUND} M520 600 L600 600 M540 400 L580 400" stroke="#6A5A4A" stroke-width="22" fill="none"/>
 <g fill="#D9C08A"><path d="M1300 ${GROUND} L1300 500 L1500 500 L1500 ${GROUND} Z"/><path d="M1290 500 Q1400 330 1510 500 Z" fill="#C8202A"/><path d="M1400 330 L1400 290" stroke="${PAL.gold}" stroke-width="8"/></g>
 <text x="560" y="140" text-anchor="middle" font-family="Anton" font-size="70" fill="${PAL.ink}">PARIS</text><text x="1400" y="140" text-anchor="middle" font-family="Anton" font-size="70" fill="${PAL.ink}">MOSCOW</text>
-${ground(GROUND, '#BFB6A4', '#A69C88')}${kir('k2')}${KH('kh')}</g></g>${label('n', 'KHRUSHCHEV', 1100, 940, 64, PAL.cream)}${stamp('s', 'TRUE', 1650, 220, 80)}</svg>`;
+${ground(GROUND, '#BFB6A4', '#A69C88')}${kir('k2')}${KH('kh')}</g></g>${label('n', 'KHRUSHCHEV', 960, 260, 64, PAL.cream)}${stamp('s', 'TRUE', 1650, 220, 80)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .06 });

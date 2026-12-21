@@ -6,7 +6,7 @@ ${kir('k')}${[0, 1, 2].map(i => person('pr' + i, { coat: '#6A6A5A', hat: 'cap', 
 <g id="B" opacity="0"><rect width="${W}" height="${H}" fill="#1E1E24"/><g id="wl"><rect x="-90" y="-60" width="180" height="120" rx="14" fill="#6B4A2A"/><rect x="-80" y="-50" width="160" height="10" fill="#8A6A3A"/></g>
 <g id="bu"><path d="M0 -14 L50 -14 Q80 0 50 14 L0 14 Z" fill="#C9A23A"/>${Array.from({ length: 5 }, (_, i) => `<line x1="${-30 - i * 40}" y1="${-10 + i * 5}" x2="${-60 - i * 50}" y2="${-10 + i * 5}" stroke="#FFFFFF" stroke-width="4" opacity="${.6 - i * .1}"/>`).join('')}</g>
 <text x="960" y="200" text-anchor="middle" font-family="Anton" font-size="80" fill="${PAL.cream}">1944</text></g></g>
-${stamp('s1', 'DEATH SENTENCE', 1340, 260, 70)}${stamp('s2', 'DEATH SENTENCE', 1380, 400, 70, PAL.red, 6)}${stamp('s', 'TRUE', 1650, 900, 90)}</svg>`;
+${stamp('s1', 'DEATH SENTENCE', 1340, 260, 70)}${stamp('s2', 'DEATH SENTENCE', 1380, 400, 70, PAL.red, 6)}${stamp('s', 'TRUE', 1650, 800, 90)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .06 });

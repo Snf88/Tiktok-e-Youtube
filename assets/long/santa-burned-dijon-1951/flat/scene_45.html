@@ -3,7 +3,7 @@
 const RECUT = 2.4;
 let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A3448"/>${raysSvg('ry', 960, 600, 16, 1100, '#F2B632', .1)}${ground(GROUND, '#2A2438', '#221E30')}
 <g transform="translate(400 ${GROUND})" opacity=".85">${cathedralSvg('c', '#8A7A88')}</g>${kir('k')}</g>
-${label('a', 'PRIEST', 560, 250, 90, PAL.cream)}${label('b', 'MAYOR', 1360, 250, 90, PAL.gold)}${label('c', 'CANON OF THE CHURCH', 960, 980 - 40, 64)}</svg>`;
+${label('a', 'PRIEST', 560, 250, 90, PAL.cream)}${label('b', 'MAYOR', 1360, 250, 90, PAL.gold)}${label('c', 'CANON OF THE CHURCH', 960, 820, 64)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .1 }); rays('ry', t, 960, 600);
