@@ -28,12 +28,12 @@ def long_config(cfg: dict) -> dict:
     c = copy.deepcopy(cfg)
     v = c["video"]
     v.update({"width": 1920, "height": 1080, "image_height": 1080, "top_band": 0, "fps": 24, "dust": 30,
-              "animation": "parallax", "scene_gap": 0.35, "graphic_seconds": 2.6, "sfx_volume": 0,
+              "animation": "parallax", "scene_gap": 0.5, "graphic_seconds": 2.6, "sfx_volume": 0,
               "music_dir": "assets/music-lib", "music_file": "referencia-simao.mp3", "music_volume": 0.16,
               "music_duck": True})
-    c["subtitles"].update({"size": 62, "words_per_chunk": 6, "uppercase": False, "margin_v": 54,
+    c["subtitles"].update({"size": 68, "words_per_chunk": 6, "uppercase": False, "margin_v": 54,
                            "title_seconds": 0, "brand": False})
-    c["voice"] = {**c["voice"], "engine": "edge", "name": "en-US-BrianMultilingualNeural", "rate": "+8%",
+    c["voice"] = {**c["voice"], "engine": "edge", "name": "en-US-BrianMultilingualNeural", "rate": "+0%",
                   "pitch": "+0Hz"}
     c["images"] = {**c["images"], "style_prefix": "", "style_suffix": STYLE,
                    "providers": ["cloudflare", "pollinations", "placeholder"],
@@ -63,6 +63,19 @@ def _keep_images(tag: str, files: list[Path]) -> None:
     _gh("release", "upload", tag, "--clobber", *map(str, files))
 
 
+def _image(scene: dict, cfg: dict, out: Path, index: int, fetch) -> str:
+    """Cloudflare first, then Cloudflare again with another seed and a shorter prompt (it sometimes flags a
+    harmless prompt), and only then the other providers, which draw in a different style."""
+    only_cf = {**cfg, "images": {**cfg["images"], "providers": ["cloudflare"]}}
+    tries = [scene, {**scene, "_seed": 7919 + index, "image_prompt": scene["image_prompt"].split(",")[0]}]
+    for s in tries:
+        try:
+            return fetch(s, only_cf, out, index)
+        except RuntimeError:
+            pass
+    return fetch(scene, cfg, out, index)
+
+
 def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path) -> Path:
     from .images import fetch_image
     from .render import render
@@ -83,7 +96,7 @@ def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path) -
         secs, w = synthesize(s["narration"], cfg, audio)
         img = work / f"img_{i:02d}.jpg"
         if img.name not in have:
-            print(f"scene {i + 1}/{len(scenes)}: image from {fetch_image(s, cfg, img, i)}")
+            print(f"scene {i + 1}/{len(scenes)}: image from {_image(s, cfg, img, i, fetch_image)}")
             new_images.append(img)
         seconds = secs + gap
         words += [Word(x.start + t, x.end + t, x.text) for x in w]
