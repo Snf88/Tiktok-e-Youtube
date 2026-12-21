@@ -39,7 +39,27 @@ And then, every December, something else arrived from America. Christmas trees i
 
 By the way, Coca-Cola did not invent the red suit. Santa wore red in pictures long before. But from 1931, its adverts made that version of him famous around the world.
 
-## 3. The rival (2:00)
+## 3. Where did he come from? (1:50)
+
+So who was this man the priests were so worried about?
+
+He started as a real bishop. Saint Nicholas lived in the fourth century in Myra, in what is now Turkey, and was famous for secretly giving gifts.
+
+[ label: SAINT NICHOLAS · 4TH CENTURY · MYRA ]
+
+For centuries, children in parts of Europe received presents on his feast day. Dutch settlers carried their Sinterklaas to New York.
+
+Then, in 1823, an American poem changed everything: "A Visit from St. Nicholas", better known as "The Night Before Christmas". It gave him a sleigh, eight reindeer, and a trip down the chimney.
+
+[ stamp: TRUE · 1823 ]
+
+In the 1860s, the cartoonist Thomas Nast drew him for Harper's Weekly as a jolly, bearded, round little man with a workshop at the North Pole.
+
+Saint, then Sinterklaas, then Santa Claus. By the twentieth century, he was no longer a bishop at all. He was a businessman's dream.
+
+And now, after the war, he was coming back to Europe wearing an American coat.
+
+## 4. The rival (3:00)
 
 France already had a gift-bringer. In many families, presents came from the Christ Child himself, the Petit Jésus. In the east, Saint Nicholas visited in early December.
 
@@ -57,7 +77,7 @@ The clergy had a word for him. A usurper. A heretic.
 
 And in Dijon, a city of churches and mustard in the heart of Burgundy, someone decided that words were not enough.
 
-## 4. The trial (3:15)
+## 5. The trial (4:15)
 
 The idea came from a local priest, Father Jacques Nourissat. It was agreed with the clergy of the city.
 
@@ -75,7 +95,7 @@ And the children answered: burn him at the stake.
 
 [ stamp: TRUE · source: TIME, 7 Jan 1952 ]
 
-## 5. The execution (4:15)
+## 6. The execution (5:15)
 
 Father Christmas was hanged from the railings of the cathedral.
 
@@ -89,7 +109,7 @@ The organisers then published a statement. They said this was not a stunt, but a
 
 For them, Christmas had to remain the birthday of Jesus, and nothing else.
 
-## 6. The scandal (5:10)
+## 7. The scandal (6:00)
 
 They expected to win the argument.
 
@@ -109,7 +129,7 @@ Parents were furious. Children were confused. Newspapers took sides. Was Father 
 
 Across France, one question was everywhere: who would save Father Christmas?
 
-## 7. The priest who saved Santa (6:15)
+## 8. The priest who saved Santa (7:00)
 
 The answer was the most surprising man in Dijon.
 
@@ -127,11 +147,19 @@ He was also the man whose favourite drink, white wine with blackcurrant liqueur,
 
 [ label: KIR = WHITE WINE + CASSIS ]
 
+He had been elected mayor in 1945 with a simple promise: to feed, clothe and house the people of Dijon. That same year, at almost seventy, he also became a member of the French parliament.
+
+Years later, when the Soviet leader Khrushchev visited Dijon, Kir's own church superiors forbade him to welcome him. Kir did not give up. He met Khrushchev anyway, later, in Paris and in Moscow.
+
+[ stamp: TRUE · source: Irish Times ]
+
+This was a man who did not like being told what to do. Not by the Germans. Not by his own superiors. And certainly not by the priests of his own city.
+
 So here was a priest, mayor of a city where priests had just burned Father Christmas.
 
 And Kir took the side of Father Christmas.
 
-## 8. The resurrection (7:15)
+## 9. The resurrection (8:15)
 
 On the evening of the twenty-fourth of December, Christmas Eve, the people of Dijon looked up.
 
@@ -145,7 +173,7 @@ Burned on Sunday. Back on Monday.
 
 The church had tried to kill a myth. Instead, it had given him the most famous comeback in Christmas history.
 
-## 9. The philosopher (8:00)
+## 10. The philosopher (8:50)
 
 The story might have ended there. But in Paris, an anthropologist was reading the newspapers with great interest.
 
@@ -155,13 +183,19 @@ In 1952 he published an essay about Dijon. Its title: "Father Christmas Executed
 
 [ label: LE PÈRE NOËL SUPPLICIÉ · LES TEMPS MODERNES, 1952 ]
 
-His conclusion was brilliant, and a little cheeky.
+He was fascinated by a simple question. Why do adults work so hard to make children believe in Father Christmas, when they know he is not real?
+
+To answer it, he compared Father Christmas with the rituals anthropologists study around the world. Among the Pueblo peoples of the American Southwest, for example, adults dress up as the katchina spirits and visit the children. The children believe. The adults keep the secret. One day, the children grow up and join the adults behind the mask.
+
+For Lévi-Strauss, Father Christmas worked the same way. A secret kept by adults, a belief given to children, at the darkest turning of the year.
+
+His conclusion about Dijon was brilliant, and a little cheeky.
 
 By burning Father Christmas like a pagan idol, he said, the priests had treated him as something worth sacrificing. They had not proved he was a lie. They had proved he was powerful.
 
 The clergy wanted to destroy a rival. Instead, they confirmed that he had become a kind of god.
 
-## 10. Ending (9:00)
+## 11. Ending (9:50)
 
 Today, Father Christmas is everywhere in France. In shop windows, on television, and yes, in the streets of Dijon every December.
 
@@ -185,6 +219,7 @@ Tell us in the comments. And merry Christmas from Wonky Yore.
 - Ian Jacobs blog (quoting the statement): "A lie cannot wake up religious feelings in a child".
 - Jacobin, Dec 2022: Lévi-Strauss said the clergy "confirmed his mystical status by treating him as worthy of ritual sacrifice".
 - Irish Times, "An Irishman's Diary on Félix Kir": priest, two death sentences, shot in 1944 with a bullet stopped by his wallet, mayor from 1945, the kir.
+- Lévi-Strauss, "Le Père Noël supplicié", Les Temps modernes no. 77, 1952: comparison with Pueblo katchina rites (check the passage before recording).
 - Wikipedia, "Cocacolonization": French communists, espionage claim, the word.
 
 ## Facts to double-check before recording
