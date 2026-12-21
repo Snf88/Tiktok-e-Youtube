@@ -120,7 +120,7 @@
     "youtube_id": "r2sYcyQanNA",
     "telegram": "sent",
     "experiment": "E8: 7-word hook with no date or name (pure 'you cannot do this' challenge) plus the loop seam; comment-bait ending with three answers to pick from. Should move: comments per view above 0 (all earlier videos had 0 comments) and views past 150.",
-    "views": 1036,
+    "views": 1037,
     "likes": 18,
     "comments": 0,
     "pct_viewed": 50.7
@@ -156,7 +156,7 @@
     "youtube_id": "noX-V5Ztacw",
     "telegram": "sent",
     "experiment": "E5: pure mystery topic as a control against the absurd ones (E3), same short-hook format. Should move: views; tells us if mystery or absurd wins.",
-    "views": 920,
+    "views": 1003,
     "likes": 2,
     "comments": 0
   },
@@ -166,7 +166,7 @@
     "title": "This Ship Sank in 1915. Every Man Survived",
     "youtube_id": "hmj0DAdmx4c",
     "telegram": "sent",
-    "views": 894,
+    "views": 896,
     "likes": 11,
     "comments": 2
   },
@@ -176,7 +176,7 @@
     "title": "129 Men Sailed Into the Arctic and Vanished",
     "youtube_id": "VF29lvLf-w0",
     "telegram": "sent",
-    "views": 240,
+    "views": 380,
     "likes": 4,
     "comments": 0
   },
@@ -185,6 +185,9 @@
     "topic": "Halley's Comet in 1066: the omen stitched into the Bayeux Tapestry before the Norman invasion",
     "title": "The Comet Stitched Into the Bayeux Tapestry",
     "youtube_id": "f-algUi10zE",
-    "telegram": "sent"
+    "telegram": "sent",
+    "views": 518,
+    "likes": 3,
+    "comments": 0
   }
 ]
