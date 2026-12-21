@@ -198,3 +198,11 @@ so long Portuguese labels no longer touch the series badge.
 | --- | --- | --- |
 | TT1 Mad Jack (#3) | E14: two scenes made only for the long version (his three weapons popping one by one; close-up on the march he played) instead of padding narration | TikTok views above the 150-280 band, first comment |
 | TT2 Dyatlov (#4) | E15: first dark mystery in the pt-BR series, told as a timeline (who, the night, the search, May) | views vs TT1 the same day; comments with theories |
+
+## 2026-12-21 (first long video: Dijon 1951, for 24 Dec)
+The owner rejected 3D stills with parallax for a 10-minute video ("as pessoas vão apanhar uma seca") and chose
+"Estilo B animado". The long video now uses 72 hand-made flat 2D scenes at 1920x1080 (`assets/long/<slug>/flat/`), filmed
+in Chromium four at a time (about 2 min for 9 scenes on a free runner), with no image quota used.
+| Video | Improvement | Measure at 7 days |
+| --- | --- | --- |
+| Long 1: "In 1951, Priests Burned Santa. A Priest Saved Him." | E16: first 16:9 long video; the picture changes every 2-3 s (camera recuts, labels synced to the voice, characters that walk, talk and react) and a TRUE/WONKY fact tally | average % viewed above 35% (yt-stats), views vs the Shorts' daily average |
