@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// After the war, Santa steps off an American ship onto the French quay, wearing a coat with stars and stripes on the lining.
+const RECUT = 2.6;
+let h = svg() + `<g id="cam">${sky('#8FB6D9', '#E8DCC8')}${clouds(4, 300)}<path d="${wave(760, 12, 280, 0)}" fill="#2E6E9E"/><path id="wv" fill="#3A80B0"/>
+<rect x="-20" y="760" width="${W + 40}" height="40" fill="#8A7A66"/><rect y="780" width="${W}" height="${H - 780}" fill="#A8998A"/>
+<g id="sh"><path d="M-500 -40 L560 -40 Q540 60 440 80 L-440 80 Q-520 60 -500 -40 Z" fill="#2E3A4E"/><rect x="-300" y="-220" width="520" height="180" fill="#E8E2D6"/>
+${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${-250 + i * 85}" cy="-130" r="20" fill="#4A6A8A"/>`).join('')}<rect x="-60" y="-340" width="90" height="120" fill="#C8202A"/><rect x="-60" y="-340" width="90" height="30" fill="#1B1B1B"/>
+<text x="-20" y="30" text-anchor="middle" font-family="Anton" font-size="50" fill="#FFFFFF">FROM NEW YORK</text></g><rect id="gang" x="0" y="0" width="300" height="16" fill="#6B4A2A"/>
+${santa('sa', { back: `<path d="M-24 -70 L-44 30 L-14 30 Z" fill="#2D5D8C"/><path d="M-34 -20 l4 0 M-30 0 l4 0" stroke="#FFFFFF" stroke-width="4"/>` })}${person('p', { coat: '#3E4C5E', hat: 'beret', hatColor: '#1E1E24' })}</g>
+${label('l', 'AN AMERICAN COAT', 960, 140, 90, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); drift(t); $('wv').setAttribute('d', wave(770, 10, 220, t * 2));
+  place('sh', 620, 700 + 6 * Math.sin(t * 1.5), 1); $('gang').setAttribute('transform', `translate(1050 ${640 + 3 * Math.sin(t * 1.5)}) rotate(24)`);
+  const k = clamp((t - .4) / (T * .7));
+  pose('sa', t, { x: lerp(880, 1460, k), y: lerp(600, 780, clamp(k * 1.4)) - 50 * 2.2 + 20, scale: 2.2, walk: k < 1 ? 1.6 : 0, smile: 1, point: k >= 1 ? .8 : 0 });
+  pose('p', t, { x: 1760, y: 780 - 50 * 2.2 + 20, scale: 2.2, dir: -1, shock: fade(t, T * .5), look: -6 });
+  popLabel('l', t, at('American', 0, T * .6));
+}
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Shop windows full of Father Christmas, an empty corner where the nativity should be; a bishop on a pulpit starts to speak out.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A3A5A"/>${snowSvg(40)}
+${shopWindow(80, 300, 520, 460, `${[0, 1, 2].map(i => `<g transform="translate(${180 + i * 160} ${740}) scale(.9)">${santa('w' + i)}</g>`).join('')}`, '#B71F27')}
+${shopWindow(700, 300, 520, 460, `${[0, 1, 2].map(i => `<g transform="translate(${800 + i * 160} ${740}) scale(.9)">${santa('v' + i)}</g>`).join('')}`, '#2F5E3A')}
+<g id="emp"><rect x="1320" y="300" width="500" height="460" fill="#3A4466"/><rect x="1320" y="300" width="500" height="460" fill="none" stroke="#5A3A22" stroke-width="12" stroke-dasharray="30 20"/>
+<text x="1570" y="560" text-anchor="middle" font-family="Anton" font-size="60" fill="#8A94B0">NATIVITY?</text></g>${ground(GROUND, '#DCE3EA', '#BFC9D3')}
+<g id="pul" opacity="0"><rect x="-140" y="-200" width="280" height="200" fill="#6B4A2A"/><rect x="-160" y="-220" width="320" height="30" fill="#8A5A2A"/>${bishop('bi')}</g></g>
+${label('l', 'BISHOPS SPEAK OUT', 960, 130, 80, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); snow(t, -20, 80);
+  for (let i = 0; i < 3; i++) { pose('w' + i, t, { x: 0, y: -50, scale: 1, point: .6 + .3 * Math.sin(t * 5 + i), smile: 1, phase: i }); pose('v' + i, t, { x: 0, y: -50, scale: 1, dir: -1, point: .5 + .3 * Math.sin(t * 5 + i + 2), smile: 1, phase: i + 3 }); }
+  const b = at('bishops', 0, T * .6), k = back(clamp((t - b + .3) / .6)); const g = $('pul'); g.setAttribute('opacity', fade(t, b - .3));
+  g.setAttribute('transform', `translate(1570 ${lerp(1300, GROUND + 30, k)})`); pose('bi', t, { x: 0, y: -200 - 50 * 1.8 + 50, scale: 1.8, dir: -1, talk: 1, angry: 1, point: .7 + .3 * Math.sin(t * 6) });
+  opa('emp', 1 - fade(t, b - .3) * .7); popLabel('l', t, b);
+}
+</script></body></html>

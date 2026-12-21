@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Sunday 23 December: the parish youth clubs march in a procession with banners; a counter climbs to 250 children.
+const RECUT = 2.6;
+let h = svg() + `<g id="cam">${sky('#7A88A8', '#E0CDB5')}${dijon(GROUND)}${ground()}
+${Array.from({ length: 3 }, (_, i) => bannerSvg('bn' + i)).join('')}${crowd('k', 14, 0, 0, 0, 1.5, 1)}${snowSvg(50)}</g>
+<g id="ct"><rect x="1380" y="60" width="480" height="200" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/><text id="cn" x="1620" y="185" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.gold}">0</text>
+<text x="1620" y="240" text-anchor="middle" font-family="Anton" font-size="40" fill="${PAL.cream}">CHILDREN</text></g>${label('d', 'SUNDAY 23 DECEMBER', 520, 140, 70, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); snow(t, -20, 100);
+  const off = (t * 90) % 140;
+  for (let i = 0; i < 14; i++) pose('k' + i, t, { x: -200 + i * 160 + t * 90 - 140 * 0 + (i % 2) * 20, y: GROUND - 50 * 1.5 - 10 + (i % 3) * 14, scale: 1.5 - (i % 3) * .06, walk: 2, phase: i * .9, smile: .6, talk: i % 3 === 0 ? 1 : 0 });
+  for (let i = 0; i < 3; i++) banner('bn' + i, t, -100 + i * 640 + t * 90, GROUND - 120, i);
+  const c = at('two', 0, T * .4); count('cn', t, c - .4, c + 1.2, 0, 250); opa('ct', fade(t, c - .5)); if (t > at('several', 0, T * .8)) $('cn').textContent = '250+';
+  popLabel('d', t, at('Sunday', 0, .3));
+}
+</script></body></html>

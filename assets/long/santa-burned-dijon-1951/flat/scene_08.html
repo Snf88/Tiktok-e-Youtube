@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "Some French people loved it. Others were horrified." Split screen: a happy man with a jukebox record, a horrified woman with her baguette.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="960" height="${H}" fill="#F2B632"/><rect x="960" width="960" height="${H}" fill="#3A4A6E"/>
+${raysSvg('r1', 480, 600, 14, 900, '#FFFFFF', .2)}<rect x="955" width="10" height="${H}" fill="${PAL.ink}"/>
+${person('a', { coat: '#2D5D8C', hat: 'beret', hatColor: '#1E1E24', hold: `<g transform="translate(0 30)"><circle r="46" fill="#1B1B1B"/><circle r="14" fill="#C8202A"/></g>` })}
+${person('b', { coat: '#7A2E4A', dress: true, hat: 'bonnet', hatColor: '#1E1E24', hold: `<rect x="-8" y="0" width="16" height="140" rx="8" fill="#D9A55A" transform="rotate(-20)"/>` })}
+${noteSvg(6)}</g>${label('l1', 'LOVED IT', 480, 140, 100, '#FFFFFF')}${label('l2', 'HORRIFIED', 1440, 140, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  rays('r1', t, 480, 600); notes(t, 520, 400);
+  const a = at('loved', 0, .8), b = at('Others', 0, T * .5);
+  pose('a', t, { x: 480 + 30 * Math.sin(t * 4), y: 860 - 150, scale: 3, point: .9 + .1 * Math.sin(t * 6), smile: 1, look: 6 * Math.sin(t * 4) });
+  pose('b', t, { x: 1440, y: 860 - 150, scale: 3, dir: -1, shock: fade(t, b, .3), point: .3 });
+  popLabel('l1', t, a); popLabel('l2', t, b);
+}
+</script></body></html>

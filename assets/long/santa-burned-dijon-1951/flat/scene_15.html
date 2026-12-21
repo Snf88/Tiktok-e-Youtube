@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1823: a poem book opens, and Santa's sleigh with eight reindeer flies across the moon, then he slides down a chimney.
+const RECUT = false;
+let h = svg() + `<g id="cam">${sky('#0E1630', '#2E3A6A')}${stars(70, 700)}<circle cx="960" cy="360" r="240" fill="#F5ECD7"/>
+${dijon(GROUND + 60, true)}<rect x="1460" y="${GROUND - 520}" width="70" height="130" fill="#7A3A2A"/>
+${sleighSvg('sleigh')}${Array.from({ length: 4 }, (_, i) => reindeerSvg('rd' + i)).join('')}<g id="sant">${santa('sa')}</g>
+<g id="book"><path d="M-300 -200 Q-150 -230 0 -200 L0 200 Q-150 170 -300 200 Z" fill="${PAL.cream}" stroke="#8A6A3A" stroke-width="8"/><path d="M300 -200 Q150 -230 0 -200 L0 200 Q150 170 300 200 Z" fill="${PAL.cream}" stroke="#8A6A3A" stroke-width="8"/>
+<text x="-150" y="-110" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#3A2A1A">A Visit from</text><text x="-150" y="-60" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#3A2A1A">St. Nicholas</text>
+${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${40}" y="${-140 + i * 50}" width="${200 - (i % 3) * 30}" height="10" fill="#9A8A6A"/>`).join('')}</g></g>
+${label('y', '1823', 960, 130, 120)}${['SLEIGH', '8 REINDEER', 'CHIMNEY'].map((w, i) => label('w' + i, w, 360 + i * 600, 960, 64, PAL.cream)).join('')}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); twinkle(t);
+  const s = at('sleigh', 0, T * .6), bk = clamp((t - .2) / .5);
+  place('book', 960, 520, (.4 + .6 * back(bk)) * (1 - ease(clamp((t - s + .6) / .5))));
+  const k = clamp((t - s + .5) / 3.2); sleighTeam(t, lerp(-900, 1500, k), 380 - 120 * Math.sin(k * Math.PI), .7, 4);
+  const c = at('chimney', 0, T - 1.5); opa('sant', fade(t, c - .2)); pose('sa', t, { x: 1495, y: lerp(GROUND - 560, GROUND - 460, ease(clamp((t - c) / 1.2))), scale: 1, smile: 1, shock: .2 });
+  popLabel('y', t, .2); popLabel('w0', t, s); popLabel('w1', t, at('eight', 0, s + 1)); popLabel('w2', t, c);
+}
+</script></body></html>

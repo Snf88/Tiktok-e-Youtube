@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Coca-Cola plants: a cola delivery truck drives in, a communist poster-man points and shouts "SPIES!"; the new word pops. TRUE stamp.
+const RECUT = 2.6;
+let h = svg() + `<g id="cam">${sky('#9FB3C9', '#EADBC4')}${dijon(GROUND)}${ground(GROUND, '#BFB6A4', '#A69C88')}
+<g id="tr"><rect x="-240" y="-200" width="300" height="160" fill="#C8202A"/><text x="-90" y="-105" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="56" fill="#FFFFFF">COLA</text>
+<path d="M60 -170 L150 -170 L190 -100 L196 -40 L60 -40 Z" fill="#A51A22"/><rect x="84" y="-160" width="60" height="50" fill="#BFD6E2"/><rect x="-250" y="-46" width="450" height="16" fill="#3A3A2A"/>
+<g class="wh"><circle cx="-150" cy="-16" r="34" fill="#222"/><circle cx="-150" cy="-16" r="12" fill="#888"/></g><g class="wh2"><circle cx="120" cy="-16" r="34" fill="#222"/><circle cx="120" cy="-16" r="12" fill="#888"/></g>
+<g id="eye" opacity="0"><circle cx="-90" cy="-250" r="40" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="6"/><circle id="pu" cx="-90" cy="-250" r="16" fill="#1B1B1B"/></g></g>
+${person('c', { coat: '#8A2A22', hat: 'cap', hatColor: '#5A1A1A' })}${bubbleSvg('bb', 'SPIES!', 70)}</g>
+${label('w', '"COCA-COLONISATION"', 960, 140, 100, PAL.red)}${stamp('s', 'TRUE', 1650, 330, 90)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  const k = ease(clamp(t / 3)); place('tr', lerp(-400, 900, k), GROUND + 10, 1.2); $('tr').querySelectorAll('.wh,.wh2').forEach((w, i) => w.setAttribute('transform', `rotate(${t * 400 * (1 - k)} ${i ? 120 : -150} -16)`));
+  const sp = at('spying', 0, 4); opa('eye', fade(t, sp - .3)); $('pu').setAttribute('cx', -90 + 14 * Math.sin(t * 3));
+  pose('c', t, { x: 1500, y: GROUND - 50 * 2.6, scale: 2.6, dir: -1, point: fade(t, at('warned', 0, 3)) * (.9 + .1 * Math.sin(t * 8)), angry: 1, talk: 1 });
+  pop('bb', t, at('warned', 0, 3) + .2, 1420, 520, 1);
+  popLabel('w', t, at('invented', 0, T * .7)); popLabel('s', t, at('colonisation', 0, T * .8) + .3);
+}
+</script></body></html>

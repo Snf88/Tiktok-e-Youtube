@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Every December, America sends more: a Christmas tree in a shop window, greeting cards flutter, and a round man in a red suit waves.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A3A5A"/>${snowSvg(50)}
+${shopWindow(140, 260, 1640, 560, treeSvg(420, 800, 1.3) + `<g id="sw">${santa('sa')}</g>`)}${ground(GROUND, '#DCE3EA', '#BFC9D3')}
+${Array.from({ length: 6 }, (_, i) => `<g id="gc${i}" opacity="0"><rect x="-60" y="-40" width="120" height="80" rx="6" fill="${['#C8202A', '#2F5E3A', PAL.cream][i % 3]}" stroke="${PAL.gold}" stroke-width="5"/><path d="M-30 0 l20 -20 l20 20 l20 -20" stroke="${PAL.gold}" stroke-width="5" fill="none"/></g>`).join('')}</g>
+${stamp('s', 'WONKY', 1560, 160, 90, PAL.gold)}<text id="cl" x="1560" y="260" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="${PAL.cream}" opacity="0">"Coca-Cola invented Santa's red suit"</text></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); snow(t, -20, 90); lights(t);
+  const tr = at('trees', 0, 2), cd = at('cards', 0, 3.6), mn = at('jolly', 0, 5);
+  opa('sw', fade(t, mn - .2, .3)); pose('sa', t, { x: 1350, y: 800 - 50 * 2.6, scale: 2.6, dir: -1, point: .8 + .2 * Math.sin(t * 7), smile: 1, look: 6 * Math.sin(t * 3) });
+  for (let i = 0; i < 6; i++) { const k = clamp((t - cd - i * .15) / 2.5); const g = $('gc' + i); g.setAttribute('opacity', k > 0 ? 1 - fade(k, .85, .15) : 0);
+    g.setAttribute('transform', `translate(${200 + i * 260 + 40 * Math.sin(t * 2 + i)} ${-80 + k * 800}) rotate(${30 * Math.sin(t * 3 + i)})`); }
+  popLabel('s', t, T - 1.6); opa('cl', fade(t, T - 1.4));
+}
+</script></body></html>

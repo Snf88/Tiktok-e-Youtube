@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Next morning: a France-Soir front page spins in with the headline; a newsboy waves copies on a street corner.
+const RECUT = false;
+let h = svg() + `<g id="cam">${sky('#9FB3C9', '#EADBC4')}${dijon(GROUND)}${ground(GROUND, '#BFB6A4', '#A69C88')}${person('nb', Object.assign(KID(5), { hat: 'cap', hold: `<rect x="-30" y="0" width="60" height="44" fill="#F4EEDD" transform="rotate(-10)"/>` }))}
+${bubbleSvg('bb', 'EXTRA! EXTRA!', 50)}</g>${newspaperSvg('np', 'FRANCE-SOIR', ['LE PÈRE NOËL A ÉTÉ BRÛLÉ', 'SUR LE PARVIS DE LA', 'CATHÉDRALE DE DIJON'], 1080, 620, 66)}
+<text id="tr" x="960" y="1000" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="${PAL.ink}" opacity="0">"Father Christmas has been burned in front of Dijon Cathedral"</text></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  pose('nb', t, { x: 300, y: GROUND - 50 * 2.2, scale: 2.2, talk: 1, point: .8 + .2 * Math.sin(t * 7), smile: .5 }); pop('bb', t, .3, 360, GROUND - 330, 1);
+  spinIn('np', t, at('France', 0, 1.2) - .5, 1120, 470, .95); opa('tr', fade(t, at('Father', 0, 3)));
+}
+</script></body></html>

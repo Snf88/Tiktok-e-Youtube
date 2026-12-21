@@ -1,0 +1,22 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1860s: a cartoonist at his drawing board sketches a round, bearded Santa; the drawing comes alive and points to a North Pole sign.
+const RECUT = 2.6;
+let h = svg() + `<g id="cam">${room('#D9C9A0', '#8A6A45', 820)}<rect x="1200" y="140" width="380" height="300" fill="#9FC3E0"/><rect x="1200" y="140" width="380" height="300" fill="none" stroke="#6B4A2A" stroke-width="16"/>
+<g transform="translate(860 520) rotate(-8)"><rect x="-340" y="-260" width="680" height="480" fill="#F4EEDD" stroke="#6B4A2A" stroke-width="12"/>
+<path id="sk1" d="M-80 -120 Q0 -180 80 -120 Q140 -20 80 80 Q0 140 -80 80 Q-140 -20 -80 -120 Z" stroke="#1B1B1B" stroke-width="7" fill="none" pathLength="1" stroke-dasharray="1"/>
+<path id="sk2" d="M-60 -60 Q0 40 60 -60" stroke="#1B1B1B" stroke-width="7" fill="none" pathLength="1" stroke-dasharray="1"/><path id="sk3" d="M-50 -150 Q0 -260 70 -170" stroke="#1B1B1B" stroke-width="7" fill="none" pathLength="1" stroke-dasharray="1"/>
+<g id="alive" opacity="0">${santa('sa')}</g><g id="np" opacity="0"><rect x="160" y="-200" width="14" height="360" fill="#6B4A2A"/><rect x="120" y="-200" width="200" height="70" fill="${PAL.cream}" stroke="#C8202A" stroke-width="6"/>
+<text x="220" y="-150" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="40" fill="#C8202A">NORTH POLE</text></g></g>
+${person('ar', { coat: '#3A3A4A', hat: 'hair', hair: '#5A3A22', hold: `<rect x="-3" y="0" width="6" height="60" fill="#1B1B1B"/>` }).replace(/<\/g><\/g>$/, BEARD.replace(/#FFFFFF/g, '#5A3A22') + '</g></g>')}</g>
+${label('l', 'THOMAS NAST · 1860s', 760, 130, 80)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  ink('sk1', clamp((t - .5) / 1.5)); ink('sk2', clamp((t - 1.8) / .6)); ink('sk3', clamp((t - 2.3) / .6));
+  const j = at('jolly', 0, T * .5); opa('alive', fade(t, j, .4)); ['sk1', 'sk2', 'sk3'].forEach(id => opa(id, 1 - fade(t, j, .4)));
+  pose('sa', t, { x: 0, y: 120 - 50 * 2.2 + 60, scale: 2.2, smile: 1, point: fade(t, at('workshop', 0, T - 2)) * .7 + .1 * Math.sin(t * 6), look: 4 * Math.sin(t * 3) });
+  opa('np', fade(t, at('North', 0, T - 1.5), .3));
+  pose('ar', t, { x: 1480, y: 820 - 50 * 3, scale: 3, dir: -1, point: .55 + .1 * Math.sin(t * 9), look: 10 });
+  popLabel('l', t, at('Nast', 0, 1));
+}
+</script></body></html>

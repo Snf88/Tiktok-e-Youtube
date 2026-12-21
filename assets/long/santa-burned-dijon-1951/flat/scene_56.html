@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "Burned on Sunday. Back on Monday." Two calendar pages: SUNDAY with flames, MONDAY with Santa waving.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#24324A"/>
+<g id="c1">${calendarSvg('a', 'SUNDAY', '23')}</g><g id="c2">${calendarSvg('b', 'MONDAY', '24', '#2F5E3A')}</g>${flamesSvg('fl', 7)}<g id="sg">${santa('sa')}</g></g>
+${label('l1', 'BURNED', 520, 900, 90, PAL.red)}${label('l2', 'BACK', 1400, 900, 90, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  const a = at('Burned', 0, .2), b = at('Back', 0, T * .5);
+  pop('c1', t, a, 520, 470, 1.4, -4); pop('c2', t, b, 1400, 470, 1.4, 4);
+  flames('fl', t, 520, 690, 380, t > a + .3 ? 220 : 0);
+  pose('sa', t, { x: 1680, y: 760 - 50 * 2.2, scale: 2.2, dir: -1, smile: 1, point: .8 + .2 * Math.sin(t * 8) }); opa('sg', fade(t, b + .3));
+  popLabel('l1', t, a + .2); popLabel('l2', t, b + .2);
+}
+</script></body></html>

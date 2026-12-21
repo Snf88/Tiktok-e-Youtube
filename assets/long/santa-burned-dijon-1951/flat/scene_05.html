@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "...we have to go back a few years." Rewind: clock hands spin backwards and calendar years count down to 1945.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A3048"/>${raysSvg('ry', 960, 480, 24, 1300, '#F2B632', .08)}
+<circle cx="960" cy="480" r="300" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="18"/>
+${Array.from({ length: 12 }, (_, i) => `<rect x="954" y="200" width="12" height="40" fill="${PAL.ink}" transform="rotate(${i * 30} 960 480)"/>`).join('')}
+<rect id="hh" x="950" y="320" width="20" height="170" rx="10" fill="${PAL.ink}"/><rect id="mh" x="954" y="230" width="12" height="260" rx="6" fill="${PAL.red}"/><circle cx="960" cy="480" r="20" fill="${PAL.ink}"/>
+<text id="yr" x="960" y="930" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="150" fill="${PAL.gold}" stroke="${PAL.ink}" stroke-width="10" paint-order="stroke">1951</text>
+${paperSvg(16)}</g><rect id="sep" width="${W}" height="${H}" fill="#C9A15F" opacity="0" style="mix-blend-mode:multiply"/></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1 }); rays('ry', -t * 3, 960, 480);
+  const sp = ease(clamp(t / T)) * 3600; $('mh').setAttribute('transform', `rotate(${-sp} 960 480)`); $('hh').setAttribute('transform', `rotate(${-sp / 12} 960 480)`);
+  count('yr', t, .6, T - .8, 1951, 1945, v => Math.round(v)); papers(t * -1 + T, 0, 1400); opa('sep', .35 * fade(t, 0, 1));
+}
+</script></body></html>

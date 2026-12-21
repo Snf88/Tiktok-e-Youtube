@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The story crosses the Atlantic: an AP teleprinter clatters, a route draws to New York, and the Times lands on Christmas Day.
+const RECUT = false;
+let h = svg() + `<g id="cam">${atlanticSvg('m')}<path id="route" d="M1440 420 Q960 120 380 330" stroke="${PAL.gold}" stroke-width="12" stroke-dasharray="1" pathLength="1" fill="none" stroke-linecap="round"/>
+<circle id="dot" r="20" fill="${PAL.gold}" stroke="${PAL.ink}" stroke-width="5"/><g id="tt">${teletypeSvg('tp')}</g>${calendarSvg('cal', 'DEC', '25', '#2F5E3A')}</g>
+${newspaperSvg('np', 'The New York Times', ['SANTA BURNED', 'IN DIJON'], 760, 540, 72)}${label('l', 'ASSOCIATED PRESS', 1440, 130, 70)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  const a = at('Associated', 0, 2), k = ease(clamp((t - .3) / (a + 1.2)));
+  place('tt', 1520, 860 + 3 * Math.sin(t * 40), .9); teletype('tp', t, clamp((t - a + .5) / 2));
+  ink('route', k); const p = $('route').getPointAtLength(k * $('route').getTotalLength()); $('dot').setAttribute('cx', p.x); $('dot').setAttribute('cy', p.y);
+  const c = at('Christmas', 0, T * .6); pop('cal', t, c - .3, 260, 700, .8, -6); spinIn('np', t, at('Times', 0, T - 1.6) - .4, 640, 500, .9);
+  popLabel('l', t, a);
+}
+</script></body></html>

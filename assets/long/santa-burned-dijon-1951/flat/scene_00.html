@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Dijon, a winter Sunday afternoon: children walk in from both sides and gather in front of the cathedral. Date pops on "twenty-third".
+const RECUT = 2.8;
+let h = svg() + `<g id="cam">${sky('#6E7FA3', '#D9C9B8')}${clouds(4, 260)}${dijon(GROUND)}
+<g transform="translate(1180 ${GROUND}) scale(.9)">${cathedralSvg('cat')}</g>${ground()}
+${crowd('k', 10, 0, 0, 0)}${snowSvg(80)}</g>
+${label('d', '23 DEC 1951', 960, 150, 120)}${label('p', 'DIJON, FRANCE', 960, 300, 70, PAL.cream, false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 }); drift(t); snow(t, -30, 120);
+  for (let i = 0; i < 10; i++) { const fromL = i % 2 === 0, start = fromL ? -200 - i * 60 : W + 200 + i * 60, end = 760 + (i % 5) * 150 + (fromL ? 0 : 60);
+    const k = ease(clamp((t - i * .25) / 4.5)), x = lerp(start, end, k), walking = k < .98;
+    pose('k' + i, t, { x, y: GROUND - 70 + (i % 3) * 12, scale: 1.4 - (i % 3) * .06, dir: walking ? (fromL ? 1 : -1) : (i % 2 ? -1 : 1), walk: walking ? 2.2 : 0, phase: i, look: walking ? 0 : -10, talk: walking ? 0 : .6, smile: .6 }); }
+  popLabel('d', t, at('twenty', 0, 1.2)); popLabel('p', t, at('Dijon', 0, 4));
+}
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The procession reaches the square in front of Saint-Bénigne Cathedral; the camera tilts up the tiled spire.
+const RECUT = false;
+let h = svg(W, H) + `<g id="cam"><g id="tilt"><rect y="-700" width="${W}" height="700" fill="#6E7FA3"/><rect y="${H - 2}" width="${W}" height="400" fill="#D9C9B8"/>${sky('#6E7FA3', '#D9C9B8')}${clouds(3, 200)}<g transform="translate(960 ${GROUND + 260}) scale(1.35)">${cathedralSvg('cat')}</g>
+${ground(GROUND + 260)}<g id="carry"><rect x="-160" y="-6" width="320" height="16" rx="8" fill="#6B4A2A"/>${effigySvg('ef')}</g>${crowd('k', 10, 0, 0, 0, 1.6, 2)}</g></g>
+${label('l', 'SAINT-BÉNIGNE CATHEDRAL', 960, 130, 76)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .04 }); drift(t);
+  const k = ease(clamp(t / (T * .8))); $('tilt').setAttribute('transform', `translate(0 ${lerp(300, -260, k)})`);
+  const x = lerp(-300, 960, ease(clamp(t / (T * .7))));
+  $('carry').setAttribute('transform', `translate(${x} ${GROUND + 260 - 290 - 8 * Math.abs(Math.sin(t * 4))})`); place('ef', 0, -6, 1.05);
+  for (let i = 0; i < 10; i++) pose('k' + i, t, { x: x - 600 + i * 130, y: GROUND + 260 - 50 * 1.6 + (i % 3) * 10, scale: 1.6, walk: t < T * .7 ? 2 : 0, phase: i, smile: .5, look: t > T * .7 ? -14 : 0 });
+  popLabel('l', t, at('Saint', 0, 1.5));
+}
+</script></body></html>

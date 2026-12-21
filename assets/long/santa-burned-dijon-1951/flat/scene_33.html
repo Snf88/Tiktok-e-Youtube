@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The straw goes up in flames, the red coat turns black, the white beard vanishes into smoke; children watch, lit orange.
+const RECUT = 2.2;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A2238"/><rect id="glow" width="${W}" height="${H}" fill="#E2552D" opacity=".2"/>${railings(0, W, GROUND, 330, '#14151C')}${ground(GROUND, '#5A4E5A', '#463C48')}
+<g id="efg">${effigySvg('ef')}</g>${smokeSvg(14)}${flamesSvg('fl', 11)}${crowd('k', 6, 0, 0, 0, 2.2, 2)}</g>
+${['STRAW', 'RED COAT', 'WHITE BEARD'].map((w, i) => label('w' + i, w, 360 + i * 600, 140, 64, PAL.gold)).join('')}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1 });
+  const a = at('straw', 0, 1.2), b = at('coat', 0, 3), c = at('beard', 0, 5), k = clamp((t - a) / (c - a + 1.5));
+  place('efg', 960, GROUND - 6 + 40 * fade(k, .7, .3), .95, 4 * Math.sin(t * 1.4)); burn('ef', k);
+  flames('fl', t, 960, GROUND - 10, 520, 560 * (.6 + .4 * Math.sin(Math.min(1, k) * Math.PI))); smoke(t, 960, 460, .4 + .6 * k, 260); opa('glow', .18 + .12 * Math.sin(t * 9));
+  crowdPose('k', 6, t, 160, 1760, GROUND - 50 * 2.2 + 120, 2.2, { shock: .4 + .4 * fade(t, b), look: -18 });
+  for (let i = 0; i < 6; i++) { const g = $('k' + i); if (!g) continue; g.setAttribute('transform', g.getAttribute('transform').replace(/translate\(([-\d.]+)/, (m, x) => `translate(${+x + (i < 3 ? -120 : 120)}`)); g.style.filter = 'brightness(.8) sepia(.4)'; }
+  popLabel('w0', t, a); popLabel('w1', t, b); popLabel('w2', t, c);
+}
+</script></body></html>

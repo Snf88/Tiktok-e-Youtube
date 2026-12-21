@@ -5,6 +5,10 @@ stamps, ASS captions and the ffmpeg assembly. Differences: full-frame 1920x1080 
 picture, like the owner's reference video), a 3D-cartoon look for the images, and a per-video image cache in a
 GitHub release, so a 72-scene video can be drawn over two days of the free Cloudflare quota (10,000 neurons/day).
 
+Style B (owner, 21 Dec 2026: "Estilo B animado", "vamos manter fiel ao nosso estilo"): when the folder has
+`flat/scene_NN.html`, those hand-made flat 2D scenes are filmed in Chromium instead of drawing pictures (no image
+quota is used), several scenes at a time, with `flat/story.js` holding the pieces they share.
+
 Usage: python -m shorts.longform assets/long/<slug> [--limit N] [--send] [--release TAG]"""
 from __future__ import annotations
 
@@ -100,6 +104,21 @@ def _watch_quota() -> None:
     images.print = spy
 
 
+def _film(job: tuple) -> str:
+    """One flat scene to an .mp4 (runs in a worker process)."""
+    from .flat import render_scene
+    html, seconds, cfg, out, words = job
+    return str(render_scene(Path(html), seconds, cfg, Path(out), words) or "")
+
+
+def _film_all(jobs: list[tuple]) -> dict[int, Path]:
+    from concurrent.futures import ProcessPoolExecutor
+    n = max(1, min(4, (os.cpu_count() or 2)))
+    with ProcessPoolExecutor(n) as ex:
+        done = list(ex.map(_film, [j[1:] for j in jobs]))
+    return {j[0]: Path(d) for j, d in zip(jobs, done) if d}
+
+
 def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path, redo: list[int] | None = None) -> Path:
     from .images import fetch_image
     from .render import render
@@ -113,14 +132,27 @@ def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path, r
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
     _watch_quota()
-    have = _cached_images(tag, work) - {f"img_{i:02d}.jpg" for i in (redo or [])}  # redo = draw again
-    new_images, built, words, t = [], [], [], 0.0
+    flat_dir = folder / "flat"
+    flat = flat_dir.is_dir() and (flat_dir / "scene_00.html").exists()
+    if flat:  # style B: no pictures needed, a plain frame stands in for the render's image input
+        blank = work / "blank.jpg"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=0x0b0d12:s=1920x1080",
+                        "-frames:v", "1", str(blank)], check=True)
+        have = set()
+    else:
+        have = _cached_images(tag, work) - {f"img_{i:02d}.jpg" for i in (redo or [])}  # redo = draw again
+    new_images, built, words, t, jobs = [], [], [], 0.0, []
     gap = cfg["video"]["scene_gap"]
     for i, s in enumerate(scenes):
         audio = work / f"voice_{i:02d}.mp3"
         secs, w = synthesize(s["narration"], cfg, audio)
         img = work / f"img_{i:02d}.jpg"
-        if img.name not in have:
+        html = flat_dir / f"scene_{i:02d}.html"
+        if flat and html.exists():
+            jobs.append((i, str(html), secs + gap, cfg, str(work / f"flat_{i:02d}.mp4"),
+                         [[x.text, x.start, x.end] for x in w]))
+            img = blank
+        elif img.name not in have:
             try:
                 print(f"scene {i + 1}/{len(scenes)}: image from {_image(s, cfg, img, i, fetch_image)}")
             except QuotaExhausted as e:
@@ -131,9 +163,18 @@ def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path, r
                 _keep_images(tag, new_images[-10:])  # save as we go
         seconds = secs + gap
         words += [Word(x.start + t, x.end + t, x.text) for x in w]
-        built.append({"image": img, "audio": audio, "seconds": seconds, "graphic": s.get("graphic")})
+        built.append({"image": img, "audio": audio, "seconds": seconds,
+                      "graphic": None if flat and html.exists() else s.get("graphic")})
         t += seconds
-    _keep_images(tag, new_images[len(new_images) // 10 * 10:])
+    if jobs:
+        print(f"filming {len(jobs)} flat scenes ({t / 60:.1f} min of video)")
+        for i, clip in _film_all(jobs).items():
+            built[i]["flat"] = clip
+        missing = [j[0] for j in jobs if "flat" not in built[j[0]]]
+        if missing:
+            print(f"  scenes {missing} failed to film; they fall back to the plain frame")
+    if new_images:
+        _keep_images(tag, new_images[len(new_images) // 10 * 10:])
     ass = work / "captions.ass"
     ass.write_text(build_ass(words, cfg, None))
     out = out_dir / "final.mp4"

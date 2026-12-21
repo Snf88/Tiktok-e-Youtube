@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The children answer: "Burn him at the stake!" Fists in the air, the words shake on screen. TRUE stamp (TIME, 7 Jan 1952).
+const RECUT = 1.6;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A2A3A"/>${raysSvg('ry', 960, 700, 20, 1400, '#E2552D', .16)}${ground(GROUND, '#4A3A44', '#3A2E36')}
+${crowd('k', 12, 0, 0, 0, 1.8, 0)}</g>
+<g id="w"><text x="960" y="380" text-anchor="middle" font-family="Anton" font-size="150" fill="${PAL.red}" stroke="${PAL.cream}" stroke-width="10" paint-order="stroke">"BURN HIM</text>
+<text x="960" y="540" text-anchor="middle" font-family="Anton" font-size="150" fill="${PAL.red}" stroke="${PAL.cream}" stroke-width="10" paint-order="stroke">AT THE STAKE!"</text></g>
+${stamp('s', 'TRUE', 1640, 160, 90)}<text id="src" x="1640" y="270" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="${PAL.cream}" opacity="0">TIME, 7 Jan 1952</text></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .12 }); rays('ry', t, 960, 700);
+  const b = at('burn', 0, 1.2) - .2; crowdPose('k', 12, t, 120, 1800, GROUND - 50 * 1.8 + 20, 1.8, { cheer: fade(t, b), angry: 1, talk: 1, dir: 1 });
+  const g = $('w'), k = back(clamp((t - b) / .35)); g.setAttribute('opacity', fade(t, b, .1));
+  g.setAttribute('transform', `translate(960 460) scale(${Math.max(.01, k)}) translate(-960 -460) translate(${4 * Math.sin(t * 40)} ${3 * Math.cos(t * 37)})`);
+  popLabel('s', t, T - 1.6); opa('src', fade(t, T - 1.4));
+}
+</script></body></html>

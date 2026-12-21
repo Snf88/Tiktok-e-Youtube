@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "The answer was the most surprising man in Dijon." A door bursts open, light floods out: a silhouette stands there.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#1A1E2E"/><rect x="760" y="200" width="400" height="${GROUND - 200}" fill="#FFF3C4" id="lite" opacity="0"/>
+${raysSvg('ry', 960, 560, 14, 1100, '#FFF3C4', .12)}<g id="dl"><rect x="0" y="0" width="200" height="${GROUND - 200}" fill="#4A2E1E"/></g><g id="dr"><rect x="-200" y="0" width="200" height="${GROUND - 200}" fill="#4A2E1E"/></g>
+${ground(GROUND, '#2A3046', '#222738')}<g id="sil">${kir('k')}</g></g>${label('l', 'THE MOST SURPRISING MAN IN DIJON', 960, 130, 70)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .12 });
+  const o = ease(clamp((t - .6) / .8)); place('dl', 760, 200); $('dl').setAttribute('transform', `translate(760 200) scale(${1 - o * .9} 1)`); $('dr').setAttribute('transform', `translate(1160 200) scale(${1 - o * .9} 1)`);
+  opa('lite', o); opa('ry', o); rays('ry', t, 960, 560);
+  pose('k', t, { x: 960, y: GROUND - 50 * 3.4, scale: 3.4, look: 2 * Math.sin(t * 2) }); $('sil').style.filter = `brightness(${(.05 + .1 * o).toFixed(2)})`;
+  popLabel('l', t, at('surprising', 0, 1.4));
+}
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// His name was Claude Lévi-Strauss, one of the century's most influential thinkers: name card, books stacking up behind him.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2D3A4A"/>${raysSvg('ry', 1200, 560, 16, 1100, '#F5ECD7', .08)}${ground(GROUND, '#24303E', '#1E2834')}
+${Array.from({ length: 12 }, (_, i) => `<g id="bk${i}" opacity="0"><rect x="-120" y="-30" width="240" height="56" rx="6" fill="${['#8A2A22', '#2D5D8C', '#2F5E3A', '#C9A23A', '#5A3A6A'][i % 5]}"/><rect x="-100" y="-10" width="120" height="10" fill="${PAL.cream}" opacity=".6"/></g>`).join('')}
+${person('lv', { coat: '#4A4E5A', hat: 'hair', hair: '#2A2A2A' }).replace(/<\/g><\/g>$/, glassesSvg + '</g></g>')}</g>
+${label('l', 'CLAUDE LÉVI-STRAUSS', 560, 420, 96)}${label('l2', 'ANTHROPOLOGIST · 1908-2009', 560, 560, 52, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 }); rays('ry', t, 1200, 560);
+  pose('lv', t, { x: 1200, y: GROUND - 50 * 3.4, scale: 3.4, dir: -1, look: 3 * Math.sin(t * 2), smile: .4, talk: .3 });
+  for (let i = 0; i < 12; i++) { const a = at('influential', 0, 2.4) + i * .12, k = clamp((t - a) / .35); const g = $('bk' + i);
+    g.setAttribute('opacity', k > 0 ? 1 : 0); g.setAttribute('transform', `translate(${1560 + (i % 2) * 14} ${lerp(-100, GROUND - 30 - i * 56, ease(k))}) rotate(${(1 - k) * 30})`); }
+  popLabel('l', t, at('Claude', 0, .6)); popLabel('l2', t, at('Claude', 0, .6) + .4);
+}
+</script></body></html>

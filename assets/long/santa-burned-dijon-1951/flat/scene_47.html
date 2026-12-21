@@ -1,0 +1,22 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The kir: white wine + blackcurrant liqueur poured into a glass, turning pink; Kir raises it; equation label.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A2440"/>${raysSvg('ry', 1160, 520, 16, 1100, '#F2B632', .1)}
+<rect x="900" y="760" width="700" height="30" fill="#6B4A2A"/>${kir('k')}
+<g id="bw" transform="translate(860 500) rotate(-40)"><rect x="-30" y="-260" width="60" height="260" rx="20" fill="#7A8A3A"/><rect x="-14" y="-330" width="28" height="80" fill="#7A8A3A"/></g>
+<g id="bc" opacity="0"><rect x="-30" y="-200" width="60" height="200" rx="16" fill="#3A0E2A"/><rect x="-12" y="-250" width="24" height="56" fill="#3A0E2A"/></g>
+<line id="pour" stroke="#E9D27A" stroke-width="10" stroke-linecap="round"/><g transform="translate(1160 760) scale(1.1)">${kirGlassSvg('gl')}</g></g>
+${label('l', 'KIR = WHITE WINE + CASSIS', 960, 130, 80)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); rays('ry', t, 1160, 520);
+  const a = at('white', 0, 2), b = at('blackcurrant', 0, 3.2), lv = clamp((t - a) / 1.4) * .7 + clamp((t - b) / 1) * .3;
+  const p1 = t > a && t < a + 1.4, p2 = t > b && t < b + 1;
+  const pr = $('pour'); pr.setAttribute('x1', 1100); pr.setAttribute('y1', p1 || p2 ? 420 : 0); pr.setAttribute('x2', 1150); pr.setAttribute('y2', p1 || p2 ? 600 : 0); pr.setAttribute('stroke', p2 ? '#5A1A3A' : '#E9D27A');
+  opa('bw', t < b - .3 ? 1 : 0); const g = $('bc'); g.setAttribute('opacity', t > b - .3 ? 1 : 0); g.setAttribute('transform', 'translate(1060 480) rotate(-40)');
+  $('bw').setAttribute('transform', 'translate(1060 480) rotate(-40)');
+  kirFill('gl', clamp((t - b) / 1), Math.max(.02, lv));
+  pose('k', t, { x: 1600, y: 760 - 50 * 2.8 + 30, scale: 2.8, dir: -1, smile: 1, point: .4 + .4 * fade(t, b + 1.2), talk: 1 });
+  popLabel('l', t, at('kir', 0, T - 1.8));
+}
+</script></body></html>

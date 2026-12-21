@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The organisers' statement is typed and stamped: "a symbolic protest against a lie". Quote card.
+const RECUT = false;
+let h = svg() + `<g id="cam">${room('#B7A68A', '#6B4A2A', 860)}<g transform="translate(560 ${860 + 40})">${deskSvg('dk')}</g>${nourissat('no')}
+<g transform="translate(1320 470)">${quoteSvg('qu', ['A LIE CANNOT AWAKEN', 'RELIGIOUS FEELING', 'IN A CHILD'], '- the organisers, December 1951', 68, 1000)}</g>
+<g id="lab">${label('l', '"A LIE"', 1320, 150, 90, PAL.red)}</g></g>${label('l2', 'NOT A STUNT', 560, 140, 70, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); typing(t);
+  pose('no', t, { x: 860, y: 860 - 50 * 2.8, scale: 2.8, dir: -1, talk: 1, point: .45 + .1 * Math.sin(t * 10) });
+  popLabel('l2', t, at('stunt', 0, 1.4)); popLabel('l', t, at('lie', 0, 3)); popLabel('qu', t, at('awaken', 0, T * .6) - .5);
+}
+</script></body></html>

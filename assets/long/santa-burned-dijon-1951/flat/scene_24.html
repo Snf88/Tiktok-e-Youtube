@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Dijon, city of churches and mustard, in Burgundy: a map pin drops on Burgundy, a mustard jar wobbles; someone decides words are not enough.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam">${sky('#9FB3C9', '#EAD9BE')}${clouds(4, 300)}${dijon(GROUND)}${ground(GROUND, '#BFB6A4', '#A69C88')}
+<g id="jar"><path d="M-70 0 L-80 -200 Q-80 -230 -50 -230 L50 -230 Q80 -230 80 -200 L70 0 Z" fill="#F2C94C"/><rect x="-60" y="-280" width="120" height="56" rx="10" fill="#E2D8C0"/><rect x="-62" y="-160" width="124" height="80" fill="${PAL.cream}"/>
+<text y="-108" text-anchor="middle" font-family="Anton" font-size="34" fill="#8A2A22">MOUTARDE</text><circle cx="-30" cy="-50" r="5" fill="#1B1B1B"/><circle cx="30" cy="-50" r="5" fill="#1B1B1B"/><path d="M-16 -30 Q0 -20 16 -30" stroke="#1B1B1B" stroke-width="4" fill="none"/></g>
+<g id="pin" opacity="0"><path d="M0 0 L-40 -80 Q-50 -140 0 -150 Q50 -140 40 -80 Z" fill="#C8202A"/><circle cy="-105" r="20" fill="#FFFFFF"/></g>
+${priest('pr', { hair: '#2A1E16', glasses: true })}</g>
+${label('l', 'DIJON · BURGUNDY', 960, 130, 90)}${label('l2', 'WORDS WERE NOT ENOUGH', 960, 260, 60, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); drift(t);
+  const m = at('mustard', 0, 2.4); const k = back(clamp((t - m) / .5)), j = $('jar'); j.setAttribute('transform', `translate(380 ${GROUND + 20}) scale(${k * 1.1}) rotate(${4 * Math.sin(t * 5)})`);
+  pop('pin', t, at('Burgundy', 0, 3.4), 1530, 380 + 20 * Math.abs(Math.sin(t * 4)), 1.2);
+  const w = at('words', 0, T * .7); pose('pr', t, { x: lerp(2100, 1200, ease(clamp((t - w + 1.5) / 1.4))), y: GROUND - 50 * 2.8, scale: 2.8, dir: -1, walk: t < w ? 1.6 : 0, angry: 1, point: fade(t, w) * .9 });
+  popLabel('l', t, at('Dijon', 0, .6)); popLabel('l2', t, w);
+}
+</script></body></html>

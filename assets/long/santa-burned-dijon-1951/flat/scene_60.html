@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// 1952: the essay "Le Père Noël supplicié" (Father Christmas Executed) is printed in Les Temps Modernes; a magazine drops on the desk.
+const RECUT = false;
+let h = svg() + `<g id="cam">${room('#A8B49A', '#6B4A2A', 840)}<g transform="translate(960 ${840 + 40})">${deskSvg('dk')}</g>
+<g id="mg"><rect x="-260" y="-340" width="520" height="680" fill="#F4EEDD" stroke="#1B1B1B" stroke-width="8"/><text y="-240" text-anchor="middle" font-family="Georgia, serif" font-size="54" fill="#1B1B1B">Les Temps</text>
+<text y="-180" text-anchor="middle" font-family="Georgia, serif" font-size="54" fill="#1B1B1B">Modernes</text><rect x="-200" y="-140" width="400" height="6" fill="#C8202A"/>
+<text y="-30" text-anchor="middle" font-family="Anton" font-size="58" fill="#C8202A">LE PÈRE NOËL</text><text y="50" text-anchor="middle" font-family="Anton" font-size="58" fill="#C8202A">SUPPLICIÉ</text>
+<text y="140" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="36" fill="#3A3A3A">Claude Lévi-Strauss</text></g></g>
+${label('y', '1952', 300, 150, 120)}${label('l', '"FATHER CHRISTMAS EXECUTED"', 960, 960 - 40, 70, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); typing(t);
+  const a = at('essay', 0, 1), k = clamp((t - a) / .4); place('mg', 960 + 10 * (1 - k), lerp(-500, 460, k * k), 1, -4 + (1 - k) * 20 + (k >= 1 ? 1.5 * Math.sin((t - a) * 25) * Math.exp(-(t - a - .4) * 5) : 0));
+  popLabel('y', t, at('1952', 0, .3)); popLabel('l', t, at('Father', 0, T * .65));
+}
+</script></body></html>

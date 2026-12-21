@@ -1,0 +1,25 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Saint -> Sinterklaas -> Santa: three figures morph left to right; then Santa counts banknotes as a cash register rings.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A3A5A"/>${ground(GROUND, '#3A4A6E', '#33415F')}
+${person('a', { coat: '#B71F27', trousers: '#B71F27', dress: true, hat: 'mitre' }).replace(/<\/g><\/g>$/, BEARD + '</g></g>')}
+${person('b', { coat: '#C8202A', trousers: '#C8202A', dress: true, hat: 'mitre', hatColor: '#C8202A' }).replace(/<\/g><\/g>$/, BEARD + '</g></g>')}
+${santa('c', { hold: `<g transform="translate(0 40)"><rect x="-40" y="-24" width="80" height="48" fill="#5E8A4A"/><circle r="12" fill="#3A6A3A"/></g>` })}
+${['SAINT', 'SINTERKLAAS', 'SANTA CLAUS'].map((w, i) => label('w' + i, w, 380 + i * 580, 220, 70, PAL.cream)).join('')}
+<path id="ar1" d="M560 600 L760 600" stroke="${PAL.gold}" stroke-width="14" marker-end="" pathLength="1" stroke-dasharray="1"/><path id="ar2" d="M1140 600 L1340 600" stroke="${PAL.gold}" stroke-width="14" pathLength="1" stroke-dasharray="1"/>
+${Array.from({ length: 10 }, (_, i) => `<g class="bill" data-p="${i}"><rect x="-40" y="-22" width="80" height="44" fill="#5E8A4A" stroke="#3A6A3A" stroke-width="4"/><text y="12" text-anchor="middle" font-family="Anton" font-size="30" fill="#2A4A2A">$</text></g>`).join('')}</g>
+${label('l', "A BUSINESSMAN'S DREAM", 960, 980 - 60, 80, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  const s1 = at('Saint', 0, .2), s2 = at('Sinterklaas', 0, 1.2), s3 = at('Santa', 0, 2.4), dr = at('dream', 0, T - 1.6);
+  [s1, s2, s3].forEach((a, i) => popLabel('w' + i, t, a));
+  pose('a', t, { x: 380, y: GROUND - 50 * 2.4, scale: 2.4, look: 3 * Math.sin(t * 2) }); opa('a', fade(t, s1));
+  pose('b', t, { x: 960, y: GROUND - 50 * 2.4, scale: 2.4, look: 3 * Math.sin(t * 2 + 1), point: .3 }); opa('b', fade(t, s2));
+  pose('c', t, { x: 1540, y: GROUND - 50 * 2.6, scale: 2.6, dir: -1, smile: 1, point: .4 + .4 * fade(t, dr) * Math.abs(Math.sin(t * 6)) }); opa('c', fade(t, s3));
+  ink('ar1', clamp((t - s2 + .5) / .4)); ink('ar2', clamp((t - s3 + .5) / .4));
+  document.querySelectorAll('.bill').forEach(e => { const i = +e.dataset.p, k = Math.max(0, t - dr - i * .12);
+    e.setAttribute('opacity', t > dr + i * .12 ? 1 : 0); e.setAttribute('transform', `translate(${1540 + 300 * Math.cos(i * 2.4) * Math.min(1, k)} ${520 - 260 * Math.sin(Math.min(1, k) * Math.PI) + 200 * Math.min(1, k)}) rotate(${k * 300})`); });
+  popLabel('l', t, dr);
+}
+</script></body></html>

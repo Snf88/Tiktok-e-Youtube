@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// A priest's growing problem: in a classroom, children's thought bubbles switch from the manger to the sleigh; the priest frowns.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam">${room('#C9B79A', '#8A6A45', 820)}<rect x="160" y="140" width="700" height="380" fill="#2F4A3A" stroke="#6B4A2A" stroke-width="16"/>
+${priest('pr', { hair: '#6A5A4A' })}${crowd('k', 5, 0, 0, 0, 1.6, 2)}
+${[0, 1, 2, 3, 4].map(i => `<g id="tb${i}"><circle r="70" fill="#FFFFFF" stroke="${PAL.ink}" stroke-width="5"/><circle cx="-40" cy="80" r="14" fill="#FFFFFF" stroke="${PAL.ink}" stroke-width="4"/>
+<g class="m" transform="translate(0 30) scale(.25)">${nativitySvg('n' + i).replace(/<path d="M0 -560[^>]*>/, '')}</g><g class="s" opacity="0" transform="translate(-50 10) scale(.32)">${sleighSvg('sl' + i)}</g></g>`).join('')}</g>
+${label('l', 'MANGER', 1370, 170, 70, PAL.cream)}${label('l2', 'SLEIGH', 1370, 170, 70, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  const sw = at('sleigh', 0, T * .7) - 1.2;
+  pose('pr', t, { x: 480, y: 820 - 50 * 2.8, scale: 2.8, angry: fade(t, sw), point: .3 + .2 * Math.sin(t * 3), talk: 1 - fade(t, sw) });
+  crowdPose('k', 5, t, 980, 1760, 820 - 50 * 1.6 - 10, 1.6, { dir: -1, smile: 1 });
+  for (let i = 0; i < 5; i++) { const x = 980 + i * 195, k = fade(t, sw + i * .2, .3); place('tb' + i, x + 30, 380 + 10 * Math.sin(t * 2 + i), .9);
+    $('tb' + i).querySelector('.m').setAttribute('opacity', 1 - k); $('tb' + i).querySelector('.s').setAttribute('opacity', k); }
+  popLabel('l', t, .4, sw); popLabel('l2', t, sw + .3);
+}
+</script></body></html>

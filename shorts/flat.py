@@ -39,6 +39,9 @@ def ready_for(topic: str | None) -> Path | None:
 def _page(html: Path, w: int, h: int, words: list | None = None) -> str:
     font = base64.b64encode((ROOT / "assets/fonts/Anton-Regular.ttf").read_bytes()).decode()
     lib = (FLAT / "lib.js").read_text(encoding="utf-8") if (FLAT / "lib.js").exists() else ""
+    story = html.parent / "story.js"  # optional pieces shared by one video's scenes (long videos)
+    if story.exists():
+        lib += "\n" + story.read_text(encoding="utf-8")
     head = (f"<style>@font-face{{font-family:Anton;src:url(data:font/ttf;base64,{font})}}"
             f"html,body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:#0b0d12}}</style>"
             f"<script>const W={w},H={h},WORDS={json.dumps(words or [])};{lib}</script>")

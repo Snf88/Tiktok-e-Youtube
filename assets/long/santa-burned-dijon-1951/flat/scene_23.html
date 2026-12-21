@@ -1,0 +1,18 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The clergy's word for him: a wanted poster slams onto a wall: USURPER AND HERETIC.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#6E5A48"/>${bricks ? bricks(H, ['#7A4A3A', '#8A5A44', '#6E4234', '#82503E']) : ''}
+<g id="wp"><rect x="-330" y="-420" width="660" height="840" fill="#E8D9B0" stroke="#8A6A3A" stroke-width="10"/><text x="0" y="-320" text-anchor="middle" font-family="Anton" font-size="110" fill="#3A2A1A">WANTED</text>
+<rect x="-200" y="-260" width="400" height="380" fill="#D9C79A" stroke="#3A2A1A" stroke-width="6"/>${santa('sa')}
+<text x="0" y="230" text-anchor="middle" font-family="Anton" font-size="70" fill="#8A1A1A">USURPER</text><text x="0" y="320" text-anchor="middle" font-family="Anton" font-size="70" fill="#8A1A1A">AND HERETIC</text></g>
+${priest('p1')}${priest('p2', { hair: '#5A4A3A', glasses: true })}</g>${flashSvg()}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 });
+  const a = at('usurper', 0, 1.2) - .3, k = clamp((t - a) / .25); const g = $('wp');
+  g.setAttribute('transform', `translate(960 ${lerp(-600, 520, k * k)}) rotate(${lerp(-25, -3, k) + (k >= 1 ? 1.5 * Math.sin((t - a) * 30) * Math.exp(-(t - a) * 4) : 0)})`);
+  pose('sa', t, { x: 0, y: -70 + 100, scale: 1.6, shock: fade(t, a + .3), look: 0 }); flash(t, a + .25);
+  pose('p1', t, { x: 340, y: GROUND + 40 - 50 * 3, scale: 3, angry: 1, point: .9 + .1 * Math.sin(t * 8), talk: 1 });
+  pose('p2', t, { x: 1600, y: GROUND + 40 - 50 * 3, scale: 3, dir: -1, angry: 1, point: fade(t, at('heretic', 0, 2.5)) * .9, talk: 1, phase: 2 });
+}
+</script></body></html>

@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Kir was a Catholic priest himself, a canon of the Church: the mayor's sash and the cassock, side by side labels.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A3448"/>${raysSvg('ry', 960, 600, 16, 1100, '#F2B632', .1)}${ground(GROUND, '#2A2438', '#221E30')}
+<g transform="translate(400 ${GROUND})" opacity=".85">${cathedralSvg('c', '#8A7A88')}</g>${kir('k')}</g>
+${label('a', 'PRIEST', 560, 250, 90, PAL.cream)}${label('b', 'MAYOR', 1360, 250, 90, PAL.gold)}${label('c', 'CANON OF THE CHURCH', 960, 980 - 40, 64)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1 }); rays('ry', t, 960, 600);
+  pose('k', t, { x: 960, y: GROUND - 50 * 3.6, scale: 3.6, talk: 1, point: .3 + .2 * Math.sin(t * 3), look: 4 * Math.sin(t * 2), smile: .5 });
+  popLabel('a', t, at('priest', 0, 1.4)); popLabel('b', t, .2); popLabel('c', t, at('canon', 0, T * .7));
+}
+</script></body></html>

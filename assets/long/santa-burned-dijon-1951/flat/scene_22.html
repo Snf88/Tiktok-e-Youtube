@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Archbishop Maurice Feltin of Paris denounces the legend from Notre-Dame; quote card. TRUE stamp (TIME, 7 Jan 1952).
+const RECUT = false;
+let h = svg() + `<g id="cam">${sky('#5A6A8A', '#C9C2B8')}<g transform="translate(1480 ${GROUND})">
+<rect x="-330" y="-560" width="200" height="560" fill="#C9C2B0"/><rect x="130" y="-560" width="200" height="560" fill="#C9C2B0"/><rect x="-130" y="-430" width="260" height="430" fill="#BDB6A4"/>
+<circle cy="-300" r="80" fill="#3A4A7A"/><path d="M-80 0 L-80 -120 Q0 -200 80 -120 L80 0 Z" fill="#4A2E1E"/>${[-300, -170, 170, 300].map(x => `<rect x="${x - 14}" y="-500" width="28" height="90" rx="14" fill="#4A4E5A"/>`).join('')}</g>
+${ground(GROUND, '#B9AE98', '#9E937C')}${bishop('fe', '#8A1A3A')}</g>
+<g transform="translate(520 560)">${quoteSvg('qu', ['DEBASES THE CHRISTIAN', 'MEANING OF CHRISTMAS'], '- Archbishop Maurice Feltin', 70, 1000)}</g>
+${label('n', 'ARCHBISHOP OF PARIS', 520, 130, 70, PAL.cream)}${stamp('s', 'TRUE', 1640, 140, 90)}<text id="src" x="1640" y="250" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#1B1B1B" opacity="0">TIME, 7 Jan 1952</text></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 });
+  pose('fe', t, { x: 1160, y: GROUND - 50 * 3.4, scale: 3.4, dir: -1, talk: 1, angry: .8, point: .5 + .4 * Math.abs(Math.sin(t * 4)) });
+  popLabel('n', t, at('Archbishop', 0, .3)); const q = at('debased', 0, T * .45); popLabel('qu', t, q);
+  popLabel('s', t, T - 1.6); opa('src', fade(t, T - 1.4));
+}
+</script></body></html>

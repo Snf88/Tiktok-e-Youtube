@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "Then he was set on fire." A torch touches the straw; a burst of flame and a flash.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A3448"/><rect id="glow" width="${W}" height="${H}" fill="#E2552D" opacity="0"/>${railings(0, W, GROUND, 330, '#14151C')}${ground(GROUND, '#5A4E5A', '#463C48')}
+<g transform="translate(960 ${GROUND - 6}) scale(.95)">${effigySvg('ef')}</g>${flamesSvg('fl', 9)}
+<g id="torch"><rect x="-10" y="0" width="20" height="200" rx="6" fill="#6B4A2A"/>${fireSvg('tf')}</g></g>${flashSvg('flash', '#FFD58A')}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .16 });
+  const f = at('fire', 0, 1.2), k = clamp((t - f) / 1.2);
+  place('torch', lerp(1500, 1040, ease(clamp((t - .1) / (f - .1)))), lerp(820, 700, ease(clamp((t - .1) / (f - .1)))), 1, -30); fire('tf', t);
+  flames('fl', t, 960, GROUND - 10, 260 + 120 * k, 380 * ease(k)); flash(t, f, 'flash', .5); opa('glow', .3 * k + .05 * Math.sin(t * 13));
+  burn('ef', k * .3);
+}
+</script></body></html>

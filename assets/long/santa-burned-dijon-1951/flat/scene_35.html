@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// For them, Christmas had to be Jesus' birthday and nothing else: Santa's figure fades and the nativity takes the light.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#1E2440"/>${stars(50, 500)}${raysSvg('ry', 960, 640, 18, 1200, '#F2B632', .14)}
+<g transform="translate(960 ${GROUND}) scale(1.4)">${nativitySvg('nat')}</g>${ground(GROUND, '#2A3046', '#222738')}<g id="sg">${santa('sa')}</g></g>
+${label('l', 'THE BIRTHDAY OF JESUS', 960, 130, 80)}${label('l2', 'AND NOTHING ELSE', 960, 250, 60, PAL.cream, false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 }); twinkle(t); rays('ry', t, 960, 640);
+  const n = at('nothing', 0, T * .7); pose('sa', t, { x: lerp(1500, 2200, ease(clamp((t - n) / 1.2))), y: GROUND - 50 * 2.4, scale: 2.4, walk: t > n ? 1.6 : 0, look: -8 }); opa('sg', 1 - fade(t, n + .6, .6));
+  popLabel('l', t, at('birthday', 0, 1.5)); popLabel('l2', t, n);
+}
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The church tried to kill a myth and gave him the most famous comeback in Christmas history: Santa on a stage, spotlights, a cheering crowd.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#1A1E2E"/>${raysSvg('ry', 960, 560, 20, 1300, '#F2B632', .1)}${spotSvg('s1', 760, 700, 300)}${spotSvg('s2', 1160, 700, 300)}
+<rect x="360" y="700" width="1200" height="60" fill="#8A2A22"/><rect x="360" y="760" width="1200" height="${H}" fill="#5A1A1A"/>${santa('sa')}${crowd('k', 12, 0, 0, 0, 1.6, 2)}${confettiSvg(40)}</g>
+${label('l', 'THE GREATEST COMEBACK', 960, 110, 90)}${label('l2', 'IN CHRISTMAS HISTORY', 960, 215, 54, PAL.cream, false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 }); rays('ry', t, 960, 560);
+  pose('sa', t, { x: 960 + 60 * Math.sin(t * 1.5), y: 700 - 50 * 2.4, scale: 2.4, smile: 1, point: .9 + .1 * Math.sin(t * 8), look: 6 * Math.sin(t * 3) });
+  crowdPose('k', 12, t, 100, 1820, GROUND + 40 - 50 * 1.6, 1.6, { cheer: 1, smile: 1, dir: 1 });
+  const c = at('comeback', 0, T * .6); confetti(t, c, 960, 400); popLabel('l', t, c - .2); popLabel('l2', t, c + .3);
+}
+</script></body></html>

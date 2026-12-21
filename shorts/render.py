@@ -34,7 +34,8 @@ def scene_clip(img: Path, seconds: float, cfg: dict, out: Path, index: int, grap
     anim = None
     if flat:
         from .flat import render_scene
-        anim = render_scene(flat, seconds, cfg, out.with_name(out.stem + "_flat.mp4"), words)
+        # A flat scene filmed ahead of time (an .mp4, e.g. rendered in parallel by longform) is used as it is.
+        anim = flat if flat.suffix == ".mp4" else render_scene(flat, seconds, cfg, out.with_name(out.stem + "_flat.mp4"), words)
     if not anim and v.get("animation") == "parallax":
         try:
             from .animate import animate

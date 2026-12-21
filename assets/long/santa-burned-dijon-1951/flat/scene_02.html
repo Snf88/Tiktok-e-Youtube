@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "And they watched him burn." Fire climbs the effigy, the light turns orange, the children recoil. TRUE stamp.
+const RECUT = 1.6;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A2238"/><rect id="glow" width="${W}" height="${H}" fill="#E2552D" opacity="0"/>
+<g transform="translate(960 ${GROUND + 40}) scale(1.15)" opacity=".55">${cathedralSvg('cat', '#6A5A60')}</g>${ground(GROUND, '#5A4E5A', '#463C48')}
+${effigySvg('ef')}${smokeSvg(12)}${flamesSvg('fl', 11)}${crowd('k', 8, 0, 0, 0, 1.7, 5)}</g>
+${stamp('s', 'TRUE', 1560, 220, 120)}<text id="src" x="1560" y="340" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="36" fill="${PAL.cream}" opacity="0">France-Soir, 24 Dec 1951</text></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .12 });
+  const k = clamp((t - .4) / (T * .8));
+  place('ef', 960, 820, 1.05, 2 * Math.sin(t * 3)); burn('ef', k * .8);
+  flames('fl', t, 960, 840, 380 + 200 * k, 120 + 520 * ease(k)); smoke(t, 960, 500, k);
+  opa('glow', .1 + .25 * k + .05 * Math.sin(t * 12));
+  crowdPose('k', 8, t, 160, 1760, GROUND - 40, 1.7, { shock: clamp(k * 2), look: -16 });
+  for (let i = 0; i < 8; i++) { const g = $('k' + i); if (g) g.setAttribute('transform', g.getAttribute('transform').replace(/translate\(([-\d.]+)/, (m, x) => `translate(${+x + (i < 4 ? -1 : 1) * 60 * ease(k)}`)); }
+  popLabel('s', t, T * .55); opa('src', fade(t, T * .6));
+}
+</script></body></html>

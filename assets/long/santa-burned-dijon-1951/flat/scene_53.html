@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Christmas Eve, 24 December: the people of Dijon in the square look up, one after another, pointing at the sky.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam">${sky('#2A3A6A', '#8A8AB0')}${stars(30, 300)}${dijon(GROUND)}${ground()}${crowd('k', 12, 0, 0, 0, 1.7, 1)}${snowSvg(60)}</g>
+${label('d', '24 DECEMBER', 960, 140, 110)}${label('d2', 'CHRISTMAS EVE', 960, 270, 60, PAL.cream, false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 }); twinkle(t); snow(t, -20, 90);
+  const u = at('looked', 0, T * .6);
+  for (let i = 0; i < 12; i++) { const k = fade(t, u - .4 + i * .08, .3);
+    pose('k' + i, t, { x: 120 + i * 150, y: GROUND - 50 * 1.7 + (i % 3) * 14, scale: 1.7 - (i % 3) * .05, dir: i % 2 ? -1 : 1, look: -32 * k, point: k * (i % 3 === 0 ? 1 : 0), shock: k * .5, phase: i, walk: k ? 0 : .8 }); }
+  popLabel('d', t, at('twenty', 0, .4)); popLabel('d2', t, at('Christmas', 0, 1.4));
+}
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "They had come to see Father Christmas." The straw Father Christmas rises above the crowd on poles; the children cheer.
+const RECUT = 2.2;
+let h = svg() + `<g id="cam">${sky('#7A88A8', '#E0CDB5')}<g transform="translate(960 ${GROUND + 40}) scale(1.15)">${cathedralSvg('cat')}</g>${ground()}
+<rect id="pole1" width="14" height="420" fill="#6B4A2A"/><rect id="pole2" width="14" height="420" fill="#6B4A2A"/>${effigySvg('ef')}
+${crowd('k', 12, 0, 0, 0, 1.6, 3)}${snowSvg(60)}</g>${label('n', 'FATHER CHRISTMAS', 960, 140, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); snow(t, -20, 110);
+  const up = back(clamp((t - .3) / 1.2)), y = lerp(1300, 760, up), sway = 3 * Math.sin(t * 2.2);
+  place('ef', 960, y, 1.05, sway); place('pole1', 870, y - 120, 1, sway); place('pole2', 1040, y - 120, 1, sway);
+  crowdPose('k', 12, t, 200, 1720, GROUND - 60, 1.6, { cheer: up, smile: 1, look: -14 });
+  popLabel('n', t, at('Father', 0, 1));
+}
+</script></body></html>

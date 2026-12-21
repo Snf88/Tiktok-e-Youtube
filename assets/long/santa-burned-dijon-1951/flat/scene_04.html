@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "And the strangest part is what happened the next day." The calendar flips 23 -> 24; a mysterious figure appears on a rooftop.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam">${sky('#101830', '#3A4870')}${stars(50, 600)}${dijon(GROUND, true)}${ground(GROUND, '#C9D3E2', '#AEB8C8')}
+<g id="sil" opacity="0">${santa('sa')}</g>${calendarSvg('c1', 'DEC', '23')}${calendarSvg('c2', 'DEC', '24', '#2F5E3A')}${qmarkSvg('q')}</g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1 }); twinkle(t);
+  const f = clamp((t - 1.4) / .5); place('c1', 560, 470, 1.2); const c1 = $('c1'); c1.setAttribute('transform', `translate(560 ${470 + 900 * f * f}) rotate(${f * 40}) scale(1.2)`);
+  place('c2', 560, 470, 1.2); $('c2').setAttribute('opacity', fade(t, 1.4, .2));
+  const g = $('sil'); g.setAttribute('opacity', fade(t, T * .5, .6)); g.setAttribute('style', 'filter:brightness(0.15)');
+  pose('sa', t, { x: 1220, y: 360, scale: 1.4, point: .5 + .5 * Math.sin(t * 5), look: 0 });
+  pop('q', t, T * .6, 1420, 330, .7, 6 * Math.sin(t * 3));
+}
+</script></body></html>

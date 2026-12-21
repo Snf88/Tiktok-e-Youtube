@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// A priest, mayor of a city where priests had just burned Father Christmas: Kir on the town hall steps, the cathedral smoking behind.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam">${sky('#6E7FA3', '#C9B9A8')}<g transform="translate(420 ${GROUND}) scale(.75)">${cathedralSvg('c')}</g>${smokeSvg(10)}
+<g transform="translate(1400 ${GROUND}) scale(.9)">${townHallSvg('th')}</g>${ground(GROUND, '#BFB6A4', '#A69C88')}${kir('k')}</g>
+${label('a', 'A PRIEST', 1400, 140, 80, PAL.cream)}${label('b', 'PRIESTS BURNED SANTA', 420, 140, 64, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); smoke(t, 420, 600, .7, 200);
+  pose('k', t, { x: 1250, y: GROUND - 50 * 3, scale: 3, dir: -1, look: -8 + 4 * Math.sin(t * 2), angry: .4 });
+  popLabel('a', t, .2); popLabel('b', t, at('burned', 0, T * .6));
+}
+</script></body></html>

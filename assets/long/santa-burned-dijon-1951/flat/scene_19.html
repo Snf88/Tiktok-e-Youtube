@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// France already had gift-bringers: the Christ Child (Petit Jésus) in a glowing nativity, and Saint Nicholas in the east in early December.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#1E2440"/>${stars(40, 400)}
+<g id="L">${raysSvg('ry', 560, 600, 16, 700, '#F2B632', .14)}<g transform="translate(560 ${GROUND - 40}) scale(1.1)">${nativitySvg('nat')}</g></g>
+<g id="R" opacity="0"><rect x="1180" y="240" width="560" height="${GROUND - 240}" fill="#2A3058"/>${calendarSvg('cal', 'DEC', '6', '#B71F27')}
+${person('n', { coat: '#B71F27', trousers: '#B71F27', dress: true, hat: 'mitre' }).replace(/<\/g><\/g>$/, BEARD + '</g></g>')}</g>${ground(GROUND, '#2A3046', '#222738')}</g>
+${label('l1', 'PETIT JÉSUS', 560, 130, 90)}${label('l2', 'SAINT NICHOLAS · EAST', 1460, 130, 64, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); twinkle(t); rays('ry', t, 560, 600); const hl = document.querySelector('.halo'); if (hl) hl.setAttribute('opacity', .4 + .3 * Math.sin(t * 3));
+  const e = at('east', 0, T * .6); opa('R', fade(t, e - .3, .4)); place('cal', 1600, 470, .7, 6 * Math.sin(t * 2));
+  pose('n', t, { x: 1340, y: GROUND - 50 * 2.4, scale: 2.4, walk: 0, point: .5 + .3 * Math.sin(t * 4), smile: .5 });
+  popLabel('l1', t, at('Petit', 0, at('Christ', 0, 2))); popLabel('l2', t, e);
+}
+</script></body></html>

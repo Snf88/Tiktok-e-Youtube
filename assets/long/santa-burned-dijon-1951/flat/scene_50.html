@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "Not by the Germans. Not by his own superiors. And certainly not by the priests of his own city." Three panels, each crossed out.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#24324A"/>
+${[0, 1, 2].map(i => `<g id="p${i}" opacity="0"><rect x="${60 + i * 620}" y="200" width="560" height="620" rx="20" fill="${['#4A4E3A', '#4A2A4E', '#2A2A30'][i]}" stroke="${PAL.cream}" stroke-width="8"/>
+<path id="x${i}" d="M${120 + i * 620} 260 L${560 + i * 620} 760 M${560 + i * 620} 260 L${120 + i * 620} 760" stroke="${PAL.red}" stroke-width="26" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></g>`).join('')}
+${person('g', { coat: '#5E6B4A', trousers: '#4A5638', hat: 'helmet', hatColor: '#4A5638' })}${bishop('b', '#6A2A6E')}${priest('pr')}${kir('k')}</g>
+${['THE GERMANS', 'HIS SUPERIORS', 'THE PRIESTS'].map((w, i) => label('w' + i, w, 340 + i * 620, 900, 56, PAL.cream)).join('')}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .04 });
+  const a = [at('Germans', 0, 1.4), at('superiors', 0, 3), at('priests', 0, 5)];
+  a.forEach((s, i) => { opa('p' + i, fade(t, s - .4)); ink('x' + i, clamp((t - s - .2) / .3)); popLabel('w' + i, t, s - .3); });
+  pose('g', t, { x: 340, y: 760 - 50 * 2.5, scale: 2.5, angry: 1, point: .4 }); opa('g', fade(t, a[0] - .4));
+  pose('b', t, { x: 960, y: 760 - 50 * 2.5, scale: 2.5, angry: 1, point: .6 + .3 * Math.sin(t * 9) }); opa('b', fade(t, a[1] - .4));
+  pose('pr', t, { x: 1580, y: 760 - 50 * 2.5, scale: 2.5, angry: 1, talk: 1 }); opa('pr', fade(t, a[2] - .4));
+  pose('k', t, { x: lerp(-200, 2100, t / T), y: GROUND + 60 - 50 * 1.6, scale: 1.6, walk: 1.8, smile: 1 });
+}
+</script></body></html>

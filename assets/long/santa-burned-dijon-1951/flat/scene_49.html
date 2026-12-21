@@ -1,0 +1,22 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Khrushchev visits Dijon; Kir's superiors wag a finger (forbidden). Kir later shakes his hand in Paris (Eiffel Tower) and Moscow (onion domes). TRUE.
+const RECUT = false;
+const KH = id => person(id, { coat: '#4A4E5A', trousers: '#3A3E4A', hat: 'none', skin: '#F0C9A0' });
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#C9B79A"/>
+<g id="A">${ground(GROUND, '#8A7A66', '#6E604E')}${bishop('bi', '#6A2A6E')}${kir('k1')}${stamp('no', 'FORBIDDEN', 960, 220, 100)}</g>
+<g id="B" opacity="0"><rect width="${W}" height="${H}" fill="#9FC3E0"/><path d="M500 ${GROUND} L560 200 L620 ${GROUND} M520 600 L600 600 M540 400 L580 400" stroke="#6A5A4A" stroke-width="22" fill="none"/>
+<g fill="#D9C08A"><path d="M1300 ${GROUND} L1300 500 L1500 500 L1500 ${GROUND} Z"/><path d="M1290 500 Q1400 330 1510 500 Z" fill="#C8202A"/><path d="M1400 330 L1400 290" stroke="${PAL.gold}" stroke-width="8"/></g>
+<text x="560" y="140" text-anchor="middle" font-family="Anton" font-size="70" fill="${PAL.ink}">PARIS</text><text x="1400" y="140" text-anchor="middle" font-family="Anton" font-size="70" fill="${PAL.ink}">MOSCOW</text>
+${ground(GROUND, '#BFB6A4', '#A69C88')}${kir('k2')}${KH('kh')}</g></g>${label('n', 'KHRUSHCHEV', 1100, 940, 64, PAL.cream)}${stamp('s', 'TRUE', 1650, 220, 80)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  const f = at('forbade', 0, T * .35), g = at('anyway', 0, T * .6) - .4, sw = fade(t, g, .3); opa('A', 1 - sw); opa('B', sw);
+  pose('bi', t, { x: 1300, y: GROUND - 50 * 3, scale: 3, dir: -1, angry: 1, talk: 1, point: fade(t, f) * (.8 + .2 * Math.sin(t * 12)) });
+  pose('k1', t, { x: 640, y: GROUND - 50 * 3, scale: 3, angry: fade(t, f), look: -4 }); popLabel('no', t, f + .2, g);
+  const k = ease(clamp((t - g) / 1.4));
+  pose('k2', t, { x: lerp(500, 880, k), y: GROUND - 50 * 2.8, scale: 2.8, walk: k < 1 ? 1.6 : 0, smile: 1, point: fade(k, .9) * .55 });
+  pose('kh', t, { x: lerp(1500, 1060, k), y: GROUND - 50 * 2.8, scale: 2.8, dir: -1, walk: k < 1 ? 1.6 : 0, smile: 1, point: fade(k, .9) * .55 });
+  popLabel('n', t, g + .4); popLabel('s', t, T - 1.4);
+}
+</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Not a legend: newspaper pages spin in one after another (France, TIME, New York), then a book (the essay). TRUE stamp.
+const RECUT = 3;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A4A5E"/>${raysSvg('ry', 960, 540, 18, 1300, '#FFFFFF', .06)}
+${newspaperSvg('p1', 'FRANCE-SOIR', ['LE PÈRE NOËL', 'BRÛLÉ À DIJON'], 760, 560, 70)}
+${newspaperSvg('p2', 'TIME', ['FRANCE:', 'SANTA BURNED'], 700, 560, 74)}
+${newspaperSvg('p3', 'The New York Times', ['SANTA BURNED', 'IN DIJON'], 760, 560, 70)}
+<g id="bk"><rect x="-220" y="-300" width="440" height="600" rx="12" fill="#B71F27"/><rect x="-190" y="-270" width="380" height="540" rx="6" fill="none" stroke="${PAL.gold}" stroke-width="6"/>
+<text x="0" y="-120" text-anchor="middle" font-family="Georgia, serif" font-size="58" fill="${PAL.gold}">ESSAY</text><text x="0" y="-30" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="${PAL.cream}">on the burning of</text>
+<text x="0" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="${PAL.cream}">Father Christmas</text></g></g>
+${stamp('s', 'TRUE', 960, 900, 120)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); rays('ry', t, 960, 540);
+  spinIn('p1', t, at('front', 0, 1.6) - .6, 520, 430, .9); spinIn('p2', t, at('TIME', 0, 4) - .5, 980, 470, .9);
+  spinIn('p3', t, at('York', 0, 6.5) - .6, 1420, 440, .9);
+  const b = at('thinkers', 0, 9) - .4; pop('bk', t, b, 960, 470, .95, -4 + 2 * Math.sin(t * 2));
+  ['p1', 'p2', 'p3'].forEach((id, i) => { if (t > b) { const g = $(id); g.setAttribute('opacity', 1 - .6 * fade(t, b, .4)); } });
+  popLabel('s', t, at('essay', 0, 12));
+}
+</script></body></html>

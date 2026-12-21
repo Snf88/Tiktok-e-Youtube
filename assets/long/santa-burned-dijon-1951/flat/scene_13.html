@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Saint Nicholas, a 4th-century bishop in Myra, secretly drops a bag of gold through a window at night.
+const RECUT = 2.6;
+let h = svg() + `<g id="cam">${sky('#121A36', '#3A3A6A')}${stars(60, 500)}<circle cx="1600" cy="180" r="80" fill="#F5ECD7"/>
+${[0, 1, 2].map(i => `<rect x="${200 + i * 520}" y="${420 + (i % 2) * 60}" width="420" height="${GROUND - 420 - (i % 2) * 60}" fill="${['#D9C9A0', '#CDBB90', '#E2D3AE'][i]}"/><rect x="${180 + i * 520}" y="${400 + (i % 2) * 60}" width="460" height="30" fill="#B8A478"/>`).join('')}
+<rect x="1060" y="560" width="120" height="150" fill="#F2C14E"/><rect x="1060" y="560" width="120" height="150" fill="none" stroke="#5A3A22" stroke-width="10"/>
+${ground(GROUND, '#B8A478', '#9E8A60')}${person('n', { coat: '#B71F27', trousers: '#B71F27', dress: true, hat: 'mitre', front: `<path d="M-6 -72 L6 -72 L4 6 L-4 6 Z" fill="${PAL.gold}"/>` }).replace(/<\/g><\/g>$/, BEARD + '</g></g>')}
+<g id="bag"><path d="M-30 0 Q-40 -50 -10 -60 L10 -60 Q40 -50 30 0 Z" fill="#C9A23A"/><rect x="-14" y="-70" width="28" height="12" fill="#8A6A2A"/></g></g>
+${label('l', 'SAINT NICHOLAS', 960, 130, 100)}${label('l2', '4TH CENTURY · MYRA', 960, 250, 60, PAL.cream, false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); twinkle(t);
+  const g = at('gifts', 0, T * .7), k = ease(clamp((t - .2) / (g - .2)));
+  pose('n', t, { x: lerp(500, 980, k), y: GROUND - 50 * 2.4, scale: 2.4, walk: k < 1 ? 1.2 : 0, point: fade(t, g - .3, .4) * .9, look: -6 });
+  const th = clamp((t - g) / .7); place('bag', lerp(1040, 1120, th), lerp(660, 640 - 140 * Math.sin(th * Math.PI) + 40 * th, th), 1.2 * (1 - .6 * fade(th, .8, .2)), th * 200);
+  opa('bag', t < g - .4 ? 0 : 1 - fade(th, .9, .1));
+  popLabel('l', t, at('Nicholas', 0, 2)); popLabel('l2', t, at('fourth', 0, 3));
+}
+</script></body></html>

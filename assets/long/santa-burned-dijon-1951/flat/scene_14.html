@@ -1,0 +1,22 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Children put out shoes and find presents on his feast day; then a Dutch ship sails to New York with Sinterklaas aboard.
+const RECUT = false;
+let h = svg() + `<g id="cam"><g id="a"><rect width="${W}" height="${H}" fill="#C9A27A"/>${room('#B98F68', '#7A5A3A', 760)}
+${[0, 1, 2].map(i => `<g transform="translate(${560 + i * 400} 760)"><path d="M-60 0 L-60 -40 Q-60 -60 -30 -60 L20 -60 Q60 -50 70 0 Z" fill="${['#8A2A22', '#2D5D8C', '#2F5E3A'][i]}"/>
+<g class="gift" data-p="${i}"><rect x="-40" y="-130" width="80" height="70" fill="${PAL.gold}"/><rect x="-6" y="-130" width="12" height="70" fill="#C8202A"/></g></g>`).join('')}
+${person('c1', KID(1))}${person('c2', KID(4))}</g>
+<g id="b" opacity="0">${sky('#8FB6D9', '#E8EEF2', 'sk2')}<path d="${wave(820, 14, 300, 0)}" fill="#2E6E9E"/>
+${[0, 1, 2, 3, 4].map(i => `<rect x="${1300 + i * 110}" y="${560 - (i * 47 % 160)}" width="90" height="${260 + (i * 47 % 160)}" fill="#7A8AA0"/>`).join('')}
+${barqueSvg('bq', '#F2EAD8', 3)}<text x="1500" y="520" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="64" fill="#2A3A5A">NEW YORK</text></g></g>
+${label('l', 'SINTERKLAAS', 960, 140, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  const d = at('Dutch', 0, T * .45), k = fade(t, d - .3, .4); opa('b', k); opa('a', 1 - k);
+  document.querySelectorAll('.gift').forEach(e => { const i = +e.dataset.p, a = .6 + i * .5; e.setAttribute('opacity', fade(t, a, .2)); e.setAttribute('transform', `translate(0 ${-30 * Math.max(0, 1 - (t - a) * 3)})`); });
+  pose('c1', t, { x: 300, y: 760 - 50 * 2.2, scale: 2.2, smile: 1, point: .6 + .3 * Math.sin(t * 6), shock: .2 });
+  pose('c2', t, { x: 1720, y: 760 - 50 * 2, scale: 2, dir: -1, smile: 1, point: .5 + .4 * Math.sin(t * 6 + 1) });
+  barque('bq', t, lerp(200, 1050, clamp((t - d) / (T - d))), 830, .9);
+  popLabel('l', t, at('Sinterklaas', 0, d + .5));
+}
+</script></body></html>

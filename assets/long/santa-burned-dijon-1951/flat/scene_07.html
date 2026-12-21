@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The Marshall Plan: a ship crosses the Atlantic from the USA to France on a dotted route; crates pop out on arrival.
+const RECUT = false;
+let h = svg() + `<g id="cam">${atlanticSvg('m')}<path id="route" d="M420 330 Q900 160 1440 420" stroke="${PAL.cream}" stroke-width="10" stroke-dasharray="1" pathLength="1" fill="none" stroke-linecap="round"/>
+${shipSvg('sh', '#3A5A8A', PAL.cream)}${['DOLLARS', 'TRACTORS', 'JAZZ', 'NYLONS'].map((w, i) => `<g id="cr${i}" opacity="0">${crateSvg(w)}</g>`).join('')}</g>
+${label('l', 'MARSHALL PLAN', 960, 860, 110)}${label('y', '1948-1952', 960, 990, 60, PAL.cream, false)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 });
+  const a = at('across', 0, .5), b = at('pouring', 0, T * .6), k = ease(clamp((t - a) / (b - a + 1.5)));
+  ink('route', k); const p = $('route').getPointAtLength(k * $('route').getTotalLength());
+  ship('sh', t, p.x, p.y + 30, .55);
+  const d = at('American', 0, 3), m = [at('money', 0, d), at('machines', 0, d + .6), at('habits', 0, d + 1.2), at('Europe', 0, d + 1.8)];
+  m.forEach((s, i) => pop('cr' + i, t, s, 1300 + (i % 2) * 190 - 60, 640 + Math.floor(i / 2) * 150 - 120, .9, (i % 2 ? 6 : -6)));
+  popLabel('l', t, at('Marshall', 0, 2)); popLabel('y', t, at('Marshall', 0, 2) + .4);
+}
+</script></body></html>

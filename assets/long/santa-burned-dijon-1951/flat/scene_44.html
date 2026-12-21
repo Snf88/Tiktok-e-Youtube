@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The mayor, Félix Kir, steps into the light: elderly priest, round glasses, tricolour sash. Name card.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2D5D8C"/>${raysSvg('ry', 960, 560, 18, 1200, '#FFFFFF', .12)}${ground(GROUND, '#24324A', '#1E2A40')}
+<g transform="translate(1500 ${GROUND})" opacity=".9">${townHallSvg('th')}</g>${kir('k')}${confettiSvg(30)}</g>
+${label('l', 'FÉLIX KIR', 520, 420, 130)}${label('l2', 'MAYOR OF DIJON 1945-1968', 520, 590, 56, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1 }); rays('ry', t, 960, 560);
+  pose('k', t, { x: 1080, y: GROUND - 50 * 3.8, scale: 3.8, dir: -1, smile: 1, point: .8 + .1 * Math.sin(t * 5), look: 3 * Math.sin(t * 2) });
+  confetti(t, .3, 1080, 500); popLabel('l', t, at('Kir', 0, .6)); popLabel('l2', t, at('Kir', 0, .6) + .4);
+}
+</script></body></html>

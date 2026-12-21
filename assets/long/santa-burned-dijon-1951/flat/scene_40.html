@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// A weekly's cover as a courtroom: a judge bangs the gavel; Santa stands in the dock: "Accused Father Christmas, rise!"
+const RECUT = 2.4;
+let h = svg() + `<g id="cam">${room('#6B4A2A', '#4A3020', 860)}${person('jd', { coat: '#B71F27', trousers: '#1B1B1B', dress: true, hat: 'top', hatColor: '#1B1B1B' })}<rect x="1180" y="420" width="520" height="440" fill="#8A5A2A"/><rect x="1160" y="400" width="560" height="40" fill="#A06A34"/>
+<g id="gv"><rect x="-8" y="0" width="16" height="110" fill="#5A3A22"/><rect x="-50" y="-30" width="100" height="44" rx="8" fill="#6B4A2A"/></g>
+<rect x="260" y="640" width="440" height="220" fill="#8A5A2A"/><rect x="240" y="620" width="480" height="30" fill="#A06A34"/>${santa('sa')}</g>
+${label('l', '"ACCUSÉ PÈRE NOËL, LEVEZ-VOUS !"', 960, 140, 76, PAL.gold)}<text id="tr" x="960" y="250" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="44" fill="${PAL.cream}" opacity="0">"Accused Father Christmas, rise!"</text></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 });
+  pose('jd', t, { x: 1440, y: 470, scale: 2, dir: -1, angry: 1, talk: 1, point: .4 });
+  const r = at('rise', 0, T * .7), bang = Math.abs(Math.sin(t * 5)); place('gv', 1260, 300 + 40 * bang, 1.2, -30 + 40 * bang);
+  pose('sa', t, { x: 480, y: lerp(640 - 50 * 2.6 + 120, 640 - 50 * 2.6 + 20, ease(clamp((t - r) / .6))), scale: 2.6, shock: .5, look: 4 });
+  popLabel('l', t, at('Accused', 0, T * .5)); opa('tr', fade(t, at('Accused', 0, T * .5) + .5));
+}
+</script></body></html>

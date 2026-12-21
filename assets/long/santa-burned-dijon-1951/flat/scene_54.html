@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// On the town hall roof, there he was: the camera rises up the façade and finds Father Christmas waving on the roof.
+const RECUT = false;
+let h = svg() + `<g id="cam"><g id="tilt"><rect y="-900" width="${W}" height="${H + 1400}" fill="#2A3A6A"/>${stars(40, 300)}
+<g transform="translate(960 ${GROUND + 500})">${townHallSvg('th')}</g>${ground(GROUND + 500, '#C9D3E2', '#AEB8C8')}${santa('sa')}${spotSvg('sp', 760, GROUND + 500 - 560, 260)}</g></g>
+${label('l', 'THE TOWN HALL ROOF', 960, 140, 90, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  const k = ease(clamp(t / (T * .7))); $('tilt').setAttribute('transform', `translate(0 ${lerp(-560, -170, k)})`);
+  pose('sa', t, { x: 760, y: GROUND + 500 - 560 - 50 * 2.2, scale: 2.2, point: .9 + .1 * Math.sin(t * 8), smile: 1, look: 6 * Math.sin(t * 3) });
+  popLabel('l', t, at('roof', 0, 1));
+}
+</script></body></html>

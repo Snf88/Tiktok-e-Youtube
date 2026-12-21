@@ -1,0 +1,19 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Myth-buster: Santa in red appears in an old (pre-1931) picture; a calendar marks 1931; posters multiply around the world.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#24324A"/>
+<g id="old"><rect x="-260" y="-340" width="520" height="680" fill="#E8D9B0" stroke="#8A6A3A" stroke-width="16"/><rect x="-220" y="-300" width="440" height="560" fill="#D9C79A"/>${santa('s1')}
+<text x="0" y="310" text-anchor="middle" font-family="Georgia, serif" font-size="40" fill="#5A4A2A">before 1931</text></g>
+<g id="globe"><circle r="230" fill="#2E6E9E"/><path d="M-160 -100 Q-60 -170 0 -120 Q40 -40 -40 0 Q-120 40 -170 0 Z M40 40 Q140 0 180 60 Q150 150 70 160 Q20 110 40 40 Z" fill="#E3D3A8"/></g>
+${Array.from({ length: 8 }, (_, i) => `<g id="po${i}" opacity="0"><rect x="-70" y="-95" width="140" height="190" fill="#C8202A" stroke="${PAL.cream}" stroke-width="6"/><circle cy="-30" r="34" fill="${PAL.skin}"/><path d="M-30 -18 Q0 40 30 -18 Z" fill="#FFFFFF"/><path d="M-34 -50 Q0 -100 40 -60 Z" fill="#FFFFFF"/><g transform="translate(40 90)">${bottleSvg(.35)}</g></g>`).join('')}
+</g>${stamp('s', 'WONKY', 960, 150, 110, PAL.gold)}${label('y', 'FROM 1931', 1460, 900, 90)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); popLabel('s', t, .2);
+  const b = at('But', 0, T * .45), k = ease(clamp((t - b) / .8));
+  place('old', lerp(960, 420, k), 560, lerp(1, .8, k), -3); pose('s1', t, { x: 0, y: 160, scale: 2, point: .5 + .3 * Math.sin(t * 5), smile: 1 });
+  const g = $('globe'); g.setAttribute('opacity', k); g.setAttribute('transform', `translate(1300 520) rotate(${t * 20}) scale(${.4 + .6 * k})`);
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + t * .3; pop('po' + i, t, b + .8 + i * .25, 1300 + 330 * Math.cos(a), 520 + 300 * Math.sin(a), .75, 10 * Math.sin(a)); }
+  popLabel('y', t, at('1931', 0, b + .5));
+}
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// WWII: Kir opens a door for escaping prisoners; DEATH SENTENCE stamps x2; slow-motion bullet stopped by his wallet. TRUE.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2E3238"/><g id="A">${room('#4A4E56', '#2A2C30', 860)}<rect x="300" y="300" width="260" height="560" fill="#FFF3C4"/><g id="dr"><rect width="260" height="560" fill="#5A3A22"/></g>
+${kir('k')}${[0, 1, 2].map(i => person('pr' + i, { coat: '#6A6A5A', hat: 'cap', hatColor: '#4A4A3A' })).join('')}</g>
+<g id="B" opacity="0"><rect width="${W}" height="${H}" fill="#1E1E24"/><g id="wl"><rect x="-90" y="-60" width="180" height="120" rx="14" fill="#6B4A2A"/><rect x="-80" y="-50" width="160" height="10" fill="#8A6A3A"/></g>
+<g id="bu"><path d="M0 -14 L50 -14 Q80 0 50 14 L0 14 Z" fill="#C9A23A"/>${Array.from({ length: 5 }, (_, i) => `<line x1="${-30 - i * 40}" y1="${-10 + i * 5}" x2="${-60 - i * 50}" y2="${-10 + i * 5}" stroke="#FFFFFF" stroke-width="4" opacity="${.6 - i * .1}"/>`).join('')}</g>
+<text x="960" y="200" text-anchor="middle" font-family="Anton" font-size="80" fill="${PAL.cream}">1944</text></g></g>
+${stamp('s1', 'DEATH SENTENCE', 1340, 260, 70)}${stamp('s2', 'DEATH SENTENCE', 1380, 400, 70, PAL.red, 6)}${stamp('s', 'TRUE', 1650, 900, 90)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  const o = ease(clamp((t - .3) / .6)); $('dr').setAttribute('transform', `translate(300 300) scale(${1 - .85 * o} 1)`);
+  pose('k', t, { x: 700, y: 860 - 50 * 3 + 20, scale: 3, dir: -1, point: .9, look: -5, talk: 1 });
+  for (let i = 0; i < 3; i++) { const k = clamp((t - .8 - i * .5) / 2.2); pose('pr' + i, t, { x: lerp(430, 2100, k), y: 860 - 50 * 2.6 + 20, scale: 2.6, walk: k > 0 && k < 1 ? 2.4 : 0, phase: i }); opa('pr' + i, k > 0 ? 1 : 0); }
+  const d = at('death', 0, T * .35), w = at('wallet', 0, T * .7) - 1.6;
+  popLabel('s1', t, d, w - .3); popLabel('s2', t, d + .5, w - .3);
+  const sw = fade(t, w - .3, .3); opa('B', sw); opa('A', 1 - sw);
+  const bk = clamp((t - w) / 1.4); place('wl', 1120, 560, 1.4, 6 * Math.sin(t)); place('bu', lerp(-200, 1000, Math.min(1, bk * 1.05)), 560, 1.6 * (bk >= .95 ? .8 : 1));
+  if (bk >= .95) place('wl', 1120 + 6 * Math.sin(t * 40) * Math.exp(-(t - w - 1.33) * 4), 560, 1.4);
+  popLabel('s', t, T - 1.2);
+}
+</script></body></html>

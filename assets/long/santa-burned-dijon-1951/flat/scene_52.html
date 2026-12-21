@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "And Kir took the side of Father Christmas." Kir walks up to Santa and they shake hands; big ON SANTA'S SIDE label.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2F5E3A"/>${raysSvg('ry', 960, 600, 18, 1200, '#F2B632', .14)}${ground(GROUND, '#24452C', '#1E3A24')}${kir('k')}${santa('sa')}${confettiSvg(36)}</g>
+${label('l', "ON SANTA'S SIDE", 960, 150, 110)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1 }); rays('ry', t, 960, 600);
+  const k = ease(clamp((t - .2) / 1.2));
+  pose('k', t, { x: lerp(300, 840, k), y: GROUND - 50 * 3.2, scale: 3.2, walk: k < 1 ? 1.6 : 0, smile: 1, point: fade(k, .9) * (.55 + .05 * Math.sin(t * 12)) });
+  pose('sa', t, { x: 1110, y: GROUND - 50 * 3.2, scale: 3.2, dir: -1, smile: 1, point: fade(k, .9) * (.55 + .05 * Math.sin(t * 12)) });
+  confetti(t, 1.4, 960, 520); popLabel('l', t, 1.3);
+}
+</script></body></html>

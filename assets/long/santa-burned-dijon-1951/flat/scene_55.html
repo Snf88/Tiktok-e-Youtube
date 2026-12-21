@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Father Christmas, alive! Then the reveal: under the hood is a local firefighter (brass helmet). TRUE stamp (macommune.info).
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A3A6A"/>${stars(40, 400)}<rect x="0" y="700" width="${W}" height="${H - 700}" fill="#4A4E5C"/><path d="M0 700 L${W} 700" stroke="#3A3E4C" stroke-width="20"/>
+<g id="s1">${santa('sa')}</g><g id="f1" opacity="0">${firefighter('ff')}</g><g id="hatfly">${SANTA_HAT.replace(/<path/, '<path transform="translate(0 0)"')}</g>${confettiSvg(30)}</g>
+${label('a', 'ALIVE!', 420, 840, 120, PAL.gold)}${label('b', 'A LOCAL FIREFIGHTER', 1420, 840, 70, PAL.cream)}${stamp('s', 'TRUE', 1650, 200, 80)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08 });
+  const al = at('Alive', 0, 1.2), f = at('firefighter', 0, T * .6) - .5;
+  pose('sa', t, { x: 960, y: 700 - 50 * 3.4, scale: 3.4, smile: 1, point: .8 + .2 * Math.sin(t * 8) }); opa('s1', 1 - fade(t, f, .2));
+  pose('ff', t, { x: 960, y: 700 - 50 * 3.4, scale: 3.4, smile: 1, point: .6 + .3 * Math.sin(t * 6), look: 5 }); opa('f1', fade(t, f, .2));
+  const k = clamp((t - f) / 1); const g = $('hatfly'); g.setAttribute('opacity', t > f && k < 1 ? 1 : 0);
+  g.setAttribute('transform', `translate(${960 + 600 * k} ${700 - 50 * 3.4 - 300 * Math.sin(k * Math.PI) + 200 * k}) rotate(${k * 360}) scale(3.4)`);
+  confetti(t, al, 960, 300); popLabel('a', t, al); popLabel('b', t, f + .2); popLabel('s', t, T - 1.2);
+}
+</script></body></html>

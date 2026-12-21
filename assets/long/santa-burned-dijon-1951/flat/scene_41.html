@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Furious parents, confused children, newspapers taking sides: split screen PAGAN INVADER? vs FRIEND OF CHILDREN?
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#3A4A6E"/><g id="a">${ground(GROUND, '#4A5A7E', '#3E4C6E')}
+${person('m1', { coat: '#2D5D8C', hat: 'beret', hatColor: '#1E1E24' })}${person('m2', { coat: '#7A2E4A', dress: true, hat: 'bonnet', hatColor: '#3A2A1E' })}${person('c1', KID(3))}${qmarkSvg('q', PAL.cream)}</g>
+<g id="b" opacity="0"><rect width="960" height="${H}" fill="#8A2A22"/><rect x="960" width="960" height="${H}" fill="#2F5E3A"/>
+<g transform="translate(480 560) rotate(-4)">${newspaperSvg('n1', 'EDITORIAL', ['PAGAN', 'INVADER?'], 760, 560, 90)}</g><g transform="translate(1440 560) rotate(4)">${newspaperSvg('n2', 'EDITORIAL', ['FRIEND OF', 'CHILDREN?'], 760, 560, 90)}</g></g></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  pose('m1', t, { x: 520, y: GROUND - 50 * 3, scale: 3, angry: 1, talk: 1, point: .8 + .2 * Math.sin(t * 9) });
+  pose('m2', t, { x: 860, y: GROUND - 50 * 3, scale: 3, dir: -1, angry: 1, talk: 1, point: .7 + .3 * Math.sin(t * 9 + 1), phase: 2 });
+  pose('c1', t, { x: 1380, y: GROUND - 50 * 2, scale: 2, look: 10 * Math.sin(t * 2), shock: .3 }); pop('q', t, at('confused', 0, 1.6), 1500, 380, .6, 8 * Math.sin(t * 3));
+  const s = at('sides', 0, T * .4); opa('b', fade(t, s - .2, .3));
+}
+</script></body></html>
