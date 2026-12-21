@@ -59,12 +59,17 @@ jobs:
             L=$(python -c "import json;print(json.load(open('$R')).get('limit',0))")
             S=$(python -c "import json;print(str(json.load(open('$R')).get('send',False)).lower())")
             D=$(python -c "import json;print(','.join(map(str,json.load(open('$R')).get('redo',[]))))")
+            X=$(python -c "import json;print(str(json.load(open('$R')).get('send_existing',False)).lower())")
           fi
-          echo "folder=$F" >> "$GITHUB_OUTPUT"; echo "limit=$L" >> "$GITHUB_OUTPUT"; echo "send=$S" >> "$GITHUB_OUTPUT"; echo "redo=${D:-}" >> "$GITHUB_OUTPUT"
+          echo "folder=$F" >> "$GITHUB_OUTPUT"; echo "limit=$L" >> "$GITHUB_OUTPUT"; echo "send=$S" >> "$GITHUB_OUTPUT"; echo "redo=${D:-}" >> "$GITHUB_OUTPUT"; echo "existing=${X:-false}" >> "$GITHUB_OUTPUT"
           echo "slug=$(basename "$F")" >> "$GITHUB_OUTPUT"
       - name: Make the video
         run: |
           SEND=""; [ "${{ steps.pick.outputs.send }}" = "true" ] && SEND="--send"
+          if [ "${{ steps.pick.outputs.existing }}" = "true" ]; then
+            python -m shorts.longform "${{ steps.pick.outputs.folder }}" --release "long-${{ steps.pick.outputs.slug }}" --send-existing
+            exit 0
+          fi
           python -m shorts.longform "${{ steps.pick.outputs.folder }}" --limit "${{ steps.pick.outputs.limit }}" \
             --release "long-${{ steps.pick.outputs.slug }}" --redo "${{ steps.pick.outputs.redo }}" $SEND
         env:
@@ -75,7 +80,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
       - name: Keep the result in the video's release
-        if: success()
+        if: success() && steps.pick.outputs.existing != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

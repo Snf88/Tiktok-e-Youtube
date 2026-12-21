@@ -185,14 +185,44 @@ def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path, r
         from .flat import still
         still(flat_dir / "thumb.html", cfg, thumb, 2.0, (1920, 1080))
     if send:
-        from . import notify
-        if notify.configured():
-            part = f"primeiros {len(built)} cenas, {t:.0f} s" if limit else f"vídeo completo, {t / 60:.1f} min"
-            notify.send_video(str(out), f"Vídeo longo de Natal (teste, {part}): {spec['title']}",
-                              name="video-longo-teste.mp4")
-            if thumb.exists() and not limit:
-                notify.send_photo(str(thumb), "Capa do vídeo longo (16:9)")
+        part = f"teste, primeiras {len(built)} cenas, {t:.0f} s" if limit else f"vídeo completo, {t / 60:.1f} min"
+        _send(out, thumb, f"Vídeo longo de Natal ({part}): {spec['title']}", tag, full=not limit)
     return out
+
+
+TELEGRAM_MAX = 48 * 1024 * 1024  # bots can send files up to 50 MB
+
+
+def _send(video: Path, thumb: Path, caption: str, tag: str, full: bool) -> None:
+    """Video (a smaller 720p copy when it is over Telegram's limit), the cover, and the full-quality link."""
+    from . import notify
+    if not notify.configured():
+        return
+    send = video
+    if video.stat().st_size > TELEGRAM_MAX:
+        send = video.with_name("telegram.mp4")
+        secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                     str(video)], capture_output=True, text=True).stdout or 600)
+        kbps = int(TELEGRAM_MAX * 8 / 1024 * .92 / secs) - 128  # leave room for the audio
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", "scale=1280:-2", "-c:v", "libx264",
+                        "-preset", "veryfast", "-b:v", f"{kbps}k", "-maxrate", f"{kbps}k", "-bufsize", f"{2 * kbps}k",
+                        "-c:a", "aac", "-b:a", "128k", str(send)], check=True)
+    notify.send_video(str(send), caption, name="video-longo-natal.mp4" if full else "video-longo-teste.mp4")
+    if full and thumb.exists():
+        notify.send_photo(str(thumb), "Capa do vídeo longo (16:9, 1920x1080)")
+    if full and tag and os.environ.get("GITHUB_REPOSITORY"):
+        notify.send_text("Versão em alta qualidade (1920x1080) para descarregar: https://github.com/"
+                         f"{os.environ['GITHUB_REPOSITORY']}/releases/download/{tag}/final.mp4")
+
+
+def send_existing(folder: Path, tag: str, out_dir: Path) -> None:
+    """Sends the video already kept in the release (no new render)."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name in ("final.mp4", "thumbnail.jpg"):
+        _gh("release", "download", tag, "--pattern", name, "--dir", str(out_dir), "--clobber")
+    spec = json.loads((folder / "scenes.json").read_text())
+    _send(out_dir / "final.mp4", out_dir / "thumbnail.jpg", f"Vídeo longo de Natal (vídeo completo): {spec['title']}",
+          tag, full=True)
 
 
 def main() -> None:
@@ -203,7 +233,10 @@ def main() -> None:
     ap.add_argument("--release", default="")
     ap.add_argument("--out", default="output/long")
     ap.add_argument("--redo", default="", help="scene numbers (from 0) whose image is drawn again, e.g. 3,8")
+    ap.add_argument("--send-existing", action="store_true", help="send the video already in the release")
     a = ap.parse_args()
+    if a.send_existing:
+        return send_existing(ROOT / a.folder, a.release, ROOT / a.out)
     make(ROOT / a.folder, a.limit or None, a.send, a.release, ROOT / a.out,
          [int(x) for x in a.redo.split(",") if x.strip()])
 
