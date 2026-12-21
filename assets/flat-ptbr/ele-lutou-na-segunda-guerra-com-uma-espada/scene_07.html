@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #3', RECUT = true, EXPRESSIVE = true;
+// The two walk out of the town with a long line of prisoners, hands up; the counter climbs to 42 PRISIONEIROS.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1A2B"/><stop offset="1" stop-color="#2A3A5A"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(40, 500)}
+<g opacity=".85">${houses(900, ['#3A3550', '#33304A', '#403A58', '#2E2B44'])}</g><rect y="900" width="${W}" height="560" fill="#3A3248"/>
+${Array.from({ length: 9 }, (_, i) => person('p' + i, { coat: '#5A6270', trousers: '#3A3F48', hat: 'cap', hatColor: '#3A3F48' })).join('')}
+${person('c', { coat: '#6B6A3A', trousers: '#5A5A32', hat: 'helmet', hatColor: '#4E5A3A', hold: rifleSvg('rf').replace('<g ', '<g transform="rotate(90)" ') })}${person('j', { coat: '#6B6A3A', trousers: '#5A5A32', hat: 'helmet', hatColor: '#4E5A3A', hold: swordSvg(), back: bowBackSvg })}</g>
+${label('i', 'ITÁLIA, 1943', W / 2, 215, 100)}<g id="cnt" opacity="0"><rect x="190" y="1170" width="700" height="160" rx="20" fill="${PAL.ink}" stroke="${PAL.gold}" stroke-width="9"/>
+<text id="n" x="540" y="1290" text-anchor="middle" font-family="Anton" font-size="110" fill="${PAL.gold}">0 PRISIONEIROS</text></g></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); twinkle(t); const t0 = at('42', 0, T * .4), m = 40 * t;
+  pose('j', t, { x: 160 + m, y: 1100 - 50 * 1.8, scale: 1.8, walk: 1, point: .2 }); pose('c', t, { x: 70 + m, y: 1080 - 50 * 1.5, scale: 1.5, walk: 1, phase: 1 });
+  for (let i = 0; i < 9; i++) { pose('p' + i, t, { x: 300 + i * 90 + m, y: 1060 - 50 * 1.3 + (i % 2) * 24, scale: 1.3, walk: 1, phase: i, shock: .9 }); $('p' + i).setAttribute('opacity', fade(t, -1 + i * .08, .3)); }
+  popLabel('i', t, at('italia', 0, .2));
+  $('cnt').setAttribute('opacity', fade(t, t0 - .3, .3)); count('n', t, t0 - .2, Math.min(T * .95, t0 + 1), 0, 42, v => Math.round(v) + ' PRISIONEIROS');
+}
+</script></body></html>

@@ -1,0 +1,105 @@
+{
+  "topic": "[pt-BR] The Dyatlov Pass incident of 1959: nine hikers cut their tent open from inside and fled into the snow (long TikTok episode)",
+  "title": "Nove montanhistas cortaram a barraca por dentro",
+  "description": "Em fevereiro de 1959, nos montes Urais, na União Soviética, nove montanhistas liderados por Igor Dyatlov cortaram a barraca por dentro e fugiram a cerca de 25 graus negativos, de meias, com um sapato só ou descalços. As pegadas desciam 1,5 km até a floresta, onde acenderam uma pequena fogueira. A busca achou a barraca semanas depois; os últimos corpos, numa ravina, só em maio. Seis morreram de hipotermia e três tinham ferimentos graves no crânio e no peito. Em 2020, a Rússia apontou uma avalanche; nem todos concordam.",
+  "tags": [
+    "passo dyatlov",
+    "dyatlov",
+    "mistério",
+    "montes urais",
+    "curiosidades"
+  ],
+  "hook_text": "9 MONTANHISTAS FUGIRAM DA BARRACA. POR QUÊ?",
+  "hashtags": [
+    "#Misterio",
+    "#Historia",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #4: em 1959, nove montanhistas cortaram a barraca POR DENTRO e correram para a neve de meias 🏔️⛺\nA Rússia diz que foi uma avalanche. Nem todo mundo concorda. O que fez eles correrem? 👇\n\n#historia #historiasabsurdas #misterio #dyatlov #curiosidades",
+  "experiment": "E15: first dark mystery in the pt-BR series, told as a 10-scene timeline (who, when, the night, the search). Should move: TikTok views vs the absurd episode of the same day, and comments with theories.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "language": "pt-BR",
+  "order": 4,
+  "source": "assets/flat/9-hikers-cut-their-tent-open-from-inside",
+  "day": "2026-12-22",
+  "slot": "TT2",
+  "previewed": true,
+  "scenes": [
+    {
+      "narration": "Nove montanhistas cortaram a própria barraca por dentro.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Fevereiro de 1959. Uma encosta gelada nos montes Urais, na antiga União Soviética.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "O grupo era experiente: quase todos eram estudantes ou ex-alunos de um instituto técnico, e o líder se chamava Igor Dyatlov.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Na noite de primeiro de fevereiro, montaram a barraca numa encosta sem árvores, no meio do vento.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Algo os fez cortar o pano e fugir, a uns 25 graus negativos, de meias, com um sapato só ou descalços.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Deixaram para trás botas, casacos e comida. Ninguém sai assim numa noite dessas sem um motivo.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "As pegadas desciam um quilômetro e meio até a floresta, onde acenderam uma pequena fogueira.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A busca só achou a barraca semanas depois. Os últimos corpos apareceram só em maio, numa ravina.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Seis morreram de frio. Três tinham ferimentos graves no crânio e no peito.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 2020, a Rússia culpou uma avalanche. Nem todo mundo concorda. O que fez eles correrem?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

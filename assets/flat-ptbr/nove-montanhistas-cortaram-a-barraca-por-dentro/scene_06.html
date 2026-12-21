@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #4', RECUT = true, EXPRESSIVE = true;
+// Footprints run down the snow to the forest edge; under a big pine a small fire flickers.
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070D1C"/><stop offset="1" stop-color="#233A5C"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(50, 600)}<path d="${ridge(640, 200, 360, 2)}" fill="#3A5272"/><path d="M-40 1460 L-40 880 Q500 760 1120 640 L1120 1460 Z" fill="#DCE6F0"/><path d="M-40 1460 L-40 1000 Q520 900 1120 820 L1120 1460 Z" fill="#C5D3E2"/>${taiga(1000, 10, 1.3, 5, '#1E3A2E')}${prints(16, 140, 900, 640, 1200)}<g transform="translate(820 1220) scale(2.2)">${conifer(0, 0, 0, 1, '#1E3A2E')}</g>
+<circle id="glow" cx="700" cy="1180" r="200" fill="#F2B632" opacity=".2"/><g transform="translate(700 1220) scale(1.7)">${fireSvg('fi')}</g>${snowSvg(30)}</g>
+${label('k', '1,5 KM', W / 2, 215, 120)}${label('f', 'UMA FOGUEIRA', W / 2, 1265, 100, PAL.gold)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07, x: -60, y: -40 }); twinkle(t); snow(t, -60, 120);
+  const tf = at('fogueira', 0, T * .7); stepPrints(t, .1, Math.max(1, tf - .4)); fire('fi', t);
+  $('fi').setAttribute('opacity', fade(t, tf - .3, .4)); $('glow').setAttribute('opacity', .22 * fade(t, tf - .3, .4) * (1 + .15 * Math.sin(t * 11)));
+  popLabel('k', t, at('pegadas', 0, .3)); popLabel('f', t, tf);
+}
+</script></body></html>

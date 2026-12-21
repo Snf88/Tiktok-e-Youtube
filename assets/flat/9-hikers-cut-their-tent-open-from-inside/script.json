@@ -19,7 +19,7 @@
     "#HistoryFacts"
   ],
   "thumbnail_prompt": "flat 2D vector",
-  "tiktok_caption": "1959: nine hikers cut their tent open from the INSIDE and ran into the snow in their socks 🏔️⛺ Russia says avalanche. Not everyone agrees. What made them run? #mystery #history #dyatlovpass #unsolved #lostledger",
+  "tiktok_caption": "1959: nine hikers cut their tent open from the INSIDE and ran into the snow in their socks 🏔️⛺ Russia says avalanche. Not everyone agrees. What made them run? #mystery #history #dyatlovpass #unsolved #wonkyyore",
   "experiment": "E13: the owner's own example title ('9 HIKERS FLED THEIR TENT. WHY?') as cover text, and a hook picture that moves in frame one (knife slashes ripping the tent). Should move: 3-second hold and views above the Mary Celeste mystery at 48 h.",
   "scenes": [
     {
@@ -71,5 +71,16 @@
       }
     }
   ],
-  "previewed": true
+  "previewed": true,
+  "day": "2026-12-22",
+  "slot": "YT2",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  }
 }

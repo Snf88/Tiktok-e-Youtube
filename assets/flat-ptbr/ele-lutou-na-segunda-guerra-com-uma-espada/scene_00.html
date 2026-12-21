@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #3', RECUT = true, EXPRESSIVE = true;
+// Hook: a WWII officer charges across a smoky battlefield with a raised broadsword, bagpipes under his arm and a longbow on his back.
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B48A"/><stop offset="1" stop-color="#E8D9B4"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><path d="${wave(860, 30, 420, 1)}" fill="#8A7A52"/><path d="${wave(1000, 20, 300, 2)}" fill="#6E5A3A"/>${[0,1,2,3,4].map(i => `<circle class="sm" data-p="${i}" r="${90 + i * 20}" fill="#B8AE9A" opacity=".55"/>`).join("")}${person('j', { coat: '#6B6A3A', trousers: '#5A5A32', hat: 'helmet', hatColor: '#4E5A3A', hold: swordSvg(), back: bowBackSvg, front: pipesSvg() })}</g>
+${label('w', 'SEGUNDA GUERRA', W / 2, 215, 100)}${label('s', 'COM UMA ESPADA', W / 2, 1265, 110, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .08, y: -30 }); document.querySelectorAll('.sm').forEach(e => { const i = +e.dataset.p; e.setAttribute('cx', (i * 260 + 120 - t * 30) % 1300); e.setAttribute('cy', 760 - i * 40 + 20 * Math.sin(t + i)); });
+  pose('j', t, { x: lerp(420, 560, ease(t / T)), y: 1120 - 50 * 3.2, scale: 3.2, walk: 1.6, shock: .95, look: -6 });
+  popLabel('s', t, at('espada', 0, .2)); popLabel('w', t, at('guerra', 0, T * .4));
+}
+</script></body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #3', RECUT = true, EXPRESSIVE = true;
+// Archery field, 1939: Jack draws his longbow; an arrow flies into a target's gold centre.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FC3DA"/><stop offset="1" stop-color="#E2EEF2"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<path d="${wave(900, 20, 400, 0)}" fill="#7FA35A"/><rect y="1060" width="${W}" height="400" fill="#5E9A62"/>${targetSvg(880, 1080, 140)}
+${person('j', { coat: '#F5ECD7', trousers: '#5A5A32', hat: 'hair', hair: '#4A3020', hold: bowHoldSvg })}${arrowSvg('ar')}</g>
+${label('y', '1939', W / 2, 215, 110)}${label('c', 'MUNDIAL DE TIRO COM ARCO', W / 2, 1265, 80, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); const ts = at('defendeu', 0, T * .45);
+  pose('j', t, { x: 260, y: 1100 - 50 * 2.6, scale: 2.6, point: .75 * ease(fade(t, .1, .6)), look: -2 });
+  arrow('ar', t, ts, ts + .55, 260 + 2.6 * 50, 1100 - 2.6 * 62, 880, 856, 50, 1.8);
+  popLabel('y', t, at('1939', 0, T * .4)); popLabel('c', t, at('campeonato', 0, T * .6));
+}
+</script></body></html>

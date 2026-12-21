@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #4', RECUT = true, EXPRESSIVE = true;
+// Close on the nine hikers in hoods walking uphill; ESTUDANTES, then LÍDER: IGOR DYATLOV.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E94AE"/><stop offset="1" stop-color="#C9D6E2"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<path d="${ridge(640, 220, 360, 2)}" fill="#EEF3F6"/><path d="M-40 1460 L-40 1100 Q520 960 1120 820 L1120 1460 Z" fill="#DCE6F0"/>${taiga(1180, 6, .9, 2, '#2F4A3A')}
+${Array.from({ length: 9 }, (_, i) => person('h' + i, { coat: ['#E2552D', '#2D5D8C', '#5E7A3B', '#F2B632', '#7A2E4A', '#3E8E8E', '#B5462E', '#8A6A45', '#4A4A8A'][i], trousers: '#2A2E3A', hat: 'hood', hatColor: ['#B5462E', '#1D3A5C', '#3E5A2A', '#C9902A', '#5A1E3A', '#2A6A6A', '#8A2E1E', '#6A4A2A', '#2A2A6A'][i] })).join('')}${snowSvg(60)}</g>
+${label('d', 'ESTUDANTES', W / 2, 215, 110)}${label('u', 'LÍDER: IGOR DYATLOV', W / 2, 1265, 96, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .18, x: -120, y: 80 }); snow(t, -160, 220);
+  for (let i = 0; i < 9; i++) { const x = 120 + i * 105 + 18 * t, y = 1080 - (x + 40) * .2; pose('h' + i, t, { x, y: y - 50 * 1.2, scale: 1.2, walk: .8, phase: i * .7, look: -6 }); }
+  popLabel('d', t, at('estudantes', 0, .6)); popLabel('u', t, at('igor', 0, T * .7));
+}
+</script></body></html>

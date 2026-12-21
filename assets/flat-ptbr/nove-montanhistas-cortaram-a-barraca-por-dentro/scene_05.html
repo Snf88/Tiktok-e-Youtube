@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #4', RECUT = true, EXPRESSIVE = true;
+// Close on the empty slashed tent at night; FICOU TUDO, then BOTAS E CASACOS.
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070D1C"/><stop offset="1" stop-color="#233A5C"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(50, 600)}<path d="${ridge(640, 200, 360, 2)}" fill="#3A5272"/><path d="M-40 1460 L-40 880 Q500 760 1120 640 L1120 1460 Z" fill="#DCE6F0"/><path d="M-40 1460 L-40 1000 Q520 900 1120 820 L1120 1460 Z" fill="#C5D3E2"/><g transform="translate(540 960) rotate(-8)">${tentSvg('tn', 560, 250, '#D9CFA8', 3)}</g>${snowSvg(60)}</g>
+${label('n', 'FICOU TUDO', W / 2, 215, 110)}${label('f', 'BOTAS E CASACOS', W / 2, 1265, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .22, y: 60 }); twinkle(t); snow(t, -120, 200);
+  writeLines('tn', t, -2, -1, '.cut');
+  popLabel('f', t, at('botas', 0, .5)); popLabel('n', t, at('deixaram', 0, .2));
+}
+</script></body></html>

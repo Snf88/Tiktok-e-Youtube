@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #4', RECUT = true, EXPRESSIVE = true;
+// Hook: night, a lone tent on a snowy slope; three knife slashes rip open its side from inside while snow blows.
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070D1C"/><stop offset="1" stop-color="#233A5C"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>${stars(50, 600)}<path d="${ridge(640, 200, 360, 2)}" fill="#3A5272"/><path d="M-40 1460 L-40 880 Q500 760 1120 640 L1120 1460 Z" fill="#DCE6F0"/><path d="M-40 1460 L-40 1000 Q520 900 1120 820 L1120 1460 Z" fill="#C5D3E2"/><g transform="translate(540 960) rotate(-8)">${tentSvg('tn', 560, 250, '#D9CFA8', 3)}</g>${snowSvg(60)}</g>
+${label('n', '9 MONTANHISTAS', W / 2, 215, 110)}${label('f', 'CORTADA POR DENTRO', W / 2, 1265, 100, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .09, y: 20 }); twinkle(t); snow(t, -120, 200);
+  writeLines('tn', t, .05, Math.max(.6, at('dentro', 0, T * .8)), '.cut');
+  popLabel('f', t, at('cortaram', 0, .15)); popLabel('n', t, at('nove', 0, T * .4));
+}
+</script></body></html>

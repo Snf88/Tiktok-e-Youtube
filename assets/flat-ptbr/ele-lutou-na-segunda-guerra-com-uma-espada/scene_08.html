@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #3', RECUT = true, EXPRESSIVE = true;
+// The legend: arrows streak across the smoky battlefield again and again; LENDA? then UMA FLECHA?
+const LOOP_OUT = true;
+let h = svg() + `<g id="cam"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B48A"/><stop offset="1" stop-color="#E8D9B4"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/><path d="${wave(860, 30, 420, 1)}" fill="#8A7A52"/><path d="${wave(1000, 20, 300, 2)}" fill="#6E5A3A"/>${[0,1,2,3,4].map(i => `<circle class="sm" data-p="${i}" r="${90 + i * 20}" fill="#B8AE9A" opacity=".55"/>`).join("")}<g id="bows">${[0,1].map(i => `<path d="M${380 + i * 120} 1110 Q${540 + i * 120} 900 ${700 + i * 120} 1110" stroke="#7A4A22" stroke-width="16" fill="none"/><line x1="${380 + i * 120}" y1="1110" x2="${700 + i * 120}" y2="1110" stroke="#E8E0CC" stroke-width="4"/>`).join('')}</g>
+${truckSvg('tr')}${arrowSvg('ar')}${person('j', { coat: '#6B6A3A', trousers: '#5A5A32', hat: 'helmet', hatColor: '#4E5A3A', hold: swordSvg(), back: bowBackSvg, front: pipesSvg() })}</g>
+${label('m', 'LENDA?', W / 2, 215, 110, PAL.gold)}${label('c', 'UMA FLECHA?', W / 2, 1265, 80, PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  const tl = 1e9, k = ease(fade(t, tl, 1.2)); cam(t, T, { zoom: .08 * k, y: -30 * k }); document.querySelectorAll('.sm').forEach(e => { const i = +e.dataset.p; e.setAttribute('cx', (i * 260 + 120 - t * 30) % 1300); e.setAttribute('cy', 760 - i * 40 + 20 * Math.sin(t + i)); });
+  const tt = 1e9; arrow('ar', t % 2.2, .1, 1.5, -150, 640, 1250, 600, 90, 2.6); $('ar').setAttribute('opacity', t % 2.2 > .1 && t % 2.2 < 1.5 ? 1 : 0);
+  const kt = fade(t, tt - 1, 2.2); $('tr').setAttribute('transform', `translate(${lerp(-300, 1400, kt)} 1120) scale(2)`);
+  const flat = fade(t, tt - .1, .2); $('bows').setAttribute('transform', `translate(0 ${1110 * flat}) scale(1 ${1 - .85 * flat}) translate(0 ${-1110 * flat})`); $('bows').setAttribute('opacity', 1 - k);
+  pose('j', t, { x: lerp(1300, 420, k), y: 1120 - 50 * 3.2, scale: 3.2, walk: 1.6, shock: .95, look: -6 }); $('j').setAttribute('opacity', k > 0 ? 1 : 0);
+  popLabel('m', t, at('dizem', 0, .2)); popLabel('c', t, at('flecha', 0, T * .6));
+}
+</script></body></html>

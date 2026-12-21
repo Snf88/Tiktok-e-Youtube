@@ -19,7 +19,7 @@
     "#HistoryFacts"
   ],
   "thumbnail_prompt": "flat 2D vector",
-  "tiktok_caption": "Mad Jack Churchill fought World War II with a sword, a longbow and bagpipes ⚔️🏹 He even played the pipes while landing in Norway. Legend or the coolest soldier ever? #history #ww2 #madjack #weirdhistory #lostledger",
+  "tiktok_caption": "Mad Jack Churchill fought World War II with a sword, a longbow and bagpipes ⚔️🏹 He even played the pipes while landing in Norway. Legend or the coolest soldier ever? #history #ww2 #madjack #weirdhistory #wonkyyore",
   "experiment": "E12: one larger-than-life character carries the whole video (the glass-king pattern: a person doing something absurd), with props that move with his body (new engine feature). Should move: views at 48 h above the ~1,000 floor and average % viewed above 60%.",
   "scenes": [
     {
@@ -72,5 +72,16 @@
       }
     }
   ],
-  "previewed": true
+  "previewed": true,
+  "day": "2026-12-22",
+  "slot": "YT1",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  }
 }

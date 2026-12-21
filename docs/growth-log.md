@@ -185,3 +185,16 @@ absurd beats mystery again, make 2 of every 3 new videos absurd-first.
 **TikTok pt-BR (owner screenshot, 20 Dec 13:21 UTC; same account, 1 follower, 62 likes):** Roanoke 285, Shackleton 191,
 Tunguska 182, Mary Celeste 182, Voynich 65, Onoda 61; 0 comments everywhere. The pt-BR versions run 40-51 s, longer
 than the English ones; the shortest (Tunguska, 40 s) got the most likes (6).
+
+## 2026-12-21 (daily run: videos for 22 Dec)
+**Health:** every run since 20 Dec is green (posting run 20:19 UTC, Telegram inbox, weekly report 21 Dec). No new owner notes in `data/feedback.json`.
+**Tomorrow (22 Dec):** YT1 "The Officer Who Fought WWII With a Sword" (Mad Jack), YT2 "9 Hikers Cut Their Tent Open From Inside"
+(Dyatlov Pass), TT1 "Histórias Absurdas #3" (Mad Jack, 10 scenes) and TT2 "Histórias Absurdas #4" (Dyatlov, 10 scenes).
+**Fixes:** the queue still began with the two topics already made for 21 Dec (Molasses, Acoustic Kitty) and the two made for
+22 Dec; removed, and five new absurd-first topics added (Frank Hayes, Kentucky Meat Shower, Pig War, War of the Bucket, Wojtek).
+The two English captions still ended in #lostledger; now #wonkyyore. In pt-BR episodes the top label moved from y 170 to 215
+so long Portuguese labels no longer touch the series badge.
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| TT1 Mad Jack (#3) | E14: two scenes made only for the long version (his three weapons popping one by one; close-up on the march he played) instead of padding narration | TikTok views above the 150-280 band, first comment |
+| TT2 Dyatlov (#4) | E15: first dark mystery in the pt-BR series, told as a timeline (who, the night, the search, May) | views vs TT1 the same day; comments with theories |

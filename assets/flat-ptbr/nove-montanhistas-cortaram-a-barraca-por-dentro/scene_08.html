@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #4', RECUT = true, EXPRESSIVE = true;
+// Nine hiker icons in a row on dark snow: six turn ice blue (6 FROZE), three turn red (3 INJURED).
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#14223A"/>${stars(40, 500)}<rect y="1000" width="${W}" height="460" fill="#C5D3E2"/>
+${Array.from({ length: 9 }, (_, i) => person('h' + i, { coat: '#5A6270', trousers: '#3A3F48', hat: 'hood', hatColor: '#3A3F48', skin: '#B8C2CC' })).join('')}${snowSvg(40)}</g>
+${label('a', '6 CONGELARAM', 280, 300, 64, '#9FD4F2')}${label('b', '3 FERIDOS', 800, 300, 64, PAL.red)}${label('w', 'CRÂNIO E PEITO', W / 2, 1265, 90, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); twinkle(t); snow(t, -50, 90);
+  const ta = at('seis', 0, T * .35), tb = at('tres', 0, T * .65);
+  for (let i = 0; i < 9; i++) { const g = $('h' + i); pose('h' + i, t, { x: 110 + i * 108, y: 1020 - 50 * 1.6, scale: 1.6, phase: i });
+    const on = i < 6 ? fade(t, ta + i * .08, .25) : fade(t, tb + (i - 6) * .1, .25);
+    g.querySelectorAll('rect, path').forEach(e => { if (!e.dataset.c) e.dataset.c = e.getAttribute('fill') || ''; if (e.dataset.c && e.dataset.c !== 'none') e.setAttribute('fill', on > .5 ? (i < 6 ? '#7FB8DA' : '#C0392B') : e.dataset.c); }); }
+  popLabel('w', t, at('cranio', 0, T * .8)); popLabel('a', t, ta); popLabel('b', t, tb);
+}
+</script></body></html>

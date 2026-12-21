@@ -1,0 +1,105 @@
+{
+  "topic": "[pt-BR] Mad Jack Churchill: the World War II officer who went into battle with a longbow and a sword (long TikTok episode)",
+  "title": "Ele lutou na Segunda Guerra com uma espada",
+  "description": "Jack Churchill, o \"Jack Louco\", lutou na Segunda Guerra Mundial com uma espada escocesa, um arco longo e uma gaita de foles. Em 1939 defendeu a Grã-Bretanha no Campeonato Mundial de Tiro com Arco, em Oslo. Em 27 de dezembro de 1941, na Noruega, saltou do barco de desembarque tocando \"March of the Cameron Men\". Em 1943, na Itália, ele e um cabo capturaram 42 prisioneiros, incluindo uma equipe de morteiro. Conta-se que matou um alemão com uma flecha, mas o próprio Churchill disse que um caminhão já tinha esmagado os arcos dele.",
+  "tags": [
+    "jack churchill",
+    "mad jack",
+    "segunda guerra",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "ELE LUTOU NA SEGUNDA GUERRA COM UMA ESPADA",
+  "hashtags": [
+    "#Historia",
+    "#SegundaGuerra",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #3: Jack Churchill foi para a Segunda Guerra com uma espada, um arco e uma gaita de foles ⚔️🏹\nEle saltou do barco tocando música e voltou de uma cidade com 42 prisioneiros. Lenda ou o soldado mais doido da história? 👇\n\n#historia #historiasabsurdas #segundaguerra #curiosidades #madjack",
+  "experiment": "E14: long pt-BR episode of a one-character absurd story (Mad Jack), 10 scenes, two new scenes built from the English art (his three weapons, the march he played). Should move: TikTok views above the 150-280 band and a first comment.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "language": "pt-BR",
+  "order": 3,
+  "source": "assets/flat/the-officer-who-fought-wwii-with-a-sword",
+  "day": "2026-12-22",
+  "slot": "TT1",
+  "previewed": true,
+  "scenes": [
+    {
+      "narration": "Ele lutou na Segunda Guerra Mundial com uma espada.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "O nome dele era Jack Churchill. Os soldados o chamavam de Jack Louco.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Enquanto os outros levavam fuzis, ele levava uma espada escocesa, um arco longo e uma gaita de foles.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "E ele sabia usar o arco: em 1939, defendeu a Grã-Bretanha no Campeonato Mundial de Tiro com Arco, em Oslo.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 27 de dezembro de 1941, na Noruega, a rampa do barco de desembarque caiu, e ele saltou tocando gaita de foles.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A música era March of the Cameron Men, uma marcha escocesa, e os comandos avançaram atrás dele.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em 1943, na Itália, ele e apenas um cabo entraram numa cidade ocupada pelos alemães.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Os dois saíram de lá com 42 prisioneiros, incluindo uma equipe de morteiro.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Dizem que ele matou um soldado alemão com uma flecha.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Mas o próprio Jack disse que um caminhão tinha esmagado os arcos dele antes disso. Lenda ou o soldado mais doido da história?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

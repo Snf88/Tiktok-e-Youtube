@@ -1,0 +1,16 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #3', RECUT = true, EXPRESSIVE = true;
+// On the snowy shore, close on Jack marching and playing the bagpipes, notes rising; CAMERON MEN, then MARCHA ESCOCESA.
+let h = svg() + `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A6E86"/><stop offset="1" stop-color="#B8C8D6"/></linearGradient></defs><g id="cam"><rect width="${W}" height="${H}" fill="url(#sky)"/>
+<path d="${ridge(700, 280, 300, 1)}" fill="#E8EEF2"/><path d="${ridge(780, 160, 220, 3)}" fill="#C9D6E0"/><rect y="960" width="${W}" height="500" fill="#2F4A62"/><path d="M560 1000 L1100 960 L1100 1460 L700 1460 Z" fill="#EEF3F6"/>
+<g transform="translate(320 1040) scale(1.3)">${landingSvg('lc')}</g>${person('j', { coat: '#6B6A3A', trousers: '#5A5A32', hat: 'helmet', hatColor: '#4E5A3A', back: bowBackSvg, front: pipesSvg() })}${noteSvg(6)}${snowSvg(40)}</g>
+${label('d', 'MARCHA ESCOCESA', W / 2, 215, 100)}${label('n', 'CAMERON MEN', W / 2, 1265, 110, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .16, x: -160, y: 60 }); snow(t, -60, 120); const tl = -1.2;
+  ramp('lc', fade(t, tl - .6, .5)); const k = ease(fade(t, tl, .9));
+  const x = lerp(470, 760, k), y = lerp(970, 1060, k) - 140 * Math.sin(k * Math.PI);
+  pose('j', t, { x, y: y - 50 * 2, scale: 2, walk: k > 0 && k < 1 ? 0 : 1.4 * fade(t, tl + .9), point: .55, look: -14 });
+  notes(t, x + 40, y - 280); document.querySelectorAll('.note').forEach(e => e.setAttribute('opacity', +e.getAttribute('opacity') * fade(t, at('xx', 0, 0))));
+  popLabel('d', t, at('marcha', 0, T * .5)); popLabel('n', t, at('cameron', 0, .3));
+}
+</script></body></html>
