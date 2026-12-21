@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// They wanted to destroy a rival and confirmed he had become a kind of god: Santa on a pedestal with a halo, priests bowing in surprise.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#24324A"/>${raysSvg('ry', 960, 400, 24, 1300, '#F2B632', .16)}${ground(GROUND, '#1E2A40', '#18223A')}
+<rect x="760" y="${GROUND - 220}" width="400" height="220" fill="#D9C9A0"/><rect x="720" y="${GROUND - 240}" width="480" height="30" fill="#E8DCC0"/>
+<circle id="halo" cx="960" cy="300" r="110" fill="none" stroke="#F2B632" stroke-width="18"/>${santa('sa')}${nourissat('p1')}${priest('p2', { hair: '#6A5A4A' })}</g>
+${label('l', 'A KIND OF GOD', 960, 980 - 40, 90)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); rays('ry', t, 960, 400);
+  pose('sa', t, { x: 960, y: GROUND - 240 - 50 * 2.6, scale: 2.6, smile: 1, point: .5 + .2 * Math.sin(t * 3) }); $('halo').setAttribute('cy', GROUND - 240 - 130 * 2.6 + 30 + 6 * Math.sin(t * 2));
+  const g = at('god', 0, T * .7);
+  pose('p1', t, { x: 420, y: GROUND - 50 * 2.8, scale: 2.8, shock: fade(t, g), angry: 1 - fade(t, g), crouch: fade(t, g) * .4 });
+  pose('p2', t, { x: 1500, y: GROUND - 50 * 2.8, scale: 2.8, dir: -1, shock: fade(t, g + .2), angry: 1 - fade(t, g), crouch: fade(t, g) * .4 });
+  popLabel('l', t, g);
+}
+</script></body></html>

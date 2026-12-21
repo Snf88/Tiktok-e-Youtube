@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Today Father Christmas is everywhere in France: shop windows, television, and the streets of Dijon every December.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2A3A5A"/>${snowSvg(50)}
+<g id="A">${shopWindow(140, 260, 700, 520, `<g transform="translate(320 760) scale(1.1)">${treeSvg(0, 0, 1)}</g><g id="w">${santa('sa1')}</g>`, '#B71F27')}</g>
+<g id="B" opacity="0">${room('#C9B79A', '#8A6A45', 860)}<g transform="translate(1340 860) scale(1.8)">${tvSvg('tv', `<g transform="translate(-30 -125) scale(.75)">${santa('sa2')}</g>`)}</g></g>
+<g id="C" opacity="0">${sky('#2A3A6A', '#6A6A9A', 'sk3')}${dijon(GROUND, true)}${ground()}${crowd('k', 8, 0, 0, 0, 1.6, 2)}${santa('sa3')}</g></g>
+${['SHOP WINDOWS', 'TELEVISION', 'DIJON, EVERY DECEMBER'].map((w, i) => label('w' + i, w, 960, 130, 80)).join('')}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); snow(t, -20, 90); lights(t);
+  const a = [at('shop', 0, 1.6), at('television', 0, 3), at('streets', 0, 4.6)];
+  opa('B', fade(t, a[1] - .2, .3)); opa('C', fade(t, a[2] - .2, .3)); opa('A', 1 - fade(t, a[1] - .2, .3));
+  a.forEach((s, i) => popLabel('w' + i, t, s - .1, i < 2 ? a[i + 1] - .2 : 1e9));
+  pose('sa1', t, { x: 640, y: 780 - 50 * 2.6, scale: 2.6, dir: -1, smile: 1, point: .8 + .2 * Math.sin(t * 7) });
+  pose('sa2', t, { x: 0, y: 0, scale: 1, smile: 1, point: .8 + .2 * Math.sin(t * 7), talk: 1 });
+  pose('sa3', t, { x: lerp(300, 1300, clamp((t - a[2]) / 4)), y: GROUND - 50 * 2.4, scale: 2.4, walk: 1.4, smile: 1, point: .6 + .3 * Math.sin(t * 6) });
+  crowdPose('k', 8, t, 160, 1760, GROUND - 50 * 1.6 + 20, 1.6, { cheer: .6, smile: 1, look: -10 });
+}
+</script></body></html>

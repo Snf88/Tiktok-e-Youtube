@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// The viewer's choice: on the left the priests, on the right the priest who saved Father Christmas (Kir with Santa). A big "?" between them.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="960" height="${H}" fill="#3A3448"/><rect x="960" width="960" height="${H}" fill="#2F5E3A"/>${ground(GROUND, '#1E1E28', '#18181F')}
+${nourissat('p1')}${priest('p2', { hair: '#6A5A4A' })}${kir('k')}${santa('sa')}${qmarkSvg('q')}</g>
+${label('a', 'THE PRIESTS', 480, 140, 80, PAL.cream)}${label('b', 'THE PRIEST WHO SAVED HIM', 1440, 140, 64)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 });
+  pose('p1', t, { x: 340, y: GROUND - 50 * 3, scale: 3, angry: 1, talk: 1, point: .3 }); pose('p2', t, { x: 620, y: GROUND - 50 * 3, scale: 3, dir: -1, angry: 1, phase: 2 });
+  pose('k', t, { x: 1300, y: GROUND - 50 * 3, scale: 3, smile: 1, point: .5 + .1 * Math.sin(t * 6) }); pose('sa', t, { x: 1600, y: GROUND - 50 * 3, scale: 3, dir: -1, smile: 1, point: .5 + .1 * Math.sin(t * 6 + 1) });
+  pop('q', t, .4, 960, 420 + 10 * Math.sin(t * 3), 1, 6 * Math.sin(t * 2));
+  popLabel('a', t, at('priests', 0, 2.4)); popLabel('b', t, at('saved', 0, 3.6));
+}
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// For Lévi-Strauss, Father Christmas worked the same way: a secret kept by adults at the darkest turning of the year (sun dips, candles glow).
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect id="bg" width="${W}" height="${H}" fill="#2A3A6A"/><circle id="sun" cx="960" cy="420" r="110" fill="#F2B632"/>${ground(GROUND, '#1E2A40', '#18223A')}
+${Array.from({ length: 7 }, (_, i) => `<g transform="translate(${300 + i * 220} ${GROUND})"><rect x="-14" y="-90" width="28" height="90" fill="${PAL.cream}"/><g class="cfl" data-p="${i}"><path d="M0 -92 Q-14 -112 0 -140 Q14 -112 0 -92 Z" fill="#F2B632"/></g></g>`).join('')}
+${person('lv', { coat: '#4A4E5A', hat: 'hair', hair: '#2A2A2A' }).replace(/<\/g><\/g>$/, glassesSvg + '</g></g>')}${santa('sa')}</g>
+${label('l', 'A SECRET KEPT BY ADULTS', 960, 130, 80)}${label('l2', 'THE DARKEST TURNING OF THE YEAR', 960, 250, 54, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 });
+  const d = at('darkest', 0, T * .6), k = ease(clamp((t - d + 1) / 2)); $('sun').setAttribute('cy', lerp(420, GROUND + 80, k)); $('bg').setAttribute('fill', k > .5 ? '#121A30' : '#2A3A6A');
+  document.querySelectorAll('.cfl').forEach(e => { const i = +e.dataset.p; e.setAttribute('opacity', fade(t, d + i * .12, .2)); e.setAttribute('transform', `scale(${1 + .1 * Math.sin(t * 12 + i)} 1)`); });
+  pose('lv', t, { x: 520, y: GROUND - 50 * 3.2 - 40, scale: 3.2, talk: 1, point: .5 + .2 * Math.sin(t * 3) });
+  pose('sa', t, { x: 1400, y: GROUND - 50 * 3.2 - 40, scale: 3.2, dir: -1, smile: 1, point: .2 + .1 * Math.sin(t * 2), look: 4 * Math.sin(t * 2) });
+  popLabel('l', t, at('secret', 0, 2.4)); popLabel('l2', t, d);
+}
+</script></body></html>

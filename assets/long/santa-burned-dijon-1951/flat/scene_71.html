@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Outro: "Tell us in the comments. And merry Christmas from Wonky Yore." Snowy Dijon at night, Santa waves from the town hall roof, sleigh crosses the moon.
+const RECUT = false;
+let h = svg() + `<g id="cam">${sky('#0E1630', '#2E3A6A')}${stars(70, 600)}<circle cx="1500" cy="220" r="130" fill="#F5ECD7"/>
+${sleighSvg('sleigh')}${Array.from({ length: 4 }, (_, i) => reindeerSvg('rd' + i, i === 3 ? '#E2552D' : '#3A2A1E')).join('')}
+${dijon(GROUND, true)}${ground(GROUND, '#C9D3E2', '#AEB8C8')}${treeSvg(1640, GROUND + 10, 1.2)}${kir('k')}${santa('sa')}${snowSvg(80)}
+${bubbleSvg('bb', 'PRIESTS OR KIR? COMMENT!', 46)}</g>
+${label('l', 'MERRY CHRISTMAS', 960, 220, 130, PAL.gold)}${label('l2', 'FROM WONKY YORE', 960, 370, 70, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .05 }); twinkle(t); snow(t, -30, 100); lights(t);
+  sleighTeam(t, lerp(-900, 2200, clamp(t / T)), 260 - 80 * Math.sin(clamp(t / T) * Math.PI), .5, 4);
+  pose('k', t, { x: 560, y: GROUND - 50 * 2.6, scale: 2.6, smile: 1, point: .8 + .2 * Math.sin(t * 6), talk: 1 });
+  pose('sa', t, { x: 820, y: GROUND - 50 * 2.6, scale: 2.6, dir: -1, smile: 1, point: .8 + .2 * Math.sin(t * 6 + 1) });
+  pop('bb', t, .3, 900, GROUND - 330, 1); const m = at('merry', 0, T * .45); popLabel('l', t, m); popLabel('l2', t, at('Wonky', 0, m + 1));
+}
+</script></body></html>

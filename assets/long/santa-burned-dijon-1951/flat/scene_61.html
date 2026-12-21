@@ -1,0 +1,20 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Why do adults work so hard to make children believe? Parents tiptoe with presents to a tree while a child sleeps; Lévi-Strauss watches, chin in hand.
+const RECUT = 2.4;
+let h = svg() + `<g id="cam">${room('#3A3A5A', '#4A3A30', 840)}<rect x="1340" y="160" width="300" height="300" fill="#1E2440"/>${stars(0)}<circle cx="1560" cy="240" r="40" fill="#F5ECD7"/>
+${treeSvg(1500, 840, 1.3)}<rect x="160" y="700" width="420" height="140" rx="20" fill="#7A5A8A"/><rect x="140" y="620" width="40" height="220" fill="#5A3A6A"/>
+${person('c', KID(2))}${person('m', { coat: '#7A2E4A', dress: true, hat: 'hair', hair: '#5A3A22', hold: `<g transform="translate(0 20)"><rect x="-30" y="-24" width="60" height="48" fill="${PAL.gold}"/><rect x="-5" y="-24" width="10" height="48" fill="#C8202A"/></g>` })}
+${person('d', { coat: '#2D5D8C', hat: 'hair', hair: '#2A2A2A', hold: `<g transform="translate(0 20)"><rect x="-30" y="-24" width="60" height="48" fill="#3C8A4A"/><rect x="-5" y="-24" width="10" height="48" fill="${PAL.gold}"/></g>` })}
+<g id="zz">${['Z', 'Z', 'Z'].map((z, i) => `<text class="z" data-p="${i}" font-family="Anton" font-size="${50 + i * 14}" fill="${PAL.cream}">${z}</text>`).join('')}</g></g>${qmarkSvg('q')}
+${label('l', 'WHY DO ADULTS KEEP THE SECRET?', 960, 130, 76)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .07 }); lights(t);
+  const c = $('c'); pose('c', t, { x: 0, y: 0, scale: 1.6 }); c.setAttribute('transform', 'translate(380 690) rotate(-90) scale(1.6)');
+  document.querySelectorAll('.z').forEach(e => { const i = +e.dataset.p, k = (t * .5 + i / 3) % 1; e.setAttribute('x', 360 + k * 80 + i * 20); e.setAttribute('y', 600 - k * 200); e.setAttribute('opacity', 1 - k); });
+  const k = clamp(t / (T * .8));
+  pose('m', t, { x: lerp(700, 1220, k), y: 840 - 50 * 2.8, scale: 2.8, walk: k < 1 ? .9 : 0, crouch: .4, point: .4, look: -6 });
+  pose('d', t, { x: lerp(560, 1080, k), y: 840 - 50 * 3, scale: 3, walk: k < 1 ? .9 : 0, crouch: .5, point: .4, phase: 1, look: -10 });
+  pop('q', t, at('Why', 0, 1.4), 900, 360, .6, 6 * Math.sin(t * 3)); popLabel('l', t, at('Why', 0, 1.4));
+}
+</script></body></html>

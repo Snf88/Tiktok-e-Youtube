@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "Nobody hangs him from cathedral railings anymore." The same railings, empty, in daylight; a child hangs a wreath there instead.
+const RECUT = false;
+let h = svg() + `<g id="cam">${sky('#8FB6D9', '#E8DCC8')}${clouds(3, 220)}<g transform="translate(960 ${GROUND - 60}) scale(1.2)">${cathedralSvg('cat')}</g>${ground()}${railings(200, 1720, GROUND, 330)}
+<g id="wr" opacity="0"><circle r="70" fill="none" stroke="#2F6B3A" stroke-width="30"/><path d="M-20 60 L0 90 L20 60 Z" fill="#C8202A"/><circle cy="66" r="14" fill="#C8202A"/></g>${person('c', KID(0))}</g>
+${label('l', 'NOT ANYMORE', 960, 130, 100)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .06 }); drift(t);
+  const k = ease(clamp((t - .3) / 1.6)); pose('c', t, { x: lerp(400, 880, k), y: GROUND - 50 * 2, scale: 2, walk: k < 1 ? 1.8 : 0, point: fade(k, .9) * .9, smile: 1 });
+  pop('wr', t, 2.1, 960, GROUND - 260, 1, 4 * Math.sin(t * 2)); popLabel('l', t, at('anymore', 0, T * .6));
+}
+</script></body></html>

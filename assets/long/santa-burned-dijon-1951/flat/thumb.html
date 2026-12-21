@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// Thumbnail (16:9): the straw Father Christmas in flames in front of the cathedral, Kir pointing, big title.
+let h = svg() + `<rect width="${W}" height="${H}" fill="#2A2238"/>${raysSvg('ry', 1200, 600, 22, 1400, '#E2552D', .2)}<g transform="translate(1260 ${GROUND + 60}) scale(1.1)" opacity=".7">${cathedralSvg('cat', '#7A6A70')}</g>
+${ground(GROUND, '#3A3048', '#2E2638')}<g transform="translate(1260 ${GROUND - 10}) scale(1.05)">${effigySvg('ef')}</g>${smokeSvg(10)}${flamesSvg('fl', 11)}${kir('k')}
+<text x="60" y="260" font-family="Anton" font-size="190" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="16" paint-order="stroke">PRIESTS</text>
+<text x="60" y="470" font-family="Anton" font-size="190" fill="${PAL.gold}" stroke="${PAL.ink}" stroke-width="16" paint-order="stroke">BURNED</text>
+<text x="60" y="680" font-family="Anton" font-size="190" fill="${PAL.red}" stroke="${PAL.cream}" stroke-width="12" paint-order="stroke">SANTA</text>
+<text x="70" y="790" font-family="Anton" font-size="80" fill="${PAL.cream}" stroke="${PAL.ink}" stroke-width="10" paint-order="stroke">DIJON, 1951</text></svg>`;
+$('root').innerHTML = h;
+function draw(t, T) { burn('ef', .35); flames('fl', 1.3, 1260, GROUND - 10, 500, 520); smoke(1.3, 1260, 450, .8, 260); pose('k', 1.3, { x: 700, y: GROUND - 50 * 3.6 + 60, scale: 3.6, shock: .7 }); }
+</script></body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>
+// "His conclusion about Dijon was brilliant, and a little cheeky." Lévi-Strauss winks; a lightbulb and a sly grin.
+const RECUT = false;
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2D5D8C"/>${raysSvg('ry', 960, 560, 18, 1200, '#F2B632', .14)}${ground(GROUND, '#24324A', '#1E2A40')}
+${person('lv', { coat: '#4A4E5A', hat: 'hair', hair: '#2A2A2A' }).replace(/<\/g><\/g>$/, glassesSvg + '</g></g>')}<g id="bulb" opacity="0">${raysSvg('br', 0, 0, 12, 140, '#F2B632', .5)}<circle r="56" fill="#F2D14E"/><rect x="-24" y="48" width="48" height="40" fill="#8A8A8A"/></g></g>
+${label('a', 'BRILLIANT', 520, 300, 100)}${label('b', '...AND A LITTLE CHEEKY', 1400, 300, 70, PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t, T, { zoom: .1 }); rays('ry', t, 960, 560);
+  const c = at('cheeky', 0, T * .7);
+  pose('lv', t, { x: 960, y: GROUND - 50 * 3.6, scale: 3.6, smile: fade(t, c), look: fade(t, c) * 10 * Math.sin(t * 6), point: .4 });
+  pop('bulb', t, .3, 1120, 280 + 8 * Math.sin(t * 3), 1); rays('br', t * 3, 0, 0);
+  popLabel('a', t, at('brilliant', 0, 1.4)); popLabel('b', t, c);
+}
+</script></body></html>

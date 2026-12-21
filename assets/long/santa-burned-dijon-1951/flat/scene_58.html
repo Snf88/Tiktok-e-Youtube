@@ -4,12 +4,12 @@ const RECUT = 2.6;
 let h = svg() + `<g id="cam">${room('#A8B49A', '#6B4A2A', 840)}<rect x="1200" y="120" width="520" height="440" fill="#9FC3E0"/><path d="M1460 560 L1500 200 L1540 560 M1470 420 L1530 420 M1480 320 L1520 320" stroke="#6A5A4A" stroke-width="12" fill="none"/>
 <rect x="1200" y="120" width="520" height="440" fill="none" stroke="#6B4A2A" stroke-width="16"/><path d="M1460 120 L1460 560" stroke="#6B4A2A" stroke-width="10"/>${booksSvg(260, 840)}
 <rect x="500" y="640" width="300" height="200" rx="20" fill="#7A2E2E"/><rect x="480" y="560" width="60" height="280" rx="20" fill="#6A2424"/>
-${person('lv', { coat: '#4A4E5A', hat: 'hair', hair: '#2A2A2A', hold: `<g transform="rotate(90) translate(-20 -30)"><rect x="-90" y="-60" width="180" height="120" fill="#F4EEDD"/><rect x="-70" y="-40" width="140" height="14" fill="#1B1B1B"/><rect x="-70" y="-10" width="120" height="8" fill="#9A9488"/><rect x="-70" y="10" width="130" height="8" fill="#9A9488"/></g>` }).replace(/<\/g><\/g>$/, glassesSvg + '</g></g>')}</g>
+${person('lv', { coat: '#4A4E5A', hat: 'hair', hair: '#2A2A2A' }).replace(/<\/g><\/g>$/, glassesSvg + '</g></g>')}<g id="np"><rect x="-110" y="-80" width="220" height="160" fill="#F4EEDD" stroke="#9A9488" stroke-width="4"/><rect x="-90" y="-60" width="180" height="18" fill="#1B1B1B"/>${[0,1,2,3].map(i => `<rect x="-90" y="${-26 + i * 24}" width="${160 - i * 20}" height="10" fill="#9A9488"/>`).join('')}</g></g>
 ${label('l', 'PARIS', 1460, 640, 80, PAL.cream)}</svg>`;
 $('root').innerHTML = h;
 function draw(t, T) {
   cam(t, T, { zoom: .07 });
   pose('lv', t, { x: 660, y: 700 - 50 * 2.8 + 60, scale: 2.8, point: .42 + .03 * Math.sin(t * 2), look: 8 + 3 * Math.sin(t * 1.3), shock: fade(t, at('interest', 0, T * .7)) * .4, crouch: .6 });
-  popLabel('l', t, at('Paris', 0, 1.4));
+  place('np', 790, 520 + 4 * Math.sin(t * 1.7), 1.1, -12 + 2 * Math.sin(t)); popLabel('l', t, at('Paris', 0, 1.4));
 }
 </script></body></html>
