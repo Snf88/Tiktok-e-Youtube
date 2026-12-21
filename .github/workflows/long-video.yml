@@ -82,3 +82,4 @@ jobs:
           N="preview-${{ steps.pick.outputs.limit }}.mp4"; [ "${{ steps.pick.outputs.limit }}" = "0" ] && N="final.mp4"
           cp output/long/final.mp4 "/tmp/$N"
           gh release upload "long-${{ steps.pick.outputs.slug }}" "/tmp/$N" --clobber
+          [ -f output/long/thumbnail.jpg ] && gh release upload "long-${{ steps.pick.outputs.slug }}" output/long/thumbnail.jpg --clobber || true

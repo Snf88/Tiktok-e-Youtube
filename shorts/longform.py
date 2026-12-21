@@ -180,12 +180,18 @@ def make(folder: Path, limit: int | None, send: bool, tag: str, out_dir: Path, r
     out = out_dir / "final.mp4"
     render(built, ass, cfg, work, out)
     print(f"done: {out} ({t / 60:.1f} min, {len(built)} scenes, {len(new_images)} new images)")
+    thumb = out_dir / "thumbnail.jpg"
+    if flat and (flat_dir / "thumb.html").exists():
+        from .flat import still
+        still(flat_dir / "thumb.html", cfg, thumb, 2.0, (1920, 1080))
     if send:
         from . import notify
         if notify.configured():
             part = f"primeiros {len(built)} cenas, {t:.0f} s" if limit else f"vídeo completo, {t / 60:.1f} min"
             notify.send_video(str(out), f"Vídeo longo de Natal (teste, {part}): {spec['title']}",
                               name="video-longo-teste.mp4")
+            if thumb.exists() and not limit:
+                notify.send_photo(str(thumb), "Capa do vídeo longo (16:9)")
     return out
 
 
