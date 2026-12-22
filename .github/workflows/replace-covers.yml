@@ -1,0 +1,36 @@
+name: Replace covers of a day
+
+# Swaps the covers kept in the dia-<date> release (used by the posting runs) without rendering the videos again.
+# The folder holds one JPEG per video whose name starts with the slot: YT1-*.jpg, YT2-*.jpg, TT1-*.jpg, TT2-*.jpg.
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "YYYY-MM-DD"
+        required: true
+      folder:
+        description: "Repo folder with the new covers"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          set -euo pipefail
+          mkdir -p new
+          for A in $(gh release view "dia-$DAY" --json assets --jq '.assets[].name | select(endswith(".jpg"))'); do
+            SLOT=$(echo "$A" | cut -d_ -f2)
+            for F in "$FOLDER/$SLOT"-*.jpg; do [ -f "$F" ] && cp "$F" "new/$A"; done
+          done
+          ls -l new
+          gh release upload "dia-$DAY" new/*.jpg --clobber
+        env:
+          DAY: ${{ inputs.day }}
+          FOLDER: ${{ inputs.folder }}
+          GH_TOKEN: ${{ github.token }}
