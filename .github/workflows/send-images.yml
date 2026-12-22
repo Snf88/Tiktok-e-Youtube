@@ -6,6 +6,9 @@ on:
       folder:
         description: "Folder with PNGs"
         default: "branding/v2"
+      intro:
+        description: "Message sent before the images"
+        default: "Imagens 👇"
 
 jobs:
   send:
@@ -17,8 +20,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python scripts/send_images.py "$FOLDER"
+      - run: python scripts/send_images.py "$FOLDER" "$INTRO"
         env:
           FOLDER: ${{ inputs.folder }}
+          INTRO: ${{ inputs.intro }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

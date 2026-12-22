@@ -215,3 +215,5 @@ not a wall of Shorts; check YouTube itself again before making them.
 | YT2 Mike | E17: the impossible fact is visible in the first frame, yes/no ending | viewed vs swiped, comments > 0 |
 | TT1 Marathon (#5) | E18: a list of disasters, each its own mini-story | watch time, views above 150-280 |
 | TT2 Mike (#6) | E19: second animal hero of the series | views vs TT1 the same day |
+**Covers:** the first covers hid the runner's head and the chicken's missing head behind the text. Rule for `thumb.html`: the page is
+lifted 240 px and the text ends near y 840 of the cover, so the character's top must sit at y 1120 or lower in the art (feet up to 1890).
