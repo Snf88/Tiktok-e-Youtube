@@ -215,6 +215,25 @@ def _send(video: Path, thumb: Path, caption: str, tag: str, full: bool) -> None:
                          f"{os.environ['GITHUB_REPOSITORY']}/releases/download/{tag}/final.mp4")
 
 
+def publish_existing(folder: Path, tag: str, out_dir: Path, at: str) -> str:
+    """Uploads the video kept in the release to YouTube, scheduled: private now, public at `at` (UTC, ISO 8601).
+    Title, description and tags come from the folder's youtube.json; the 16:9 cover is set as the thumbnail."""
+    from . import notify, youtube
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name in ("final.mp4", "thumbnail.jpg"):
+        _gh("release", "download", tag, "--pattern", name, "--dir", str(out_dir), "--clobber")
+    meta = json.loads((folder / "youtube.json").read_text(encoding="utf-8"))
+    meta = {"title": meta["title"], "full_description": meta["description"], "tags": meta["tags"], "publish_at": at,
+            "thumbnail": str(out_dir / "thumbnail.jpg") if (out_dir / "thumbnail.jpg").exists() else None}
+    vid = youtube.upload(str(out_dir / "final.mp4"), meta, load_config())
+    print(f"youtube: https://youtu.be/{vid} scheduled for {at} (thumbnail set: {meta.get('youtube_thumbnail')})")
+    if notify.configured():
+        notify.send_text(f"Vídeo longo de Natal agendado no YouTube: fica público a {at[:10]} às {at[11:16]} (Lisboa).\n"
+                         f"https://youtu.be/{vid}" + ("" if meta.get("youtube_thumbnail") else
+                                                      "\nA capa não entrou: põe-na no YouTube Studio."))
+    return vid
+
+
 def send_existing(folder: Path, tag: str, out_dir: Path) -> None:
     """Sends the video already kept in the release (no new render)."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -233,8 +252,12 @@ def main() -> None:
     ap.add_argument("--release", default="")
     ap.add_argument("--out", default="output/long")
     ap.add_argument("--redo", default="", help="scene numbers (from 0) whose image is drawn again, e.g. 3,8")
+    ap.add_argument("--youtube-at", default="", help="upload the kept video to YouTube, public at this UTC time")
     ap.add_argument("--send-existing", action="store_true", help="send the video already in the release")
     a = ap.parse_args()
+    if a.youtube_at:
+        publish_existing(ROOT / a.folder, a.release, ROOT / a.out, a.youtube_at)
+        return
     if a.send_existing:
         return send_existing(ROOT / a.folder, a.release, ROOT / a.out)
     make(ROOT / a.folder, a.limit or None, a.send, a.release, ROOT / a.out,

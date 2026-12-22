@@ -59,13 +59,18 @@ jobs:
             L=$(python -c "import json;print(json.load(open('$R')).get('limit',0))")
             S=$(python -c "import json;print(str(json.load(open('$R')).get('send',False)).lower())")
             D=$(python -c "import json;print(','.join(map(str,json.load(open('$R')).get('redo',[]))))")
+            Y=$(python -c "import json;print(json.load(open('$R')).get('youtube_at',''))")
             X=$(python -c "import json;print(str(json.load(open('$R')).get('send_existing',False)).lower())")
           fi
-          echo "folder=$F" >> "$GITHUB_OUTPUT"; echo "limit=$L" >> "$GITHUB_OUTPUT"; echo "send=$S" >> "$GITHUB_OUTPUT"; echo "redo=${D:-}" >> "$GITHUB_OUTPUT"; echo "existing=${X:-false}" >> "$GITHUB_OUTPUT"
+          echo "folder=$F" >> "$GITHUB_OUTPUT"; echo "limit=$L" >> "$GITHUB_OUTPUT"; echo "send=$S" >> "$GITHUB_OUTPUT"; echo "redo=${D:-}" >> "$GITHUB_OUTPUT"; echo "existing=${X:-false}" >> "$GITHUB_OUTPUT"; echo "youtube_at=${Y:-}" >> "$GITHUB_OUTPUT"
           echo "slug=$(basename "$F")" >> "$GITHUB_OUTPUT"
       - name: Make the video
         run: |
           SEND=""; [ "${{ steps.pick.outputs.send }}" = "true" ] && SEND="--send"
+          if [ -n "${{ steps.pick.outputs.youtube_at }}" ]; then
+            python -m shorts.longform "${{ steps.pick.outputs.folder }}" --release "long-${{ steps.pick.outputs.slug }}" --youtube-at "${{ steps.pick.outputs.youtube_at }}"
+            exit 0
+          fi
           if [ "${{ steps.pick.outputs.existing }}" = "true" ]; then
             python -m shorts.longform "${{ steps.pick.outputs.folder }}" --release "long-${{ steps.pick.outputs.slug }}" --send-existing
             exit 0
@@ -79,8 +84,11 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
       - name: Keep the result in the video's release
-        if: success() && steps.pick.outputs.existing != 'true'
+        if: success() && steps.pick.outputs.existing != 'true' && steps.pick.outputs.youtube_at == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
