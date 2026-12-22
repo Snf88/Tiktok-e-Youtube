@@ -1,0 +1,62 @@
+{
+  "topic": "Mike the Headless Chicken: a rooster lived 18 months without his head (1945-1947)",
+  "title": "This Chicken Lived 18 Months Without a Head",
+  "description": "On 10 September 1945 in Fruita, Colorado, farmer Lloyd Olsen's axe missed most of a rooster's brain stem, and a blood clot stopped the bleeding. Olsen fed the bird milk and water with an eyedropper. As Miracle Mike he toured the United States for 25 cents a look and earned up to $4,500 a month. He choked in a Phoenix motel in March 1947; the syringes used to clear his throat had been left at the sideshow.",
+  "tags": [
+    "mike the headless chicken",
+    "miracle mike",
+    "weird history",
+    "history facts",
+    "animals",
+    "true story"
+  ],
+  "hook_text": "THIS CHICKEN LIVED 18 MONTHS WITHOUT A HEAD",
+  "hashtags": [
+    "#History",
+    "#Chicken",
+    "#WeirdHistory",
+    "#HistoryFacts",
+    "#TrueStory"
+  ],
+  "tiktok_caption": "Miracle Mike lived 18 months without a head and earned up to $4,500 a month 🐔 Would you have paid 25 cents to see him? #history #chicken #weirdhistory #truestory #wonkyyore",
+  "experiment": "E17: the impossible fact is visible in the first frame (a headless animal hero walking) and the ending asks a yes/no question. Should move: viewed vs swiped away, comments above 0.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-23",
+  "slot": "YT2",
+  "scenes": [
+    {
+      "narration": "This chicken lived 18 months without a head.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Colorado, 1945. Farmer Lloyd Olsen swung his axe. The chicken just kept walking.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "The blade had missed most of the brain stem, and a clot stopped the bleeding.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Lloyd fed him milk and water with an eyedropper, straight down the neck.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Miracle Mike went on tour. People paid 25 cents to look, and he earned up to 4,500 dollars a month.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "In 1947, he choked in a motel. Lloyd had left the syringe at the show. Would you have paid to see him?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

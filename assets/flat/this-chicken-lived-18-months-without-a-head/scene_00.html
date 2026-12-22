@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+// Hook: a headless rooster struts across a sunny farmyard, flapping, as if nothing were wrong.
+let h = svg() + `<g id="cam">${farmSvg()}${roosterSvg('k',false)}</g>
+${label('a','18 MONTHS',W/2,170,120)}${label('b','NO HEAD',W/2,1262,130,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); poseRooster('k',t,{x:lerp(440,600,ease(t/T)),y:1150,s:2.45,walk:1.5,flap:.35});
+  popLabel('a',t,at('18',0,T*.4)); popLabel('b',t,at('without',0,T*.65));
+}
+</script></body></html>

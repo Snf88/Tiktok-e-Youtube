@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+// 1945: farmer Lloyd Olsen raises his axe by the chopping block; a white flash; the rooster is still standing, without a head.
+let h = svg() + `<g id="cam">${farmSvg()}${blockSvg(700,1130,1.5)}${person('o',{coat:'#2D5D8C',trousers:'#3E4C5E',hat:'cap',hatColor:'#8A6A45',hold:axeSvg})}${roosterSvg('k1',true)}${roosterSvg('k2',false)}${flashSvg()}</g>
+${label('a','COLORADO, 1945',W/2,170,110)}${label('n','LLOYD OLSEN',W/2,1262,110,PAL.cream)}${label('b','STILL WALKING',W/2,1262,110,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); const x=at('axe',0,T*.6), h=t>x+.12, q=at('chicken',0,T*.8), k=clamp(t-q,0,3);
+  pose('o',t,{x:300,y:1140-50*3,scale:3,point:t<x?ease(t/Math.max(.5,x))*1.25:lerp(1.25,.35,ease(fade(t,x,.12))),angry:h?0:.8,shock:h?.2*fade(t,x+.5,.3):0});
+  $('k1').setAttribute('opacity',h?0:1); $('k2').setAttribute('opacity',h?1:0); poseRooster('k1',t,{x:790,y:1130,s:1.4}); poseRooster('k2',t,{x:790+k*50,y:1130+Math.min(60,k*60),s:1.4,walk:k>0?1.6:0,flap:h?.5:0});
+  flash(t,x+.1); popLabel('a',t,at('colorado',0,.1)); popLabel('n',t,at('lloyd',0,T*.4),x); popLabel('b',t,q,1e9);
+}
+</script></body></html>

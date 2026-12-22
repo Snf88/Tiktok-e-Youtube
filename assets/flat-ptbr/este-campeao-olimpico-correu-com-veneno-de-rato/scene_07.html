@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #5', RECUT = true, EXPRESSIVE = true;
+// Carvajal lies asleep by the road, Zs rising, while other runners pass; then he jumps up and finishes fourth.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#A9D3E6"/>${clouds(3,220)}<path d="${wave(820,40,600,1)}" fill="#8FAF6A"/><rect y="960" width="${W}" height="400" fill="#6E9A52"/><path d="M0 1200 Q540 1130 1080 1190 L1080 1350 L0 1350 Z" fill="#D9B27C"/>${roundTree(250,1010,2.3)}${[[90,640],[210,520],[360,600],[300,760],[130,770],[420,700]].map(a=>appleSvg(a[0],a[1],.8,false)).join('')}${person('o1',RUNNER('9','#E2552D'))}${person('o2',RUNNER('14','#F2B632',{hair:'#111'}))}${person('c',{coat:'#F5ECD7',trousers:'#2B2B2B',hat:'beret',hatColor:'#3E4C5E',skin:PAL.skin2})}<g id="sl">${person('c2',{coat:'#F5ECD7',trousers:'#2B2B2B',hat:'beret',hatColor:'#3E4C5E',skin:PAL.skin2})}</g>${[0,1,2].map(i=>`<text class="z" data-p="${i}" font-family="Anton" font-size="90" fill="#0E1A2B">Z</text>`).join('')}</g>
+${label('a','COCHILO',W/2,215,120,PAL.cream)}${label('f','QUARTO LUGAR',W/2,1262,130)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); const f=at('ainda',0,T*.7), down=t<f;
+  pose('o1',t,{x:-150+t*330,y:1010-50*1.9,scale:1.9,walk:1.7}); pose('o2',t,{x:-520+t*330,y:1020-50*1.9,scale:1.9,walk:1.7,phase:2});
+  $('c').setAttribute('opacity',down?0:1); pose('c',t,{x:560+Math.max(0,t-f)*150,y:1160-50*3.1,scale:3.1,walk:1.9,smile:1,look:-6});
+  $('sl').setAttribute('opacity',down?1:0); $('sl').setAttribute('transform','translate(690 1010) rotate(-90)'); pose('c2',t,{x:0,y:0,scale:2.9}); document.querySelector('#c2 .eye').setAttribute('r',.8);
+  document.querySelectorAll('.z').forEach(e=>{const k=(t*.5+ +e.dataset.p/3)%1; e.setAttribute('x',420-120*k); e.setAttribute('y',880-330*k); e.setAttribute('opacity',down?Math.sin(k*Math.PI):0)});
+  popLabel('a',t,at('cochilo',0,T*.3)); popLabel('f',t,at('quarto',0,T*.85));
+}
+</script></body></html>

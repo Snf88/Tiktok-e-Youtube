@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #6', RECUT = true, EXPRESSIVE = true;
+// Mike on his pedestal between two growing stacks of coins; $4,500 A MONTH, then the $10,000 price tag.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#7A2E2E"/>${[...Array(12)].map((_,i)=>`<path d="M540 700 L${540+1400*Math.cos(i*.5236)} ${700+1400*Math.sin(i*.5236)} L${540+1400*Math.cos(i*.5236+.26)} ${700+1400*Math.sin(i*.5236+.26)} Z" fill="#93403A"/>`).join('')}<rect y="1130" width="${W}" height="230" fill="#4A1E1E"/><rect x="340" y="1010" width="400" height="140" rx="14" fill="${PAL.gold}"/><rect x="320" y="990" width="440" height="34" rx="10" fill="#F5ECD7"/>${roosterSvg('k',false)}${[0,1].map(s=>[...Array(14)].map((_,i)=>`<g class="st2" data-p="${i}"><ellipse cx="${s?910:170}" cy="${1140-i*34}" rx="96" ry="26" fill="#C98A1E"/><ellipse cx="${s?910:170}" cy="${1130-i*34}" rx="96" ry="26" fill="${PAL.gold}"/></g>`).join('')).join('')}</g>
+${label('a','US$ 4.500 POR MÊS',W/2,215,110)}${label('b','VALIA US$ 10.000',W/2,1262,110,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); poseRooster('k',t,{x:530,y:1000,s:1.9,flap:.5+.4*Math.sin(t*2)}); document.querySelectorAll('.st2').forEach(e=>{const a=.2+ +e.dataset.p*(T*.6/14),k=fade(t,a,.15); e.setAttribute('opacity',k); e.setAttribute('transform',`translate(0 ${-60*(1-k)})`)});
+  popLabel('a',t,at('4500',0,at('4',0,.6))); popLabel('b',t,at('valia',0,T*.6));
+}
+</script></body></html>

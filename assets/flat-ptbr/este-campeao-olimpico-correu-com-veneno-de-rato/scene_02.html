@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #5', RECUT = true, EXPRESSIVE = true;
+// The dusty road: two thirsty runners cough in the dust under a huge sun; one water barrel for the whole course.
+let h = svg() + `<g id="cam">${countrySvg(['#E8944A','#FAD9A0'])}${dustSvg(12)}<g id="bar">${barrelSvg?'':''}<path d="M-90 -190 Q-120 -95 -90 0 L90 0 Q120 -95 90 -190 Z" fill="#8A5A32"/><ellipse cx="0" cy="-190" rx="90" ry="24" fill="#5AA0C8"/><path d="M-108 -130 L108 -130 M-108 -60 L108 -60" stroke="#3A3A3A" stroke-width="12"/><text x="0" y="-78" text-anchor="middle" font-family="Anton" font-size="46" fill="#F5ECD7">ÁGUA</text></g>${person('r1',RUNNER('9','#E2552D',{hat:'cap'}))}${person('r2',RUNNER('14','#F2B632',{hair:'#111'}))}</g>
+${label('a','POEIRA',W/2,215,110)}${label('b','1 PONTO DE ÁGUA',W/2,1262,110,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); const k=at('unico',0,T*.5); country(t,260); dust(t,900,1100,2.1); $('bar').setAttribute('transform',`translate(${lerp(1300,860,ease(fade(t,k-.3,.7)))} 1130) scale(1.5)`);
+  pose('r1',t,{x:240,y:1090-50*2.6,scale:2.6,walk:1.4,shock:.5,look:12}); pose('r2',t,{x:500,y:1130-50*2.9,scale:2.9,walk:1.3,phase:2,shock:.55,look:-12});
+  popLabel('a',t,at('poeira',0,.3)); popLabel('b',t,k);
+}
+</script></body></html>

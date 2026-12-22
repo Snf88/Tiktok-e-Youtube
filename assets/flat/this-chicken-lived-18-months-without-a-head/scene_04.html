@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+// A striped sideshow tent: a crowd waves 25-cent coins around the headless star on his pedestal; the money counter climbs.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#2B2350"/>${stars(30,420)}${showTent(540,900,1.25)}${crowdSvg(1010,2)}<rect y="1000" width="${W}" height="350" fill="#8A6A45"/><rect x="330" y="960" width="420" height="190" rx="14" fill="#C0392B"/><rect x="310" y="940" width="460" height="36" rx="10" fill="${PAL.gold}"/><text x="540" y="1090" text-anchor="middle" font-family="Anton" font-size="84" fill="#F5ECD7">MIRACLE MIKE</text>${roosterSvg('k',false)}${[...Array(7)].map((_,i)=>`<g class="cn" data-p="${i}"><circle r="36" fill="#C9CDD3" stroke="#8A9099" stroke-width="7"/><text y="13" text-anchor="middle" font-family="Anton" font-size="34" fill="#3E4C5E">25¢</text></g>`).join('')}</g>
+${label('a','MIRACLE MIKE',W/2,170,120)}${label('b','25 CENTS',W/2,1262,120,PAL.cream)}${label('c','UP TO $4,500 A MONTH',W/2,1262,110)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); twinkle(t); crowd(t,1); poseRooster('k',t,{x:530,y:945,s:1.7,flap:.5+.4*Math.sin(t*2)}); const b=at('25',0,T*.45), m=at('earned',0,T*.7);
+  document.querySelectorAll('.cn').forEach(e=>{const i=+e.dataset.p,k=(t*.55+i/7)%1,s=i%2?1:-1; e.setAttribute('transform',`translate(${540+s*lerp(500,190,k)} ${1000-520*Math.sin(k*Math.PI)}) scale(${.6+.6*Math.sin(k*Math.PI)} 1.1)`); e.setAttribute('opacity',t>b-.4?Math.sin(k*Math.PI):0)});
+  popLabel('a',t,at('miracle',0,.2)); popLabel('b',t,b,m); popLabel('c',t,m);
+}
+</script></body></html>

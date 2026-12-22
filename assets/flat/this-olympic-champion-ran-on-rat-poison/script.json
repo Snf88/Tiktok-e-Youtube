@@ -1,0 +1,62 @@
+{
+  "topic": "The 1904 Olympic marathon: one runner rode in a car, and the winner was given rat poison and brandy during the race",
+  "title": "This Olympic Champion Ran on Rat Poison",
+  "description": "On 30 August 1904, 32 men started the Olympic marathon in St. Louis in about 90°F heat. Fred Lorz crossed the line first after riding part of the way in a car and was disqualified. Len Taunyane was chased about a mile off course by a dog. Félix Carvajal of Cuba ate rotten apples, took a nap and still came fourth. The winner, Thomas Hicks, was given strychnine (then used as a stimulant, and also as rat poison) with egg whites and brandy by his own team. Only 14 finished.",
+  "tags": [
+    "1904 olympics",
+    "olympic marathon",
+    "thomas hicks",
+    "weird history",
+    "history facts",
+    "olympics"
+  ],
+  "hook_text": "THE CHAMPION WHO RAN ON RAT POISON",
+  "hashtags": [
+    "#Olympics",
+    "#History",
+    "#Marathon",
+    "#WeirdHistory",
+    "#HistoryFacts"
+  ],
+  "tiktok_caption": "The 1904 Olympic marathon: a car ride, a dog chase, a nap and a winner fed rat poison 🏃☠️ Would you have finished? #history #olympics #marathon #weirdhistory #wonkyyore",
+  "experiment": "E16: a chain of absurd events, one new joke every 4-5 s (car, dog, nap, poison), instead of one story line. Should move: average % viewed above 60%.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-23",
+  "slot": "YT1",
+  "scenes": [
+    {
+      "narration": "This Olympic champion ran on rat poison.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Saint Louis, 1904. 32 men started the marathon in brutal heat.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "The first man across the line had taken a ride in a car.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Another runner was chased a mile off course by a dog.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A mailman from Cuba ate rotten apples, took a nap, and still finished fourth.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "And Thomas Hicks? His own team fed him strychnine, a rat poison, with egg whites and brandy. He won the gold. Would you have kept running?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+// A cornfield: a runner sprints for his life with a big dog snapping behind him; the detour label pops.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#A9D3E6"/>${clouds(3,220)}<path d="${wave(760,40,600,0)}" fill="#8FAF6A"/>${[...Array(14)].map((_,i)=>`<g class="corn" data-p="${i}"><path d="M0 0 L0 -330" stroke="#5E8A3B" stroke-width="13"/><path d="M0 -90 Q60 -170 84 -120 M0 -160 Q-62 -240 -84 -190 M0 -220 Q50 -290 74 -250" stroke="#6E9A42" stroke-width="15" fill="none" stroke-linecap="round"/><ellipse cx="13" cy="-215" rx="16" ry="42" fill="${PAL.gold}"/></g>`).join('')}<rect y="980" width="${W}" height="400" fill="#B98F58"/><rect y="980" width="${W}" height="14" fill="#6E9A42"/>${dustSvg(8)}${dogSvg('d')}${person('r',RUNNER('35','#F5ECD7',{skin:'#8A5A3A',trousers:'#8A5A3A',hair:'#111',shorts:'#E2552D'}))}</g>
+${label('a','CHASED BY A DOG',W/2,170,100)}${label('b','1 MILE OFF COURSE',W/2,1262,105,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); document.querySelectorAll('.corn').forEach(e=>{const i=+e.dataset.p; e.setAttribute('transform',`translate(${((i*92-t*420)%1288+1288)%1288-100} 990) rotate(${4*Math.sin(t*3+i)}) scale(1.15)`)}); drift(t); dust(t,330,1130,1.2);
+  pose('r',t,{x:760+20*Math.sin(t*2),y:1140-50*3,scale:3,walk:2.5,shock:.9,look:-10}); poseDog('d',t,{x:290+50*Math.sin(t*2.6),y:1140,s:2.1,run:2.6});
+  popLabel('a',t,at('chased',0,.4)); popLabel('b',t,at('mile',0,T*.55)); 
+}
+</script></body></html>

@@ -1,0 +1,105 @@
+{
+  "topic": "[pt-BR] Mike the Headless Chicken: 18 months without a head (long TikTok episode)",
+  "title": "Este frango viveu 18 meses sem cabeça",
+  "description": "Em 10 de setembro de 1945, em Fruita, Colorado, o machado do fazendeiro Lloyd Olsen não atingiu a veia jugular nem a maior parte do tronco cerebral de um frango. Um coágulo parou o sangramento. Alimentado com conta-gotas, Mike saiu em turnê, apareceu nas revistas Time e Life e rendia até 4.500 dólares por mês. Morreu engasgado num motel em Phoenix, em março de 1947.",
+  "tags": [
+    "mike frango sem cabeça",
+    "história real",
+    "história bizarra",
+    "animais",
+    "curiosidades"
+  ],
+  "hook_text": "ESTE FRANGO VIVEU 18 MESES SEM CABEÇA",
+  "hashtags": [
+    "#Historia",
+    "#Animais",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #6: o frango que viveu 18 meses sem cabeça 🐔\nEle saiu em turnê, apareceu em revistas e rendia 4.500 dólares por mês. Você pagaria para ver? 👇\n\n#historia #historiasabsurdas #animais #curiosidades #historiareal",
+  "experiment": "E19: second animal hero in the pt-BR series (after the CIA cat), impossible image in frame one. Should move: views vs TT1 the same day, comments.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-23",
+  "slot": "TT2",
+  "scenes": [
+    {
+      "narration": "Este frango viveu 18 meses sem cabeça.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "10 de setembro de 1945, Colorado, Estados Unidos. O fazendeiro Lloyd Olsen baixou o machado, como sempre fazia.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Só que esse frango levantou e continuou andando. No dia seguinte, ele ainda estava vivo.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "O machado não acertou a veia jugular, e um coágulo parou o sangramento.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "E sobrou o mais importante: quase todo o tronco cerebral, a parte que controla a respiração e os movimentos básicos.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Lloyd chamou o frango de Mike e passou a dar leite e água com um conta-gotas, direto no pescoço.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Mike ainda tentava bicar o chão e até cantar. Mas só saía um gorgolejo.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Ele saiu em turnê pelos Estados Unidos e apareceu nas revistas Time e Life. O público pagava 25 centavos para ver.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "No auge, ele rendia 4500 dólares por mês. O frango sem cabeça valia 10 mil dólares.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Em março de 1947, Mike engasgou de noite, num motel. A seringa que limpava a garganta dele tinha ficado no show. Você pagaria para ver um frango sem cabeça?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "language": "pt-BR",
+  "order": 6,
+  "source": "assets/flat/this-chicken-lived-18-months-without-a-head"
+}

@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #5', RECUT = true, EXPRESSIVE = true;
+// A runner sits in an open 1904 motor car, waving as he overtakes a tired runner; then the DISQUALIFIED stamp.
+let h = svg() + `<g id="cam">${countrySvg()}${dustSvg(10)}${person('o',RUNNER('12','#F2B632',{hair:'#111'}))}<g id="cg">${person('dr',{coat:'#3E4C5E',hat:'cap',hatColor:'#2B2B2B'})}${person('l',RUNNER('31','#5E9A62',{hair:'#8A5A2A'}))}${autoSvg('car')}</g></g>
+${label('a','DE CARONA',W/2,215,120)}${label('s','17 KM DE CARRO',W/2,1262,110,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); const x=lerp(250,640,ease(t/(T*.8))); country(t,420); dust(t,x-300,1120,1.6);
+  pose('o',t,{x:lerp(860,60,ease(t/(T*.8))),y:1010-50*2,scale:2,walk:1.4,shock:.7,look:-4});
+  pose('l',t,{x:x-120,y:925,scale:2.5,crouch:1,shock:.55+.25*Math.sin(t*7),smile:1}); pose('dr',t,{x:x+40,y:925,scale:2.5,crouch:1,point:.45});
+  autoCar('car',t,x,1150,1.75,420); popLabel('a',t,at('carona',0,T*.7)); popLabel('s',t,at('voltou',0,T*.7));
+}
+</script></body></html>

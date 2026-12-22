@@ -1,0 +1,105 @@
+{
+  "topic": "[pt-BR] The 1904 Olympic marathon: a car ride, a dog, a nap and rat poison (long TikTok episode)",
+  "title": "Este campeão olímpico correu com veneno de rato",
+  "description": "Em 30 de agosto de 1904, 32 homens largaram na maratona olímpica de Saint Louis, com cerca de 32 graus. Fred Lorz cruzou a linha primeiro depois de andar de carro e foi desclassificado. Len Taunyane foi perseguido por um cachorro. Félix Carvajal, de Cuba, comeu maçãs podres, cochilou e chegou em quarto. O vencedor, Thomas Hicks, recebeu da própria equipe estricnina (na época usada como estimulante, e também como veneno de rato) com clara de ovo e conhaque. Só 14 terminaram.",
+  "tags": [
+    "olimpíadas",
+    "maratona 1904",
+    "thomas hicks",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "O CAMPEÃO QUE CORREU COM VENENO DE RATO",
+  "hashtags": [
+    "#Historia",
+    "#Olimpiadas",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #5: a maratona olímpica mais maluca da história 🏃☠️\nTeve carona de carro, cachorro bravo, cochilo e um campeão com veneno de rato no corpo. Você teria terminado? 👇\n\n#historia #historiasabsurdas #olimpiadas #maratona #curiosidades",
+  "experiment": "E18: long pt-BR episode built as a list of disasters, each its own mini-story. Should move: TikTok average watch time and views above the 150-280 band.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-23",
+  "slot": "TT1",
+  "scenes": [
+    {
+      "narration": "Este campeão olímpico correu com veneno de rato no corpo.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Saint Louis, Estados Unidos, 1904. 32 homens largaram na maratona, num calor de mais de 30 graus.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A estrada era pura poeira, e havia um único ponto oficial de água no caminho todo.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Fred Lorz teve cãibras, pegou carona num carro e, perto do fim, voltou a correr.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Ele cruzou a linha em primeiro! Quando descobriram, foi desclassificado. Ele jurou que era só uma brincadeira.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Len Taunyane, da África do Sul, foi perseguido por um cachorro e correu mais de um quilômetro fora da rota.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Félix Carvajal, um ex-carteiro de Cuba, estava com tanta fome que comeu maçãs podres.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Passou mal, tirou um cochilo na beira da estrada e ainda chegou em quarto lugar.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "E Thomas Hicks? A própria equipe deu a ele estricnina, um veneno de rato, com clara de ovo e conhaque. Ele já alucinava, achando que faltavam 32 quilômetros.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Hicks ganhou o ouro, e quatro médicos tiveram que cuidar dele. Só 14 dos 32 terminaram. Você teria continuado correndo?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "language": "pt-BR",
+  "order": 5,
+  "source": "assets/flat/this-olympic-champion-ran-on-rat-poison"
+}

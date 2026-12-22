@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+// Blueprint close-up of the neck: the axe line passes above the brain stem, which glows gold; a clot seals the vein.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#16304A"/>${[...Array(12)].map((_,i)=>`<path d="M0 ${i*120} L1080 ${i*120} M${i*98} 0 L${i*98} 1350" stroke="#24486A" stroke-width="3"/>`).join('')}<g transform="translate(330 1640) scale(3.6)">${roosterSvg('k',true)}</g><g id="hd" opacity=".9"></g><path id="br" d="M560 470 Q540 400 610 390 Q690 385 700 440 Q700 480 650 486 Q640 510 600 520 Z" fill="#E59A8C" stroke="#8A3F3A" stroke-width="7"/><path id="stem" d="M586 470 Q640 470 636 508 Q624 560 600 640 L552 636 Q574 560 570 510 Q566 484 586 470 Z" fill="${PAL.gold}" stroke="#8A5A10" stroke-width="7"/><path id="vein" d="M690 860 Q694 700 672 560" stroke="${PAL.red}" stroke-width="22" fill="none" stroke-linecap="round"/><circle id="clot" cx="680" cy="650" r="34" fill="#8A1F1A"/><line id="cut" x1="860" y1="560" x2="440" y2="360" stroke="#FFFFFF" stroke-width="12" stroke-dasharray="30 18"/></g>
+${label('a','THE BRAIN STEM',W/2,170,110)}${label('b','A LUCKY CLOT',W/2,1262,120,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); poseRooster('k',0,{x:0,y:0,s:1}); const s=at('stem',0,T*.5), c=at('clot',0,T*.75), p=.5+.5*Math.sin(t*7);
+  $('br').setAttribute('opacity',.8); $('stem').setAttribute('stroke-width',7+14*p*fade(t,s)); $('vein').setAttribute('opacity',fade(t,c-.5)); $('vein').setAttribute('stroke-width',22+0);
+  $('clot').setAttribute('opacity',fade(t,c)); $('clot').setAttribute('r',34*back(fade(t,c,.4))+4*p);
+  const k=ease(fade(t,.3,.6)); $('cut').setAttribute('x2',lerp(860,440,k)); $('cut').setAttribute('y2',lerp(560,360,k));
+  popLabel('a',t,s); popLabel('b',t,c);
+}
+</script></body></html>

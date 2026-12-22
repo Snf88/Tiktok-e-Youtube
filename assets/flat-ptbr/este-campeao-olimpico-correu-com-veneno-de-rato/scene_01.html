@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #5', RECUT = true, EXPRESSIVE = true;
+// Start line in St. Louis, 1904: a pack of runners crouches, the gun goes off, they run; 32 RUNNERS and the heat pop.
+let h = svg() + `<g id="cam">${countrySvg()}${crowdSvg(950,2)}${dustSvg(8)}${[...Array(8)].map((_,i)=>person('p'+i,RUNNER(i+3,['#F5ECD7','#E2552D','#2D5D8C','#F2B632'][i%4],{hair:['#3A2A1E','#111','#8A5A2A'][i%3],skin:i%4==3?PAL.skin2:PAL.skin,trousers:i%4==3?PAL.skin2:PAL.skin,shorts:i%2?'#3E4C5E':'#2B2B2B',hat:i%3==1?'cap':'hair'}))).join('')}<rect x="930" y="960" width="16" height="390" fill="#FFFFFF" opacity=".8"/></g>
+${label('a','ST. LOUIS, 1904',W/2,215,110)}${label('n','32 HOMENS',W/2,1262,120)}${label('h','32 GRAUS',W/2,1262,120,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); const g=at('32',0,T*.35), k=fade(t,g,.4); country(t,0); crowd(t,.4+.6*k); dust(t,420,1130,k); document.querySelectorAll('.dst').forEach(e=>e.setAttribute('opacity',+e.getAttribute('opacity')*k));
+  for(let i=0;i<8;i++) pose('p'+i,t,{x:90+(i%4)*200+(i>3?90:0)+(t>g?Math.min(260,(t-g)*70):0),y:(i>3?1150:1050)-50*(i>3?2.2:1.8),scale:i>3?2.2:1.8,walk:1.8*(k>.1),phase:i,crouch:.8*(1-k),point:.1,talk:0,angry:.4});
+  const th=at('calor',0,T*.7); popLabel('a',t,at('saint',0,.1)); popLabel('n',t,g,th); popLabel('h',t,th);
+}
+</script></body></html>

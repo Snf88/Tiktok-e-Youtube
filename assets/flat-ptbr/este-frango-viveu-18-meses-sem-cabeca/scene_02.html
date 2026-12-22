@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #6', RECUT = true, EXPRESSIVE = true;
+// The headless rooster gets up and walks past the stunned farmer; night falls and the sun rises; STILL ALIVE.
+let h = svg() + `<g id="cam">${farmSvg()}<g id="ng">${farmSvg(true)}</g>${person('o',{coat:'#2D5D8C',trousers:'#3E4C5E',hat:'cap',hatColor:'#8A6A45'})}${roosterSvg('k',false)}</g>
+${label('a','LEVANTOU',W/2,215,120)}${label('b','AINDA VIVO',W/2,1262,130,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); twinkle(t); const n=at('dia',0,T*.55); $('ng').setAttribute('opacity',span(t,n-1.1,n+.1,.4));
+  pose('o',t,{x:165,y:1130-50*2.8,scale:2.8,shock:.9,look:-4}); poseRooster('k',t,{x:lerp(660,790,ease(t/T)),y:1150,s:1.75,walk:1.5,flap:.3});
+  popLabel('a',t,at('levantou',0,.8),n-1); popLabel('b',t,at('vivo',0,T*.85));
+}
+</script></body></html>

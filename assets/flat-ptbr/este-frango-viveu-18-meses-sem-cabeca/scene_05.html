@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #6', RECUT = true, EXPRESSIVE = true;
+// The farmer leans over the headless rooster and drips milk and water into the open neck with an eyedropper.
+let h = svg() + `<g id="cam">${farmSvg()}${person('o',{coat:'#2D5D8C',trousers:'#3E4C5E',hat:'cap',hatColor:'#8A6A45',hold:`<g transform="rotate(102) scale(.6)">${dropperSvg}</g>`})}${roosterSvg('k',false)}${[0,1,2].map(i=>`<path class="dr" data-p="${i}" d="M0 -22 Q18 4 0 14 Q-18 4 0 -22 Z" fill="#FFFFFF" stroke="#7FA8BC" stroke-width="4"/>`).join('')}</g>
+${label('a','LEITE + ÁGUA',W/2,215,110,PAL.cream)}${label('b','COM CONTA-GOTAS',W/2,1262,110)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); pose('o',t,{x:250,y:1130-50*4.6,scale:4.6,point:.85+.012*Math.sin(t*3),look:12,talk:.7,smile:1}); poseRooster('k',t,{x:555,y:1150,s:1.2,dir:-1,flap:.15});
+  document.querySelectorAll('.dr').forEach(e=>{const k=(t*1.1+ +e.dataset.p/3)%1; e.setAttribute('transform',`translate(466 ${730+60*k*k})`); e.setAttribute('opacity',k>.92?0:1)});
+  popLabel('a',t,at('leite',0,T*.4)); popLabel('b',t,at('conta',0,T*.7));
+}
+</script></body></html>

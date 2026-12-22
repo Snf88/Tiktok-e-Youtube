@@ -1,0 +1,9 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const EXPRESSIVE = true;
+// Thumbnail: the champion front and centre, running, a handler holding the skull-marked bottle to his mouth.
+let h = svg() + `<g id="cam"><g transform="translate(0 370)">${countrySvg()}</g><rect width="${W}" height="380" fill="#F2B66A"/><g>${person('r',RUNNER('20','#F5ECD7',{hair:'#5A3A22',shorts:'#2D5D8C'}))}</g>${bottleSvg('b','#4E7A4A','',true)}</g>
+</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  country(1,0); pose('r',.1,{x:650,y:1470,scale:5.3,walk:1.7,shock:.75,look:-6}); $('b').setAttribute('transform','translate(230 1600) rotate(-10) scale(2.9)');
+}
+</script></body></html>

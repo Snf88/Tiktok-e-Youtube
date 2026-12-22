@@ -198,3 +198,20 @@ so long Portuguese labels no longer touch the series badge.
 | --- | --- | --- |
 | TT1 Mad Jack (#3) | E14: two scenes made only for the long version (his three weapons popping one by one; close-up on the march he played) instead of padding narration | TikTok views above the 150-280 band, first comment |
 | TT2 Dyatlov (#4) | E15: first dark mystery in the pt-BR series, told as a timeline (who, the night, the search, May) | views vs TT1 the same day; comments with theories |
+
+## 2026-12-22 (daily run: videos for 23 Dec)
+**Health:** every run since 21 Dec is green (posting runs 16:55 and 20:20 UTC). No new owner notes in `data/feedback.json`.
+**Tomorrow (23 Dec):** YT1 "This Olympic Champion Ran on Rat Poison" (1904 marathon), YT2 "This Chicken Lived 18 Months Without a Head"
+(Mike), TT1 "Histórias Absurdas #5" (marathon, 10 scenes) and TT2 "Histórias Absurdas #6" (Mike, 10 scenes).
+**Sources:** marathon: Smithsonian and Wikipedia (32 starters, 14 finishers, about 90°F, Lorz 3:13 disqualified, Hicks 3:28:53, Carvajal
+4th). Mike: Guinness World Records and Wikipedia (10 Sep 1945 to 17 Mar 1947, 25 cents, $4,500 a month, valued at $10,000).
+**Engine:** new pieces in `lib.js`: rooster (with or without head, no blood), dog, runners with bibs, 1904 car, scrolling road, cheering
+crowd, farmyard, sideshow tent, bottles, medal. All four videos use the camera reframes and expressive faces.
+**Queue:** two topics used, three added (Pizza Funeral, Stork Derby, Straw Hat Riot): 13 lines. The search showed articles about them,
+not a wall of Shorts; check YouTube itself again before making them.
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| YT1 Marathon | E16: a new absurd event every 4-5 s instead of one story line | % viewed > 60% |
+| YT2 Mike | E17: the impossible fact is visible in the first frame, yes/no ending | viewed vs swiped, comments > 0 |
+| TT1 Marathon (#5) | E18: a list of disasters, each its own mini-story | watch time, views above 150-280 |
+| TT2 Mike (#6) | E19: second animal hero of the series | views vs TT1 the same day |

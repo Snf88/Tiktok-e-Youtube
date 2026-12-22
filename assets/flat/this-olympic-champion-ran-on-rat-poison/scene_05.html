@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+// Hicks staggers on between two handlers while the mix pops up around him: strychnine, egg whites, brandy; then the medal, and the picture returns to the hook.
+const LOOP_OUT = true;
+let h = svg() + `<g id="cam">${countrySvg(['#D9824A','#F7D79A'])}${dustSvg(8)}${person('hd',{coat:'#7A2E4A',trousers:'#2B2B2B',hat:'cap',hatColor:'#2B2B2B',hold:`<g transform="translate(0 6) rotate(180) scale(.34) translate(0 90)">${bottleSvg('b0','#4E7A4A','',true)}</g>`})}${person('r',RUNNER('20','#F5ECD7',{hair:'#5A3A22',shorts:'#2D5D8C'}))}</g>
+${bottleSvg('p1','#4E7A4A','',true)}${eggSvg('p2')}${bottleSvg('p3','#8A4A1E','BRANDY')}${medalSvg('md')}${label('a','THOMAS HICKS',W/2,170,110)}${label('b','STRYCHNINE',W/2,1262,120,PAL.red)}${label('g','GOLD MEDAL',W/2,1262,120)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); country(t,300); dust(t,520,1130,1.2); const g=at('gold',0,T*.7), e=T-1.3, w=1;
+  pose('hd',t,{x:270,y:1090-50*2.7,scale:2.7,walk:1.7,phase:1,point:.92,talk:1,angry:.5});
+  pose('r',t,{x:610+18*w*Math.sin(t*1.9),y:1130-50*3.3,scale:3.3,walk:1.7,shock:.25+.2*Math.sin(t*3),look:-10+10*w*Math.sin(t*2.3)});
+  popAt('p1',t,at('strychnine',0,T*.25),170,560,1.35,g); popAt('p2',t,at('egg',0,T*.35),470,500,1.35,g); popAt('p3',t,at('brandy',0,T*.45),900,560,1.35,g);
+  popAt('md',t,g,300,560,1.5,e); popLabel('a',t,at('thomas',0,.1),e); popLabel('b',t,at('strychnine',0,T*.25),g); popLabel('g',t,g,e);
+}
+</script></body></html>
