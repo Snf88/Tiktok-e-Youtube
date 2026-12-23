@@ -250,5 +250,14 @@
     "day": "2026-12-23",
     "slot": "YT1",
     "experiment": "E16: a chain of absurd events, one new joke every 4-5 s (car, dog, nap, poison), instead of one story line. Should move: average % viewed above 60%."
+  },
+  {
+    "date": "2026-12-23",
+    "topic": "Mike the Headless Chicken: a rooster lived 18 months without his head (1945-1947)",
+    "title": "This Chicken Lived 18 Months Without a Head",
+    "youtube_id": "O7zkDf9aob8",
+    "day": "2026-12-23",
+    "slot": "YT2",
+    "experiment": "E17: the impossible fact is visible in the first frame (a headless animal hero walking) and the ending asks a yes/no question. Should move: viewed vs swiped away, comments above 0."
   }
 ]
