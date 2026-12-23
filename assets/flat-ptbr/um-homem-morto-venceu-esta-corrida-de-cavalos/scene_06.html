@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #8', RECUT = true, EXPRESSIVE = true;
+// With the rider limp on her neck the horse clears the last fence and passes the winning post a head in front.
+let h = svg() + `<g id="cam">${trackSvg()}${winPostSvg('wp','CHEGADA')}<g id="fx">${hedgeSvg('hg')}</g>${horseSvg('h1',{c:'#4A3A34',c2:'#382B26',mane:'#141010',silk:'#5E9A62',silk2:'#F5ECD7'})}${horseSvg('h',{c:'#8A4B26',silk:'#2D5D8C',silk2:PAL.gold})}</g>
+${label('a','ELA NÃO PAROU',W/2,215,110)}${label('b','VENCEU!',W/2,1262,130)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); track(t,520); crowd(t,t>at('venceu',0,T*.75)?1.6:.7); const j0=Math.min(at('cerca',0,T*.35),at('venceu',0,T*.75)-.9), f=(t-j0)/.55, j=Math.cos(clamp(f,-1,1)*Math.PI/2), wx=lerp(1500,760,clamp((t-at('venceu',0,T*.75)+.9)/.9))-Math.max(0,t-at('venceu',0,T*.75))*70;
+  $('fx').setAttribute('transform',`translate(${520-(t-j0)*620} 1200) scale(1.35)`); $('wp').setAttribute('transform',`translate(${wx} 1000)`);
+  poseHorse('h1',t,{x:330-Math.max(0,t-j0)*8,y:1060,s:1.3,run:2.1,phase:1.4}); poseHorse('h',t,{x:480,y:1200-250*j,s:1.7,run:2.1,slump:1,tuck:j,rot:clamp(f,-1,1)*18*j});
+  popLabel('a',t,at('nao',0,.2)); popLabel('b',t,at('venceu',0,T*.75));
+}
+</script></body></html>

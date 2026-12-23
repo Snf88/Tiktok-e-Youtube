@@ -1,0 +1,9 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const EXPRESSIVE = true;
+// Thumbnail: a cheering cadet with an eggnog mug front and centre, sword up, the bowl beside him.
+let h = svg() + `<g id="cam"><g transform="translate(0 570)">${roomSvg(true)}</g><rect width="${W}" height="580" fill="#5B6474"/><rect y="1720" width="${W}" height="220" fill="#7A5230"/>${person('o',OFFICER())}${person('c',CADET(1,{hold:mugSvg}))}${bowlSvg('bw')}</g>
+</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  pose('o',.1,{x:890,y:1560,scale:3.2,dir:-1,shock:.9}); pose('c',.13,{x:500,y:1665,scale:4.2,point:.78,smile:1,talk:1}); bowl('bw',.5,215,1890,1.25);
+}
+</script></body></html>

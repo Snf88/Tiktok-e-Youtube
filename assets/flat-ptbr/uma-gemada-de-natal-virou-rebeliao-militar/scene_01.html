@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #7', RECUT = true, EXPRESSIVE = true;
+// West Point in the snow on Christmas Eve, 1826: a line of cadets, the superintendent, and the alcohol ban slams in.
+let h = svg() + `<g id="cam">${academySvg()}${[0,1,2,3,4].map(i=>person('p'+i,CADET(i))).join('')}${person('th',OFFICER({hat:'top',hair:'#777'}))}${snowSvg(60)}${banSvg('ban',`<g transform="translate(0 74) scale(.72)">${bottleSvg('bt','#8A4A1E','RUM')}</g>`)}</g>
+${label('a','NATAL DE 1826',W/2,215,110)}${label('c','260 CADETES',W/2,1262,120)}${label('b','ÁLCOOL PROIBIDO',W/2,1262,120,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); twinkle(t); snow(t); document.querySelectorAll('.aw').forEach(e=>e.setAttribute('opacity',.75+.25*Math.sin(t*3+ +e.dataset.p*2)));
+  for(let i=0;i<5;i++) pose('p'+i,t,{x:120+i*130,y:1170-50*2.5,scale:2.5,phase:i,look:i%2?4:-2,angry:t>at('proibido',0,T*.6)?.8:0,shock:t>at('proibido',0,T*.6)?.25:0});
+  pose('th',t,{x:920,y:1180-50*3,scale:3,dir:-1,point:.45+.2*Math.sin(t*4),talk:1,angry:.8}); popAt('ban',t,at('proibido',0,T*.6),540,640,1.5);
+  popLabel('a',t,at('vespera',0,.1)); popLabel('c',t,at('260',0,T*.35),at('proibido',0,T*.7)); popLabel('b',t,at('proibido',0,T*.7));
+}
+</script></body></html>

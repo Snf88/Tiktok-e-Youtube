@@ -1,0 +1,105 @@
+{
+  "topic": "[pt-BR] The Eggnog Riot, West Point, Christmas Eve 1826 (long TikTok episode)",
+  "title": "Uma gemada de Natal virou rebelião militar",
+  "description": "Há exatos 200 anos, na noite de 24 de dezembro de 1826, cadetes de West Point contrabandearam uísque para a gemada de Natal, embora o álcool estivesse proibido. Quando o capitão Ethan Allen Hitchcock acabou com a festa, eles atiraram pedras e lenha, correram com espadas e dispararam uma pistola. Dois oficiais foram agredidos e 19 cadetes foram condenados. Jefferson Davis estava na festa, ficou detido, mas não foi julgado.",
+  "tags": [
+    "natal",
+    "west point",
+    "história bizarra",
+    "curiosidades",
+    "jefferson davis"
+  ],
+  "hook_text": "A GEMADA QUE VIROU REBELIÃO MILITAR",
+  "hashtags": [
+    "#Historia",
+    "#Natal",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #7: a gemada de Natal que virou rebelião militar 🥚🥃\nFoi há exatos 200 anos, na véspera de Natal. Essa foi a pior festa de Natal da história? 👇\n\n#historia #historiasabsurdas #natal #vesperadenatal #curiosidades",
+  "experiment": "E22: first seasonal episode of the pt-BR series, posted on the exact date of the story. Should move: views above the 150-280 band and shares on Christmas Eve.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-24",
+  "slot": "TT1",
+  "scenes": [
+    {
+      "narration": "Uma gemada de Natal virou rebelião militar.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Véspera de Natal de 1826. West Point, a academia do exército americano, tinha 260 cadetes, e o álcool estava proibido.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "O diretor, Sylvanus Thayer, já tinha proibido até baralho, tabaco e romances.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Então três cadetes pegaram um barco, cruzaram o rio Hudson e voltaram com litros de uísque.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Misturaram com ovo e leite, e a festa começou escondida, dentro dos quartos.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Às quatro da manhã, o capitão Hitchcock ouviu o barulho, abriu a porta e achou 13 cadetes na farra.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Ele mandou acabar com a festa. A resposta? Pedras e pedaços de lenha na porta dele.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Dezenas correram pelos corredores com espadas e mosquetes. Um deles até disparou uma pistola, e dois oficiais foram agredidos.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "De manhã, sobraram janelas quebradas, móveis destruídos e muita ressaca. 19 cadetes foram julgados e condenados.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Um convidado escapou do julgamento: Jefferson Davis, que virou presidente dos Estados Confederados. Essa foi a pior festa de Natal da história?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "language": "pt-BR",
+  "order": 7,
+  "source": "assets/flat/eggnog-started-a-riot-at-west-point"
+}

@@ -1,0 +1,62 @@
+{
+  "topic": "The Eggnog Riot: on Christmas Eve 1826, West Point cadets smuggled in whiskey for eggnog and the party became a riot",
+  "title": "Eggnog Started a Riot at West Point",
+  "description": "Exactly 200 years ago, on the night of 24 December 1826, cadets at the US Military Academy at West Point smuggled in whiskey for their Christmas eggnog, although alcohol was banned. When Captain Ethan Allen Hitchcock broke up the party, cadets threw logs and rocks, ran through the halls with swords and fired a pistol. Two officers were assaulted. Nineteen cadets were court-martialed and found guilty. Jefferson Davis, later president of the Confederacy, was at the party and was held for weeks, but never put on trial.",
+  "tags": [
+    "eggnog riot",
+    "west point",
+    "christmas history",
+    "jefferson davis",
+    "weird history",
+    "history facts"
+  ],
+  "hook_text": "EGGNOG STARTED A RIOT AT WEST POINT",
+  "hashtags": [
+    "#Christmas",
+    "#History",
+    "#WestPoint",
+    "#WeirdHistory",
+    "#HistoryFacts"
+  ],
+  "tiktok_caption": "200 years ago tonight, eggnog started a riot at West Point 🥚🥃 Worst Christmas party ever? #history #christmas #eggnog #westpoint #weirdhistory #wonkyyore",
+  "experiment": "E20: date hook, published on the exact 200th anniversary (Christmas Eve) with a Christmas object as the villain. Should move: views at 48 h above the channel's 1,100 floor, comments > 0.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-24",
+  "slot": "YT1",
+  "scenes": [
+    {
+      "narration": "Eggnog started a riot at West Point.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Christmas Eve, 1826. America's army academy had banned alcohol.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "So three cadets rowed across the Hudson River and smuggled back whiskey.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Before dawn, an officer walked in on the party. They answered with logs and rocks.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Dozens charged through the halls with swords. One fired a pistol. Two officers were attacked.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Nineteen cadets were found guilty. One partygoer escaped trial: Jefferson Davis, future Confederate president. Was this the worst Christmas party ever?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

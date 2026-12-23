@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #8', RECUT = true, EXPRESSIVE = true;
+// After the finish: the owner and officials hurry over to congratulate him and find him lying still beside the horse.
+let h = svg() + `<g id="cam"><g id="fd">${trackSvg()}${horseSvg('h',{c:'#8A4B26',rider:false})}${person('l',{coat:'#7A2E4A',dress:true,hat:'bonnet',hatColor:'#F5ECD7'})}${person('m1',{coat:'#2B2B2B',trousers:'#3E4C5E',hat:'top'})}${person('m2',{coat:'#6B4A2A',trousers:'#2B2B2B',hat:'cap'})}<g id="sl">${person('f',{coat:'#2D5D8C',trousers:'#F5ECD7',hat:'cap',hatColor:PAL.gold,front:`<rect x="-22" y="-48" width="44" height="18" fill="${PAL.gold}"/>`})}</g></g></g>
+${label('a','PARABÉNS?',W/2,215,110)}${label('b','ELE ESTAVA MORTO',W/2,1262,120,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); track(0,0); drift(t); const k=at('descobriram',0,T*.4); crowd(t,t<k?1.2:0);
+  poseHorse('h',t,{x:560,y:1010,s:1.35}); $('sl').setAttribute('transform','translate(590 1130) rotate(-90)'); pose('f',0,{x:0,y:0,scale:2.4}); document.querySelector('#f .eye').setAttribute('r',.8);
+  const g=ease(t/Math.max(.8,k)); pose('l',t,{x:lerp(-160,125,g),y:1150-50*2.8,scale:2.8,shock:t>k?.9:0,point:t<k?.6:0,smile:t<k?1:0,talk:t<k?1:0}); pose('m1',t,{x:lerp(1240,970,g),y:1140-50*2.6,scale:2.6,dir:-1,walk:g<1?1.6:0,shock:t>k?.6:0}); pose('m2',t,{x:lerp(1340,850,g),y:1040-50*2.3,scale:2.3,dir:-1,walk:g<1?1.6:0,look:t>k?20:0});
+  popLabel('a',t,at('parabens',0,.2)); popLabel('b',t,at('descobriram',0,T*.4));
+}
+</script></body></html>

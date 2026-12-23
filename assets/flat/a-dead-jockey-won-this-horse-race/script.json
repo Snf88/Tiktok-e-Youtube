@@ -1,0 +1,62 @@
+{
+  "topic": "Frank Hayes, 4 June 1923: a jockey died of a heart attack mid-race at Belmont Park, and his horse Sweet Kiss still won",
+  "title": "A Dead Jockey Won This Horse Race",
+  "description": "On 4 June 1923, Frank Hayes, a 22-year-old stableman, rode Sweet Kiss in a steeplechase at Belmont Park, New York. He suffered a fatal heart attack late in the race, but his body stayed in the saddle and Sweet Kiss won by a head. It was his first win. Newspapers reported that he had lost about 10 pounds in 24 hours to make the weight. Guinness World Records lists him as the first deceased jockey to win a race.",
+  "tags": [
+    "frank hayes",
+    "sweet kiss",
+    "belmont park",
+    "horse racing",
+    "weird history",
+    "history facts"
+  ],
+  "hook_text": "THE DEAD JOCKEY WHO WON THE RACE",
+  "hashtags": [
+    "#HorseRacing",
+    "#History",
+    "#1923",
+    "#WeirdHistory",
+    "#HistoryFacts"
+  ],
+  "tiktok_caption": "In 1923 a dead jockey won a horse race at Belmont Park 🏇 Should the win count? #history #horseracing #weirdhistory #historyfacts #wonkyyore",
+  "experiment": "E21: the impossible claim is the first frame (rider collapsed, horse winning) and the ending asks for a yes/no verdict. Should move: viewed vs swiped, comments > 0.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-24",
+  "slot": "YT2",
+  "scenes": [
+    {
+      "narration": "A dead man won this horse race.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "New York, 1923. Frank Hayes worked in the stables. He had never won a race.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "To make the weight, he reportedly lost ten pounds in a single day.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Late in the race, on a horse called Sweet Kiss, his heart stopped.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "But his body stayed in the saddle. Sweet Kiss cleared the last fence and won by a head.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "People ran over to congratulate him. He was dead. His first win was also his last. Should a dead man keep the trophy?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

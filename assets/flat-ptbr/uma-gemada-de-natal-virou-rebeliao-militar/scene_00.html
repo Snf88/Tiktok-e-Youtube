@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #7', RECUT = true, EXPRESSIVE = true;
+// Hook: chaos in the barracks: cadets with eggnog and a sword, logs flying at a ducking officer, the steaming punch bowl in the middle.
+let h = svg() + `<g id="cam">${roomSvg(true)}${person('c1',CADET(1,{hold:sabreSvg}))}${person('c2',CADET(2,{hold:mugSvg}))}${person('o',OFFICER())}${tableSvg(540,1180,620)}${bowlSvg('bw')}${[0,1,2].map(i=>`<g class="fly" data-p="${i}">${logSvg}</g>`).join('')}${person('c3',CADET(0,{hold:mugSvg}))}</g>
+${label('a','GEMADA DE NATAL',W/2,215,110)}${label('b','REBELIÃO',W/2,1262,125,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); room(t); bowl('bw',t,540,1012,1.15);
+  pose('c1',t,{x:170,y:1100-50*2.8,scale:2.8,walk:1.6,point:.95,talk:1,angry:1}); pose('c2',t,{x:350,y:1000-50*2.3,scale:2.3,phase:2,point:.8+.1*Math.sin(t*6),smile:1,talk:1});
+  pose('o',t,{x:900+14*Math.sin(t*4),y:1080-50*2.8,scale:2.8,dir:-1,walk:1.4,shock:.9}); pose('c3',t,{x:330,y:1330-50*2.7,scale:2.7,phase:1,point:.75+.12*Math.sin(t*5),smile:1,talk:1});
+  document.querySelectorAll('.fly').forEach(e=>{const k=(t*.8+ +e.dataset.p/3)%1; e.setAttribute('transform',`translate(${lerp(260,1000,k)} ${820-420*Math.sin(k*Math.PI)-40* +e.dataset.p}) rotate(${t*500}) scale(2)`)});
+  popLabel('a',t,at('gemada',0,.2)); popLabel('b',t,at('rebeliao',0,T*.5));
+}
+</script></body></html>

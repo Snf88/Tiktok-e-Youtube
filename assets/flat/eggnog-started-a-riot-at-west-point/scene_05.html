@@ -1,0 +1,17 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+const LOOP_OUT = true;
+// Jefferson Davis asleep in his room, sent to bed before the riot; then back to the party of the hook.
+let h = svg() + `<g id="cam"><g id="bed">${roomSvg()}<rect x="150" y="1010" width="790" height="90" rx="14" fill="#6B3F27"/><rect x="130" y="800" width="34" height="390" rx="10" fill="#4A2E1A"/><rect x="930" y="900" width="34" height="290" rx="10" fill="#4A2E1A"/><rect x="170" y="940" width="220" height="90" rx="34" fill="#FFFFFF"/><g id="sl">${person('jd',CADET(3))}</g><path d="M430 1040 Q440 880 620 890 Q820 880 930 1040 Z" fill="#2D5D8C"/><path d="M430 1040 Q440 880 480 890 L520 1040 Z" fill="#F5ECD7"/>${[0,1,2].map(i=>`<text class="z" data-p="${i}" font-family="Anton" font-size="90" fill="#F5ECD7">Z</text>`).join('')}</g><g id="back">${roomSvg(true)}${person('c1',CADET(1,{hold:sabreSvg}))}${person('c2',CADET(2,{hold:mugSvg}))}${person('o',OFFICER())}${tableSvg(540,1180,620)}${bowlSvg('bw')}${person('c3',CADET(0,{hold:mugSvg}))}</g><g id="tr">${roomSvg(true,'#6A7386')}${person('j',OFFICER({hair:'#999',hat:'hair'}))}<rect x="690" y="894" width="400" height="290" fill="#6B3F27"/><rect x="670" y="860" width="430" height="34" rx="8" fill="#8A5A32"/><g id="gv"><rect x="-10" y="-6" width="120" height="16" rx="8" fill="#D9B27C"/><rect x="-44" y="-36" width="50" height="76" rx="8" fill="#4A2E1A"/></g>${[0,1,2,3,4,5,6,7].map(i=>person('t'+i,CADET(i))).join('')}</g></g>
+${label('a','19 GUILTY',W/2,170,110)}${label('b','JEFFERSON DAVIS',W/2,1262,115,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); room(t); const e=Math.max(at('was',0,T-1.6),T*.5); $('back').setAttribute('opacity',fade(t,e,.3));
+  $('sl').setAttribute('transform','translate(470 960) rotate(-90)'); pose('jd',t,{x:0,y:0,scale:2.3}); document.querySelector('#jd .eye').setAttribute('r',.8);
+  document.querySelectorAll('.z').forEach(x=>{const k=(t*.5+ +x.dataset.p/3)%1; x.setAttribute('x',300+140*k); x.setAttribute('y',860-330*k); x.setAttribute('opacity',Math.sin(k*Math.PI))});
+  bowl('bw',t,540,1012,1.15); pose('c1',t,{x:170,y:1100-50*2.8,scale:2.8,walk:1.6,point:.95,talk:1,angry:1}); pose('c2',t,{x:350,y:1000-50*2.3,scale:2.3,phase:2,point:.8+.1*Math.sin(t*6),smile:1,talk:1});
+  pose('o',t,{x:900+14*Math.sin(t*4),y:1080-50*2.8,scale:2.8,dir:-1,walk:1.4,shock:.9}); pose('c3',t,{x:330,y:1330-50*2.7,scale:2.7,phase:1,point:.75+.12*Math.sin(t*5),smile:1,talk:1});
+  const o=at('one',0,T*.3); $('tr').setAttribute('opacity',1-fade(t,o,.2)); const q=Math.abs(Math.sin(t*3)); pose('j',t,{x:880,y:950-50*2.6,scale:2.6,dir:-1,talk:1,angry:1,point:.3}); $('gv').setAttribute('transform',`translate(740 ${835-6*q}) rotate(${-10+46*q}) scale(1.1)`);
+  for(let i=0;i<8;i++) pose('t'+i,t,{x:80+(i%4)*155+(i>3?70:0),y:(i>3?1190:1070)-50*(i>3?2.5:2.2),scale:i>3?2.5:2.2,phase:i,look:18+4*Math.sin(t*1.5+i),shock:.15});
+  popLabel('a',t,at('nineteen',0,T*.2),e); popLabel('b',t,at('jefferson',0,T*.45),e);
+}
+</script></body></html>

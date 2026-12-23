@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #7', RECUT = true, EXPRESSIVE = true;
+// The hangover: a row of cadets with heads down in front of the court, broken windows behind them, the gavel falls.
+let h = svg() + `<g id="cam">${roomSvg(true,'#6A7386')}<rect x="690" y="880" width="400" height="300" fill="#6B3F27"/><rect x="670" y="860" width="430" height="34" rx="8" fill="#8A5A32"/>${person('j',OFFICER({hair:'#999',hat:'hair'}))}<rect x="690" y="894" width="400" height="290" fill="#6B3F27"/><rect x="740" y="930" width="300" height="200" fill="#5A3320"/><g id="gv"><rect x="-10" y="-6" width="120" height="16" rx="8" fill="#D9B27C"/><rect x="-44" y="-36" width="50" height="76" rx="8" fill="#4A2E1A"/></g>${[0,1,2,3,4,5,6,7].map(i=>person('c'+i,CADET(i))).join('')}</g>
+${label('a','A RESSACA',W/2,215,115)}${label('b','19 CONDENADOS',W/2,1262,125,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); room(t); const q=Math.abs(Math.sin(t*3)); pose('j',t,{x:880,y:950-50*2.6,scale:2.6,dir:-1,talk:1,angry:1,point:.3}); $('gv').setAttribute('transform',`translate(740 ${835-6*q}) rotate(${-10+46*q}) scale(1.1)`);
+  for(let i=0;i<8;i++) pose('c'+i,t,{x:80+(i%4)*155+(i>3?70:0),y:(i>3?1190:1070)-50*(i>3?2.5:2.2),scale:i>3?2.5:2.2,phase:i,look:18+4*Math.sin(t*1.5+i),shock:.15});
+  popLabel('a',t,at('manha',0,.2)); popLabel('b',t,at('19',0,T*.55));
+}
+</script></body></html>

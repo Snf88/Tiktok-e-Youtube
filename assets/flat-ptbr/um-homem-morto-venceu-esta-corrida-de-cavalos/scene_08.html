@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #8', RECUT = true, EXPRESSIVE = true;
+// Six friends in racing silks at the grave; the first-place rosette is confirmed.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#A9B9C9"/>${clouds(4,260)}<path d="${wave(820,40,700,1)}" fill="#6F8F6A"/><rect y="940" width="${W}" height="420" fill="#5E8A52"/>${roundTree(120,960,1.7,'#3F6B45')}${roundTree(980,960,1.5,'#3F6B45')}<path d="M400 960 L400 640 Q540 520 680 640 L680 960 Z" fill="#C9CDD3"/><text x="540" y="730" text-anchor="middle" font-family="Anton" font-size="62" fill="#3E4C5E">F. HAYES</text><text x="540" y="820" text-anchor="middle" font-family="Anton" font-size="62" fill="#3E4C5E">1901-1923</text>${[0,1,2,3,4,5].map(i=>person('p'+i,{coat:'#2D5D8C',trousers:'#F5ECD7',hat:'cap',hatColor:PAL.gold,front:`<rect x="-22" y="-48" width="44" height="18" fill="${PAL.gold}"/>`})).join('')}<g id="rb"><path d="M-34 40 L-60 170 L-10 140 L0 60 L10 140 L60 170 L34 40 Z" fill="#1F4FA8"/><circle r="92" fill="#2D5D8C" stroke="#F2B632" stroke-width="14"/><text y="34" text-anchor="middle" font-family="Anton" font-size="96" fill="#F5ECD7">1º</text></g></g>
+${label('a','VITÓRIA CONFIRMADA',W/2,215,110)}${label('b','COM A ROUPA DE CORRIDA',W/2,1262,110,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); for(let i=0;i<6;i++) pose('p'+i,t,{x:[70,185,300,780,895,1010][i],y:1180-50*2.5,scale:2.5,dir:i<3?1:-1,phase:i,look:18});
+  popAt('rb',t,at('confirmaram',0,.3),540,440,1.05);
+  popLabel('a',t,at('resultado',0,.6)); popLabel('b',t,at('enterrado',0,T*.7));
+}
+</script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #8', RECUT = true, EXPRESSIVE = true;
+// Hook: the winning horse gallops past the crowd with its rider collapsed on the neck, eyes closed.
+let h = svg() + `<g id="cam">${trackSvg()}${horseSvg('h2',{c:'#4A3A34',c2:'#382B26',mane:'#141010',silk:'#5E9A62',silk2:'#F5ECD7'})}${dustSvg(8)}${horseSvg('h',{c:'#8A4B26',silk:'#2D5D8C',silk2:PAL.gold})}</g>
+${label('a','JÓQUEI MORTO',W/2,215,120,PAL.red)}${label('b','PRIMEIRO LUGAR',W/2,1262,120)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); track(t,620); crowd(t,1.2); dust(t,330,1210,1.2); poseHorse('h2',t,{x:150+20*Math.sin(t),y:1060,s:1.25,run:2.1,phase:1}); poseHorse('h',t,{x:470+14*Math.sin(t*1.6),y:1190,s:1.75,run:2.1,slump:1});
+  popLabel('a',t,at('morto',0,.2)); popLabel('b',t,at('venceu',0,T*.5));
+}
+</script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #8', RECUT = true, EXPRESSIVE = true;
+// Belmont Park, 1923: horses jump a brush fence in front of the grandstand.
+let h = svg() + `<g id="cam">${trackSvg(4)}<g id="fx">${hedgeSvg('hg')}</g>${horseSvg('h1',{c:'#4A3A34',c2:'#382B26',mane:'#141010',silk:'#5E9A62',silk2:'#F5ECD7'})}${horseSvg('h2',{c:'#B9854E',c2:'#96683A',mane:'#F5ECD7',silk:'#E2552D',silk2:'#2B2B2B'})}</g>
+${label('a','NOVA YORK, 1923',W/2,215,115)}${label('b','CORRIDA COM OBSTÁCULOS',W/2,1262,110,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); const v=430; track(t,v); crowd(t,.8); const L=1500,o=((900-t*v)%L+L)%L, p=x=>{const q=clamp(1-Math.abs(o-250-x)/300);return Math.sin(q*Math.PI/2)};
+  $('fx').setAttribute('transform',`translate(${o-250} 1130) scale(1.25)`); for(const [i,x,y,s] of [[1,300,1080,1.35],[2,680,1230,1.55]]) {const j=p(x),r=(o-250-x)/300; poseHorse('h'+i,t,{x:x,y:y-230*j,s:s,run:2,phase:i,tuck:j,rot:clamp(-r,-1,1)*16*j});}
+  popLabel('a',t,at('nova',0,.1)); popLabel('b',t,at('obstaculos',0,T*.6));
+}
+</script></body></html>

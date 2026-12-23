@@ -1,0 +1,13 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #7', RECUT = true, EXPRESSIVE = true;
+// The officer throws the door open on the party; thirteen cadets freeze with their mugs up.
+let h = svg() + `<g id="cam">${roomSvg()}<rect x="800" y="420" width="250" height="545" fill="#FFE3A0"/><rect x="790" y="410" width="270" height="555" fill="none" stroke="#4A2E1A" stroke-width="22"/>${person('o',OFFICER({hold:`<g><path d="M0 0 L0 14" stroke="#2A1A10" stroke-width="4"/><rect x="-13" y="14" width="26" height="34" rx="5" fill="#FFE3A0" stroke="#2A1A10" stroke-width="5"/></g>`}))}${[0,1,2,3,4].map(i=>person('c'+i,CADET(i,{hold:i%2?mugSvg:(false?logSvg:mugSvg)}))).join('')}${tableSvg(330,1240,420)}${bowlSvg('bw')}${[0,1,2,3].map(i=>`<g class="fly" data-p="${i}" opacity="0">${i%2?logSvg:'<path d="M-16 6 L-8 -14 L12 -12 L18 6 L4 16 Z" fill="#9AA5B1"/>'}</g>`).join('')}</g>
+${label('a','4 DA MANHÃ',W/2,215,115)}${label('b','13 CADETES',W/2,1262,120,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); room(t); bowl('bw',t,330,1072,1.05); const k=at('quatro',0,T*.15), z=1e9, g=ease(fade(t,k-.2,.3));
+  $('o').setAttribute('opacity',g); pose('o',t,{x:lerp(980,910,g)+(t>z?12*Math.sin(t*9):0),y:1110-50*3.1,scale:3.1,dir:-1,point:.5,talk:t<z?1:0,angry:t<z?1:0,shock:t>z?.85:0});
+  for(let i=0;i<5;i++) pose('c'+i,t,{x:90+i*145,y:(i%2?1050:1120)-50*2.4,scale:2.4,phase:i,dir:(t<k&&i%2)?-1:1,point:t>z?.6+.4*Math.sin(t*7+i):.7+.12*Math.sin(t*5+i),smile:t<k||t>z?1:0,talk:t<k||t>z?1:0,shock:t>k&&t<Math.min(z,k+1.4)?.28:0,angry:t>z?.9:0});
+  document.querySelectorAll('.fly').forEach(e=>{const q=((t-z)*.9+ +e.dataset.p/4)%1; e.setAttribute('opacity',t>z?1:0); if(t>z) e.setAttribute('transform',`translate(${lerp(420,960,q)} ${760-240*Math.sin(q*Math.PI)-40* +e.dataset.p}) rotate(${t*480}) scale(2)`)});
+  popLabel('a',t,at('quatro',0,.2)); popLabel('b',t,at('13',0,T*.6));
+}
+</script></body></html>

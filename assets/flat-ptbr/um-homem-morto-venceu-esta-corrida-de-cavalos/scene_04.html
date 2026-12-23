@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #8', RECUT = true, EXPRESSIVE = true;
+// Sweet Kiss waits at the start with Frank up; the betting board lists her last.
+let h = svg() + `<g id="cam">${trackSvg()}${horseSvg('h',{c:'#8A4B26',silk:'#2D5D8C',silk2:PAL.gold})}<g id="bd"><rect x="-190" y="-210" width="380" height="420" rx="14" fill="#23352B" stroke="#8A5A32" stroke-width="20"/>${[0,1,2].map(i=>`<rect x="-150" y="${-160+i*82}" width="${210-i*20}" height="26" rx="8" fill="#F5ECD7" opacity=".75"/><rect x="${90}" y="${-160+i*82}" width="56" height="26" rx="8" fill="#F5ECD7" opacity=".75"/>`).join('')}<text x="0" y="160" text-anchor="middle" font-family="Anton" font-size="62" fill="#F2B632">SWEET KISS</text></g></g>
+${label('a','DOCE BEIJO',W/2,215,120)}${label('b','A AZARONA',W/2,1262,130,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); track(0,0); drift(t); crowd(t,.3); poseHorse('h',t,{x:400,y:1180,s:1.7,shock:.2}); const k=at('sweet',0,T*.35); popAt('bd',t,k,850,500,.85);
+  popLabel('a',t,at('doce',0,T*.5)); popLabel('b',t,at('azarona',0,T*.75));
+}
+</script></body></html>

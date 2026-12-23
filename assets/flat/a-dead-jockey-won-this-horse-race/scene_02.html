@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+// Frank jogs for hours in the heat, sweat flying, while the needle of the scale drops.
+let h = svg() + `<g id="cam">${countrySvg()}${dustSvg(6)}${person('f',{coat:'#F5ECD7',trousers:'#8792A2',hat:'hair',hair:'#5A3A22'})}${[...Array(8)].map((_,i)=>`<path class="sw" data-p="${i}" d="M0 -14 Q12 4 0 10 Q-12 4 0 -14 Z" fill="#5AA0C8"/>`).join('')}<g id="sc"><circle r="150" fill="#F5ECD7" stroke="#3E4C5E" stroke-width="20"/>${[...Array(12)].map((_,i)=>`<path d="M0 -128 L0 -104" stroke="#0E1A2B" stroke-width="8" transform="rotate(${i*30})"/>`).join('')}<path id="nd" d="M-8 20 L0 -110 L8 20 Z" fill="#E2552D"/><circle r="16" fill="#0E1A2B"/></g></g>
+${label('a','MAKING THE WEIGHT',W/2,170,110)}${label('b','-10 POUNDS',W/2,1262,120,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); country(t,330); dust(t,330,1150,1); pose('f',t,{x:430,y:1150-50*3.5,scale:3.5,walk:1.7,shock:.3+.1*Math.sin(t*4),look:8+5*Math.sin(t*2)});
+  document.querySelectorAll('.sw').forEach(e=>{const i=+e.dataset.p,k=(t*1.1+i/8)%1; e.setAttribute('transform',`translate(${400-90*k-(i%3)*26} ${640+(i%4)*30+190*k*k}) scale(2)`); e.setAttribute('opacity',1-k)});
+  $('sc').setAttribute('transform','translate(840 660)'); $('nd').setAttribute('transform',`rotate(${lerp(110,-70,ease(t/(T*.8)))+3*Math.sin(t*9)})`);
+  popLabel('a',t,at('weight',0,.3)); popLabel('b',t,at('ten',0,T*.5));
+}
+</script></body></html>

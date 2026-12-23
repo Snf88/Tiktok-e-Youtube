@@ -1,0 +1,9 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const EXPRESSIVE = true;
+// Thumbnail: the horse in full gallop front and centre with the collapsed jockey on her neck.
+let h = svg() + `<g id="cam"><g transform="translate(0 570)">${trackSvg()}</g><rect width="${W}" height="600" fill="#9FD0EA"/><rect y="1700" width="${W}" height="230" fill="#5E9A4A"/>${horseSvg('h',{c:'#8A4B26',silk:'#2D5D8C',silk2:PAL.gold})}</g>
+</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  track(.2,100); poseHorse('h',.32,{x:500,y:1870,s:1.68,run:2.1,slump:1});
+}
+</script></body></html>

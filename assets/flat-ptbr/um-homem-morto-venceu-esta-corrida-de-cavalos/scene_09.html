@@ -1,0 +1,12 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #8', RECUT = true, EXPRESSIVE = true;
+const LOOP_OUT = true;
+// Sweet Kiss alone in a paddock at dusk with her legend; then back to the gallop of the hook.
+let h = svg() + `<g id="cam"><g id="ev"><rect width="${W}" height="${H}" fill="#3B3358"/><circle cx="540" cy="620" r="300" fill="#E2855A"/><path d="${wave(800,50,800,1)}" fill="#4E4468"/><rect y="950" width="${W}" height="410" fill="#3E5A48"/>${[0,1,2,3,4,5].map(i=>`<rect x="${40+i*195}" y="830" width="20" height="170" fill="#F5ECD7"/>`).join('')}<rect y="860" width="${W}" height="18" fill="#F5ECD7"/><rect y="925" width="${W}" height="18" fill="#F5ECD7"/>${horseSvg('h',{c:'#8A4B26',rider:false})}</g><g id="back">${trackSvg()}${horseSvg('b2',{c:'#4A3A34',c2:'#382B26',mane:'#141010',silk:'#5E9A62',silk2:'#F5ECD7'})}${horseSvg('b1',{c:'#8A4B26',silk:'#2D5D8C',silk2:PAL.gold})}</g></g>
+${label('a','NUNCA MAIS CORREU?',W/2,215,110)}${label('b','DOCE BEIJO DA MORTE',W/2,1262,115,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); const e=Math.max(at('e',1,T-2),T-2.2); track(t,620); crowd(t,1.2); $('back').setAttribute('opacity',fade(t,e,.3));
+  poseHorse('h',t,{x:470,y:1170,s:1.75}); poseHorse('b2',t,{x:150+20*Math.sin(t),y:1060,s:1.25,run:2.1,phase:1}); poseHorse('b1',t,{x:470+14*Math.sin(t*1.6),y:1190,s:1.75,run:2.1,slump:1});
+  popLabel('a',t,at('nunca',0,T*.2),e); popLabel('b',t,at('doce',0,T*.45),e);
+}
+</script></body></html>

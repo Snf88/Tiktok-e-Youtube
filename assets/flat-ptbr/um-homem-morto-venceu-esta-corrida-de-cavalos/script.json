@@ -1,0 +1,105 @@
+{
+  "topic": "[pt-BR] Frank Hayes, the dead jockey who won at Belmont Park in 1923 (long TikTok episode)",
+  "title": "Um homem morto venceu esta corrida de cavalos",
+  "description": "Em 4 de junho de 1923, Frank Hayes, de 22 anos, montou Sweet Kiss numa corrida de obstáculos em Belmont Park, Nova York. Ele teve um ataque cardíaco perto do fim, mas o corpo ficou na sela e a égua venceu por uma cabeça. Foi a primeira vitória dele. O Guinness World Records o reconhece como o primeiro jóquei morto a vencer uma corrida. O apelido Doce Beijo da Morte é contado como lenda.",
+  "tags": [
+    "frank hayes",
+    "corrida de cavalos",
+    "história bizarra",
+    "curiosidades",
+    "guinness"
+  ],
+  "hook_text": "O JÓQUEI MORTO QUE VENCEU A CORRIDA",
+  "hashtags": [
+    "#Historia",
+    "#Cavalos",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #8: o jóquei morto que venceu a corrida 🏇\nO coração dele parou antes da chegada, e a égua ganhou mesmo assim. Você daria o troféu para um morto? 👇\n\n#historia #historiasabsurdas #cavalos #corrida #curiosidades",
+  "experiment": "E23: one single impossible fact stretched into a race (will they notice?), ending on a yes/no verdict. Should move: average watch time vs TT1 the same day, comments > 0.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-24",
+  "slot": "TT2",
+  "scenes": [
+    {
+      "narration": "Um homem morto venceu esta corrida de cavalos.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Nova York, 4 de junho de 1923. Hipódromo de Belmont Park, uma corrida cheia de obstáculos.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Frank Hayes tinha 22 anos e trabalhava nos estábulos. Ele nunca tinha vencido uma corrida.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Para chegar no peso certo, ele perdeu mais de quatro quilos. Os jornais contaram que ele correu durante horas e se recusou a beber água.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A égua dele se chamava Sweet Kiss, Doce Beijo. E ela era a azarona da prova.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Perto do fim da corrida, o coração de Frank parou. Mas o corpo dele continuou na sela!",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Sweet Kiss não parou. Ela saltou a última cerca e venceu por uma cabeça de vantagem.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A dona da égua e os juízes foram dar os parabéns. Só então descobriram que Frank estava morto.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Os juízes confirmaram o resultado mesmo assim. Três dias depois, Frank foi enterrado com a roupa de corrida.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Dizem que a égua nunca mais correu, e ganhou o apelido de Doce Beijo da Morte. E você, daria o troféu para um morto?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "language": "pt-BR",
+  "order": 8,
+  "source": "assets/flat/a-dead-jockey-won-this-horse-race"
+}

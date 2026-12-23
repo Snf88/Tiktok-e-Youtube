@@ -217,3 +217,20 @@ not a wall of Shorts; check YouTube itself again before making them.
 | TT2 Mike (#6) | E19: second animal hero of the series | views vs TT1 the same day |
 **Covers:** the first covers hid the runner's head and the chicken's missing head behind the text. Rule for `thumb.html`: the page is
 lifted 240 px and the text ends near y 840 of the cover, so the character's top must sit at y 1120 or lower in the art (feet up to 1890).
+
+## 2026-12-23 (daily run: videos for 24 Dec)
+**Health:** every run since 22 Dec is green (posting runs 16:57 and 20:27 UTC). No new owner notes in `data/feedback.json`.
+**Tomorrow (24 Dec):** YT1 "Eggnog Started a Riot at West Point" (Christmas Eve 1826, exactly 200 years earlier), YT2 "A Dead Jockey Won This
+Horse Race" (Frank Hayes, 1923), TT1 "Histórias Absurdas #7" (eggnog, 10 scenes) and TT2 "Histórias Absurdas #8" (Hayes, 10 scenes).
+**Sources:** eggnog: History.com and Wikipedia (260 cadets, 13 found in room 5, 19 cadets found guilty, Davis detained but not tried).
+Hayes: Guinness World Records, Wikipedia and Snopes (first deceased jockey to win; 20-1 and 5-1 odds are both reported, so no odds in the
+video; the "Sweet Kiss of Death" nickname is poorly sourced, so the episode says "dizem que").
+**Engine:** new pieces in `lib.js`: galloping and jumping horse with a jockey who can collapse, race course, brush fence, winning post, barracks
+room, snowy academy, punch bowl, cadets and officers, night boat, "forbidden" signs.
+**Queue:** one topic used (12 lines left); the eggnog story was added for the date.
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| YT1 Eggnog | E20: published on the story's exact 200th anniversary | views above the 1,100 floor, comments > 0 |
+| YT2 Hayes | E21: the impossible claim is the first frame, yes/no verdict at the end | viewed vs swiped, comments > 0 |
+| TT1 Eggnog (#7) | E22: first seasonal episode of the series | views above 150-280, shares |
+| TT2 Hayes (#8) | E23: one impossible fact stretched into a race | watch time vs TT1 the same day |

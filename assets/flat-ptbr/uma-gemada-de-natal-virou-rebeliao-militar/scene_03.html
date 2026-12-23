@@ -1,0 +1,14 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #7', RECUT = true, EXPRESSIVE = true;
+// Night on the Hudson: three cadets row through the snow and a whiskey keg lands in the boat.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#14223E"/>${stars(50,520)}<circle cx="820" cy="430" r="90" fill="#F5ECD7"/><path d="${ridge(860,240,360,2)}" fill="#2A3858"/><path d="${wave(850,18,500,0)}" fill="#E8EFF7" opacity=".85"/><rect y="880" width="${W}" height="480" fill="#1F3F66"/><path id="w1" fill="#28507F"/><g id="bo">${person('c1',CADET(0,{hat:'cap',hatColor:'#2B2B2B'}))}${person('c2',CADET(1,{hat:'cap',hatColor:'#2B2B2B'}))}${person('c3',CADET(2,{hat:'cap',hatColor:'#2B2B2B'}))}<g id="kg">${kegSvg(-215,-60,.95,'UÍSQUE')}</g>${nightBoatSvg('rb')}</g><path id="w2" fill="#2F5E92"/>${snowSvg(50)}</g>
+${label('a','3 CADETES',W/2,215,110)}${label('b','CONTRABANDO DE UÍSQUE',W/2,1262,120,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); twinkle(t); snow(t); const x=lerp(430,640,t/T), y=1100+9*Math.sin(t*2), r=2.5*Math.sin(t*1.6), k=at('litros',0,T*.55);
+  $('w1').setAttribute('d',wave(960,12,300,t*2)); $('w2').setAttribute('d',wave(1130,14,260,t*2.6)); $('bo').setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(1.25)`);
+  $('kg').setAttribute('transform',`translate(0 ${-500*(1-ease(fade(t,k-.25,.35)))})`); $('kg').setAttribute('opacity',fade(t,k-.25,.15));
+  pose('c1',t,{x:-60,y:-70,scale:1.7,crouch:1,point:.5+.12*Math.sin(t*4),angry:.4}); pose('c2',t,{x:80,y:-70,scale:1.7,crouch:1,phase:1,look:-6+10*Math.sin(t*1.5),shock:.3}); pose('c3',t,{x:220,y:-70,scale:1.7,crouch:1,phase:2,point:.75,smile:1,talk:1});
+  document.querySelector('.oar').setAttribute('transform',`rotate(${22*Math.sin(t*4)} 0 -60)`);
+  popLabel('a',t,at('tres',0,.3)); popLabel('b',t,at('litros',0,T*.55));
+}
+</script></body></html>
