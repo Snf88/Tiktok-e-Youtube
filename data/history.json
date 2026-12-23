@@ -31,7 +31,7 @@
     "title": "The Pied Piper Was Real: 130 Children Vanished",
     "youtube_id": "1Se3rf7as-A",
     "telegram": "sent",
-    "views": 203,
+    "views": 204,
     "likes": 6,
     "comments": 0,
     "pct_viewed": 53.8
@@ -135,7 +135,7 @@
     "views": 1123,
     "likes": 9,
     "comments": 0,
-    "pct_viewed": 54.9
+    "pct_viewed": 55.0
   },
   {
     "date": "2026-12-18",
@@ -156,10 +156,10 @@
     "youtube_id": "noX-V5Ztacw",
     "telegram": "sent",
     "experiment": "E5: pure mystery topic as a control against the absurd ones (E3), same short-hook format. Should move: views; tells us if mystery or absurd wins.",
-    "views": 1007,
+    "views": 1008,
     "likes": 2,
     "comments": 0,
-    "pct_viewed": 54.0
+    "pct_viewed": 58.1
   },
   {
     "date": "2026-12-19",
@@ -170,7 +170,7 @@
     "views": 948,
     "likes": 11,
     "comments": 2,
-    "pct_viewed": 71.5
+    "pct_viewed": 71.2
   },
   {
     "date": "2026-12-20",
@@ -178,9 +178,10 @@
     "title": "129 Men Sailed Into the Arctic and Vanished",
     "youtube_id": "VF29lvLf-w0",
     "telegram": "sent",
-    "views": 398,
+    "views": 402,
     "likes": 4,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 51.8
   },
   {
     "date": "2026-12-20",
@@ -190,7 +191,8 @@
     "telegram": "sent",
     "views": 602,
     "likes": 2,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 56.9
   },
   {
     "date": "2026-12-21",
@@ -200,7 +202,7 @@
     "day": "2026-12-21",
     "slot": "YT1",
     "experiment": "First video of the day-before plan: owner's chosen upbeat music at 50% under the voice, camera reframes every ~2.4 s, expressive faces. Should move: average % viewed above 60% (channel average about 55%).",
-    "views": 759,
+    "views": 764,
     "likes": 6,
     "comments": 0
   },
@@ -212,7 +214,7 @@
     "day": "2026-12-21",
     "slot": "YT2",
     "experiment": "E11: animal hero plus a 'two versions' ending (taxi or happy life) that asks viewers to pick a side. Should move: comments above 0 (still 0 on every video) and likes per 1,000 views.",
-    "views": 550,
+    "views": 568,
     "likes": 10,
     "comments": 0
   },
@@ -223,7 +225,10 @@
     "youtube_id": "mvdQFnMlOAs",
     "day": "2026-12-22",
     "slot": "YT1",
-    "experiment": "E12: one larger-than-life character carries the whole video (the glass-king pattern: a person doing something absurd), with props that move with his body (new engine feature). Should move: views at 48 h above the ~1,000 floor and average % viewed above 60%."
+    "experiment": "E12: one larger-than-life character carries the whole video (the glass-king pattern: a person doing something absurd), with props that move with his body (new engine feature). Should move: views at 48 h above the ~1,000 floor and average % viewed above 60%.",
+    "views": 1019,
+    "likes": 15,
+    "comments": 0
   },
   {
     "date": "2026-12-22",
@@ -232,6 +237,9 @@
     "youtube_id": "Ny10qz2INt8",
     "day": "2026-12-22",
     "slot": "YT2",
-    "experiment": "E13: the owner's own example title ('9 HIKERS FLED THEIR TENT. WHY?') as cover text, and a hook picture that moves in frame one (knife slashes ripping the tent). Should move: 3-second hold and views above the Mary Celeste mystery at 48 h."
+    "experiment": "E13: the owner's own example title ('9 HIKERS FLED THEIR TENT. WHY?') as cover text, and a hook picture that moves in frame one (knife slashes ripping the tent). Should move: 3-second hold and views above the Mary Celeste mystery at 48 h.",
+    "views": 242,
+    "likes": 1,
+    "comments": 0
   }
 ]
