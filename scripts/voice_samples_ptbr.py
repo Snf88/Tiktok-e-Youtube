@@ -74,7 +74,7 @@ def episode():
     from shorts.config import load_config
     texts = [s["narration"] for s in json.loads(Path(
         "assets/flat-ptbr/um-homem-morto-venceu-esta-corrida-de-cavalos/script.json").read_text(encoding="utf-8"))["scenes"]]
-    for voice, part in zip(load_config()["voice"]["tiktok_rotation"], (texts, texts[:3])):
+    for voice, part in zip(load_config()["voice"]["tiktok_rotation"], (texts[:3], texts[:3], texts, texts, texts)):
         with tempfile.TemporaryDirectory() as tmp:
             outs = [Path(tmp) / f"{i}.wav" for i in range(len(part))]
             for text, words in zip(part, tiktok.speak(part, voice, outs)):

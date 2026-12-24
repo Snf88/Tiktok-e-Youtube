@@ -53,12 +53,12 @@ jobs:
           exit 1
       - run: pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu   # CPU build for Kokoro voices (small, no CUDA); <2.16 because 2.16 removed torch.jit.script, which Kokoro calls
       - run: pip install -r requirements.txt
-      - name: Install the TikTok voices (VoxCPM2, in its own environment)
+      - name: Install the TikTok voices (VoxCPM2 and Pokka, in their own environment)
         if: contains(inputs.revise_run, 'flat-ptbr')
         continue-on-error: true   # without it the video uses the usual pt-BR voice
         run: |
           python3 -m venv "$RUNNER_TEMP/vox"
-          "$RUNNER_TEMP/vox/bin/pip" install -q "voxcpm==2.0.3" "torch==2.8.0" "torchaudio==2.8.0" "faster-whisper>=1.1,<2" --extra-index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/vox/bin/pip" install -q "voxcpm==2.0.3" "pokka-tts==1.0.5" "torch==2.8.0" "torchaudio==2.8.0" "faster-whisper>=1.1,<2" --extra-index-url https://download.pytorch.org/whl/cpu
           echo "VOX_PYTHON=$RUNNER_TEMP/vox/bin/python" >> "$GITHUB_ENV"
       - name: Install Chromium for motion graphics
         run: python -m playwright install --with-deps chromium || echo "::warning::no Chromium; graphics skipped"
