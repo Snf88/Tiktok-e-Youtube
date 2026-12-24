@@ -276,5 +276,14 @@
     "day": "2026-12-24",
     "slot": "YT1",
     "experiment": "E20: date hook, published on the exact 200th anniversary (Christmas Eve) with a Christmas object as the villain. Should move: views at 48 h above the channel's 1,100 floor, comments > 0."
+  },
+  {
+    "date": "2026-12-24",
+    "topic": "Frank Hayes, 4 June 1923: a jockey died of a heart attack mid-race at Belmont Park, and his horse Sweet Kiss still won",
+    "title": "A Dead Jockey Won This Horse Race",
+    "youtube_id": "P8ac_QPuSXM",
+    "day": "2026-12-24",
+    "slot": "YT2",
+    "experiment": "E21: the impossible claim is the first frame (rider collapsed, horse winning) and the ending asks for a yes/no verdict. Should move: viewed vs swiped, comments > 0."
   }
 ]
