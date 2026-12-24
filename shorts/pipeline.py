@@ -80,7 +80,8 @@ def rotate_music(cfg: dict, sc: dict) -> dict:
     from datetime import date
     v, day, slot = cfg["video"], str(sc.get("day") or ""), str(sc.get("slot") or "").upper()
     files = v.get("music_rotation") or []
-    if not files or slot[:2] not in ("TT", "YT") or day < str(v.get("music_rotation_from", "")):
+    start = (v.get("music_rotation_from") or {}).get(slot[:2])
+    if not files or not start or day < str(start):
         return cfg
     pick = files[(date.fromisoformat(day).toordinal() + (2 if slot == "YT2" else 0)) % len(files)]
     print(f"  music: {pick}")
