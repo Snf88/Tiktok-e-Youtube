@@ -5,7 +5,10 @@ description: Lost Ledger brand rules (logo, colours, fonts, art style). Use befo
 
 # Lost Ledger brand (channel renamed Wonky Yore, 20 Dec 2026)
 
-- Current logo and banner (owner picked option A on 20 Dec 2026): `branding/wonky-yore/` (source `make.js`: logo-A-explorador.png, perfil.jpg, banner-youtube.jpg). Banner title "WONKY YORE" in Anton with slightly tilted letters, tagline "WEIRD TRUE HISTORY" in Cinzel gold.
+- **Current logo and banners (owner's choice, 24 Dec 2026):** the explorer of the videos, brown cloak, red scarf, gold eyes, raised lantern:
+  `branding/wonky-yore/toon-perfil.png` (both channels), `toon-banner-wonky-yore.jpg`, `toon-banner-torto-no-tempo.jpg`; source `make_toon.py`. Font Abril
+  Fatface. He saw the note that a brown hood with yellow eyes recalls Star Wars' Jawas and kept the brown. Always show the lantern and red scarf.
+- Before that (20 Dec 2026, option A): `branding/wonky-yore/` (source `make.js`: logo-A-explorador.png, perfil.jpg, banner-youtube.jpg). Banner title "WONKY YORE" in Anton with slightly tilted letters, tagline "WEIRD TRUE HISTORY" in Cinzel gold.
 
 - Logo (owner's choice, Dec 2026): hooded explorer with a **brown cloak** holding a glowing lantern, flat silhouette,
   navy background with warm lantern glow. Source: `branding/v2/concepts.js` (SVG, render with `branding/v2/render.js`

@@ -1,4 +1,4 @@
-"""Profile picture and banners in the toon look (proposal of 24 Dec 2026): python branding/wonky-yore/make_toon.py
+"""Profile picture and banners in the toon look (owner's choice, 24 Dec 2026): python branding/wonky-yore/make_toon.py
 
 Draws with the same explorer as the videos (assets/toon/lib.js). Writes toon-perfil.png (both channels), toon-banner-wonky-yore.jpg,
 toon-banner-torto-no-tempo.jpg and toon-comparar.png (old and new, also at the small sizes of the feed).
@@ -58,18 +58,16 @@ def main() -> None:
             pg.screenshot(path=str(HERE / name), **kind)
 
         shot("avatar()", 800, 800, "toon-perfil.png")
-        shot("CLOAK=['#2F7A72','#23605A'];avatar()", 800, 800, "toon-perfil-verde.png")
-        pg.evaluate("CLOAK=['#8A4F28','#6B3A1E']")
         shot("banner('WONKY YORE','Weird true history',166)", 2560, 1440, "toon-banner-wonky-yore.jpg")
         shot("banner('TORTO NO TEMPO','Histórias absurdas e reais',124)", 2560, 1440, "toon-banner-torto-no-tempo.jpg")
-        old, new, green = (f"data:image/{k};base64,{b64(HERE / n)}" for k, n in (("jpeg", "perfil.jpg"), ("png", "toon-perfil.png"), ("png", "toon-perfil-verde.png")))
+        old, new = (f"data:image/{k};base64,{b64(HERE / n)}" for k, n in (("jpeg", "perfil.jpg"), ("png", "toon-perfil.png")))
 
         def row(src: str, label: str) -> str:
             return (f"<div style='display:flex;align-items:center;gap:44px'><b style='width:170px;font:34px Fat'>{label}</b>"
                     + "".join(f"<img src='{src}' style='width:{s}px;height:{s}px;border-radius:50%'>" for s in (300, 98, 48, 36)) + "</div>")
-        pg.set_viewport_size({"width": 900, "height": 1070})
-        pg.evaluate("h=>{document.body.innerHTML=h}", "<div style='background:#fff;padding:36px;height:998px;display:flex;flex-direction:column;"
-                    f"justify-content:space-between'>{row(old, 'Atual')}{row(new, 'Castanho')}{row(green, 'Verde')}</div>")
+        pg.set_viewport_size({"width": 900, "height": 720})
+        pg.evaluate("h=>{document.body.innerHTML=h}", "<div style='background:#fff;padding:36px;height:648px;display:flex;flex-direction:column;"
+                    f"justify-content:space-between'>{row(old, 'Atual')}{row(new, 'Novo')}</div>")
         pg.wait_for_timeout(300)
         pg.screenshot(path=str(HERE / "toon-comparar.png"))
         b.close()
