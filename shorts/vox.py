@@ -132,7 +132,7 @@ def _worker(folder: Path) -> None:
     ears, sr, result = WhisperModel("small", device="cpu", compute_type="int8"), model.tts_model.sample_rate, []
     for i, text in enumerate(job["texts"]):
         best = None
-        for seed in range(3):
+        for seed in range(2):
             torch.manual_seed(seed)
             wav = np.asarray(model.generate(text=" ".join(spoken(text)), prompt_wav_path=job["ref"], prompt_text=REF_TEXT,
                                             reference_wav_path=job["ref"], cfg_value=2.0, inference_timesteps=10)).squeeze()
@@ -149,7 +149,7 @@ def _worker(folder: Path) -> None:
             print(f"  scene {i + 1}, try {seed + 1}: {len(wav) / sr:.1f} s, {share:.0%} of the words recognised", flush=True)
             if best is None or share > best[0]:
                 best = (share, words, wav)
-            if share >= 0.9:
+            if share >= 0.8:   # names are often heard wrong; a second try costs minutes
                 break
         if best is None or best[0] < MIN_MATCH:
             raise SystemExit(f"scene {i + 1} was not said clearly")
