@@ -59,6 +59,13 @@ def retention(ids: list[str]) -> None:
         print("retention (video, views, avg seconds watched, avg % viewed):")
         for row in r.get("rows", []):
             print("  ", *row)
+        for dims in ("day", "day,insightTrafficSourceType"):
+            r = ya.reports().query(ids="channel==MINE", startDate="2026-12-12", endDate=date.today().isoformat(),
+                                   metrics="views,averageViewPercentage" if dims == "day" else "views",
+                                   dimensions=dims, sort="day").execute()
+            print(f"by {dims}:")
+            for row in r.get("rows", []):
+                print("  ", *row)
     except Exception as e:
         print(f"retention: not available yet ({str(e)[:160]})")
 
