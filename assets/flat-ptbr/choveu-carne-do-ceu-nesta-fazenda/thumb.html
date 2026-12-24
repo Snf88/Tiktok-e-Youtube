@@ -2,5 +2,5 @@
 // Thumbnail: Mrs. Crouch front and centre, arms up, meat falling all around her.
 let h = svg() + `<g id="cam"><g transform="translate(0 570)">${farmSvg()}</g><rect width="${W}" height="575" fill="#7FB8DA"/>${[[120,1000,2.2],[930,1060,2.4],[220,1330,2.6],[900,1420,2.3],[130,1680,2.6],[960,1760,2.8],[330,1840,2],[780,1200,1.8],[330,1130,1.7],[740,1830,1.9]].map(([x,y,s],i)=>`<g transform="translate(${x} ${y}) rotate(${i*47}) scale(${s})">${meatChunk(i)}</g>`).join('')}${person('w',{coat:'#7A4A7E',dress:true,hat:'bonnet',hatColor:'#F5ECD7',front:`<path d="M-14 -40 L14 -40 L22 46 L-22 46 Z" fill="#F5ECD7"/>`})}</g></svg>`;
 $('root').innerHTML = h;
-function draw(t, T) { pose('w',.3,{x:540,y:1860-50*5.4,scale:5.4,shock:1}); }
+function draw(t, T) { pose('w',.3,{x:540,y:1885-50*4.1,scale:4.1,shock:1}); }
 </script></body></html>
