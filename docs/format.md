@@ -15,7 +15,14 @@ Owner's goal (24 Dec 2026): not one more channel of generic AI videos. This file
    `https://<item server>/fulltext/inside.php`). A story from an AI list or a listicle is only a last resort.
 2. **Keep the page.** Save the item id, date, page number and scan. If no page can be found, say what the source is.
 3. **Compare a second source** and say so in the video when they disagree. Never hide a doubt to make the story better.
-4. **Check that it is not worn out** with the topic check in CLAUDE.md rule 15, plus one plain YouTube search for the story.
+4. **Check that nobody else tells it** (owner, 24 Dec 2026: only unique stories, on both platforms). Do it before writing the script.
+   - *YouTube, automatic:* `yt-stats.yml` with `topics="<subject>: <what happened>"`. The verdict must be `UNIQUE` and none of the "closest" titles
+     may tell the same story in other words.
+   - *TikTok, by hand:* TikTok has no free search API and its site must never be automated. Run WebSearch with
+     `allowed_domains: ["tiktok.com"]`, once in English and once in Portuguese, with the names, place and year. A test with a famous story (Cardiff
+     Giant) found its TikToks at once, so an empty result means something, but a search engine does not list every TikTok: say "found none", never
+     "there are none".
+   - Log both results in `docs/growth-log.md`. If either finds the story, choose another one.
 
 ## The look: "toon" (approved by the owner on 24 Dec 2026; all four daily videos from 26 Dec)
 He picked the third sample (`samples/page-style/page3.html`) and asked for it in all 4 videos of the day.

@@ -54,6 +54,11 @@ def main(argv: list[str] | None = None) -> int:
     po = sub.add_parser("post", help="publish today's YT<slot> from the dia-<date> release (day-before plan)")
     po.add_argument("--slot", type=int, required=True)
     po.add_argument("--config")
+    rs = sub.add_parser("resend", help="send videos of the dia-<day> release to Telegram again (no rendering)")
+    rs.add_argument("day")
+    rs.add_argument("slots", nargs="*")
+    rs.add_argument("--covers", action="store_true", help="draw that day's covers again first")
+    rs.add_argument("--config")
     st = sub.add_parser("stash", help="upload finished day/slot videos to their dia-<date> release")
     st.add_argument("--config")
     sm = sub.add_parser("smoke", help="test every free service without publishing anything")
@@ -73,6 +78,10 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "post":
         from .dayplan import post
         post(cfg, a.slot)
+        return 0
+    if a.cmd == "resend":
+        from .dayplan import resend
+        resend(cfg, a.day, a.slots, covers=a.covers)
         return 0
     if a.cmd == "stash":
         from .dayplan import stash
