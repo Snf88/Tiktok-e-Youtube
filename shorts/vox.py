@@ -120,6 +120,7 @@ def speak(texts: list[str], voice: dict, outs: list[Path]) -> list[list[tuple[fl
 
 def _worker(folder: Path) -> None:
     """Runs inside VOX_PYTHON."""
+    import librosa
     import numpy as np
     import soundfile as sf
     import torch
@@ -140,8 +141,9 @@ def _worker(folder: Path) -> None:
                 continue
             wav = wav[max(0, loud[0] - sr // 20): loud[-1] + sr // 8]
             wav = wav * min(0.1 / np.sqrt(np.mean(wav ** 2)), 0.95 / np.abs(wav).max())   # same level in every scene
-            sf.write(folder / "try.wav", wav, sr)
-            segments, _ = ears.transcribe(str(folder / "try.wav"), language="pt", word_timestamps=True)
+            wav = wav.astype(np.float32)
+            # The samples go in directly: faster-whisper's own file reader breaks with the newest PyAV.
+            segments, _ = ears.transcribe(librosa.resample(wav, orig_sr=sr, target_sr=16000), language="pt", word_timestamps=True)
             heard = [(w.word, w.start, w.end) for s in segments for w in (s.words or [])]
             share, words = align(text, heard, len(wav) / sr)
             print(f"  scene {i + 1}, try {seed + 1}: {len(wav) / sr:.1f} s, {share:.0%} of the words recognised", flush=True)
