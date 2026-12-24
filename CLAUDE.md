@@ -20,6 +20,7 @@ Code, comments and commit messages are in English.
 | Animation | `shorts/animate.py`: 2.5D parallax (subject cut-out, inpainted background, dust, light). `shorts/render.py`: ffmpeg assembly, captions and music. `shorts/media.py`: ffmpeg helpers. |
 | Captions | `shorts/subtitles.py`: ASS captions with word highlight, title band and brand. |
 | Thumbnail | `shorts/thumbnail.py`. |
+| Topic check | `scripts/topic_check.py`: how many views rivals' Shorts on a topic already have (via `yt-stats.yml`, input `topics`; free, 101 of 10,000 daily API units per topic). |
 | Learning | `shorts/stats.py` (YouTube views to best topics), `shorts/feedback.py` (owner's Telegram messages to rules, receipts, TikTok numbers). |
 | Reports | `shorts/report.py`: weekly report. `docs/animation-research.md`: daily animation research log. |
 | Publishers | `shorts/youtube.py`, `shorts/tiktok.py` (inbox or direct), `shorts/notify.py` (Telegram). Each has `configured()`. |
@@ -64,6 +65,13 @@ Code, comments and commit messages are in English.
 12. **Every video improves (14 December 2026).** Each new video must be better than the earlier ones, in the niche or topic or in the look, until a pattern of success shows up. Every ready-made video carries at least one deliberate improvement, logged in `docs/growth-log.md` with the number it should move (views, likes, followers); later runs check the result and keep what works. **TikTok opening test (from 25 Dec 2026):** write TT1 with the opening rule in `docs/growth-log.md` (entry 2026-12-24) and leave TT2 with the old opening as the control; change nothing else between the two until the result is read.
 13. **Copy every video to the owner's PC (15 December 2026).** Every finished video and its cover also go to `Documentos\Lost Ledger\videos` on his computer, numbered in order (`08-<short-name>.mp4` and `08-<short-name>-thumbnail.jpg`, then 09, ...). A cloud session cannot reach that folder: publish a temporary release (`video-to-release.yml`) and send the download links and file names to the project's coordinator, which hands them to the session that has access. Covers must fit TikTok's 3:4 cover window (`shorts/thumbnail.py`, `thumbnail.safe_3x4`).
 14. **Check before proposing (18 December 2026).** The channel must stand out from generic AI "digital junk", not look like it. Before proposing any name, topic, title, hook, art style or idea, check that other channels have not already used it up: search YouTube, TikTok and Instagram (handles and channel names, similar titles) and say what you checked. Never propose a name that many channels already use ("Lost Ledger" is shared by 20+ YouTube channels). Prefer surprising, specific, well-researched angles over generic ones.
+
+15. **Choosing topics and slots (24 December 2026, for videos of 26 Dec on).** a) Check every topic on YouTube before making it, and before adding
+    it to the queue: run `yt-stats.yml` with `topics=queue` (or `topics="Topic A | Topic B"`) and read the log (`scripts/topic_check.py`). Use only
+    `OPEN` topics (rivals' Shorts under 1 million views in total); drop `CROWDED` and `USED UP` ones. Also read the rival titles it prints and do
+    not repeat one. b) Of the two stories of the day, the stronger one goes in YT1 (afternoon) and the other in YT2. Stronger = the fact is
+    impossible to believe and can be seen in frame one; if equal, the one with fewer rival views. TT1 and TT2 follow the same order. c) Log the
+    rival views of each video in `docs/growth-log.md` and review this rule on 2 January 2027. Name and art style do not change meanwhile.
 
 ## Channel facts
 
