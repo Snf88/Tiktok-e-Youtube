@@ -85,7 +85,8 @@ def rotate_music(cfg: dict, sc: dict) -> dict:
         return cfg
     pick = files[(date.fromisoformat(day).toordinal() + (2 if slot == "YT2" else 0)) % len(files)]
     print(f"  music: {pick}")
-    return {**cfg, "video": {**v, "music_file": pick, "music_volume": v.get("music_rotation_volume", v["music_volume"])}}
+    return {**cfg, "video": {**v, "music_file": pick, "music_duck": True,
+                             "music_volume": v.get("music_rotation_volume", v["music_volume"])}}
 
 
 def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_root: Path | None = None,

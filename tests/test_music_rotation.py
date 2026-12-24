@@ -41,7 +41,7 @@ def test_music_keeps_its_distance_to_the_voice():
     from shorts.render import music_bus
     cfg = _file("TT1", "2026-12-25")
     assert cfg["video"]["music_volume"] == load_config()["video"]["music_rotation_volume"]
-    cfg["video"]["music_duck"] = True
+    assert cfg["video"]["music_duck"]   # at this volume the music must always dip under the voice
     loud, label = music_bus("[2:a]", "[sc]", -16.5, cfg)
     assert label == "[m]" and "volume=3.50dB" in loud and "[sc]volume=-3.50dB[key]" in loud
     assert "volume=0.00dB" in music_bus("[2:a]", "[sc]", -70.0, cfg)[0]   # silent test voice
