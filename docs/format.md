@@ -47,3 +47,8 @@ He picked the third sample (`samples/page-style/page3.html`) and asked for it in
    (captions sit at y 1440-1560). Then one review run with the four folders, as before.
 Models: the bee race (`12-bees-raced-12-pigeons-guess-who-won`) and the balloon riot (`the-mob-that-sold-a-balloon-in-pieces`).
 Cost: no AI pictures; about 0.2 s of CPU time per frame, so the four videos take about 20-25 minutes to render plus the TikTok voices.
+
+## Copies for the owner's PC
+Toon videos weigh 29 to 61 MB, and copying a file to his PC from a cloud session allows 25 MB. Make the copy with
+`python -c "from shorts import notify; print(notify.fit('<video>.mp4', 24.5))"` (no visible difference in a side-by-side frame). The full-quality file
+stays in the `dia-<date>` release, which is the one published on YouTube.
