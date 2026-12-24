@@ -11,13 +11,16 @@ Owner's goal (24 Dec 2026): not one more channel of generic AI videos. This file
 - YouTube will not monetise generic, repetitive or template-like content (inauthentic content policy).
 
 ## Applies now, in any art style
-1. **Find the story in an old page, not in a list of weird facts.** Read digitised magazines and newspapers (archive.org full-text search works:
-   `https://<item server>/fulltext/inside.php`). A story from an AI list or a listicle is only a last resort.
+1. **Find the story in an old page, not in a list of weird facts.** Read digitised magazines and newspapers. Full-text search of all archive.org
+   from a cloud session: `python scripts/old_pages.py '"a novel race"' '"cat race"'` (phrases a reporter of the time would use as a headline work
+   best), then `python scripts/old_pages.py --read <item id> "<words on the page>"` prints the article. A story from an AI list or a listicle is only a last resort.
 2. **Keep the page.** Save the item id, date, page number and scan. If no page can be found, say what the source is.
 3. **Compare a second source** and say so in the video when they disagree. Never hide a doubt to make the story better.
 4. **Check that nobody else tells it** (owner, 24 Dec 2026: only unique stories, on both platforms). Do it before writing the script.
    - *YouTube, automatic:* `yt-stats.yml` with `topics="<subject>: <what happened>"`. The verdict must be `UNIQUE` and none of the "closest" titles
-     may tell the same story in other words.
+     may tell the same story in other words. A `TOLD` with 8 videos or fewer can be a false alarm (words like "race" match anything): read all the
+     titles in the log, and use the story only if every one of them is about something else. Check at most 15 stories a day: on 24 Dec about 40 used
+     up YouTube's free daily searches (error 429, back at 08:00 Lisbon). Uploads share that allowance, so never check just before 16:17 or 19:47 UTC.
    - *TikTok, by hand:* TikTok has no free search API and its site must never be automated. Run WebSearch with
      `allowed_domains: ["tiktok.com"]`, once in English and once in Portuguese, with the names, place and year. A test with a famous story (Cardiff
      Giant) found its TikToks at once, so an empty result means something, but a search engine does not list every TikTok: say "found none", never
@@ -44,3 +47,8 @@ He picked the third sample (`samples/page-style/page3.html`) and asked for it in
    (captions sit at y 1440-1560). Then one review run with the four folders, as before.
 Models: the bee race (`12-bees-raced-12-pigeons-guess-who-won`) and the balloon riot (`the-mob-that-sold-a-balloon-in-pieces`).
 Cost: no AI pictures; about 0.2 s of CPU time per frame, so the four videos take about 20-25 minutes to render plus the TikTok voices.
+
+## Copies for the owner's PC
+Toon videos weigh 29 to 61 MB, and copying a file to his PC from a cloud session allows 25 MB. Make the copy with
+`python -c "from shorts import notify; print(notify.fit('<video>.mp4', 24.5))"` (no visible difference in a side-by-side frame). The full-quality file
+stays in the `dia-<date>` release, which is the one published on YouTube.

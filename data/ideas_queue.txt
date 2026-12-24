@@ -1,14 +1,6 @@
 # One video topic per line. The daily run takes the first line and removes it.
-# Lines starting with # are ignored. When empty, Gemini invents a new topic.
-The SS Baychimo: a ghost ship seen drifting in the Arctic for decades after her crew left her
-Emperor Norton: in 1859 a bankrupt man in San Francisco declared himself Emperor of the United States, and the city played along
-The Pig War of 1859: Britain and the United States sent warships and troops to San Juan Island over one shot pig
-The War of the Bucket, 1325: Modena stole an oak bucket from Bologna, and the battle of Zappolino followed (the bucket is still in Modena)
-The Great Michigan Pizza Funeral, 5 March 1973: a pizza maker buried almost 30,000 frozen pizzas in a mass grave
-The Great Stork Derby, 1926-1936: a dead Toronto lawyer's will promised a fortune to the woman who had the most babies in ten years
-The Straw Hat Riot, September 1922: New Yorkers fought in the streets for days because men wore straw hats after summer
-Andrew Jackson's cheese, 1837: a giant wheel of about 1,400 pounds sat in the White House, then a crowd ate it in about two hours
-The Great Moon Hoax, August 1835: the New York Sun told its readers that bat-men lived on the Moon
-The Berners Street hoax of 1810: a prankster's letters sent coal carts, cakes, coffins and the Lord Mayor of London to one woman's door
-The Cardiff Giant of 1869: thousands paid to see a stone giant dug up on a New York farm, and it was a hoax planned by a cigar maker
-The Tanganyika laughter epidemic of 1962: laughing fits spread from a girls' school and closed schools for months
+# Lines starting with # are ignored. Only unique stories (CLAUDE.md rule 15): sources and checks of each one are in docs/growth-log.md.
+The parrot witness of Dublin, January 1845: in court a lost parrot kissed its owner, then bit the lip of a boy who tried the same
+The Losers' Carnival, 7 November 1900: Americans who bet on Bryan pushed peanuts uphill with toothpicks and played street organs
+The cow that beat a horse, Michigan, October 1894: Edward White raced his Durham cow in a cart against a horse and won both races
+The cat race of Bisbee, Arizona, July 1923: five cats in wire harness, 75 yards to run, and none got more than 10 feet from the start

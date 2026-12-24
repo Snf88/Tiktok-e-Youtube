@@ -21,7 +21,7 @@ Code, comments and commit messages are in English.
 | Animation | `shorts/animate.py`: 2.5D parallax (subject cut-out, inpainted background, dust, light). `shorts/render.py`: ffmpeg assembly, captions and music. `shorts/media.py`: ffmpeg helpers. |
 | Captions | `shorts/subtitles.py`: ASS captions with word highlight, title band and brand. |
 | Thumbnail | `shorts/thumbnail.py`. |
-| Topic check | `scripts/topic_check.py`: is the story ours alone? Counts rivals' videos and views (via `yt-stats.yml`, input `topics`; free, 202 of 10,000 daily API units per topic). |
+| Topic check | `scripts/topic_check.py`: is the story ours alone? (`scripts/old_pages.py` finds the stories: full-text search of old newspapers and magazines, free.) Counts rivals' videos and views (via `yt-stats.yml`, input `topics`; free, 202 of 10,000 daily API units per topic). |
 | Learning | `shorts/stats.py` (YouTube views to best topics), `shorts/feedback.py` (owner's Telegram messages to rules, receipts, TikTok numbers). |
 | Reports | `shorts/report.py`: weekly report. `docs/animation-research.md`: daily animation research log. |
 | Publishers | `shorts/youtube.py`, `shorts/tiktok.py` (inbox or direct), `shorts/notify.py` (Telegram). Each has `configured()`. |

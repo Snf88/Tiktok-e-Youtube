@@ -321,3 +321,15 @@ release keeps the full-quality file. The covers hid the pigeon and the balloon b
 | Rule | Experiment | Measure |
 | --- | --- | --- |
 | Unique stories only | E32 | views at 48 h and viewed vs swiped, 26 Dec to 1 Jan vs 20-23 Dec (mixed with the toon look, E30) |
+
+**Queue emptied and refilled with stories found in old pages.** All 12 queued topics were told already (20 to 99 rival videos each: Baychimo, Norton, Pig
+War, the bucket, pizza funeral, stork derby, straw hats, Jackson's cheese, Moon Hoax, Berners Street, Cardiff Giant, Tanganyika). New ones, each
+searched on YouTube and on tiktok.com, the latter in English and Portuguese: no video found that tells it. The free YouTube searches of the day ran
+out, so the cat race was checked with a web search on youtube.com only: run `yt-stats.yml` for it once more before writing it. "Parrot as witness" has
+many videos about a murder case of today, so the Dublin title and hook must lead with the kiss and the bite, not with "witness".
+| Story | Page (archive.org id) | Second source | Take care |
+| --- | --- | --- | --- |
+| Parrot witness, Dublin | Illustrated London News, 11 Jan 1845 (`sim_illustrated-london-news_1845-01-11_6_141`), full court dialogue | The Nonconformist, 15 Jan 1845 (`per_noncomformist_the-noncomformist_1845-01-15_5_204`) | The boy was not the thief: Mr Davis said he did not think Mr Moore stole it. American papers of 1864 retold it as "the thief was bitten" |
+| Losers' Carnival, 1900 | Strand Magazine, Feb 1901, from p. 185, with photos (`sim_strand-magazine_1901-02_21_122`) | Small-town papers of Nov and Dec 1900 (`per_sharp-county-record_1900-11`, `per_lamar-register_1900-12`) | "Half a million bets" is the magazine's own estimate. Crop the racist wording out of the scan |
+| Cow beats horse, 1894 | Daily Texarkanian, 23 Oct 1894 (`per_daily-texarkanian_1894-10`) | Look for a Michigan paper before writing; if none, say it is one report | Edward White was a Black farmer: draw him with dignity, crop the wording of the time |
+| Cat race of Bisbee, 1923 | Coconino Sun, 20 July 1923, quoting the Bisbee Review (`per_coconino-sun-1898_1923-07`) | Los Angeles Times, 12 July 1923 (`sim_los-angeles-times_the-los-angeles-times_1923-07-12_42`) | One cat was called "Volstead, Jr.", a Prohibition joke that needs half a sentence |
