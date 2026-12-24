@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       set:
-        description: "telegram = Edge voices to Telegram | ptbr = open-source pt-BR voices to the voice-samples-ptbr release"
+        description: "telegram = Edge voices to Telegram | ptbr = open-source pt-BR voices as run artifacts"
         type: choice
         options: [telegram, ptbr]
         default: telegram
@@ -29,29 +29,35 @@ jobs:
   ptbr:
     if: inputs.set == 'ptbr'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
-      contents: write
+      contents: read
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {engine: kokoro, packages: "kokoro>=0.9.4"}
-          - {engine: chatterbox, packages: "chatterbox-tts setuptools<81"}
-          - {engine: qwen, packages: "qwen-tts"}
+          - {engine: vox-m, packages: "voxcpm"}
+          - {engine: vox-f, packages: "voxcpm"}
+          - {engine: pokka, packages: "pokka-tts"}
+          - {engine: supertonic, packages: "supertonic"}
+          - {engine: rapido, packages: "torch"}
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.12"
       - run: sudo apt-get install -y -q espeak-ng sox ffmpeg
-      - run: pip install -q $PACKAGES soundfile --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q $PACKAGES soundfile numpy --extra-index-url https://download.pytorch.org/whl/cpu
         env:
           PACKAGES: ${{ matrix.packages }}
+      - if: matrix.engine == 'rapido'
+        run: git clone -q --depth 1 https://github.com/anurag12-webster/rapido-tts && pip install -q -r rapido-tts/requirements.txt
       - run: python scripts/voice_samples_ptbr.py ${{ matrix.engine }} out
-      - run: |
-          for f in out/*.wav; do ffmpeg -v error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -ar 44100 -b:a 160k "${f%.wav}.mp3"; done
-          gh release view voice-samples-ptbr >/dev/null 2>&1 || gh release create voice-samples-ptbr --prerelease --title "pt-BR voice samples" --notes "Temporary: voice options for the owner to pick." || sleep 5
-          gh release upload voice-samples-ptbr out/*.mp3 --clobber
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - run: for f in out/*.wav; do ffmpeg -v error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -ar 44100 -b:a 160k "${f%.wav}.mp3"; done
+      - uses: actions/upload-artifact@v6
+        with:
+          name: voz-${{ matrix.engine }}
+          path: out/*.mp3
+          retention-days: 7
