@@ -1,0 +1,80 @@
+{
+  "slot": "YT2",
+  "look": "toon",
+  "day": "2026-12-26",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The Leicester balloon riot of 1864: a crowd of about 50,000 tore an airman's balloon apart and burned it because he would not take off",
+  "title": "The Mob That Sold a Balloon in Pieces",
+  "description": "On 11 July 1864, about 50,000 people came to a fete in Leicester, England, to see Henry Coxwell go up in his new balloon. A rumor spread that it was not his biggest one. The barriers fell, people hung from the net, and Coxwell let the gas out. The crowd tore the balloon apart, burned the basket, paraded the hoop through the streets and sold the pieces.\n\nSource: Henry Coxwell, My Life and Balloon Experiences (1889), pages 230-236, with his letter to The Times of 12 July 1864.",
+  "tags": [
+    "balloon riot",
+    "leicester",
+    "1864",
+    "weird history",
+    "henry coxwell",
+    "history facts"
+  ],
+  "hook_text": "THEY SOLD HIS BALLOON IN PIECES",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Balloon",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E31: toon look; first-hand letter shown as proof; topic with 1,679 rival views in total. Should move: views at 48 h, comments (would you have bought a piece?).",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "mob",
+      "narration": "This mob tore up a man's balloon, and sold the pieces.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "This is the pilot's own letter, from 1864.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "fair",
+      "narration": "Leicester, England. Fifty thousand people came to watch Henry Coxwell fly.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rumor",
+      "narration": "Then a rumor spread: this wasn't his biggest balloon.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "police",
+      "narration": "Police on duty? Eight.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "gas",
+      "narration": "People hung from the net, so he threatened to let the gas out. He only got insults. So he did it.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "chase",
+      "narration": "The crowd ripped his clothes and yelled: finish him!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "fire",
+      "narration": "They burned the basket, and paraded the hoop through the streets.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "proof",
+      "narration": "Page two thirty-three. Would you have bought a piece?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

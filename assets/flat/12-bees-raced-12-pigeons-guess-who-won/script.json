@@ -1,0 +1,75 @@
+{
+  "slot": "YT1",
+  "look": "toon",
+  "day": "2026-12-26",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The bee and pigeon race at Hamme, Westphalia, July 1888: twelve floured bees against twelve pigeons",
+  "title": "12 Bees Raced 12 Pigeons. Guess Who Won",
+  "description": "In July 1888, twelve bees raced twelve pigeons home to Hamme, in Westphalia, Germany. The bees had been rolled in flour to mark them, and all were let loose at Rhynern, about a league away. The first bee got home a quarter of a minute before the first pigeon.\n\nSources: Popular Science Monthly, December 1888, page 287. Ashburton Guardian (New Zealand), 23 February 1889, page 3, \"A Novel Race\", which says the winner was a drone.",
+  "tags": [
+    "bees",
+    "racing pigeons",
+    "weird history",
+    "1888",
+    "history facts",
+    "germany"
+  ],
+  "hook_text": "12 BEES VS 12 PIGEONS",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Bees",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E30: first video in the toon look with the lantern explorer; a story no other Short tells (0 rivals), proved with the real page. Should move: viewed vs swiped, views at 48 h, subscribers.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "race",
+      "narration": "Someone raced twelve bees against twelve pigeons.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "This is the real page, from 1888.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "flour",
+      "narration": "In Westphalia, Germany, they rolled the bees in flour, to mark them.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "map",
+      "narration": "Then they let everyone loose, about a league from home.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "bet",
+      "narration": "You'd bet on the pigeons, right?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "finish",
+      "narration": "The first bee got home a quarter of a minute before the first pigeon.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "drone",
+      "narration": "And a New Zealand newspaper says the winner was a drone: the bee that never gathers honey.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "proof",
+      "narration": "Page two eighty-seven. Look it up.",
+      "image_prompt": "toon look"
+    }
+  ]
+}

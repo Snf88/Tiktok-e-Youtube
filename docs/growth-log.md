@@ -292,3 +292,20 @@ got 4 views. Small sample; the 12-15 Dec videos (new channel) do not follow it.
 | --- | --- | --- |
 | OPEN topics only | E28 | average views at 48 h back above 1,000 (review 2 Jan) |
 | Stronger story in YT1 | E29 | YT1 + YT2 total per day vs 20-23 Dec (about 1,090) |
+
+## 2026-12-24 (night: the toon look starts on 26 Dec)
+**Owner's choice:** sample 3, a full-screen cartoon with the lantern explorer, for all four daily videos from 26 Dec. **Start date: 2026-12-26.**
+It starts the same day as rule 15 (OPEN topics, stronger story in YT1), so the first week cannot separate the two effects. TT1 keeps the
+opening rule and TT2 the old opening (E24); both have the new look, so that test stays valid.
+**Tomorrow+1 (26 Dec):** YT1 and TT1 (#11) the bee and pigeon race of 1888; YT2 and TT2 (#12) the Leicester balloon riot of 1864.
+**Rivals (yt-stats.yml, 24 Dec):** bee race 0 videos; balloon riot 5 videos, 1,679 views in total. Two rival titles say "50,000 people destroyed this
+balloon", so ours is about the pieces that were sold.
+**Sources:** race: Popular Science Monthly, Dec 1888, p. 287 (scan shown); Ashburton Guardian, 23 Feb 1889, p. 3 (wager by a pigeon fancier, a drone
+first, working bees late). The two disagree on the order after the first bee, so the video says who says what. Riot: Henry Coxwell, My Life and Balloon
+Experiences (1889), pp. 230-236 (his letter of 12 July 1864, scan of p. 233 shown; a visitor's letter counts five policemen, Coxwell eight; 500
+pounds from Leicester) and p. 247 (the new balloon was paid for by subscriptions). "Newest" in the rumor bubble follows p. 230-231.
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| YT1 Bees | E30: toon look, explorer host, a story nobody else tells, real page as proof | viewed vs swiped, views, subscribers |
+| YT2 Balloon | E31: first-hand letter, comic crowd scenes, question about buying a piece | views, comments |
+| TT1 Bees (#11), TT2 Balloon (#12) | E24 continues inside the new look | retention at 0:03 and views, TT1 vs TT2 |

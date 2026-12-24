@@ -104,6 +104,7 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
         print(f"[1/5] script (revising {revise.name})")
         sc = json.loads((revise / "script.json").read_text(encoding="utf-8"))
         cfg = merge(cfg, sc.get("config_overrides") or {})  # e.g. a pt-BR version: language, hashtags, voice fallback
+        cfg = merge(cfg, (cfg.get("looks") or {}).get(sc.get("look") or "", {}))  # e.g. "toon": full-screen, own captions
         cfg = rotate_music(cfg, sc)
         sc = script.fix_hook(sc, cfg)
     else:
@@ -132,6 +133,7 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
     from . import flat
     # A folder with its own scenes (assets/flat/<slug> or a translated copy in assets/flat-ptbr/<slug>) uses them.
     flat_dir = revise if revise and (revise / "scene_00.html").exists() else flat.scene_dir(slug(sc["title"]))
+    toon = flat.toon_scenes(sc, revise, cfg)
     video_seed = sc.get("seed") or int(datetime.now(timezone.utc).strftime("%Y%m%d")) % 100000
     sc["seed"] = video_seed
     for i, s in enumerate(sc["scenes"]):
@@ -145,7 +147,10 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
             src = images.fetch_image(s, cfg, img, i)
         scenes[i]["image"] = img
         scenes[i]["graphic"] = s.get("graphic")
-        if flat_dir and (flat_dir / f"scene_{i:02d}.html").exists():
+        if toon:
+            scenes[i]["flat"], scenes[i]["graphic"] = toon[0][i], None
+            src = f"toon scene {toon[0][i].art}"
+        elif flat_dir and (flat_dir / f"scene_{i:02d}.html").exists():
             scenes[i]["flat"] = flat_dir / f"scene_{i:02d}.html"
             scenes[i]["graphic"] = None  # the flat scene draws its own dates and labels
             src += " + style B scene"
@@ -159,7 +164,9 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
     ass.write_text(subtitles.build_ass(all_words, cfg, sc["hook_text"]), encoding="utf-8")
     final = render(scenes, ass, {**cfg, "_title": sc["title"]}, work, work / "final.mp4")
     thumb_img = work / "thumb_art.jpg"
-    if flat_dir and (flat_dir / "thumb.html").exists() and flat.still(flat_dir / "thumb.html", cfg, thumb_img):
+    if toon and flat.still(toon[1], cfg, thumb_img):
+        pass
+    elif flat_dir and (flat_dir / "thumb.html").exists() and flat.still(flat_dir / "thumb.html", cfg, thumb_img):
         pass
     elif revise and (revise / thumb_img.name).exists():
         shutil.copy(revise / thumb_img.name, thumb_img)

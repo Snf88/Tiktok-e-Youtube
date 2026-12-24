@@ -17,6 +17,7 @@ Code, comments and commit messages are in English.
 | Voice | `shorts/tts.py`: Edge TTS or Kokoro (free, open-source, CPU) with word timings; Edge and gTTS fallbacks. `shorts/vox.py`: the TikTok voices (VoxCPM2, about 10 min per episode, and Pokka, fast; own Python environment). |
 | Images | `shorts/images.py`: Cloudflare Workers AI, then Pexels, Pollinations and a placeholder. |
 | Style B (chosen 13 Dec 2026) | `shorts/flat.py` renders hand-made flat 2D vector scenes (`assets/flat/<video-slug>/scene_NN.html`, `thumb.html`, `script.json`) with shared pieces in `assets/flat/lib.js` (people, poses, labels, counters, props). The daily run uses a ready folder when its `script.json` topic equals the next queued idea; `previewed: true` means the owner already got it, so publish day sends only a reminder and the TikTok caption. Preview a folder: `daily-video` with `mode=review`, `revise_run=assets/flat/<slug>`. |
+| Toon look (all videos from 26 Dec 2026) | `assets/toon/lib.js` (explorer, people, animals, places), one `art.js` per story shared by the English and pt-BR folders, `looks.toon` in `config.yaml`, `scripts/preview_toon.py`. How to make a day: `docs/format.md`. |
 | Animation | `shorts/animate.py`: 2.5D parallax (subject cut-out, inpainted background, dust, light). `shorts/render.py`: ffmpeg assembly, captions and music. `shorts/media.py`: ffmpeg helpers. |
 | Captions | `shorts/subtitles.py`: ASS captions with word highlight, title band and brand. |
 | Thumbnail | `shorts/thumbnail.py`. |
@@ -58,7 +59,7 @@ Code, comments and commit messages are in English.
 6. **Retouches.** When he asks for a fix, change only what he named. Use revise mode, which re-renders the same story and reuses its images, voice and thumbnail art.
 7. **TikTok caption.** Every video comes with a ready-to-paste TikTok caption, sent as a separate Telegram message.
 8. **Facts first.** The title, thumbnail text and captions must match the story's facts (`script.fact_check`).
-9. **Animation.** Style B (flat 2D vector, real character animation) is the channel style since 13 December 2026; keep videos made ahead in `assets/flat/`, write the script yourself and check every fact. The goal is to move from still images to real animation (flat 2D motion graphics: animated dates, counters and labels are live in `shorts/motion.py`; vector characters that move are next). The daily task researches free options, logs them in `docs/animation-research.md` and ships tested improvements (commit prefix `animation:`).
+9. **Animation.** The "toon" look of `docs/format.md` is the channel style for all four daily videos from 26 December 2026 (owner's choice; before: style B). Keep videos made ahead in `assets/flat/`, write the script yourself and check every fact. The goal is to move from still images to real animation (flat 2D motion graphics: animated dates, counters and labels are live in `shorts/motion.py`; vector characters that move are next). The daily task researches free options, logs them in `docs/animation-research.md` and ships tested improvements (commit prefix `animation:`).
 10. **Style.** One art style for every scene and the thumbnail. Captions never cover the picture. Voices rotate between the four the owner picked (Edge Brian and Ava, Kokoro am_puck and af_heart; `voice.rotation`, chosen per title so a preview and its published video match). From 25 Dec 2026 the TikTok episodes use only the five voices he picked (two VoxCPM2, three Pokka), one per day (`voice.tiktok_rotation`, `shorts/vox.py`); never set another voice for TT1 or TT2. Main characters appear front and centre on thumbnails.
 11. **Next step: a Brazilian Portuguese channel.** Once Lost Ledger is well tuned, launch a second channel in pt-BR that reuses this system (separate config and secrets). Every weekly report says whether Lost Ledger is ready. Ready means: two weeks of daily videos with no failed runs, no owner corrections in the last 7 days, the YouTube audit approved, and stable views.
 
@@ -71,10 +72,13 @@ Code, comments and commit messages are in English.
     `OPEN` topics (rivals' Shorts under 1 million views in total); drop `CROWDED` and `USED UP` ones. Also read the rival titles it prints and do
     not repeat one. b) Of the two stories of the day, the stronger one goes in YT1 (afternoon) and the other in YT2. Stronger = the fact is
     impossible to believe and can be seen in frame one; if equal, the one with fewer rival views. TT1 and TT2 follow the same order. c) Log the
-    rival views of each video in `docs/growth-log.md` and review this rule on 2 January 2027. Name and art style do not change meanwhile.
+    rival views of each video in `docs/growth-log.md` and review this rule on 2 January 2027. The toon look started the same day (26 Dec, owner's choice), so the numbers of 26 Dec to 1 Jan mix both changes: say so when reading them.
 16. **Be different (owner, 24 December 2026; top priority in every video).** The channel must not be one more channel of generic AI videos.
     Find stories in old magazines and newspapers, keep the page as proof, compare a second source, and follow `docs/format.md`.
-    The new look proposed there (explorer host, ink-on-paper pages) needs the owner's yes before it is used in published videos.
+    **The owner approved the toon look with the lantern explorer on 24 December 2026, for all four videos of the day from 26 Dec.** This wins
+    over any older text that says style B, 6 scenes, one shared `scene_NN.html` per scene or a fixed `music_file`, the daily task's prompt included.
+    **Before writing the videos of a day**, look for folders whose `script.json` already has that `day` and slot, and for the release `dia-<day>`:
+    if they are there, do not write or send them again, only finish what is missing (for example the copy to the owner's PC).
 
 ## Channel facts
 

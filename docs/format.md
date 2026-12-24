@@ -17,11 +17,23 @@ Owner's goal (24 Dec 2026): not one more channel of generic AI videos. This file
 3. **Compare a second source** and say so in the video when they disagree. Never hide a doubt to make the story better.
 4. **Check that it is not worn out** with the topic check in CLAUDE.md rule 15, plus one plain YouTube search for the story.
 
-## Proposed format (NOT approved yet: do not use it in published videos until the owner says yes)
-Sample: `samples/page-style/` (render with `node shot.js full 0 790`).
-- **Fixed host:** the hooded explorer with the lantern, from the logo, in every scene. He never speaks; his gold eyes and his small mishaps
-  react to the story. His lantern lights the line being read.
-- **The world is the page:** cream paper, black ink lines and hatching, gold as the only strong colour, moving ink outline.
-- **The proof:** the real scan is shown early, with the sentence highlighted, and the video ends on the page number.
+## The look: "toon" (approved by the owner on 24 Dec 2026; all four daily videos from 26 Dec)
+He picked the third sample (`samples/page-style/page3.html`) and asked for it in all 4 videos of the day.
+- **Fixed host:** the hooded explorer with the lantern, from the logo. He never speaks; his gold eyes and small mishaps react to the story
+  (dusted with flour, dodging the mob). His lantern lights the page. He is in every scene except, at most, a fast opening shot.
+- **Full-screen cartoon:** thick dark outline, light-to-shade colours, big eyes, lit skies. Never copy a character or drawing of another channel.
+- **The proof:** the real scan is the second scene, with the sentence highlighted, and the last scene stamps the page number.
 
-If it is approved, write the start date in `docs/growth-log.md`, so its effect is not mixed with rule 15 (from 26 Dec).
+### How to make a day (2 stories, 4 videos)
+1. English folder `assets/flat/<slug>/`: `script.json` (`"look": "toon"`, each scene has `"art"` and `"narration"`), `art.js` (the
+   drawings, `SC.<name>=(t,D)=>svg`, plus `SC.thumb`) and `clip.png` (the scan: black text on white, about 1000 px wide).
+   Header comment of `art.js`: the sources, with page numbers and links' item ids.
+2. pt-BR folder `assets/flat-ptbr/<slug>/`: only `script.json`, with `"source": "assets/flat/<slug>"` and `"order": N`. It reuses the same
+   drawings; the 2 to 4 extra scenes of the longer episode are drawn in the same `art.js`. Text inside drawings: `L('English','Português')`.
+   Times: `at(L('home','casa'))` is the second a word is spoken.
+3. Reuse `assets/toon/lib.js`: `explorer`, `person` and `crowd` (hats, beards, moods, arms), `bee`, `pigeon`, `balloon`, `basket`, `house`, `tent`,
+   `tree`, skies, `clip`, `stamp`, `pop`, `bubble`, `flame`. Put a new character there when a later story can use it.
+4. `python scripts/preview_toon.py <folder>` makes a contact sheet without voice: check overlaps, text at the edges and heads under captions
+   (captions sit at y 1440-1560). Then one review run with the four folders, as before.
+Models: the bee race (`12-bees-raced-12-pigeons-guess-who-won`) and the balloon riot (`the-mob-that-sold-a-balloon-in-pieces`).
+Cost: no AI pictures; about 0.2 s of CPU time per frame, so the four videos take about 20-25 minutes to render plus the TikTok voices.
