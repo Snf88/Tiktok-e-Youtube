@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #10', RECUT = true, EXPRESSIVE = true;
+// At the quay a troop ship waits; an officer raises his hand and a NO PETS sign pops up over the bear.
+const BANW = 'animais';
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#9FD0EA"/>${clouds(3,200)}<path id="sea" fill="#2D5D8C"/>${troopShipSvg('sh')}<path id="sea2" fill="#3E7AA8"/><rect y="1080" width="${W}" height="290" fill="#A99B80"/><rect y="1080" width="${W}" height="20" fill="#7E7360"/>${bearSvg('br',{strap:true})}${person('o',{coat:'#1F3A5F',trousers:'#1F3A5F',hat:'cap',hatColor:'#F5ECD7'})}${banSvg('ban','<g transform="scale(1.15)">'+pawSvg()+'</g>')}</g>
+${label('a',"NAVIO PARA A ITÁLIA",W/2,215,110)}${label('b',"PROIBIDO ANIMAIS",W/2,1262,115,PAL.red)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); $('sea').setAttribute('d',wave(880,10,260,t*2)); $('sh').setAttribute('transform',`translate(600 ${890+5*Math.sin(t*1.4)}) rotate(${.6*Math.sin(t*1.1)})`); $('sea2').setAttribute('d',wave(925,12,320,-t*2)); const b=at(BANW,0,T*.6); poseBear('br',t,{x:300,y:1260,s:1.4,look:t>b?14:0}); pose('o',t,{x:830,y:1240-50*3.8,scale:3.8,dir:-1,point:.75,angry:1,talk:1}); popAt('ban',t,b-.1,585,560,1.25);
+  popLabel('a',t,at('italia',0,2.4)); popLabel('b',t,at('animais',0,4.5)); 
+}
+</script></body></html>

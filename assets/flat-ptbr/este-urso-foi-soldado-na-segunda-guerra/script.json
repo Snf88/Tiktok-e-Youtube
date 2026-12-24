@@ -1,0 +1,105 @@
+{
+  "slot": "TT2",
+  "order": 10,
+  "source": "assets/flat/this-bear-was-a-soldier-in-world-war-ii",
+  "topic": "[pt-BR] Wojtek, the soldier bear of World War II (long TikTok episode)",
+  "title": "Este urso foi soldado na Segunda Guerra",
+  "description": "Em abril de 1942, soldados poloneses no Irã ficaram com um filhote de urso órfão e deram a ele o nome de Wojtek. Como o navio para a Itália não aceitava animais, ele foi alistado como soldado, com caderneta e número de série. Os soldados contavam que ele carregou caixas de munição em Monte Cassino, em 1944. Um urso carregando um projétil virou o emblema oficial da companhia. Ele foi promovido a cabo e viveu no zoológico de Edimburgo de 1947 até morrer, em 1963.",
+  "tags": [
+    "wojtek",
+    "urso soldado",
+    "segunda guerra",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "O URSO QUE VIROU SOLDADO DE VERDADE",
+  "hashtags": [
+    "#Historia",
+    "#SegundaGuerra",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #10: o urso que virou soldado de verdade 🐻\nWojtek tinha até número de série. Você dividiria a barraca com ele? 👇\n\n#historia #historiasabsurdas #segundaguerra #urso #curiosidades",
+  "experiment": "Control of the TikTok opening test (E24): old opening, title read aloud and then date and place. E27: new standing bear rig. Compare retention at 0:03 and views with TT1 of the same day.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-25",
+  "scenes": [
+    {
+      "narration": "Este urso foi soldado na Segunda Guerra.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Irã, abril de 1942. Soldados poloneses encontraram um menino com um filhote de urso órfão.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Eles ficaram com o filhote, e ele ganhou um nome de guerreiro: Wojtek.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Primeiro, ele tomava leite condensado numa garrafa velha de vodca. Depois de crescido, passou a gostar de cerveja!",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Ele lutava de brincadeira com os soldados, aprendeu a bater continência e dormia na barraca com eles.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Até que a tropa teve que embarcar para a Itália. Só que o navio não aceitava animais!",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A solução? Alistar o urso! Ele virou o soldado Wojtek, com caderneta e número de série.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Na batalha de Monte Cassino, os soldados contavam que ele carregava caixas pesadas de munição, sem derrubar nenhuma.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Um urso carregando um projétil virou o símbolo oficial da companhia. E Wojtek foi promovido a cabo!",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Depois da guerra, ele foi viver no zoológico de Edimburgo, na Escócia. E você, dividiria a barraca com esse soldado?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "language": "pt-BR"
+}

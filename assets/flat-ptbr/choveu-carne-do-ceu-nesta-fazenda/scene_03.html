@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #9', RECUT = true, EXPRESSIVE = true;
+// The field from above fills up with meat between two marker posts.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#6E9A52"/>${[...Array(8)].map((_,i)=>`<rect y="${i*170}" width="${W}" height="85" fill="#7DAA5E"/>`).join('')}<rect x="110" y="360" width="860" height="760" fill="none" stroke="#F5ECD7" stroke-width="14"/><path d="M110 740 L970 740" stroke="#F5ECD7" stroke-width="10"/><circle cx="540" cy="740" r="110" fill="none" stroke="#F5ECD7" stroke-width="10"/>${meatSvg(60)}</g>
+${label('a',"ERA CARNE",W/2,215,130,PAL.red)}${label('b',"MAIS DE MEIO CAMPO DE FUTEBOL",W/2,1262,110)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); meatRain(t,400,1090,{size:1.1,every:.08});
+  popLabel('a',t,at('carne',0,1.4)); popLabel('b',t,at('meio',0,4.5)); 
+}
+</script></body></html>

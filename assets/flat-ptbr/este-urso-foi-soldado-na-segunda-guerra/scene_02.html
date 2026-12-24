@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #10', RECUT = true, EXPRESSIVE = true;
+// The cub rides on a soldier's shoulders through the camp while the men cheer.
+let h = svg() + `<g id="cam">${desertSvg()}${tentSvg('t1',480,250,'#B8AE86')}${bearSvg('br',{head:1.4})}${person('s0',POLE(0))}${person('s1',POLE(1))}${person('s2',POLE(2))}</g>
+${label('b',"WOJTEK",W/2,1262,140)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); $('t1').setAttribute('transform','translate(830 950)'); const y=1220-50*3.8; pose('s0',t,{x:540,y:y,scale:3.8,smile:1,walk:.8}); poseBear('br',t,{x:528,y:y-108*3.8+8*Math.sin(t*10),s:.82,armF:120+25*Math.sin(t*7),armB:130+25*Math.sin(t*7+2),talk:.6}); pose('s1',t,{x:180,y:1210-50*3.1,scale:3.1,shock:.5+.4*Math.sin(t*7),smile:1}); pose('s2',t,{x:900,y:1210-50*3.1,scale:3.1,dir:-1,shock:.5+.4*Math.sin(t*7+2),smile:1});
+  popLabel('b',t,at('wojtek',0,3.5)); 
+}
+</script></body></html>

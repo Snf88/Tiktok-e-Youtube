@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true, LOOP_OUT = true;
+// Edinburgh Zoo: the retired corporal waves from his rocks at two old comrades by the rail.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#A8C4D4"/>${clouds(4,240)}<path d="M-20 820 L180 700 L200 640 L260 640 L280 610 L330 610 L340 660 L520 740 L760 800 L1100 830 L1100 1000 L-20 1000 Z" fill="#7E8F8A"/>${roundTree(130,960,1.2)}${roundTree(980,960,1.3,'#356E40')}<path d="M160 1130 L250 900 L420 830 L700 850 L860 960 L920 1130 Z" fill="#8E8A86"/><path d="M160 1130 L250 900 L420 830 L470 1130 Z" fill="#A39E98"/><rect y="1110" width="${W}" height="260" fill="#6E9A52"/>${bearSvg('br',{cap:'#4A4A30'})}${[...Array(10)].map((_,i)=>`<rect x="${i*120}" y="1060" width="14" height="180" fill="#3E4C5E"/>`).join('')}<rect y="1080" width="${W}" height="16" fill="#3E4C5E"/>${person('s0',POLE(0))}${person('s1',POLE(2))}</g>
+${label('a',"CORPORAL WOJTEK",W/2,170,110)}${label('b',"SHARE A TENT?",W/2,1262,125,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); const z=clamp((t-(T-1.1))*3); poseBear('br',t,{x:550,y:1150,s:1.65,armB:lerp(135+22*Math.sin(t*6),152,z),armF:10,talk:.5}); pose('s0',t,{x:170,y:1270-50*3.1,scale:3.1,shock:.55+.35*Math.sin(t*6),smile:1}); pose('s1',t,{x:930,y:1270-50*3.1,scale:3.1,dir:-1,point:1,smile:1,talk:.5});
+  popLabel('a',t,at('corporal',0,0.6)); popLabel('b',t,at('share',0,4.5)); 
+}
+</script></body></html>

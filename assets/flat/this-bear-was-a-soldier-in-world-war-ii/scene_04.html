@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+// Monte Cassino under fire: the bear marches uphill with a heavy crate while soldiers run behind him.
+let h = svg() + `<g id="cam">${cassinoSvg()}${person('s0',POLE(0,{hat:'helmet',hatColor:'#4E5A3A',hold:rifleSvg('rf').replace('<g ','<g transform="rotate(90)" ')}))}${person('s1',POLE(1,{hat:'helmet',hatColor:'#4E5A3A'}))}${bearSvg('br',{cap:'#4A4A30',strap:true,hold:crateSvg(210,130)})}</g>
+${label('a',"PRIVATE WOJTEK",W/2,170,110)}${label('b',"MONTE CASSINO, 1944",W/2,1262,105,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); cassino(t); poseBear('br',t,{x:480+18*t,y:1235,s:1.75,walk:.75,armF:72,armB:66,hx:118,hy:-205,look:-3}); pose('s0',t,{x:140+22*t,y:1190-50*2.7,scale:2.7,walk:1.6}); pose('s1',t,{x:930+8*t,y:1170-50*2.5,scale:2.5,dir:-1,shock:.7});
+  popLabel('a',t,at('private',0,0.1)); popLabel('b',t,at('monte',0,3)); 
+}
+</script></body></html>

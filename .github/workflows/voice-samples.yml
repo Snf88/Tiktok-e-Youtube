@@ -1,10 +1,17 @@
-name: Voice samples (sent to Telegram)
+name: Voice samples
 
 on:
   workflow_dispatch:
+    inputs:
+      set:
+        description: "telegram = Edge voices to Telegram | ptbr = open-source pt-BR voices to the voice-samples-ptbr release"
+        type: choice
+        options: [telegram, ptbr]
+        default: telegram
 
 jobs:
   voices:
+    if: inputs.set != 'ptbr'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -18,3 +25,38 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+  ptbr:
+    if: inputs.set == 'ptbr'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {engine: episode, packages: "requests PyYAML Pillow"}
+          - {engine: pokka, packages: "pokka-tts"}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -q espeak-ng sox ffmpeg
+      - run: pip install -q $PACKAGES soundfile numpy --extra-index-url https://download.pytorch.org/whl/cpu
+        env:
+          PACKAGES: ${{ matrix.packages }}
+      - if: matrix.engine == 'episode'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/vox"
+          "$RUNNER_TEMP/vox/bin/pip" install -q "voxcpm==2.0.3" "pokka-tts==1.0.5" "torch==2.8.0" "torchaudio==2.8.0" "faster-whisper>=1.1,<2" --extra-index-url https://download.pytorch.org/whl/cpu
+          echo "VOX_PYTHON=$RUNNER_TEMP/vox/bin/python" >> "$GITHUB_ENV"
+      - run: python scripts/voice_samples_ptbr.py ${{ matrix.engine }} out
+      - run: |
+          for f in out/*.wav; do ffmpeg -v error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -ar 44100 -b:a 160k "${f%.wav}.mp3"; done
+          gh release upload voice-samples-ptbr out/*.mp3 --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

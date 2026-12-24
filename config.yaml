@@ -35,6 +35,11 @@ video:
   music_volume: 0.10           # 0 disables music
   music_dir: assets/music      # empty folder = no music. Kevin MacLeod tracks (CC BY 4.0, credited in the description): assets/music-lib (scripts/fetch_music.py);
                                # owner, 20 Dec 2026: test them on two approval videos first (script.json config_overrides)
+  # Owner, 24 Dec 2026: YouTube (YT1, YT2) and TikTok (TT1, TT2) rotate between the tracks he picked. Each starts calm under
+  # the hook and rises gradually until 3.5 s (scripts/music_intros.py). This wins over the music_file and music_volume of a script.json.
+  music_rotation_from: {TT: "2026-12-25", YT: "2026-12-26"}
+  music_rotation: [kick-shock.mp3, electro-swing.mp3, nonstop.mp3, shine-blitz.mp3, referencia-simao.mp3]
+  music_rotation_volume: 0.71   # owner, 24 Dec 2026: 0.31, then 0.45, were too quiet. Voice stays 4 to 9 dB above the music
   music_duck: false            # true = music dips while the narrator speaks
   sfx_volume: 0                # whoosh on every scene cut (assets/sfx/whoosh.wav); 0 = off
   scene_gap: 0.15              # silence between scenes (seconds)
@@ -55,6 +60,16 @@ voice:
     - {name: en-US-AvaMultilingualNeural, rate: "+12%", pitch: "+0Hz"}
     - {engine: kokoro, name: am_puck, speed: 1.05}      # Kokoro K3 (free, open-source, more natural)
     - {engine: kokoro, name: af_heart, speed: 1.05}     # Kokoro K4
+  # Owner, 24 Dec 2026: TikTok episodes (slots TT1, TT2) take turns between his samples 12, 11, 22, 27 and 28, one per day.
+  # Free and open-source (VoxCPM2 = ref, Pokka = pokka; shorts/vox.py). If one fails, the video uses the pt-BR voices of its
+  # script.json. YouTube is unchanged.
+  tiktok_from: "2026-12-25"
+  tiktok_rotation:
+    - {name: documentario, ref: assets/voices/documentario.flac}
+    - {name: contador, ref: assets/voices/contador.flac}
+    - {name: pokka-es, pokka: es}
+    - {name: pokka-en-us-f, pokka: en-us-f}
+    - {name: pokka-en-gb-m2, pokka: en-gb-m2}
   fallback: {lang: en, tld: com}   # gTTS backup voice if Edge fails; pt-PT: {lang: pt, tld: pt}
 
 subtitles:

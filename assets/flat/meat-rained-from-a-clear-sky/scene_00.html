@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const RECUT = true, EXPRESSIVE = true;
+// Meat hammers down on the farmyard while Mrs. Crouch runs for cover, arms up.
+let h = svg() + `<g id="cam">${farmSvg()}${meatSvg(46)}${person('w',{coat:'#7A4A7E',dress:true,hat:'bonnet',hatColor:'#F5ECD7',front:`<path d="M-14 -40 L14 -40 L22 46 L-22 46 Z" fill="#F5ECD7"/>`})}</g>
+${label('b',"IT RAINED MEAT",W/2,1262,140)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); meatRain(t,985,1330,{size:1.5,start:-2.2,every:.09}); pose('w',t,{x:560+30*Math.sin(t*1.5),y:1230-50*3.9,scale:3.9,walk:1.5,dir:Math.cos(t*1.5)>=0?1:-1,shock:1});
+  popLabel('b',t,at('meat',0,1.0)); 
+}
+</script></body></html>

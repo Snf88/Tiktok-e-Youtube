@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #9', RECUT = true, EXPRESSIVE = true, LOOP_OUT = true;
+// The surviving chunk floats in its museum jar; a visitor leans in, then the rain of meat starts again behind the glass.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#4A3A52"/><rect x="90" y="300" width="900" height="700" rx="16" fill="#5E4A68"/><path d="M540 300 L250 1130 L830 1130 Z" fill="#F2E3B0" opacity=".22"/><rect y="1130" width="${W}" height="240" fill="#2E2436"/><rect x="390" y="940" width="340" height="300" fill="#8A5A32"/><rect x="360" y="916" width="400" height="40" rx="8" fill="#B98F58"/>${jarSvg('j')}${person('w',{coat:'#E2552D',trousers:'#2D5D8C',hat:'hair',hair:'#2A1A10'})}${meatSvg(30)}</g>
+${label('a',"EXISTE ATÉ HOJE",W/2,215,115)}${label('b',"VOCÊ PROVARIA?",W/2,1262,125,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); jar('j',t,560,918,1.28); pose('w',t,{x:215,y:1240-50*4,scale:4,look:8,shock:.35*clamp((t-T*.3)*2),talk:.3}); meatRain(t,1160,1330,{start:T-1.5,every:.05,size:1});
+  popLabel('a',t,at('hoje',0,1.2)); popLabel('b',t,at('provaria',0,4.8)); 
+}
+</script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #9', RECUT = true, EXPRESSIVE = true;
+// A calm clear morning: Mrs. Crouch stirs a kettle of soap in the yard.
+let h = svg() + `<g id="cam">${farmSvg()}${kettleSvg('kt')}${person('w',{coat:'#7A4A7E',dress:true,hat:'bonnet',hatColor:'#F5ECD7',front:`<path d="M-14 -40 L14 -40 L22 46 L-22 46 Z" fill="#F5ECD7"/>`})}</g>
+${label('a',"KENTUCKY, 1876",W/2,215,115)}${label('b',"CÉU LIMPO",W/2,1262,125,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); kettle('kt',t,740,1210,1.25); pose('w',t,{x:350,y:1220-50*3.7,scale:3.7,point:.55+.08*Math.sin(t*4),smile:1,talk:.4});
+  popLabel('a',t,at('marco',0,0.6)); popLabel('b',t,at('ceu',0,4.5)); 
+}
+</script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #9', RECUT = true, EXPRESSIVE = true;
+// The couple look up in fear while the farm dog and the hens help themselves.
+let h = svg() + `<g id="cam">${farmSvg()}${meatSvg(18)}${person('m',{coat:'#5E7A3B',trousers:'#4A3A2A',hat:'cap',hatColor:'#8A6A45'})}${person('w',{coat:'#7A4A7E',dress:true,hat:'bonnet',hatColor:'#F5ECD7',front:`<path d="M-14 -40 L14 -40 L22 46 L-22 46 Z" fill="#F5ECD7"/>`})}${dogSvg('d')}${roosterSvg('r')}</g>
+${label('a',"UM SINAL DE DEUS?",W/2,215,115)}${label('b',"OS BICHOS COMERAM",W/2,1262,110,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); meatRain(t,1060,1330,{start:-6}); pose('m',t,{x:250,y:1090-50*3.1,scale:3.1,shock:.5,look:-14}); pose('w',t,{x:480,y:1090-50*3.1,scale:3.1,look:-14,shock:.35}); poseDog('d',t,{x:700,y:1300,s:1.35,dir:-1}); poseRooster('r',t,{x:930,y:1120,s:.62,dir:-1,peck:Math.max(0,Math.sin(t*5))});
+  popLabel('a',t,at('sinal',0,1.5)); popLabel('b',t,at('bichos',0,3.5)); 
+}
+</script></body></html>

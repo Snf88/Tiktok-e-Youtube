@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #10', RECUT = true, EXPRESSIVE = true;
+// The bear at a recruiting desk; his army paybook opens with his picture and a serial number.
+const ENW = 'alistar', NUMW = 'Nº 253';
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#6A6440"/>${[0,1,2,3,4,5].map(i=>`<path d="M${i*216} 0 L${i*216} 1000" stroke="#5E5834" stroke-width="10"/>`).join('')}<rect y="1000" width="${W}" height="370" fill="#8A7A52"/>${person('s0',POLE(1))}${bearSvg('br',{cap:'#4A4A30',strap:true})}<rect x="560" y="1010" width="480" height="36" rx="8" fill="#8A5A32"/><rect x="590" y="1040" width="420" height="190" fill="#6B4424"/><g id="pb" opacity="0"><rect x="-250" y="-165" width="500" height="330" rx="14" fill="#F5ECD7" stroke="#8A6A45" stroke-width="12"/><path d="M0 -160 L0 160" stroke="#C9A15F" stroke-width="6"/><rect x="-220" y="-130" width="190" height="190" fill="#9FD0EA"/><svg x="-220" y="-130" width="190" height="190"><g transform="translate(86 356) scale(.78)">${bearSvg('b2',{cap:'#4A4A30'})}</g></svg><rect x="-244" y="62" width="238" height="97" fill="#F5ECD7"/><text x="-125" y="124" text-anchor="middle" font-family="Anton" font-size="52" fill="#0E1A2B">WOJTEK</text>${[0,1,2,3].map(i=>`<rect x="30" y="${-120+i*48}" width="${i%2?130:185}" height="14" fill="#8792A2"/>`).join('')}<text x="124" y="124" text-anchor="middle" font-family="Anton" font-size="60" fill="#B5332A">${NUMW}</text></g></g>
+${label('a',"A SOLUÇÃO: ALISTAR O URSO",W/2,215,110)}${label('b',"SOLDADO WOJTEK",W/2,1262,120,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); const b=at(ENW,0,T*.4); poseBear('br',t,{x:290,y:1260,s:1.65,armB:t>b?150:70+12*Math.sin(t*6),armF:8}); poseBear('b2',t,{x:0,y:0}); pose('s0',t,{x:850,y:1190-50*3.7,scale:3.7,dir:-1,point:.5+.1*Math.sin(t*7),smile:1,talk:.6}); popAt('pb',t,b,700,520,1.15);
+  popLabel('a',t,at('alistar',0,1.2)); popLabel('b',t,at('virou',0,2.8)); 
+}
+</script></body></html>

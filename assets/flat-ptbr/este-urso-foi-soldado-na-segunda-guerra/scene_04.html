@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #10', RECUT = true, EXPRESSIVE = true;
+// The bear play-wrestles a soldier, both with their arms up, while another laughs.
+let h = svg() + `<g id="cam">${campSvg()}${tentSvg('t1',460,250,'#8A8260')}${person('s1',POLE(2))}${person('s0',POLE(0))}${bearSvg('br',{cap:''})}</g>
+${label('a',"LUTA DE BRINCADEIRA",W/2,215,110)}${label('b',"ATÉ BATIA CONTINÊNCIA",W/2,1262,110,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); twinkle(t); $('t1').setAttribute('transform','translate(850 960)'); const j=26*Math.sin(t*4), z=clamp((t-at('bater',0,T*.5)+.1)*4); pose('s1',t,{x:930,y:1130-50*2.8,scale:2.8,dir:-1,smile:1,talk:1,shock:.2}); poseBear('br',t,{x:380+j*(1-z),y:1230,s:1.6,armF:lerp(95+10*Math.sin(t*8),6,z),armB:lerp(85+10*Math.sin(t*8+1),152,z),look:4}); pose('s0',t,{x:lerp(690,760,z)+j*(1-z),y:1230-50*3.6,scale:3.6,dir:-1,shock:.75*(1-z),point:1.1*z,crouch:.35*(1-z),smile:1,walk:0});
+  popLabel('a',t,at('lutava',0,0.4)); popLabel('b',t,at('bater',0,3.4)); 
+}
+</script></body></html>

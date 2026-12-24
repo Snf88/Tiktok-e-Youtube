@@ -35,7 +35,7 @@ permissions:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 120   # a batch of ready-made folders renders one after another
+    timeout-minutes: 180   # a batch of ready-made folders renders one after another; TikTok voices add about 10 min per episode
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -53,6 +53,13 @@ jobs:
           exit 1
       - run: pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu   # CPU build for Kokoro voices (small, no CUDA); <2.16 because 2.16 removed torch.jit.script, which Kokoro calls
       - run: pip install -r requirements.txt
+      - name: Install the TikTok voices (VoxCPM2 and Pokka, in their own environment)
+        if: contains(inputs.revise_run, 'flat-ptbr')
+        continue-on-error: true   # without it the video uses the usual pt-BR voice
+        run: |
+          python3 -m venv "$RUNNER_TEMP/vox"
+          "$RUNNER_TEMP/vox/bin/pip" install -q "voxcpm==2.0.3" "pokka-tts==1.0.5" "torch==2.8.0" "torchaudio==2.8.0" "faster-whisper>=1.1,<2" --extra-index-url https://download.pytorch.org/whl/cpu
+          echo "VOX_PYTHON=$RUNNER_TEMP/vox/bin/python" >> "$GITHUB_ENV"
       - name: Install Chromium for motion graphics
         run: python -m playwright install --with-deps chromium || echo "::warning::no Chromium; graphics skipped"
       - name: Get the background music (Kevin MacLeod, CC BY 4.0) if it is not in the repo
@@ -71,7 +78,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Get the earlier video to revise
-        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/') && inputs.revise_run != 'music-samples' && inputs.revise_run != 'analyze-audio' && !startsWith(inputs.revise_run, 'post-')
+        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/') && inputs.revise_run != 'music-samples' && inputs.revise_run != 'remix-music' && inputs.revise_run != 'analyze-audio' && !startsWith(inputs.revise_run, 'post-')
         uses: actions/download-artifact@v4
         with:
           run-id: ${{ inputs.revise_run }}
@@ -85,6 +92,8 @@ jobs:
             if [ "$CRON" = "47 19 * * *" ]; then python -m shorts post --slot 2; else python -m shorts post --slot 1; fi; exit $?; fi
           case "$REVISE_RUN" in post-1|post-2) python -m shorts post --slot "${REVISE_RUN#post-}"; exit $?;; esac
           if [ "$REVISE_RUN" = "music-samples" ]; then python scripts/music_samples.py; exit $?; fi   # owner picks the music
+          if [ "$REVISE_RUN" = "remix-music" ]; then   # new music in finished videos; topic = "<day> TT1 TT2 --old <full commit>"
+            git fetch -q --depth 1 origin "${TOPIC##* }" && python scripts/remix_music.py $TOPIC; exit $?; fi
           if [ "$REVISE_RUN" = "analyze-audio" ]; then pip install -q librosa demucs && python scripts/analyze_audio.py $TOPIC; exit $?; fi
           NP=""; if [ "$MODE" = "none" ]; then NP="--no-publish"; elif [ "$MODE" = "review" ]; then NP="--review"; fi
           if [ -n "$REVISE_RUN" ] && [ "${REVISE_RUN#assets/}" != "$REVISE_RUN" ]; then
