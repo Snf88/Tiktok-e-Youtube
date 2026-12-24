@@ -274,3 +274,6 @@ soap kettle, microscope, museum jar, Polish soldiers, troop ship, Monte Cassino.
 | YT2 Wojtek | E26: third animal hero, new bear rig | views vs Mike and Kitty, likes per 1,000 views |
 | TT1 Meat (#9) | E24: opening rule under test (see above) | retention at 0:03 and views, TT1 vs TT2 |
 | TT2 Wojtek (#10) | Control for E24 (old opening); E27: bear rig | same numbers as TT1 |
+**Fixes after the render:** the covers hid the characters' heads behind the text, so the characters are smaller (scale 4.1 for a person, 1.75 for
+the bear). `tidy_caption` treated the episode number (#9) as a hashtag and moved it to the end of the TikTok caption in every episode so far; it now
+stays in the first line, and all four hashtag places go to real hashtags.

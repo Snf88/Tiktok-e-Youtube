@@ -135,8 +135,8 @@ def tidy_caption(cap: str, max_tags: int = 4) -> str:
     """TikTok caption: keep the text, then at most `max_tags` hashtags with generic ones (#fyp, #viral) removed.
     2026 TikTok SEO guides: 1-4 specific hashtags beat long generic lists; the first line carries the keywords."""
     cap = str(cap or "").strip()
-    tags = list(dict.fromkeys(h.lower() for h in re.findall(r"#\w+", cap)))
-    text = re.sub(r"[ \t]*#\w+", "", cap)
+    tags = list(dict.fromkeys(h.lower() for h in re.findall(r"#(?!\d+\b)\w+", cap)))
+    text = re.sub(r"[ \t]*#(?!\d+\b)\w+", "", cap)
     text = "\n".join(line.rstrip() for line in text.splitlines()).strip()
     keep = [h for h in tags if h not in GENERIC_TAGS][:max_tags]
     if text and "?" not in text:  # TikTok pushes videos people comment on: always end on a question

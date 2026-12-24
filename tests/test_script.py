@@ -47,3 +47,10 @@ def test_tidy_caption_adds_comment_question_only_when_missing():
     out = tidy_caption("In 1932 Australia fought emus and lost 🐦 #history #emuwar")
     assert COMMENT_PROMPT in out and out.splitlines()[-1] == "#history #emuwar"
     assert COMMENT_PROMPT not in tidy_caption("Would you have kept him? 👇 #history")
+
+
+def test_tidy_caption_keeps_the_episode_number_in_the_text():
+    from shorts.script import tidy_caption
+    out = tidy_caption("Histórias Absurdas #9: choveu carne. Você provaria?\n\n#historia #1923corrida")
+    assert out.splitlines()[0].startswith("Histórias Absurdas #9: choveu")
+    assert out.splitlines()[-1] == "#historia #1923corrida"
