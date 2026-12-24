@@ -35,3 +35,13 @@ def test_cc_by_track_is_credited():
     assert "Kevin MacLeod" in music_credit(_file("TT1", "2026-12-25"))
     assert music_credit(_file("TT1", "2026-12-26")) == ""
     assert "Kevin MacLeod" in music_credit(_file("YT1", "2026-12-27"))
+
+
+def test_music_keeps_its_distance_to_the_voice():
+    from shorts.render import music_bus
+    cfg = _file("TT1", "2026-12-25")
+    assert cfg["video"]["music_volume"] == load_config()["video"]["music_rotation_volume"]
+    cfg["video"]["music_duck"] = True
+    loud, label = music_bus("[2:a]", "[sc]", -16.5, cfg)
+    assert label == "[m]" and "volume=3.50dB" in loud and "[sc]volume=-3.50dB[key]" in loud
+    assert "volume=0.00dB" in music_bus("[2:a]", "[sc]", -70.0, cfg)[0]   # silent test voice
