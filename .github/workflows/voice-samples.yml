@@ -36,11 +36,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {engine: vox-m, packages: "voxcpm torch==2.8.0 torchaudio==2.8.0"}
-          - {engine: vox-f, packages: "voxcpm torch==2.8.0 torchaudio==2.8.0"}
+          - {engine: episode, packages: "requests PyYAML Pillow"}
           - {engine: pokka, packages: "pokka-tts"}
-          - {engine: supertonic, packages: "supertonic"}
-          - {engine: rapido, packages: "torch==2.8.0"}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -52,8 +49,11 @@ jobs:
       - run: pip install -q $PACKAGES soundfile numpy --extra-index-url https://download.pytorch.org/whl/cpu
         env:
           PACKAGES: ${{ matrix.packages }}
-      - if: matrix.engine == 'rapido'
-        run: git clone -q --depth 1 https://github.com/anurag12-webster/rapido-tts && pip install -q -r rapido-tts/requirements.txt
+      - if: matrix.engine == 'episode'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/vox"
+          "$RUNNER_TEMP/vox/bin/pip" install -q "voxcpm==2.0.3" "torch==2.8.0" "torchaudio==2.8.0" "faster-whisper>=1.1,<2" --extra-index-url https://download.pytorch.org/whl/cpu
+          echo "VOX_PYTHON=$RUNNER_TEMP/vox/bin/python" >> "$GITHUB_ENV"
       - run: python scripts/voice_samples_ptbr.py ${{ matrix.engine }} out
       - run: |
           for f in out/*.wav; do ffmpeg -v error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -ar 44100 -b:a 160k "${f%.wav}.mp3"; done

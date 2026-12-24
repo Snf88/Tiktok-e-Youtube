@@ -1,6 +1,6 @@
 """Make samples of free, open-source voices speaking Brazilian Portuguese (owner, 24 Dec 2026: the current ones sound robotic).
 
-    python scripts/voice_samples_ptbr.py kokoro|chatterbox|qwen|vox-m|vox-f|pokka|supertonic|rapido <out folder>
+    python scripts/voice_samples_ptbr.py episode|kokoro|chatterbox|qwen|vox-m|vox-f|pokka|supertonic|rapido <out folder>
 
 Run by .github/workflows/voice-samples.yml. Nothing is published. Licences: Kokoro and Qwen3-TTS Apache-2.0, Chatterbox MIT; round 2 (the owner liked
 none of the first ten): VoxCPM2, Pokka and Rapido Apache-2.0, Supertonic 3 OpenRAIL-M."""
@@ -58,8 +58,29 @@ def vox(kind):
 def pokka():
     from pokka import PokkaTTS
     tts = PokkaTTS.from_pretrained("bgub/pokka", variant="pokka")
-    wav, _ = tts.generate(TEXT, lang="pt", voice="pt", variety="pt-BR", temp=.4)
-    yield "pt", wav, tts.SAMPLE_RATE
+    # Its only Portuguese voice is "pt" (sample 20, picked as promising); the others are foreign voices reading Portuguese.
+    for name in ("es", "es-m", "it", "fr", "en-us-m", "en-us-f", "en-gb-m2", "en-intl-m"):
+        wav, _ = tts.generate(TEXT, lang="pt", voice=name, variety="pt-BR", temp=.4)
+        yield name, wav, tts.SAMPLE_RATE
+
+
+def episode():
+    """Full check of the TikTok voices: the narration of a real episode, exactly as the daily video records it."""
+    import json
+    import tempfile
+    import soundfile as sf
+    sys.path.insert(0, ".")
+    from shorts import vox as tiktok
+    from shorts.config import load_config
+    texts = [s["narration"] for s in json.loads(Path(
+        "assets/flat-ptbr/um-homem-morto-venceu-esta-corrida-de-cavalos/script.json").read_text(encoding="utf-8"))["scenes"]]
+    for voice, part in zip(load_config()["voice"]["tiktok_rotation"], (texts, texts[:3])):
+        with tempfile.TemporaryDirectory() as tmp:
+            outs = [Path(tmp) / f"{i}.wav" for i in range(len(part))]
+            for text, words in zip(part, tiktok.speak(part, voice, outs)):
+                print(" ".join(f"{w}[{a:.2f}-{b:.2f}]" for a, b, w in words))
+            takes = [sf.read(o) for o in outs]
+            yield voice["name"], np.concatenate([t[0] for t in takes]), takes[0][1]
 
 
 def supertonic():
@@ -77,7 +98,7 @@ def rapido():
     yield "padrao", np.asarray(r.output["audio"]).squeeze(), r.output["sample_rate"]
 
 
-ENGINES = {"kokoro": kokoro, "chatterbox": chatterbox, "qwen": qwen, "vox-m": lambda: vox("m"), "vox-f": lambda: vox("f"),
+ENGINES = {"episode": episode, "kokoro": kokoro, "chatterbox": chatterbox, "qwen": qwen, "vox-m": lambda: vox("m"), "vox-f": lambda: vox("f"),
            "pokka": pokka, "supertonic": supertonic, "rapido": rapido}
 
 

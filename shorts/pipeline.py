@@ -10,6 +10,7 @@ from pathlib import Path
 from . import feedback, history, images, notify, script, stats, subtitles, tiktok, tts, youtube
 from .thumbnail import make_thumbnail
 from .config import ROOT
+from .media import duration
 from .render import render
 from .tts import Word
 
@@ -45,6 +46,32 @@ def pick_voice(cfg: dict, sc: dict) -> dict:
         return cfg
     print(f"  voice: {choice['name']}")
     return {**cfg, "voice": {**cfg["voice"], **{k: choice[k] for k in ("name", "rate", "pitch", "engine", "speed") if k in choice}}}
+
+
+def tiktok_voice(cfg: dict, sc: dict) -> dict | None:
+    """The VoxCPM2 voice of a TikTok episode (owner, 24 Dec 2026): one per day, so TT1 and TT2 can be compared."""
+    from datetime import date
+    v, day = cfg["voice"], str(sc.get("day") or "")
+    voices = v.get("tiktok_rotation") or []
+    if (not voices or v.get("engine") == "silent" or not str(sc.get("slot") or "").upper().startswith("TT")
+            or day < str(v.get("tiktok_from", ""))):
+        return None
+    return voices[date.fromisoformat(day).toordinal() % len(voices)]
+
+
+def record_voices(cfg: dict, sc: dict, audios: list[Path]) -> list[tuple[float, list[Word]]]:
+    """(seconds, word times) of every scene. If the TikTok voice fails, the WHOLE video uses the usual voice."""
+    texts, voice = [s["narration"] for s in sc["scenes"]], tiktok_voice(cfg, sc)
+    if voice:
+        from . import vox
+        try:
+            timed = vox.speak(texts, voice, audios)
+            print(f"  voice: {voice['name']} (VoxCPM2)")
+            return [(duration(a), [Word(*w) for w in words]) for a, words in zip(audios, timed)]
+        except Exception as e:  # never lose a video because of the voice
+            print(f"::warning::TikTok voice {voice['name']} failed ({str(e)[:200]}); using the usual voice")
+    cfg = pick_voice(cfg, sc)
+    return [tts.synthesize(t, cfg, a) for t, a in zip(texts, audios)]  # Edge is deterministic: same text, same voice
 
 
 def rotate_music(cfg: dict, sc: dict) -> dict:
@@ -89,12 +116,10 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
     work.mkdir(parents=True, exist_ok=True)
 
     print("[2/5] voice")
-    cfg = pick_voice(cfg, sc)
+    audios = [work / f"voice_{i:02d}.mp3" for i in range(len(sc["scenes"]))]
     gap = cfg["video"].get("scene_gap", 0.15)
     t0, all_words, scenes = 0.0, [], []
-    for i, s in enumerate(sc["scenes"]):
-        audio = work / f"voice_{i:02d}.mp3"
-        secs, words = tts.synthesize(s["narration"], cfg, audio)  # Edge is deterministic: same text, same voice
+    for audio, (secs, words) in zip(audios, record_voices(cfg, sc, audios)):
         seconds = secs + gap
         all_words += [Word(w.start + t0, w.end + t0, w.text) for w in words]
         scenes.append({"audio": audio, "seconds": seconds,
