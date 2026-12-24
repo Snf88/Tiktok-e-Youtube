@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       set:
-        description: "telegram = Edge voices to Telegram | ptbr = open-source pt-BR voices as run artifacts"
+        description: "telegram = Edge voices to Telegram | ptbr = open-source pt-BR voices to the voice-samples-ptbr release"
         type: choice
         options: [telegram, ptbr]
         default: telegram
@@ -29,18 +29,18 @@ jobs:
   ptbr:
     if: inputs.set == 'ptbr'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     permissions:
-      contents: read
+      contents: write
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {engine: vox-m, packages: "voxcpm"}
-          - {engine: vox-f, packages: "voxcpm"}
+          - {engine: vox-m, packages: "voxcpm torch==2.8.0 torchaudio==2.8.0"}
+          - {engine: vox-f, packages: "voxcpm torch==2.8.0 torchaudio==2.8.0"}
           - {engine: pokka, packages: "pokka-tts"}
           - {engine: supertonic, packages: "supertonic"}
-          - {engine: rapido, packages: "torch"}
+          - {engine: rapido, packages: "torch==2.8.0"}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -55,9 +55,8 @@ jobs:
       - if: matrix.engine == 'rapido'
         run: git clone -q --depth 1 https://github.com/anurag12-webster/rapido-tts && pip install -q -r rapido-tts/requirements.txt
       - run: python scripts/voice_samples_ptbr.py ${{ matrix.engine }} out
-      - run: for f in out/*.wav; do ffmpeg -v error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -ar 44100 -b:a 160k "${f%.wav}.mp3"; done
-      - uses: actions/upload-artifact@v6
-        with:
-          name: voz-${{ matrix.engine }}
-          path: out/*.mp3
-          retention-days: 7
+      - run: |
+          for f in out/*.wav; do ffmpeg -v error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -ar 44100 -b:a 160k "${f%.wav}.mp3"; done
+          gh release upload voice-samples-ptbr out/*.mp3 --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

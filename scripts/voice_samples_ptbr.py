@@ -50,7 +50,7 @@ VOX = {"m": (("contador", "A Brazilian man in his thirties, energetic and playfu
 
 def vox(kind):
     from voxcpm import VoxCPM
-    model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False)
+    model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False)
     for name, voice in VOX[kind]:
         yield name, model.generate(text=f"({voice}){TEXT}", cfg_value=2.0, inference_timesteps=10), model.tts_model.sample_rate
 
@@ -58,13 +58,8 @@ def vox(kind):
 def pokka():
     from pokka import PokkaTTS
     tts = PokkaTTS.from_pretrained("bgub/pokka", variant="pokka")
-    for name in ("pt-br-m", "pt-br-f"):
-        try:
-            wav, _ = tts.generate(TEXT, lang="pt", voice=name, variety="pt-BR", temp=.4)
-        except Exception as e:
-            print(f"pokka {name}: {e}")
-            continue
-        yield name, wav, tts.SAMPLE_RATE
+    wav, _ = tts.generate(TEXT, lang="pt", voice="pt", variety="pt-BR", temp=.4)
+    yield "pt", wav, tts.SAMPLE_RATE
 
 
 def supertonic():
