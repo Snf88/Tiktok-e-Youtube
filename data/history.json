@@ -267,5 +267,14 @@
     "views": 4,
     "likes": 0,
     "comments": 0
+  },
+  {
+    "date": "2026-12-24",
+    "topic": "The Eggnog Riot: on Christmas Eve 1826, West Point cadets smuggled in whiskey for eggnog and the party became a riot",
+    "title": "Eggnog Started a Riot at West Point",
+    "youtube_id": "5kqdak_TfZE",
+    "day": "2026-12-24",
+    "slot": "YT1",
+    "experiment": "E20: date hook, published on the exact 200th anniversary (Christmas Eve) with a Christmas object as the villain. Should move: views at 48 h above the channel's 1,100 floor, comments > 0."
   }
 ]
