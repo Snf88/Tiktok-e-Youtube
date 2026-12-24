@@ -135,7 +135,7 @@
     "views": 1123,
     "likes": 9,
     "comments": 0,
-    "pct_viewed": 55.0
+    "pct_viewed": 55.1
   },
   {
     "date": "2026-12-18",
@@ -159,7 +159,7 @@
     "views": 1008,
     "likes": 2,
     "comments": 0,
-    "pct_viewed": 58.1
+    "pct_viewed": 58.4
   },
   {
     "date": "2026-12-19",
@@ -170,7 +170,7 @@
     "views": 948,
     "likes": 11,
     "comments": 2,
-    "pct_viewed": 71.2
+    "pct_viewed": 70.2
   },
   {
     "date": "2026-12-20",
@@ -181,7 +181,7 @@
     "views": 402,
     "likes": 4,
     "comments": 0,
-    "pct_viewed": 51.8
+    "pct_viewed": 51.5
   },
   {
     "date": "2026-12-20",
@@ -189,10 +189,10 @@
     "title": "The Comet Stitched Into the Bayeux Tapestry",
     "youtube_id": "f-algUi10zE",
     "telegram": "sent",
-    "views": 602,
+    "views": 603,
     "likes": 2,
     "comments": 0,
-    "pct_viewed": 56.9
+    "pct_viewed": 55.2
   },
   {
     "date": "2026-12-21",
@@ -204,7 +204,8 @@
     "experiment": "First video of the day-before plan: owner's chosen upbeat music at 50% under the voice, camera reframes every ~2.4 s, expressive faces. Should move: average % viewed above 60% (channel average about 55%).",
     "views": 764,
     "likes": 6,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 58.1
   },
   {
     "date": "2026-12-21",
@@ -214,9 +215,10 @@
     "day": "2026-12-21",
     "slot": "YT2",
     "experiment": "E11: animal hero plus a 'two versions' ending (taxi or happy life) that asks viewers to pick a side. Should move: comments above 0 (still 0 on every video) and likes per 1,000 views.",
-    "views": 568,
+    "views": 577,
     "likes": 10,
-    "comments": 0
+    "comments": 0,
+    "pct_viewed": 41.8
   },
   {
     "date": "2026-12-22",
@@ -226,7 +228,7 @@
     "day": "2026-12-22",
     "slot": "YT1",
     "experiment": "E12: one larger-than-life character carries the whole video (the glass-king pattern: a person doing something absurd), with props that move with his body (new engine feature). Should move: views at 48 h above the ~1,000 floor and average % viewed above 60%.",
-    "views": 1019,
+    "views": 1016,
     "likes": 15,
     "comments": 0
   },
@@ -238,7 +240,7 @@
     "day": "2026-12-22",
     "slot": "YT2",
     "experiment": "E13: the owner's own example title ('9 HIKERS FLED THEIR TENT. WHY?') as cover text, and a hook picture that moves in frame one (knife slashes ripping the tent). Should move: 3-second hold and views above the Mary Celeste mystery at 48 h.",
-    "views": 242,
+    "views": 269,
     "likes": 1,
     "comments": 0
   },
@@ -249,7 +251,10 @@
     "youtube_id": "0QsL9nLmjXI",
     "day": "2026-12-23",
     "slot": "YT1",
-    "experiment": "E16: a chain of absurd events, one new joke every 4-5 s (car, dog, nap, poison), instead of one story line. Should move: average % viewed above 60%."
+    "experiment": "E16: a chain of absurd events, one new joke every 4-5 s (car, dog, nap, poison), instead of one story line. Should move: average % viewed above 60%.",
+    "views": 712,
+    "likes": 4,
+    "comments": 0
   },
   {
     "date": "2026-12-23",
@@ -258,6 +263,9 @@
     "youtube_id": "O7zkDf9aob8",
     "day": "2026-12-23",
     "slot": "YT2",
-    "experiment": "E17: the impossible fact is visible in the first frame (a headless animal hero walking) and the ending asks a yes/no question. Should move: viewed vs swiped away, comments above 0."
+    "experiment": "E17: the impossible fact is visible in the first frame (a headless animal hero walking) and the ending asks a yes/no question. Should move: viewed vs swiped away, comments above 0.",
+    "views": 4,
+    "likes": 0,
+    "comments": 0
   }
 ]
