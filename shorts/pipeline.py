@@ -47,6 +47,19 @@ def pick_voice(cfg: dict, sc: dict) -> dict:
     return {**cfg, "voice": {**cfg["voice"], **{k: choice[k] for k in ("name", "rate", "pitch", "engine", "speed") if k in choice}}}
 
 
+def rotate_music(cfg: dict, sc: dict) -> dict:
+    """Owner, 24 Dec 2026: TikTok episodes (slot TT1/TT2) rotate between the tracks he picked, one per day, so both
+    episodes of a day share a track and can be compared. It wins over the music_file copied into script.json."""
+    from datetime import date
+    v, day = cfg["video"], str(sc.get("day") or "")
+    files = v.get("tiktok_music_rotation") or []
+    if not files or not str(sc.get("slot") or "").upper().startswith("TT") or day < str(v.get("tiktok_music_from", "")):
+        return cfg
+    pick = files[date.fromisoformat(day).toordinal() % len(files)]
+    print(f"  music: {pick}")
+    return {**cfg, "video": {**v, "music_file": pick}}
+
+
 def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_root: Path | None = None,
                revise: Path | None = None) -> dict:
     """revise = folder of an earlier video (its script.json, plus images/voice if kept): re-render THAT video
@@ -62,6 +75,7 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
         print(f"[1/5] script (revising {revise.name})")
         sc = json.loads((revise / "script.json").read_text(encoding="utf-8"))
         cfg = merge(cfg, sc.get("config_overrides") or {})  # e.g. a pt-BR version: language, hashtags, voice fallback
+        cfg = rotate_music(cfg, sc)
         sc = script.fix_hook(sc, cfg)
     else:
         print(f"[1/5] script (topic: {topic or 'AI choice'})")
@@ -137,7 +151,8 @@ def make_video(cfg: dict, topic: str | None = None, offline: bool = False, out_r
     for s in sc["scenes"]:
         s.pop("_seed", None)
     meta = {**{k: sc[k] for k in ("topic", "title", "description", "tags", "hook_text")},
-            "tiktok_caption": script.tidy_caption(sc.get("tiktok_caption", "")),
+            "tiktok_caption": (script.tidy_caption(sc.get("tiktok_caption", ""))
+                               + (music_credit({**cfg, "_title": sc["title"]}) if sc.get("tiktok_caption") else "")),
             "experiment": sc.get("experiment", ""),  # owner rule 12: the deliberate improvement this video tests
             "hashtags": hashtags,
             "full_description": f"{sc['description']}\n\n{tag_line}" + music_credit({**cfg, "_title": sc["title"]}),
