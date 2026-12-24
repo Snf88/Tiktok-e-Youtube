@@ -1,0 +1,123 @@
+{
+  "slot": "TT2",
+  "order": 12,
+  "look": "toon",
+  "day": "2026-12-26",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "source": "assets/flat/the-mob-that-sold-a-balloon-in-pieces",
+  "language": "pt-BR",
+  "topic": "[pt-BR] The Leicester balloon riot of 1864 (long TikTok episode)",
+  "title": "A multidão que vendeu um balão em pedaços",
+  "description": "Em 11 de julho de 1864, cerca de 50 mil pessoas foram a uma festa em Leicester, na Inglaterra, ver Henry Coxwell voar de balão. A multidão derrubou as barreiras, rasgou o balão, queimou a cesta e vendeu os pedaços. Fonte: Henry Coxwell, My Life and Balloon Experiences (1889), páginas 230 a 236.",
+  "tags": [
+    "balão",
+    "leicester",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "VENDERAM O BALÃO DELE EM PEDAÇOS",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #12: a multidão que vendeu um balão em pedaços 🎈\nQuem conta é o próprio piloto. Você compraria um pedaço? 👇\n\n#historia #historiasabsurdas #balao #inglaterra #curiosidades",
+  "experiment": "E31 (toon look) and control for E24: old opening (title read aloud, then the background).",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "mob",
+      "narration": "Esta multidão rasgou um balão e vendeu os pedaços.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Quem conta é o próprio piloto, nesta carta de 1864.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "fair",
+      "narration": "Leicester, Inglaterra. Cinquenta mil pessoas foram a uma festa para ver Henry Coxwell voar.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rumor",
+      "narration": "Aí alguém espalhou que aquele não era o maior balão dele. E o povo se irritou.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "police",
+      "narration": "Quantos policiais tinha? Oito! Uma testemunha contou só cinco.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "net",
+      "narration": "As cercas caíram, gente se pendurou na rede e jogaram até uma garrafa no balão.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "gas",
+      "narration": "Coxwell avisou: se não abrirem espaço, eu solto o gás! Só ouviu xingamento. Então ele soltou.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "chase",
+      "narration": "Rasgaram as roupas dele e gritaram: acaba com ele!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "helper",
+      "narration": "Um desconhecido emprestou o chapéu e tentou defender o piloto. Foi derrubado três vezes.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "fire",
+      "narration": "Queimaram a cesta e desfilaram pelas ruas com o aro do balão.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "pay",
+      "narration": "Depois, gente da própria cidade juntou quinhentas libras, e ele voltou a voar com um balão novo.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "proof",
+      "narration": "Está na página 233. E você, compraria um pedaço?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

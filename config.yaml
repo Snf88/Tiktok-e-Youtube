@@ -85,6 +85,27 @@ subtitles:
   outline: 7
   margin_v: 120                  # inside the bottom band, below the picture
 
+# Laid over the settings above when a script.json has "look": "<name>".
+looks:
+  # Owner's choice (24 Dec 2026) for all four daily videos from 26 Dec: full-screen cartoon with the lantern explorer in every
+  # scene (assets/toon/lib.js). The hook title is only on the cover; captions sit over the lower part of the picture.
+  toon:
+    video: {top_band: 0, image_height: 1920}
+    images: {providers: ["placeholder"]}   # every frame is drawn, so no AI picture is needed
+    subtitles:
+      font: "Abril Fatface"
+      size: 124                    # 92 px letters: this font's line is 1.35 times its size
+      title: false
+      brand: false                 # the drawing carries the channel name
+      uppercase: false
+      max_chars: 19                # one line
+      highlight_colour: "&H003BB9F6"
+      outline_colour: "&H001C1424"
+      outline: 10
+      shadow: 0
+      margin_v: 350
+    thumbnail: {font: AbrilFatface-Regular.ttf, colour: [246, 185, 59], ink: [36, 20, 28], brightness: 1.0, shade: 120, already_lifted: true}
+
 llm:
   # Free tier of the Gemini API. Models are tried in order until one answers.
   models: ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"]

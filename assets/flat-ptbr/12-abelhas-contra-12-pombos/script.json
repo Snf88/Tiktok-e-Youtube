@@ -1,0 +1,118 @@
+{
+  "slot": "TT1",
+  "order": 11,
+  "look": "toon",
+  "day": "2026-12-26",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "source": "assets/flat/12-bees-raced-12-pigeons-guess-who-won",
+  "language": "pt-BR",
+  "topic": "[pt-BR] The bee and pigeon race of 1888 (long TikTok episode)",
+  "title": "12 abelhas contra 12 pombos",
+  "description": "Em julho de 1888, doze abelhas e doze pombos correram até Hamm, na Vestfália, Alemanha. As abelhas foram roladas na farinha para serem reconhecidas. A primeira abelha chegou um quarto de minuto antes do primeiro pombo. Fontes: Popular Science Monthly, dezembro de 1888, página 287; Ashburton Guardian (Nova Zelândia), 23 de fevereiro de 1889, página 3.",
+  "tags": [
+    "abelhas",
+    "pombo-correio",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "12 ABELHAS CONTRA 12 POMBOS",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #11: 12 abelhas contra 12 pombos 🐝\nA página é real, de 1888. Em quem você apostaria? 👇\n\n#historia #historiasabsurdas #abelhas #pombocorreio #curiosidades",
+  "experiment": "E24 (TikTok opening rule) and E30 (toon look). TT2 of the same day has the same look with the old opening as control.",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "race",
+      "narration": "Um criador de pombos apostou contra os pombos. O rival? Doze abelhas! Parece loucura, né?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Mas está tudo aqui, na página de uma revista de 1888.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "village",
+      "narration": "Foi em julho, em Hamm, na Vestfália, uma região da Alemanha.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "barrel",
+      "narration": "Mas como reconhecer uma abelha no meio do céu? Eles rolaram as doze na farinha, para marcar.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "map",
+      "narration": "Aí levaram todo mundo para outra aldeia, a cerca de uma légua de casa.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "release",
+      "narration": "E soltaram os vinte e quatro ao mesmo tempo!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "bet",
+      "narration": "Você apostaria nos pombos, certo? Afinal, achar o caminho é a especialidade deles.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "finish",
+      "narration": "Pois a primeira abelha chegou em casa quinze segundos antes do primeiro pombo!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "drone",
+      "narration": "E tem mais: um jornal da Nova Zelândia contou que a campeã era um zangão, o macho, que não junta mel.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "workers",
+      "narration": "E as operárias? Segundo esse jornal, chegaram atrasadas. Talvez porque pararam para trabalhar no caminho!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "proof",
+      "narration": "A revista é real: página 287. Pode procurar! E você, apostaria em quem?",
+      "image_prompt": "toon look"
+    }
+  ]
+}
