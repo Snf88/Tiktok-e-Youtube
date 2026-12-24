@@ -55,3 +55,7 @@ def test_the_tiktok_voice_is_used_when_it_works(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "duration", lambda a: 1.0)
     sc = {"title": "x", "slot": "TT2", "day": "2026-12-25", "scenes": [{"narration": "a"}]}
     assert pipeline.record_voices(load_config(), sc, [tmp_path / "0"]) == [(1.0, [pipeline.Word(0.0, .5, "a")])]
+
+
+def test_every_voice_names_exactly_one_engine():
+    assert all(bool(v.get("pokka")) != bool(v.get("ref")) for v in load_config()["voice"]["tiktok_rotation"])

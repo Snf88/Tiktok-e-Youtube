@@ -128,13 +128,19 @@ def _speaker(voice: dict):
                                                 seed=470 + seed)[0]), tts.SAMPLE_RATE
     import torch
     from voxcpm import VoxCPM
-    model, ref = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False), str(ROOT / voice["ref"])
+    from voxcpm.model import voxcpm2
+    if " avx512_bf16" not in Path("/proc/cpuinfo").read_text():   # some GitHub machines: the model's bfloat16 is far slower there
+        voxcpm2.pick_runtime_dtype = lambda device, configured: "float32"
+    model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False).tts_model
+    ref = str(ROOT / voice["ref"])
+    cache = model.build_prompt_cache(prompt_text=REF_TEXT, prompt_wav_path=ref, reference_wav_path=ref)   # once per video
 
     def say(text: str, seed: int):
         torch.manual_seed(seed)
-        return model.generate(text=text, prompt_wav_path=ref, prompt_text=REF_TEXT, reference_wav_path=ref,
-                              cfg_value=2.0, inference_timesteps=10)
-    return say, model.tts_model.sample_rate
+        wav, _, _ = next(model._generate_with_prompt_cache(
+            target_text=text, prompt_cache=cache, max_len=4096, inference_timesteps=10, cfg_value=2.0, retry_badcase=True))
+        return wav.squeeze(0).numpy()
+    return say, model.sample_rate
 
 
 def _worker(folder: Path) -> None:
