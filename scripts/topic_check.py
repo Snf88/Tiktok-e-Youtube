@@ -1,4 +1,7 @@
-"""How used up is a topic on YouTube? Counts the short videos (under 4 min) other channels already have about it.
+"""How used up is a topic on YouTube? Adds up the views of the short videos (under 4 min) other channels have about it.
+
+The number of videos says nothing: almost every topic fills the 50 results. The rivals' total views do (24 Dec 2026, our
+16 Shorts of 16-23 Dec: under 1M rival views we averaged 1,169, 1-10M 758, over 10M 614; Spearman -0.5, a small sample).
 
     python scripts/topic_check.py queue                # every topic in data/ideas_queue.txt
     python scripts/topic_check.py "Topic: angle" ...   # these topics (several can also be separated by |)
@@ -20,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 STOP = {"the", "and", "of", "in", "from", "was", "for", "with", "his", "her", "that", "a", "an", "at", "on", "to",
         "great", "incident", "event", "ss", "december", "january", "february", "march", "april", "may", "june",
         "july", "august", "september", "october", "november"}
-FEW, MANY = 5, 15          # matching videos among the 50 most relevant results
+OPEN, MAX = 1_000_000, 10_000_000      # rivals' total views
 
 
 def subject(topic: str) -> str:
@@ -41,8 +44,8 @@ def matches(topic: str, text: str) -> bool:
     return keys[-1] in text and sum(k in text for k in keys) >= max(min(2, len(keys)), (len(keys) + 1) // 2)
 
 
-def verdict(count: int) -> str:
-    return "FRESH" if count < FEW else "USED" if count < MANY else "USED UP"
+def verdict(views: int) -> str:
+    return "OPEN" if views < OPEN else "CROWDED" if views < MAX else "USED UP"
 
 
 def check(yt, topic: str, own: str) -> dict:
@@ -77,7 +80,7 @@ def main(args: list[str]) -> int:
             print(f"ERROR | {subject(t)} | {str(e)[:160]}")
             continue
         ours = f" | ours: {past[t]} views" if t in past else ""
-        print(f"{verdict(r['count'])} | {r['count']} videos, {r['views']:,} views{ours} | {subject(t)}")
+        print(f"{verdict(r['views'])} | {r['count']} videos, {r['views']:,} views{ours} | {subject(t)}")
         for n, title in r["top"]:
             print(f"      {n:,} | {title[:90]}")
     return 0

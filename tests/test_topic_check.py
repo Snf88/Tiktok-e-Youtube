@@ -14,4 +14,4 @@ def test_matches_the_story_and_not_a_namesake():
 
 
 def test_verdict_levels():
-    assert [tc.verdict(n) for n in (0, tc.FEW, tc.MANY)] == ["FRESH", "USED", "USED UP"]
+    assert [tc.verdict(n) for n in (0, tc.OPEN, tc.MAX)] == ["OPEN", "CROWDED", "USED UP"]
