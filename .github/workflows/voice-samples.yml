@@ -29,29 +29,34 @@ jobs:
   ptbr:
     if: inputs.set == 'ptbr'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     permissions:
       contents: write
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {engine: kokoro, packages: "kokoro>=0.9.4"}
-          - {engine: chatterbox, packages: "chatterbox-tts setuptools<81"}
-          - {engine: qwen, packages: "qwen-tts"}
+          - {engine: episode, packages: "requests PyYAML Pillow"}
+          - {engine: pokka, packages: "pokka-tts"}
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          python-version: "3.12"
       - run: sudo apt-get install -y -q espeak-ng sox ffmpeg
-      - run: pip install -q $PACKAGES soundfile --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q $PACKAGES soundfile numpy --extra-index-url https://download.pytorch.org/whl/cpu
         env:
           PACKAGES: ${{ matrix.packages }}
+      - if: matrix.engine == 'episode'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/vox"
+          "$RUNNER_TEMP/vox/bin/pip" install -q "voxcpm==2.0.3" "torch==2.8.0" "torchaudio==2.8.0" "faster-whisper>=1.1,<2" --extra-index-url https://download.pytorch.org/whl/cpu
+          echo "VOX_PYTHON=$RUNNER_TEMP/vox/bin/python" >> "$GITHUB_ENV"
       - run: python scripts/voice_samples_ptbr.py ${{ matrix.engine }} out
       - run: |
           for f in out/*.wav; do ffmpeg -v error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -ar 44100 -b:a 160k "${f%.wav}.mp3"; done
-          gh release view voice-samples-ptbr >/dev/null 2>&1 || gh release create voice-samples-ptbr --prerelease --title "pt-BR voice samples" --notes "Temporary: voice options for the owner to pick." || sleep 5
           gh release upload voice-samples-ptbr out/*.mp3 --clobber
         env:
           GH_TOKEN: ${{ github.token }}
