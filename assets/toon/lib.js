@@ -37,8 +37,9 @@ function pigeon(t,o={}){const f=o.still?0:S(t*14+(o.p||0)),b=blink(t,1),w=o.wide
  ${eye(78,-138,32,{open:b,lx:.6,ly:o.ly||0,p:w?.3:.52,lid:o.smug?.9:0,c:'#A9BBD0'})}${eye(142,-140,28,{open:b,lx:.6,ly:o.ly||0,p:w?.3:.52,lid:o.smug?-.9:0,c:'#A9BBD0'})}${wing}
  ${o.sweat?[[20,-220,0],[-14,-180,.4],[60,-240,.7]].map(([x,y,p])=>{const k=(t*1.6+p)%1;return g(x-k*70,y-k*40,1-k*.4,-30,`<path d="M0 -24 Q20 6 0 14 Q-20 6 0 -24" fill="#8FD8F5" stroke="${O}" stroke-width="5"/>`,1-k)}).join(''):''}`}
 let LAMP=null;
+let CLOAK=['#8A4F28','#6B3A1E'];   // the explorer's cloak: body, sleeve
 function explorer(t,x,y,s,o={}){const w=o.walk?S(t*9)*4:S(t*2)*1.4,bob=(o.walk?Math.abs(S(t*9))*12:4*S(t*2))+(o.jump||0),d=o.dir||1,b=blink(t,.7),up=o.up||0,sw=12*S(t*2.6),lx=x+d*s*168,ly=y-s*(168+bob+up);LAMP=[lx,ly+s*100,s];
- const c=o.dusty?'#F1E6D2':'#8A4F28',c2=o.dusty?'#DCCDB4':'#6B3A1E',e=o.wide?1.25:1;
+ const c=o.dusty?'#F1E6D2':CLOAK[0],c2=o.dusty?'#DCCDB4':CLOAK[1],e=o.wide?1.25:1;
  return shadow(x,y+206*s,150*s,24*s)+g(x,y-bob*s,[d*s,s],0,`<g transform="rotate(${w-3})">${P(`M-52 176 L-60 206 L-10 206 L-8 176 Z M20 176 L18 206 L74 206 L64 176 Z`,'#3A2430',8)}
  ${P('M-150 186 C-128 80 -112 30 -112 -50 C-122 -220 -40 -262 6 -258 C98 -252 122 -170 118 -70 C124 20 146 90 166 186 Q130 206 96 188 Q60 208 20 190 Q-24 208 -62 190 Q-108 208 -150 186 Z',c,11)}
  <path d="M-136 170 C-112 70 -98 30 -98 -50 C-104 -180 -58 -230 -20 -244 C-60 -190 -70 -110 -66 -30 C-64 60 -84 130 -92 184 Z" fill="#fff" opacity=".13"/><path d="M118 -70 C124 20 146 90 166 186 Q130 206 96 188 C104 90 100 10 118 -70 Z" fill="#1B0F2E" opacity=".22"/>
