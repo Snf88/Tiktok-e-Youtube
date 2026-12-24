@@ -94,6 +94,48 @@ def stash(root: Path = Path("output")) -> int:
     return n
 
 
+def cover(folder: Path, out: Path) -> Path:
+    """The cover of a toon folder, drawn again without rendering its video."""
+    from . import flat, pipeline, script
+    from .config import load_config
+    from .thumbnail import make_thumbnail
+    sc = json.loads((folder / "script.json").read_text(encoding="utf-8"))
+    cfg = pipeline.merge(load_config(), sc.get("config_overrides") or {})
+    cfg = pipeline.merge(cfg, (cfg.get("looks") or {}).get(sc.get("look") or "", {}))
+    sc = script.fix_hook(sc, cfg)
+    art = out.with_name("art.jpg")
+    if not flat.still(flat.toon_scenes(sc, folder, cfg)[1], cfg, art):
+        raise RuntimeError(f"no cover for {folder}")
+    return make_thumbnail(art, sc["hook_text"], cfg, out)
+
+
+def resend(cfg: dict, day: str, slots: list[str], covers: bool = False) -> None:
+    """Send videos of the dia-<day> release to Telegram again, without rendering them. covers = first draw every
+    cover of that day again from the repository, replace it in the release and send the new one."""
+    tag, work = f"dia-{day}", Path("output") / f"resend-{day}"
+    work.mkdir(parents=True, exist_ok=True)
+    slots = [s.upper() for s in slots]
+    if covers:
+        for sf in sorted(Path("assets").glob("flat*/*/script.json")):
+            sc = json.loads(sf.read_text(encoding="utf-8"))
+            if sc.get("day") != day or sc.get("look") != "toon":
+                continue
+            slot = sc["slot"].upper()
+            new = cover(sf.parent, work / asset_name(day, slot, sc["title"], "jpg"))
+            subprocess.run(["gh", "release", "upload", tag, str(new), "--clobber"], check=True)
+            print(f"  new cover: {slot}")
+            if slot not in slots:
+                notify.send_photo(str(new), f"{slot} · capa nova (substitui a anterior)")
+    for slot in slots:
+        d = work / slot
+        subprocess.run(["gh", "release", "download", tag, "--pattern", f"{day}_{slot}_*", "--dir", str(d), "--clobber"],
+                       check=True)
+        meta = json.loads(next(d.glob("*.json")).read_text(encoding="utf-8"))
+        meta["video"], meta["thumbnail"] = str(next(d.glob("*.mp4"))), str(next(d.glob("*.jpg")))
+        announce(meta, cfg)
+        print(f"  telegram: sent {slot}")
+
+
 def stopped(slot: str, day: str) -> bool:
     """Did the owner write 'parar <slot>' in Telegram yesterday or today?"""
     prev = (datetime.strptime(day, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")

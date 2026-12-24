@@ -13,5 +13,37 @@ def test_matches_the_story_and_not_a_namesake():
     assert not tc.matches("The Pig War of 1859: one shot pig", "The Emu War explained")
 
 
-def test_verdict_levels():
-    assert [tc.verdict(n) for n in (0, tc.OPEN, tc.MAX)] == ["OPEN", "CROWDED", "USED UP"]
+def test_only_a_story_nobody_tells_is_unique():
+    assert tc.verdict(0, 0) == tc.verdict(5, 9_999) == "UNIQUE"
+    assert tc.verdict(6, 100) == tc.verdict(1, 10_000) == "TOLD"
+    assert tc.verdict(3, 1_000_000) == "USED UP"
+
+
+class FakeYouTube:
+    """search().list(...) and videos().list(...) over a few canned videos."""
+    rows = {"a": ("Bees beat pigeons in an 1888 race, rolled in flour", 700), "b": ("Pigeon races a car", 90_000),
+            "c": ("Our own video about bees that raced pigeons", 50)}
+
+    def search(self):
+        return self
+
+    videos = search
+
+    def list(self, **kw):
+        self.kw = kw
+        return self
+
+    def execute(self):
+        if "q" in self.kw:
+            self.queries = [*getattr(self, "queries", []), self.kw["q"]]
+            return {"items": [{"id": {"videoId": i}} for i in self.rows]}
+        return {"items": [{"id": i, "statistics": {"viewCount": n},
+                           "snippet": {"title": t, "channelId": "me" if i == "c" else "x"}} for i, (t, n) in self.rows.items()]}
+
+
+def test_check_searches_both_halves_and_shows_near_misses():
+    yt = FakeYouTube()
+    r = tc.check(yt, "The bees that raced pigeons: twelve bees rolled in flour beat twelve pigeons home in 1888", "me")
+    assert len(yt.queries) == 2
+    assert (r["count"], r["views"]) == (1, 700)          # our own video never counts
+    assert r["closest"] == [(90_000, "Pigeon races a car")]  # shown, so a person can judge it

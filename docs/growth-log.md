@@ -309,3 +309,15 @@ pounds from Leicester) and p. 247 (the new balloon was paid for by subscriptions
 | YT1 Bees | E30: toon look, explorer host, a story nobody else tells, real page as proof | viewed vs swiped, views, subscribers |
 | YT2 Balloon | E31: first-hand letter, comic crowd scenes, question about buying a piece | views, comments |
 | TT1 Bees (#11), TT2 Balloon (#12) | E24 continues inside the new look | retention at 0:03 and views, TT1 vs TT2 |
+
+## 2026-12-24 (late: only unique stories, favourite music, two fixes)
+**Owner's rule:** only stories with no similar videos on YouTube or TikTok. `topic_check.py` now says `UNIQUE` only for at most 5 rival videos with
+under 10,000 views together (before: under 1 million views). For the videos of 26 Dec: web search on tiktok.com, in English and in Portuguese,
+found no TikTok about the bee race or the Leicester balloon riot.
+**Music:** the owner's two favourites (electro-swing, referencia-simao) now play 3 times in 9 each, the other three once each, from 27 Dec.
+**Fixed:** the two TikTok episodes of 26 Dec weigh 56 and 61 MB and Telegram refuses files over 50 MB, so the bot now sends a copy that fits and the
+release keeps the full-quality file. The covers hid the pigeon and the balloon behind the title; the drawings moved down.
+`daily-video.yml` with `revise_run=resend` and `topic="<day> TT1 TT2 --covers"` sends videos again without rendering them.
+| Rule | Experiment | Measure |
+| --- | --- | --- |
+| Unique stories only | E32 | views at 48 h and viewed vs swiped, 26 Dec to 1 Jan vs 20-23 Dec (mixed with the toon look, E30) |

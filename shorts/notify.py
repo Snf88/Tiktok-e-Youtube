@@ -19,9 +19,28 @@ def _chat() -> str:
     return "".join(os.environ["TELEGRAM_CHAT_ID"].split())
 
 
+TELEGRAM_MB = 49   # bots may send files of up to 50 MB (sendVideo answers 413 above that)
+
+
+def fit(path: str, limit_mb: float = TELEGRAM_MB) -> str:
+    """The same video, or a slightly smaller copy when it is over Telegram's limit (26 Dec 2026: the one-minute
+    toon episodes weigh 56 to 61 MB and never reached the owner). The full-quality file stays where it is."""
+    if os.path.getsize(path) <= limit_mb * 1e6:
+        return path
+    from .media import duration, run
+    out = str(path)[:-4] + "-telegram.mp4"
+    kbps = int(limit_mb * 0.94 * 8000 / duration(path)) - 192
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-c:v", "libx264", "-preset", "medium", "-b:v", f"{kbps}k",
+         "-maxrate", f"{int(kbps * 1.3)}k", "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p", "-c:a", "copy",
+         "-movflags", "+faststart", out])
+    print(f"  telegram copy: {os.path.getsize(path) / 1e6:.0f} MB to {os.path.getsize(out) / 1e6:.0f} MB")
+    return out
+
+
 def send_video(path: str, caption: str, name: str = "short.mp4", tries: int = 3) -> None:
     """name: the file name the owner sees and saves; TikTok reads it when indexing, so pass a descriptive one.
     A dropped connection (seen 20 Dec 2026: 'Connection reset by peer') is retried, 20 s apart."""
+    path = fit(path)
     for i in range(tries):
         try:
             with open(path, "rb") as f:

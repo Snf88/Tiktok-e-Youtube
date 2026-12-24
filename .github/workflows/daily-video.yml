@@ -78,7 +78,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       - name: Get the earlier video to revise
-        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/') && inputs.revise_run != 'music-samples' && inputs.revise_run != 'remix-music' && inputs.revise_run != 'analyze-audio' && !startsWith(inputs.revise_run, 'post-')
+        if: inputs.revise_run != '' && !startsWith(inputs.revise_run, 'assets/') && inputs.revise_run != 'music-samples' && inputs.revise_run != 'remix-music' && inputs.revise_run != 'analyze-audio' && inputs.revise_run != 'resend' && !startsWith(inputs.revise_run, 'post-')
         uses: actions/download-artifact@v4
         with:
           run-id: ${{ inputs.revise_run }}
@@ -94,6 +94,7 @@ jobs:
           if [ "$REVISE_RUN" = "music-samples" ]; then python scripts/music_samples.py; exit $?; fi   # owner picks the music
           if [ "$REVISE_RUN" = "remix-music" ]; then   # new music in finished videos; topic = "<day> TT1 TT2 --old <full commit>"
             git fetch -q --depth 1 origin "${TOPIC##* }" && python scripts/remix_music.py $TOPIC; exit $?; fi
+          if [ "$REVISE_RUN" = "resend" ]; then python -m shorts resend $TOPIC; exit $?; fi   # topic = "<day> TT1 TT2 --covers"
           if [ "$REVISE_RUN" = "analyze-audio" ]; then pip install -q librosa demucs && python scripts/analyze_audio.py $TOPIC; exit $?; fi
           NP=""; if [ "$MODE" = "none" ]; then NP="--no-publish"; elif [ "$MODE" = "review" ]; then NP="--review"; fi
           if [ -n "$REVISE_RUN" ] && [ "${REVISE_RUN#assets/}" != "$REVISE_RUN" ]; then
