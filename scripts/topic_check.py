@@ -77,7 +77,7 @@ def check(yt, topic: str, own: str) -> dict:
             if matches(topic, v["snippet"]["title"] + " " + v["snippet"].get("description", ""))}
     near = {v["id"]: row(v) for v in closest if v["id"] not in hits}
     return {"topic": topic, "count": len(hits), "views": sum(h[0] for h in hits.values()),
-            "top": sorted(hits.values(), reverse=True)[:3], "closest": list(near.values())}
+            "top": sorted(hits.values(), reverse=True)[:8], "closest": list(near.values())}
 
 
 def main(args: list[str]) -> int:
