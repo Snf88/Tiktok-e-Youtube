@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #9', RECUT = true, EXPRESSIVE = true;
+// Two men each lift a chunk, bite, chew and pull a face.
+let h = svg() + `<g id="cam">${farmSvg()}${person('p',{coat:'#F5ECD7',trousers:'#3E4C5E',hat:'top',hatColor:'#2B2B2B',hold:`<g transform="scale(.42)">${meatChunk(0)}</g>`})}${person('q',{coat:'#8C3B2A',trousers:'#4A3A2A',hat:'cap',hatColor:'#3E4C5E',hold:`<g transform="scale(.42)">${meatChunk(0)}</g>`})}</g>
+${label('a',"ELES PROVARAM",W/2,215,120,PAL.red)}${label('b',"CARNEIRO OU VEADO?",W/2,1262,110)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); const e=clamp((t-T*.18)*2.5), y=clamp((t-T*.6)*3); pose('p',t,{x:300,y:1200-50*4,scale:4,point:.4+.75*e,talk:e*(1-y),shock:.35*y,look:-10*y+3*Math.sin(t*9)*e}); pose('q',t,{x:780,y:1200-50*4,scale:4,dir:-1,point:.4+.75*clamp((t-T*.3)*2.5),talk:clamp((t-T*.35)*3),phase:2,angry:y,look:4*Math.sin(t*8)});
+  popLabel('a',t,at('provaram',0,2.5)); popLabel('b',t,at('carneiro',0,4.5)); 
+}
+</script></body></html>

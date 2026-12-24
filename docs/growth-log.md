@@ -254,3 +254,23 @@ acabado debaixo de um táxi." over the taxi braking in front of the cat.
 | Video | Improvement | Measure at 48 h |
 | --- | --- | --- |
 | 25 Dec TT1 only (TT2 keeps the old opening as the control; same music, length and series badge) | E24: opening rule above | retention at 0:03 and views, TT1 vs TT2 |
+
+## 2026-12-24 (daily run: videos for 25 Dec)
+**Health:** every run since 23 Dec is green (posting runs 16:57 and 20:20 UTC). No new owner notes in `data/feedback.json`.
+**Tomorrow (25 Dec):** YT1 "Meat Rained From a Clear Sky" (Kentucky Meat Shower, 1876), YT2 "This Bear Was a Soldier in World War II" (Wojtek),
+TT1 "Histórias Absurdas #9" (meat, 10 scenes) and TT2 "Histórias Absurdas #10" (Wojtek, 10 scenes). First day with the VoxCPM2 voices and the
+rotating TikTok music.
+**Sources:** meat: Wikipedia, Mental Floss, Scientific American (3 March 1876, 100 by 50 yards, two tasters: mutton or venison; muscle, cartilage
+and lung; vultures are the most accepted explanation, not proven). Wojtek: Wikipedia and Snopes (cub taken in April 1942, enlisted as a private to
+board the ship, paybook, number 253, shell emblem, corporal, Edinburgh Zoo 1947-1963). The crates at Monte Cassino are disputed in part, so both
+videos say "soldiers said". Smoking is doubtful, so it is left out.
+**Engine:** new pieces in `lib.js`: standing bear who marches, salutes, wrestles and carries things (`bearSvg`, `poseBear`), meat rain, vultures,
+soap kettle, microscope, museum jar, Polish soldiers, troop ship, Monte Cassino.
+**Lesson:** never give a character the id `a` or `b`: labels use those ids and hide it.
+**Queue:** two topics used, two added (Jackson's cheese, the Moon Hoax): 12 lines. Both topics of the day are well known, so the angle carries them.
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| YT1 Meat | E25: the impossible event is under way in frame one, the gross answer comes last | % viewed > 60% |
+| YT2 Wojtek | E26: third animal hero, new bear rig | views vs Mike and Kitty, likes per 1,000 views |
+| TT1 Meat (#9) | E24: opening rule under test (see above) | retention at 0:03 and views, TT1 vs TT2 |
+| TT2 Wojtek (#10) | Control for E24 (old opening); E27: bear rig | same numbers as TT1 |

@@ -1,0 +1,62 @@
+{
+  "slot": "YT2",
+  "topic": "Wojtek: a brown bear enlisted in the Polish army in World War II, who carried artillery shells at Monte Cassino (1944)",
+  "title": "This Bear Was a Soldier in World War II",
+  "description": "In April 1942, Polish soldiers in Iran took in an orphaned Syrian brown bear cub and named him Wojtek. Because the ship to Italy did not allow pets, he was enlisted as a private in the 22nd Artillery Supply Company, with his own paybook and serial number. Soldiers said he carried crates of artillery shells at Monte Cassino in 1944, and a bear carrying a shell became the unit's official emblem. He was promoted to corporal and lived at Edinburgh Zoo from 1947 until his death in 1963.",
+  "tags": [
+    "wojtek",
+    "soldier bear",
+    "world war 2",
+    "monte cassino",
+    "weird history",
+    "history facts"
+  ],
+  "hook_text": "THE BEAR WHO WAS A REAL SOLDIER",
+  "hashtags": [
+    "#Wojtek",
+    "#WW2",
+    "#History",
+    "#WeirdHistory",
+    "#HistoryFacts"
+  ],
+  "tiktok_caption": "Wojtek, the bear who was a real soldier in World War II 🐻 Would you share a tent with him? #history #ww2 #wojtek #weirdhistory #wonkyyore",
+  "experiment": "E26: third animal hero, with a new standing bear rig (march, salute, carry, wrestle). Should move: views vs the Mike and Kitty videos at 48 h, likes per 1,000 views.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-25",
+  "scenes": [
+    {
+      "narration": "This World War Two soldier was a bear.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Iran, 1942. Polish soldiers adopted an orphaned cub and named him Wojtek.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "They raised him on milk from a vodka bottle. But he grew up to love beer.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "The army ship to Italy banned pets. So they enlisted him.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Private Wojtek got his own serial number. At Monte Cassino, soldiers said he carried crates of artillery shells.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "He made corporal, and retired to a zoo in Scotland. Would you share a tent with this soldier?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

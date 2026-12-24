@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #10', RECUT = true, EXPRESSIVE = true;
+// Soldiers stand to attention in a line; the big one in the middle is a bear, saluting.
+let h = svg() + `<g id="cam">${desertSvg()}${tentSvg('t1',420,230,'#B8AE86')}${tentSvg('t2',420,230,'#B8AE86')}${person('s0',POLE(0,{hold:rifleSvg('rf0').replace('<g ','<g transform="rotate(90)" ')}))}${person('s1',POLE(1,{hold:rifleSvg('rf1').replace('<g ','<g transform="rotate(90)" ')}))}${bearSvg('br',{cap:'#4A4A30',strap:true})}</g>
+${label('b',"SOLDADO DE VERDADE",W/2,1262,115)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); $('t1').setAttribute('transform','translate(170 940)'); $('t2').setAttribute('transform','translate(900 940)'); pose('s0',t,{x:190,y:1210-50*3.2,scale:3.2,look:12*clamp((t-.9)*2)}); pose('s1',t,{x:905,y:1210-50*3.2,scale:3.2,dir:-1,look:12*clamp((t-1.1)*2),phase:2}); poseBear('br',t,{x:545,y:1240,s:1.75,armB:lerp(20,152,ease((t-.1)/.5)),armF:6,look:3*Math.sin(t*2)});
+  popLabel('b',t,at('soldado',0,1)); 
+}
+</script></body></html>

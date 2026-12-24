@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #9', RECUT = true, EXPRESSIVE = true;
+// The first chunks drop around the kettle; the grandson points at the sky and shouts; she freezes.
+let h = svg() + `<g id="cam">${farmSvg()}${kettleSvg('kt')}${meatSvg(26)}${person('k',{coat:'#2D5D8C',trousers:'#5A3A22',hat:'hair',hair:'#C98E62'})}${person('w',{coat:'#7A4A7E',dress:true,hat:'bonnet',hatColor:'#F5ECD7',front:`<path d="M-14 -40 L14 -40 L22 46 L-22 46 Z" fill="#F5ECD7"/>`})}</g>
+${label('b',"“ESTÁ NEVANDO!”",W/2,1262,120,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); kettle('kt',t,560,1180,.9); meatRain(t,1000,1320,{start:T*.25,every:.13}); pose('w',t,{x:830,y:1210-50*3.4,scale:3.4,dir:-1,shock:clamp((t-T*.45)*3),look:-10}); pose('k',t,{x:270,y:1230-50*2.7,scale:2.7,point:1.15,talk:1,look:-16,phase:2});
+  popLabel('b',t,at('nevando',0,4)); 
+}
+</script></body></html>

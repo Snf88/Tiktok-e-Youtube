@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #10', RECUT = true, EXPRESSIVE = true;
+// The unit badge: a bear carrying an artillery shell turns in the light, then he salutes beside it.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#7A2E2E"/>${[...Array(12)].map((_,i)=>`<path class="ry" d="M540 640 L${540+1100*Math.cos(i*.5236)} ${640+1100*Math.sin(i*.5236)} L${540+1100*Math.cos(i*.5236+.26)} ${640+1100*Math.sin(i*.5236+.26)} Z" fill="#8C3B36"/>`).join('')}<g id="em"><circle r="380" fill="#F5ECD7" stroke="${PAL.gold}" stroke-width="26"/><circle r="340" fill="none" stroke="#B5332A" stroke-width="12"/><g transform="translate(-30 275) scale(1.35)">${bearSvg('br',{hold:`<g transform="rotate(38) scale(1.15)">${shellSvg}</g>`})}</g></g></g>
+${label('a',"SÍMBOLO OFICIAL",W/2,215,120)}${label('b',"PROMOVIDO A CABO",W/2,1262,115,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); const k=back(fade(t,-.1,.5)); document.querySelectorAll('.ry').forEach(e=>e.setAttribute('transform',`rotate(${t*9} 540 640)`)); $('em').setAttribute('transform',`translate(540 720) scale(${k*(1+.015*Math.sin(t*3))}) rotate(${2*Math.sin(t*1.4)})`); poseBear('br',t,{x:0,y:0,s:1,armF:70,armB:62,hx:112,hy:-215,walk:.5});
+  popLabel('a',t,at('simbolo',0,2.5)); popLabel('b',t,at('promovido',0,4.8)); 
+}
+</script></body></html>

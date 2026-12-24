@@ -1,0 +1,105 @@
+{
+  "slot": "TT1",
+  "order": 9,
+  "source": "assets/flat/meat-rained-from-a-clear-sky",
+  "topic": "[pt-BR] The Kentucky Meat Shower of 1876 (long TikTok episode)",
+  "title": "Choveu carne do céu nesta fazenda",
+  "description": "Em 3 de março de 1876, pedaços de carne caíram durante vários minutos na fazenda da família Crouch, no Kentucky, com o céu limpo. Dois homens provaram e acharam que era carneiro ou veado. No microscópio, cientistas encontraram músculo, cartilagem e pulmão. A explicação mais aceita hoje é que urubus vomitaram durante o voo. Um pedaço ainda está guardado em um museu em Lexington, no Kentucky.",
+  "tags": [
+    "chuva de carne",
+    "kentucky",
+    "história bizarra",
+    "curiosidades",
+    "mistério"
+  ],
+  "hook_text": "O DIA EM QUE CHOVEU CARNE",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #9: o dia em que choveu carne 🥩\nO céu estava limpo, e teve gente que provou. Você provaria? 👇\n\n#historia #historiasabsurdas #misterio #chuvadecarne #curiosidades",
+  "experiment": "E24: TikTok opening rule (docs/growth-log.md, 2026-12-24): dramatic first frame, first line adds to the title, second line raises a doubt, no date or place before about 6 s. TT2 of the same day keeps the old opening as control. Should move: retention at 0:03 and views, TT1 vs TT2.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-25",
+  "scenes": [
+    {
+      "narration": "Cada pedaço batia no chão com um estalo. E teve gente que provou, antes de saber de onde vinha.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Foi em março de 1876, numa fazenda do Kentucky, nos Estados Unidos. O céu estava limpo.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "A senhora Crouch fazia sabão no quintal, quando o neto gritou: Vovó, está nevando!",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Mas não era neve. Era carne! Caiu durante vários minutos, numa área maior que meio campo de futebol.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "O casal achou que era um sinal de Deus. Já os bichos da fazenda aproveitaram e comeram.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Aí dois homens fizeram o impensável: provaram a carne! Para eles, parecia carneiro ou veado.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Os cientistas olharam no microscópio e acharam músculo, cartilagem e até pulmão.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Surgiram teorias de todo tipo. Um jornal até brincou que era carne vinda do espaço!",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Mas a explicação mais aceita é bem pior: urubus! Quando se assustam, eles vomitam, até durante o voo.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Um pedaço existe até hoje, guardado num vidro, em um museu. E você, provaria a carne que caiu do céu?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ],
+  "language": "pt-BR"
+}

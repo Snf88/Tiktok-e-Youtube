@@ -1,0 +1,62 @@
+{
+  "slot": "YT1",
+  "topic": "The Kentucky Meat Shower, 3 March 1876: chunks of red meat fell from a clear sky over a farm in Bath County",
+  "title": "Meat Rained From a Clear Sky",
+  "description": "On 3 March 1876, chunks of flesh fell for several minutes over the Crouch farm in Bath County, Kentucky, while Mrs. Crouch was making soap. The sky was clear. Two men tasted the meat and said it was mutton or venison. Under the microscope, scientists found muscle, cartilage and lung tissue. The most accepted explanation today is that vultures vomited in flight. A preserved piece is kept in a museum in Lexington, Kentucky.",
+  "tags": [
+    "kentucky meat shower",
+    "1876",
+    "weird history",
+    "history facts",
+    "vultures",
+    "kentucky"
+  ],
+  "hook_text": "THE DAY IT RAINED MEAT ON A FARM",
+  "hashtags": [
+    "#WeirdHistory",
+    "#History",
+    "#Kentucky",
+    "#1876",
+    "#HistoryFacts"
+  ],
+  "tiktok_caption": "In 1876 it rained meat on a Kentucky farm 🥩 Would you have tasted it? #history #weirdhistory #kentucky #historyfacts #wonkyyore",
+  "experiment": "E25: the impossible event is already happening in the first frame, the tasting sits in the middle and the gross answer comes last. Should move: % viewed > 60%.",
+  "thumbnail_prompt": "flat 2D vector",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_file": "referencia-simao.mp3",
+      "music_volume": 0.31,
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "previewed": true,
+  "day": "2026-12-25",
+  "scenes": [
+    {
+      "narration": "In 1876, it rained meat on a farm.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Kentucky, a clear March morning. Mrs. Crouch was making soap in her yard.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Then chunks of flesh hit the ground all around her. Her grandson thought it was snow.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Two men did the unthinkable: they tasted it. Their verdict? Mutton, or venison.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "Under the microscope, scientists found muscle, cartilage and lung.",
+      "image_prompt": "flat 2D vector illustration"
+    },
+    {
+      "narration": "The best explanation is worse: vultures, throwing up in mid-air. So, would you have tasted it?",
+      "image_prompt": "flat 2D vector illustration"
+    }
+  ]
+}

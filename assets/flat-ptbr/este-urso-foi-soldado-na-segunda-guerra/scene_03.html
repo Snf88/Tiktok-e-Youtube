@@ -1,0 +1,11 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #10', RECUT = true, EXPRESSIVE = true;
+// At night in camp the bear tips a bottle to his mouth; then the milk bottle is swapped for a beer mug.
+const MILKW = 'LEITE', BEERW = 'cerveja';
+let h = svg() + `<g id="cam">${campSvg()}${tentSvg('t1',460,250,'#8A8260')}${fireSvg('f')}${person('s0',POLE(1))}${bearSvg('br',{cap:'#4A4A30'})}${bottleSvg('m','#EDEFF2',MILKW)}<g id="g"><rect x="-52" y="-130" width="104" height="130" rx="12" fill="#F2B632"/><path d="M52 -104 Q100 -104 96 -60 Q92 -24 52 -26" stroke="#DCEFF7" stroke-width="14" fill="none"/><path d="M-60 -126 Q-50 -164 -22 -150 Q0 -176 24 -152 Q56 -164 60 -126 Z" fill="#FFFFFF"/></g></g>
+${label('a',"LEITE NA GARRAFA",W/2,215,115,PAL.cream)}${label('b',"DEPOIS, CERVEJA",W/2,1262,120)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); twinkle(t); $('t1').setAttribute('transform','translate(860 960)'); $('f').setAttribute('transform','translate(850 1170) scale(1.5)'); fire('f',t); pose('s0',t,{x:240,y:1200-50*3.4,scale:3.4,smile:1,point:.3,talk:.5}); const c=at(BEERW,0,T*.7)-.15; poseBear('br',t,{x:560,y:1230,s:1.6,armB:115+8*Math.sin(t*3),armF:14,talk:.8,look:-5}); popAt('m',t,.1,800,820,1.25,c); popAt('g',t,c,800,830,1.45);
+  popLabel('a',t,at('leite',0,1.5)); popLabel('b',t,at('cerveja',0,5)); 
+}
+</script></body></html>

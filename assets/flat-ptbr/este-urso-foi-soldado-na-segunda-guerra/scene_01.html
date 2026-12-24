@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #10', RECUT = true, EXPRESSIVE = true;
+// On a desert road a boy holds out an orphaned bear cub to two Polish soldiers.
+let h = svg() + `<g id="cam">${desertSvg()}${truckSvg('tr')}${person('s0',POLE(0))}${person('s1',POLE(3))}${person('k',{coat:'#F5ECD7',trousers:'#8A6A45',skin:PAL.skin2,hat:'cap',hatColor:'#B5462E',hair:'#1B1B1B'})}${bearSvg('br',{head:1.4})}</g>
+${label('a',"IRÃ, 1942",W/2,215,120)}${label('b',"UM FILHOTE ÓRFÃO",W/2,1262,115,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); drift(t); $('tr').setAttribute('transform','translate(820 990) scale(1.5)'); pose('s0',t,{x:690,y:1200-50*3.6,scale:3.6,dir:-1,point:.5+.1*Math.sin(t*3),smile:1,talk:.6}); pose('s1',t,{x:900,y:1190-50*3.4,scale:3.4,dir:-1,smile:1,phase:2}); pose('k',t,{x:200,y:1210-50*2.8,scale:2.8,point:.55,smile:1}); poseBear('br',t,{x:430,y:1240,s:.72,armF:60+25*Math.sin(t*5),armB:80+25*Math.sin(t*5+1),look:-6+5*Math.sin(t*2.5)});
+  popLabel('a',t,at('ira',0,0.1)); popLabel('b',t,at('filhote',0,4)); 
+}
+</script></body></html>

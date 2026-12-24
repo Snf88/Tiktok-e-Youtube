@@ -1,0 +1,10 @@
+<!doctype html><html><head></head><body><div id="root"></div><script>const LOCALE = 'pt-BR', SERIES = 'HISTÓRIAS ABSURDAS #9', RECUT = true, EXPRESSIVE = true;
+// The newspaper joke: a planet bursts and its chunks fly towards Earth.
+let h = svg() + `<g id="cam"><rect width="${W}" height="${H}" fill="#101A33"/>${stars(90,1350)}<circle cx="860" cy="1190" r="330" fill="#2D5D8C"/><path d="M700 1000 Q820 930 900 1010 Q960 1100 860 1140 Q720 1120 700 1000 Z M900 1240 Q1000 1200 1060 1280 L1040 1380 L880 1380 Z" fill="#5E9A4A"/><g id="pl"><circle r="170" fill="#B5462E"/><circle cx="-50" cy="-40" r="34" fill="#8C3322"/><circle cx="60" cy="50" r="46" fill="#8C3322"/></g><circle id="bm" cx="300" cy="480" r="10" fill="#FFE9A8" opacity="0"/>${[...Array(16)].map((_,i)=>`<g class="sp" data-p="${i}">${meatChunk(i)}</g>`).join('')}</g>
+${label('a',"TEORIAS DE TODO TIPO",W/2,215,110)}${label('b',"CARNE DO ESPAÇO?",W/2,1262,115,PAL.cream)}</svg>`;
+$('root').innerHTML = h;
+function draw(t, T) {
+  cam(t,T,{zoom:.06}); twinkle(t); const b=T*.34,k=t-b; $('pl').setAttribute('transform',`translate(${300+(k>-.8&&k<0?6*Math.sin(t*60):0)} 480) scale(${k<0?1+.08*clamp(k+.8):0.001})`); $('bm').setAttribute('r',k>0?80+900*k:1); $('bm').setAttribute('opacity',k>0?Math.max(0,1-k*1.8):0); document.querySelectorAll('.sp').forEach(e=>{const i=+e.dataset.p,a=i/16*6.28,r=430*(1-Math.exp(-Math.max(0,k)*.9))*(.75+.12*(i%4))+14*Math.max(0,k); e.setAttribute('opacity',k>0?1:0); e.setAttribute('transform',`translate(${300+r*Math.cos(a)+Math.max(0,k)*50} ${480+r*Math.sin(a)+Math.max(0,k)*70}) rotate(${t*150+i*30}) scale(1.25)`);});
+  popLabel('a',t,at('teorias',0,0.6)); popLabel('b',t,at('espaco',0,4.5)); 
+}
+</script></body></html>
