@@ -1,6 +1,6 @@
 # Where the TikTok rotation comes from (24 Dec 2026)
 
-All were reshaped with `scripts/music_intros.py` (calm 2.5 s, then the beat).
+All were reshaped with `scripts/music_intros.py` (calm start, then a gradual rise until 7 s).
 
 | File | Track | Licence |
 | --- | --- | --- |
