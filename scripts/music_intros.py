@@ -1,10 +1,10 @@
-"""Give each background track the shape the owner likes (24 Dec 2026): calm under the title and hook, then the beat comes in.
+"""Give each background track the shape the owner likes (24 Dec 2026): calm under the title and hook, then a gradual rise.
 
     python scripts/music_intros.py <folder with the original tracks>
 
-His reference (assets/music-lib/referencia-simao.mp3) stays about 10 dB lower and without highs for 2.5 s, then hits. For every
-track in TRACKS this keeps the lead-in to a strong downbeat quiet and muffled for 2.5 s, starts the full music on that beat, repeats
-whole bars until SECONDS and matches the loudness of the reference. Needs librosa (not in requirements.txt). Writes assets/music-lib/<name>.mp3."""
+The owner found a sudden hit too harsh, so nothing jumps: the track starts inside its strong part, quiet and muffled, stays calm for
+CALM seconds and then opens up smoothly (volume and highs together) until RISE_END. Whole bars repeat until SECONDS and the loudness
+matches assets/music-lib/referencia-simao.mp3. Needs librosa (not in requirements.txt). Writes assets/music-lib/<name>.mp3."""
 from __future__ import annotations
 
 import re
@@ -18,7 +18,8 @@ import soundfile as sf
 
 LIB = Path(__file__).resolve().parents[1] / "assets" / "music-lib"
 TRACKS = ["kick-shock", "electro-swing", "nonstop", "shine-blitz"]
-INTRO, SECONDS, SR = 2.5, 95.0, 44100
+CALM, RISE_END, SECONDS, SR = 1.5, 7.0, 95.0, 44100
+QUIET_DB, CUTOFFS = -13.0, (500.0, 18000.0)  # start level against the full music; low-pass at the start and at the end of the rise
 
 
 def lufs(path: Path) -> float:
@@ -35,28 +36,34 @@ def build(src: Path) -> tuple[np.ndarray, float, float]:
     rms = librosa.feature.rms(y=mono, hop_length=512)[0]
     level = lambda a, b: rms[int(a * 22050 / 512):int(b * 22050 / 512)].mean()  # noqa: E731
     total = y.shape[1] / SR
-    # The hit: the beat with the biggest jump into a loud passage that still leaves at least 32 beats to repeat.
+    # Start on a beat that opens a loud, steady passage and still leaves at least 32 beats to repeat.
     beat = float(np.median(np.diff(beats)))
-    cand = [b for b in beats if INTRO < b < total - 34 * beat and b < 45]
-    hit = max(cand, key=lambda b: level(b, b + 8) + .5 * (level(b, b + 1) - level(b - 1, b)))
+    cand = [b for b in beats if .1 < b < total - 34 * beat and b < 45]
+    hit = max(cand, key=lambda b: level(b, b + 8) - .5 * abs(level(b, b + 2) - level(b + 2, b + 8)))
     after = beats[beats >= hit - .01]
     n = (len(after) - 2) // 16 * 16  # whole 4-bar blocks, away from the ending
     a, b = int(hit * SR), int(after[n] * SR)
     xf = int(.012 * SR)
     ramp = np.linspace(0, 1, xf)
     body = y[:, a:b].copy()
-    while body.shape[1] < (SECONDS - INTRO) * SR:
+    while body.shape[1] < SECONDS * SR:
         seg = y[:, a - xf:b].copy()
         body[:, -xf:] = body[:, -xf:] * (1 - ramp) + seg[:, :xf] * ramp
         body = np.hstack([body, seg[:, xf:]])
-    lead = y[:, a - int(INTRO * SR):a]
-    spec = librosa.stft(lead, n_fft=2048)
+    out = body[:, :int(SECONDS * SR)]
+    n_head = int((RISE_END + 1) * SR)
+    spec = librosa.stft(out[:, :n_head], n_fft=2048, hop_length=512)
     f = librosa.fft_frequencies(sr=SR, n_fft=2048)
-    spec *= (1 / (1 + (f / 900) ** 4))[None, :, None]
-    lead = librosa.istft(spec, length=lead.shape[1])
-    ref = np.sqrt((body[:, :8 * SR] ** 2).mean())
-    lead *= ref * 10 ** (-10 / 20) / (np.sqrt((lead ** 2).mean()) + 1e-9) * np.linspace(.6, 1.15, lead.shape[1])
-    out = np.hstack([lead, body])[:, :int(SECONDS * SR)]
+    k = np.clip((np.arange(spec.shape[-1]) * 512 / SR - CALM) / (RISE_END - CALM), 0, 1)
+    k = k * k * (3 - 2 * k)  # smooth start and end of the rise
+    cut = CUTOFFS[0] * (CUTOFFS[1] / CUTOFFS[0]) ** k
+    lowpass = 1 / np.sqrt(1 + (f[:, None] / cut[None, :]) ** 6)
+    mask = (lowpass * (1 - k) + k) * 10 ** (QUIET_DB * (1 - k) / 20)
+    head = librosa.istft(spec * mask[None], hop_length=512, length=n_head)
+    fade = np.linspace(0, 1, SR // 2)  # after RISE_END the mask is 1, so this seam is inaudible
+    head[:, -len(fade):] = head[:, -len(fade):] * (1 - fade) + out[:, n_head - len(fade):n_head] * fade
+    out = np.hstack([head, out[:, n_head:]])
+    out[:, :int(.3 * SR)] *= np.linspace(0, 1, int(.3 * SR))
     out[:, -SR:] *= np.linspace(1, 0, SR)
     return out, hit, n * beat
 
@@ -73,7 +80,7 @@ def main() -> int:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.95:level=false", "-ar", str(SR),
                         "-b:a", "160k", str(LIB / f"{name}.mp3")], check=True)
         wav.unlink()
-        print(f"{name}: hit at {hit:.2f} s of the original, repeats {loop:.1f} s, gain {gain:+.1f} dB, now {lufs(LIB / (name + '.mp3')):.1f} LUFS (target {target:.1f})")
+        print(f"{name}: starts at {hit:.2f} s of the original, repeats {loop:.1f} s, gain {gain:+.1f} dB, now {lufs(LIB / (name + '.mp3')):.1f} LUFS (target {target:.1f})")
     return 0
 
 
