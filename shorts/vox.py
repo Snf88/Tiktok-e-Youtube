@@ -1,7 +1,8 @@
-"""VoxCPM2 voices for the pt-BR TikTok episodes (Apache-2.0, free, CPU; about 7x slower than real time).
+"""Voices of the pt-BR TikTok episodes. Both models are free, Apache-2.0 and run on the CPU.
 
-The model has its own Python (VOX_PYTHON), because its library versions clash with the pipeline's. All scenes of a video
-are spoken in one call. Each reference in assets/voices/ is a voice VoxCPM2 invented, so it belongs to nobody. Whisper
+VoxCPM2 (entries with `ref`) is about 7x slower than real time; each reference in assets/voices/ is a voice it invented,
+so it belongs to nobody. Pokka (entries with `pokka`) is fast and brings its own studio voices. They have their own Python
+(VOX_PYTHON), because their library versions clash with the pipeline's. All scenes are spoken in one call. Whisper
 (MIT) listens to every scene: it gives the word times for the captions and catches a scene that was not said right."""
 from __future__ import annotations
 
@@ -110,7 +111,7 @@ def speak(texts: list[str], voice: dict, outs: list[Path]) -> list[list[tuple[fl
     if not Path(python).is_file():
         raise RuntimeError("VOX_PYTHON is not set up")
     with tempfile.TemporaryDirectory() as tmp:
-        (Path(tmp) / "job.json").write_text(json.dumps({"texts": texts, "ref": str(ROOT / voice["ref"])}), encoding="utf-8")
+        (Path(tmp) / "job.json").write_text(json.dumps({"texts": texts, "voice": voice}), encoding="utf-8")
         subprocess.run([python, "-m", "shorts.vox", tmp], cwd=ROOT, check=True, timeout=45 * 60)
         words = json.loads((Path(tmp) / "words.json").read_text(encoding="utf-8"))
         for i, out in enumerate(outs):
@@ -118,24 +119,44 @@ def speak(texts: list[str], voice: dict, outs: list[Path]) -> list[list[tuple[fl
     return words
 
 
+def _speaker(voice: dict):
+    """(say(text, seed) -> samples, sample rate) for one entry of voice.tiktok_rotation."""
+    if voice.get("pokka"):
+        from pokka import PokkaTTS
+        tts = PokkaTTS.from_pretrained("bgub/pokka", variant="pokka")
+        return (lambda text, seed: tts.generate(text, lang="pt", voice=voice["pokka"], variety="pt-BR", temp=.4,
+                                                seed=470 + seed)[0]), tts.SAMPLE_RATE
+    import torch
+    from voxcpm import VoxCPM
+    from voxcpm.model import voxcpm2
+    if " avx512_bf16" not in Path("/proc/cpuinfo").read_text():   # some GitHub machines: the model's bfloat16 is far slower there
+        voxcpm2.pick_runtime_dtype = lambda device, configured: "float32"
+    model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False).tts_model
+    ref = str(ROOT / voice["ref"])
+    cache = model.build_prompt_cache(prompt_text=REF_TEXT, prompt_wav_path=ref, reference_wav_path=ref)   # once per video
+
+    def say(text: str, seed: int):
+        torch.manual_seed(seed)
+        wav, _, _ = next(model._generate_with_prompt_cache(
+            target_text=text, prompt_cache=cache, max_len=4096, inference_timesteps=10, cfg_value=2.0, retry_badcase=True))
+        return wav.squeeze(0).numpy()
+    return say, model.sample_rate
+
+
 def _worker(folder: Path) -> None:
     """Runs inside VOX_PYTHON."""
     import librosa
     import numpy as np
     import soundfile as sf
-    import torch
     from faster_whisper import WhisperModel
-    from voxcpm import VoxCPM
 
     job = json.loads((folder / "job.json").read_text(encoding="utf-8"))
-    model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False)
-    ears, sr, result = WhisperModel("small", device="cpu", compute_type="int8"), model.tts_model.sample_rate, []
+    say, sr = _speaker(job["voice"])
+    ears, result = WhisperModel("small", device="cpu", compute_type="int8"), []
     for i, text in enumerate(job["texts"]):
         best = None
         for seed in range(2):
-            torch.manual_seed(seed)
-            wav = np.asarray(model.generate(text=" ".join(spoken(text)), prompt_wav_path=job["ref"], prompt_text=REF_TEXT,
-                                            reference_wav_path=job["ref"], cfg_value=2.0, inference_timesteps=10)).squeeze()
+            wav = np.asarray(say(" ".join(spoken(text)), seed)).squeeze()
             loud = np.flatnonzero(np.abs(wav) > 0.01)
             if not len(loud):
                 continue

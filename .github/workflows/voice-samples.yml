@@ -52,7 +52,7 @@ jobs:
       - if: matrix.engine == 'episode'
         run: |
           python3 -m venv "$RUNNER_TEMP/vox"
-          "$RUNNER_TEMP/vox/bin/pip" install -q "voxcpm==2.0.3" "torch==2.8.0" "torchaudio==2.8.0" "faster-whisper>=1.1,<2" --extra-index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/vox/bin/pip" install -q "voxcpm==2.0.3" "pokka-tts==1.0.5" "torch==2.8.0" "torchaudio==2.8.0" "faster-whisper>=1.1,<2" --extra-index-url https://download.pytorch.org/whl/cpu
           echo "VOX_PYTHON=$RUNNER_TEMP/vox/bin/python" >> "$GITHUB_ENV"
       - run: python scripts/voice_samples_ptbr.py ${{ matrix.engine }} out
       - run: |

@@ -13,9 +13,11 @@ def _voice(slot, day):
 
 
 def test_tiktok_takes_turns_daily_and_both_episodes_share_the_voice():
-    a, b = _voice("TT1", "2026-12-25"), _voice("TT1", "2026-12-26")
-    assert {a["name"], b["name"]} == {"contador", "documentario"} and _voice("TT2", "2026-12-25") == a
-    assert all((ROOT / v["ref"]).is_file() for v in (a, b))
+    days = [f"2026-12-{d}" for d in range(25, 30)]
+    picks = [_voice("TT1", d) for d in days]
+    assert [p["name"] for p in picks[:2]] == ["documentario", "contador"] and len({p["name"] for p in picks}) == 5
+    assert picks == [_voice("TT2", d) for d in days]
+    assert all(p.get("pokka") or (ROOT / p["ref"]).is_file() for p in picks)
 
 
 def test_youtube_and_earlier_days_keep_their_voice():
@@ -53,3 +55,7 @@ def test_the_tiktok_voice_is_used_when_it_works(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "duration", lambda a: 1.0)
     sc = {"title": "x", "slot": "TT2", "day": "2026-12-25", "scenes": [{"narration": "a"}]}
     assert pipeline.record_voices(load_config(), sc, [tmp_path / "0"]) == [(1.0, [pipeline.Word(0.0, .5, "a")])]
+
+
+def test_every_voice_names_exactly_one_engine():
+    assert all(bool(v.get("pokka")) != bool(v.get("ref")) for v in load_config()["voice"]["tiktok_rotation"])
