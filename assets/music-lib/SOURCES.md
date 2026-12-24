@@ -1,4 +1,4 @@
-# Where the TikTok rotation comes from (24 Dec 2026)
+# Where the YouTube and TikTok rotation comes from (24 Dec 2026)
 
 All were reshaped with `scripts/music_intros.py` (calm start, then a gradual rise until 7 s).
 

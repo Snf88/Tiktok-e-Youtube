@@ -75,14 +75,15 @@ def record_voices(cfg: dict, sc: dict, audios: list[Path]) -> list[tuple[float, 
 
 
 def rotate_music(cfg: dict, sc: dict) -> dict:
-    """Owner, 24 Dec 2026: TikTok episodes (slot TT1/TT2) rotate between the tracks he picked, one per day, so both
-    episodes of a day share a track and can be compared. It wins over the music_file copied into script.json."""
+    """Owner, 24 Dec 2026: every day's videos rotate between the tracks he picked (it wins over the music_file copied
+    into script.json). TT1 and TT2 share the day's track, so they can be compared; YT1 and YT2 get different ones."""
     from datetime import date
-    v, day = cfg["video"], str(sc.get("day") or "")
-    files = v.get("tiktok_music_rotation") or []
-    if not files or not str(sc.get("slot") or "").upper().startswith("TT") or day < str(v.get("tiktok_music_from", "")):
+    v, day, slot = cfg["video"], str(sc.get("day") or ""), str(sc.get("slot") or "").upper()
+    files = v.get("music_rotation") or []
+    start = (v.get("music_rotation_from") or {}).get(slot[:2])
+    if not files or not start or day < str(start):
         return cfg
-    pick = files[date.fromisoformat(day).toordinal() % len(files)]
+    pick = files[(date.fromisoformat(day).toordinal() + (2 if slot == "YT2" else 0)) % len(files)]
     print(f"  music: {pick}")
     return {**cfg, "video": {**v, "music_file": pick}}
 
