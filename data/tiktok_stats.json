@@ -185,73 +185,6 @@
   },
   {
     "date": "2026-12-24",
-    "video": "Este frango viveu 18 meses sem cabeça",
-    "language": "pt-BR",
-    "views": 73,
-    "likes": 5,
-    "comments": 0,
-    "seconds": 70,
-    "posted": "2026-12-23 21:05",
-    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
-  },
-  {
-    "date": "2026-12-24",
-    "video": "Este campeão olímpico correu com veneno de rato",
-    "language": "pt-BR",
-    "views": 59,
-    "likes": 4,
-    "comments": 1,
-    "seconds": 64,
-    "posted": "2026-12-23 15:05",
-    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
-  },
-  {
-    "date": "2026-12-24",
-    "video": "Nove montanhistas cortaram a barraca por dentro",
-    "language": "pt-BR",
-    "views": 63,
-    "likes": 1,
-    "comments": 0,
-    "seconds": 64,
-    "posted": "2026-12-22 21:10",
-    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
-  },
-  {
-    "date": "2026-12-24",
-    "video": "Ele lutou na Segunda Guerra com uma espada",
-    "language": "pt-BR",
-    "views": 60,
-    "likes": 2,
-    "comments": 1,
-    "seconds": 61,
-    "posted": "2026-12-22 15:05",
-    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
-  },
-  {
-    "date": "2026-12-24",
-    "video": "A CIA transformou um gato em espião",
-    "language": "pt-BR",
-    "views": 66,
-    "likes": 13,
-    "comments": 0,
-    "seconds": 65,
-    "posted": "2026-12-21 21:00",
-    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC",
-    "retention": "TikTok: most viewers stopped at 0:02; roughly 10% left after ~6 s, then flat to the end (read off the chart)"
-  },
-  {
-    "date": "2026-12-24",
-    "video": "Uma onda de melaço matou 21 pessoas",
-    "language": "pt-BR",
-    "views": 49,
-    "likes": 8,
-    "comments": 0,
-    "seconds": 64,
-    "posted": "2026-12-21 15:00",
-    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
-  },
-  {
-    "date": "2026-12-24",
     "video": "A Colônia Perdida de Roanoke",
     "language": "pt-BR",
     "viewers": 272,
@@ -270,5 +203,72 @@
     },
     "retention": "TikTok: most viewers stopped at 0:01",
     "note": "owner screenshots in Claude project, 24 Dec 11:53 UTC"
+  },
+  {
+    "date": "2026-12-24",
+    "video": "Uma onda de melaço matou 21 pessoas",
+    "language": "pt-BR",
+    "views": 49,
+    "likes": 8,
+    "comments": 0,
+    "seconds": 64,
+    "posted": "2026-12-21 15:00",
+    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
+  },
+  {
+    "date": "2026-12-24",
+    "video": "A CIA transformou um gato em espião",
+    "language": "pt-BR",
+    "views": 66,
+    "likes": 13,
+    "comments": 0,
+    "seconds": 65,
+    "posted": "2026-12-21 21:00",
+    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC",
+    "retention": "TikTok: most viewers stopped at 0:02; roughly 10% left after ~6 s, then flat to the end (read off the chart)"
+  },
+  {
+    "date": "2026-12-24",
+    "video": "Ele lutou na Segunda Guerra com uma espada",
+    "language": "pt-BR",
+    "views": 60,
+    "likes": 2,
+    "comments": 1,
+    "seconds": 61,
+    "posted": "2026-12-22 15:05",
+    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
+  },
+  {
+    "date": "2026-12-24",
+    "video": "Nove montanhistas cortaram a barraca por dentro",
+    "language": "pt-BR",
+    "views": 63,
+    "likes": 1,
+    "comments": 0,
+    "seconds": 64,
+    "posted": "2026-12-22 21:10",
+    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
+  },
+  {
+    "date": "2026-12-24",
+    "video": "Este campeão olímpico correu com veneno de rato",
+    "language": "pt-BR",
+    "views": 59,
+    "likes": 4,
+    "comments": 1,
+    "seconds": 64,
+    "posted": "2026-12-23 15:05",
+    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
+  },
+  {
+    "date": "2026-12-24",
+    "video": "Este frango viveu 18 meses sem cabeça",
+    "language": "pt-BR",
+    "views": 73,
+    "likes": 5,
+    "comments": 0,
+    "seconds": 70,
+    "posted": "2026-12-23 21:05",
+    "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
   }
 ]
