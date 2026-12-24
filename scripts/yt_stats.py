@@ -21,8 +21,21 @@ def main() -> int:
             print(v["snippet"]["publishedAt"][:16], v["status"]["privacyStatus"], v["contentDetails"]["duration"],
                   "views", v["statistics"].get("viewCount"), "likes", v["statistics"].get("likeCount"),
                   "|", v["snippet"]["title"][:60])
+    health(yt, ids[:6])
     retention(ids)
     return 0
+
+
+def health(yt, ids: list[str]) -> None:
+    """Anything on YouTube's side that could hold a video back: processing, rejection, region block, age limit."""
+    if not ids:
+        return
+    print("health of the newest videos:")
+    for v in yt.videos().list(part="status,contentDetails", id=",".join(ids)).execute()["items"]:
+        st, cd = v["status"], v["contentDetails"]
+        print("  ", v["id"], {k: st.get(k) for k in ("uploadStatus", "failureReason", "rejectionReason", "madeForKids",
+                                                    "containsSyntheticMedia", "embeddable")},
+              "region", cd.get("regionRestriction"), "rating", cd.get("contentRating"), "licensed", cd.get("licensedContent"))
 
 
 def retention(ids: list[str]) -> None:
@@ -46,6 +59,13 @@ def retention(ids: list[str]) -> None:
         print("retention (video, views, avg seconds watched, avg % viewed):")
         for row in r.get("rows", []):
             print("  ", *row)
+        for dims in ("day", "day,insightTrafficSourceType"):
+            r = ya.reports().query(ids="channel==MINE", startDate="2026-12-12", endDate=date.today().isoformat(),
+                                   metrics="views,averageViewPercentage" if dims == "day" else "views",
+                                   dimensions=dims, sort="day").execute()
+            print(f"by {dims}:")
+            for row in r.get("rows", []):
+                print("  ", *row)
     except Exception as e:
         print(f"retention: not available yet ({str(e)[:160]})")
 

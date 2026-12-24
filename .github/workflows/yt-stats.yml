@@ -2,6 +2,10 @@ name: YouTube stats (public numbers and privacy of each video)
 
 on:
   workflow_dispatch:
+    inputs:
+      topics:
+        description: "Topic check instead of stats: queue, --history (our past topics), or topics separated by |"
+        default: ""
 
 jobs:
   stats:
@@ -13,8 +17,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install google-api-python-client google-auth google-auth-oauthlib PyYAML requests
-      - run: python scripts/yt_stats.py
+      - run: if [ -n "$TOPICS" ]; then python scripts/topic_check.py "$TOPICS"; else python scripts/yt_stats.py; fi
         env:
+          TOPICS: ${{ inputs.topics }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}

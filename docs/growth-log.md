@@ -277,3 +277,18 @@ soap kettle, microscope, museum jar, Polish soldiers, troop ship, Monte Cassino.
 **Fixes after the render:** the covers hid the characters' heads behind the text, so the characters are smaller (scale 4.1 for a person, 1.75 for
 the bear). `tidy_caption` treated the episode number (#9) as a hashtag and moved it to the end of the TikTok caption in every episode so far; it now
 stays in the first line, and all four hashtag places go to real hashtags.
+
+## 2026-12-24 (evening: why views dropped, and two new rules)
+**Numbers.** Shorts of 17-19 Dec averaged about 1,030 views, those of 20-23 Dec about 540. On 21 Dec, 98% of views came from the Shorts feed. YouTube
+confirmed a Shorts bug on 21 Dec and later marked it fixed; other creators report less feed traffic since early December. Cause not proven.
+**Topics.** The number of rival videos says nothing (nearly every topic fills the 50 results). Their total views do, in our 16 Shorts of 16-23 Dec:
+under 1M rival views we averaged 1,169 (4 videos), 1-10M 758 (5), over 10M 614 (7); Spearman -0.5. Mike the Headless Chicken had the most (67M) and
+got 4 views. Small sample; the 12-15 Dec videos (new channel) do not follow it.
+**Slots.** The afternoon video beat the evening one on 7 of the 8 days from 16 to 23 Dec.
+**Changed (CLAUDE.md rule 15, from the videos of 26 Dec):** only `OPEN` topics, stronger story in YT1. Queue: Timothy Dexter (2.0M), Operation Mincemeat
+(5.3M) and London Beer Flood (8.4M) removed; Leicester balloon riot (2k), Berners Street hoax (35k), Cardiff Giant (57k) and Tanganyika laughter
+(876k) added. Facts still need the usual check when each script is written.
+| Rule | Experiment | Measure |
+| --- | --- | --- |
+| OPEN topics only | E28 | average views at 48 h back above 1,000 (review 2 Jan) |
+| Stronger story in YT1 | E29 | YT1 + YT2 total per day vs 20-23 Dec (about 1,090) |
