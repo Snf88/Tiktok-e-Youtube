@@ -2,7 +2,7 @@
 
     python scripts/music_intros.py <folder with the original tracks>
 
-The owner found a sudden hit too harsh, so nothing jumps: the track starts inside its strong part, quiet and muffled, stays calm for
+The owner found a sudden hit too harsh, and a 7 s rise too slow and too quiet, so nothing jumps and it is full by 3.5 s: the track starts inside its strong part, quiet and muffled, stays calm for
 CALM seconds and then opens up smoothly (volume and highs together) until RISE_END. Whole bars repeat until SECONDS and the loudness
 matches assets/music-lib/referencia-simao.mp3. Needs librosa (not in requirements.txt). Writes assets/music-lib/<name>.mp3."""
 from __future__ import annotations
@@ -18,8 +18,8 @@ import soundfile as sf
 
 LIB = Path(__file__).resolve().parents[1] / "assets" / "music-lib"
 TRACKS = ["kick-shock", "electro-swing", "nonstop", "shine-blitz"]
-CALM, RISE_END, SECONDS, SR = 1.5, 7.0, 95.0, 44100
-QUIET_DB, CUTOFFS = -13.0, (500.0, 18000.0)  # start level against the full music; low-pass at the start and at the end of the rise
+CALM, RISE_END, SECONDS, SR = 0.5, 3.5, 95.0, 44100
+QUIET_DB, CUTOFFS = -8.0, (1500.0, 18000.0)  # start level against the full music; low-pass at the start and at the end of the rise
 
 
 def lufs(path: Path) -> float:

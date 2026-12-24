@@ -5,7 +5,7 @@ import random
 from pathlib import Path
 
 from .config import ROOT
-from .media import run
+from .media import loudness, run
 
 MOTIONS = [
     # (zoom expression, x expression, y expression); `p` = progress 0..1
@@ -85,6 +85,22 @@ def pick_music(cfg: dict) -> Path | None:
     return files[sum(map(ord, key)) % len(files)] if key else random.choice(files)
 
 
+VOICE_LUFS = -20.0   # music_volume is set for a narration this loud
+
+
+def music_bus(music: str, voice: str, voice_lufs: float, cfg: dict) -> tuple[str, str]:
+    """(filters, output label) of the background music under the stream `voice`, which the filters use up when ducking.
+    It keeps the same distance to the voice however loud that voice is (the TikTok voices are louder than Edge)."""
+    v = cfg["video"]
+    gain = voice_lufs - VOICE_LUFS if voice_lufs > -50 else 0.0
+    level = f"{music}volume={v['music_volume']},volume={gain:.2f}dB,aformat=channel_layouts=stereo"
+    if not v.get("music_duck"):
+        return f"{level}[m]", "[m]"
+    # music dips while the narrator speaks and comes back up in the pauses
+    return (f"{level}[m0];{voice}volume={-gain:.2f}dB[key];"
+            "[m0][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[m]"), "[m]"
+
+
 def sfx_track(scenes: list[dict], cfg: dict, work: Path) -> Path | None:
     """A whoosh on every scene cut (video.sfx_volume > 0 and assets/sfx/whoosh.wav present), as one wav."""
     vol = float(cfg["video"].get("sfx_volume", 0) or 0)
@@ -138,13 +154,11 @@ def render(scenes: list[dict], ass_path: Path, cfg: dict, work: Path, out: Path)
         voice, n = "[vs]", n + 1
     if music:
         cmd += ["-stream_loop", "-1", "-i", str(music)]
-        if v.get("music_duck"):  # music dips while the narrator speaks and comes back up in the pauses
-            af += (f"[{n}:a]volume={v['music_volume']},aformat=channel_layouts=stereo[m0];{voice}asplit=2[vo][sc];"
-                   "[m0][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[m];"
-                   "[vo][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
-        else:
-            af += (f"[{n}:a]volume={v['music_volume']},aformat=channel_layouts=stereo[m];"
-                   f"{voice}[m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]")
+        if v.get("music_duck"):
+            af += f"{voice}asplit=2[vo][sc];"
+            voice = "[vo]"
+        bus, label = music_bus(f"[{n}:a]", "[sc]", loudness(work / "narration.wav"), cfg)
+        af += f"{bus};{voice}{label}amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]"
     else:
         af += f"{voice}anull[a]"
     cmd += ["-filter_complex", f"[0:v]{vf}[v];{af}", "-map", "[v]", "-map", "[a]",
