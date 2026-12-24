@@ -234,3 +234,23 @@ room, snowy academy, punch bowl, cadets and officers, night boat, "forbidden" si
 | YT2 Hayes | E21: the impossible claim is the first frame, yes/no verdict at the end | viewed vs swiped, comments > 0 |
 | TT1 Eggnog (#7) | E22: first seasonal episode of the series | views above 150-280, shares |
 | TT2 Hayes (#8) | E23: one impossible fact stretched into a race | watch time vs TT1 the same day |
+
+## 2026-12-24 (TikTok opening test)
+**TikTok (owner screenshots, 24 Dec):** the six episodes of 21-23 Dec got 49-73 views (mean 62), against 182-285 for the four short pt-BR
+videos of 18-19 Dec. Retention of the CIA cat (66 views): TikTok says most viewers stopped at 0:02; about 10% are left after ~6 s and
+that share stays almost flat to the end, so on this video the loss is in the opening, not in the length. One video, few views.
+**Roanoke (19 Dec, 51 s, 272 viewers):** 98.7% of the traffic is For You, so TikTok does show it to strangers; most viewers stopped at 0:01;
+viewers are 81.9% in Portugal and 4.7% in Brazil, although the voice is pt-BR. Whether the accent makes them leave is not proven: the owner
+decides about a pt-PT voice, and it must be tested apart from the opening.
+**Reading:** in all six episodes the first line is the title read aloud (the same words are in the title band, the caption and the label),
+and the second line, which starts at about 2-3 s, is background: a date, a place or a name.
+**Opening rule under test (TikTok episodes, first 6 s only):**
+1. First frame is the most dramatic moment of the story, already moving. No character standing still.
+2. First line does not repeat the title band: it adds what is at stake or what went wrong, in 10 words or fewer.
+3. Second line raises a doubt that only the end answers. No date, place or surname before about 6 s; put them in the third line.
+4. No label in the first 2 s that repeats the title. Facts stay exact: say who claims what when versions differ.
+Example (cat). Now: "A CIA transformou um gato em espião. Era a Guerra Fria..." New: "Este gato era um espião da CIA. E a primeira missão pode ter
+acabado debaixo de um táxi." over the taxi braking in front of the cat.
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| 25 Dec TT1 only (TT2 keeps the old opening as the control; same music, length and series badge) | E24: opening rule above | retention at 0:03 and views, TT1 vs TT2 |
