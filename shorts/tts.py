@@ -71,11 +71,26 @@ def _kokoro(text: str, voice: str, speed: float, out: Path) -> list[Word]:
 
 
 def _attach_punctuation(words: list[Word], text: str) -> list[Word]:
-    """Edge boundaries drop punctuation; copy it back from the source tokens when they line up."""
+    """Edge boundaries drop punctuation and join some words ("in 1892", "Saint Louis"); this gives back the source
+    tokens, one Word each, and shares the time of a joined boundary by length."""
     tokens = text.split()
-    if len(tokens) != len(words):
-        return words
-    return [Word(w.start, w.end, tok) for w, tok in zip(words, tokens)]
+    if len(tokens) == len(words):
+        return [Word(w.start, w.end, tok) for w, tok in zip(words, tokens)]
+    key = lambda x: "".join(c for c in x.lower() if c.isalnum())  # noqa: E731
+    out, i = [], 0
+    for w in words:
+        n = 1
+        while i + n < len(tokens) and len(key("".join(tokens[i:i + n]))) < len(key(w.text)):
+            n += 1
+        group = tokens[i:i + n]
+        if key("".join(group)) != key(w.text):
+            return words
+        t, step = w.start, (w.end - w.start) / max(1, sum(map(len, group)))
+        for tok in group:
+            out.append(Word(t, t + step * len(tok), tok))
+            t = out[-1].end
+        i += n
+    return out if i == len(tokens) else words
 
 
 def synthesize(text: str, cfg: dict, out: Path) -> tuple[float, list[Word]]:
