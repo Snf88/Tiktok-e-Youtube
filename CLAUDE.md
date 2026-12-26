@@ -85,6 +85,10 @@ Code, comments and commit messages are in English.
     if they are there, do not write or send them again, only finish what is missing (for example the copy to the owner's PC).
 17. **One long YouTube video per week (owner, 25 December 2026),** for consistency: Sundays at 15:00 Lisbon, on a subject he picked and that almost nobody covers. Steps in
     `docs/format.md`. The Losers' Carnival (`assets/long/he-lost-an-election-bet-so-they-buried-him-alive`) is the first; a Short on the same subject reuses its `art.js` drawings and facts.
+18. **Click-worthy titles (owner, 26 December 2026),** above all for the long YouTube videos: short, one strong idea, and something left unsaid. His example is the
+    cover that says only "HE LOST THE BET". At most 45 characters for a long video (Shorts: 50), no year, place or explanation in the title (they go in the description),
+    and the title never repeats the cover: the two together make the question. Rule 8 still holds: the promise must be true and the video must pay it off.
+    Check that no other video has the same title. Example: cover "HE LOST THE BET", title "He Bet His Own Funeral".
 
 ## Channel facts
 

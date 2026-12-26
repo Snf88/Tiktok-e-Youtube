@@ -362,3 +362,11 @@ story; say that the peanut bet was not new (Philadelphia, reported by the Freder
 | --- | --- | --- |
 | LONG Election bets | E33: toon look in 16:9, 57 scenes, real photographs, coffin story opened in second one and closed at the end | average % viewed and views, against Dijon (5 views at 16 h) |
 | LONG + Short of the day | E34: related-video link from the Short | views of the long video that come from Shorts |
+
+## 2026-12-26 (titles, owner's request)
+He wants more click-worthy titles, above all for the long videos; he likes the cover that says only "HE LOST THE BET". Rule 18 in CLAUDE.md. The election bets video changes
+from "He Lost an Election Bet. So They Buried Him Alive." to "He Bet His Own Funeral": the bet was that the loser is buried alive and pays for the funeral (Strand).
+"The Loser Gets Buried Alive" was dropped: a fishing video already has almost that title.
+| Video | Experiment | Measure |
+| --- | --- | --- |
+| Long videos from 27 Dec | E35: title of at most 45 characters that does not repeat the cover | click-through rate in YouTube Studio at 7 days |

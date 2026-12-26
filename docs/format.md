@@ -61,7 +61,8 @@ Same look, 16:9, 6 to 8 minutes, one subject with many short true stories (not o
    (about 10 minutes on 4 CPUs; `--only a,b` films only the scenes that were fixed) or the workflow `long-video.yml` (`make`, `telegram` on).
 5. **Delivery** by Friday evening, in Telegram and on his PC. The Sunday run of `long-video.yml` uploads it by itself, public at 15:00; he stops it with
    "parar longo". `"hold": true` in `script.json` = it waits for his yes.
-6. **Viewers come from the Shorts:** a Short of the same day tells one of the small stories, never the main one to the end. He links it by hand in YouTube
+6. **Title and cover:** CLAUDE.md rule 18. Write ten titles, drop the ones that explain the story, search YouTube for the best one, and read it next to the cover text.
+7. **Viewers come from the Shorts:** a Short of the same day tells one of the small stories, never the main one to the end. He links it by hand in YouTube
    Studio (Short > Related video), because no API can: send him the two links and the steps.
 
 ## Copies for the owner's PC
