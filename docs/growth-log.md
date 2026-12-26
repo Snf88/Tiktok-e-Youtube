@@ -318,6 +318,7 @@ pounds from Leicester) and p. 247 (the new balloon was paid for by subscriptions
 pp. 186-187 (photo shown); Frederick News, 18 Nov 1892, p. 3, through barrypopik.com (two hours on Chestnut Street, Philadelphia).
 **Scans:** page images of archive.org live on servers named `ia*.us.archive.org`, which the cloud environment blocks one by one. The owner allowed `ia600905.us.archive.org` (Gazette);
 the metadata of an item (`server` and `dir`) names the one it needs, and `update_environment` asks him for it. Do this first, not at the end.
+**Length:** the Pokka voices speak about 2.9 words per second, so 150 words gave only 52 s. A TikTok episode needs at least 175 words to pass one minute; both were made again longer.
 **Drawings to reuse:** goose, washtub, team of twelve, pond, reeds, mud (goose race `art.js`); portrait slope, town street, kneeling man (peanut `art.js`).
 | Video | Improvement | Measure at 48 h |
 | --- | --- | --- |

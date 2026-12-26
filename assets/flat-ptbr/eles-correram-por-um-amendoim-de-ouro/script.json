@@ -81,7 +81,12 @@
     },
     {
       "art": "start",
-      "narration": "Cada homem tinha um chicote, uma tina de lavar roupa e doze gansos.",
+      "narration": "Cada homem tinha um chicote, uma tina de lavar roupa e doze gansos: seis pares em fila.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "race",
+      "narration": "Os dois saíram lado a lado, gritando com os gansos, como jóqueis numa corrida de cavalos.",
       "image_prompt": "toon look"
     },
     {
@@ -106,12 +111,12 @@
     },
     {
       "art": "mud",
-      "narration": "Sully caiu na risada. Só que os gansos dele deram uma guinada, e ele foi parar na lama!",
+      "narration": "Sully caiu na risada. Só que os gansos dele deram uma guinada, e ele foi parar na lama! A multidão gritou ainda mais alto.",
       "image_prompt": "toon look"
     },
     {
       "art": "end",
-      "narration": "No fim, Bob levou o amendoim. E você, apostaria em quem?",
+      "narration": "No fim, os dois desviraram as tinas e foram para a margem, levando os gansos. Bob ficou com o amendoim. E você, apostaria em quem?",
       "image_prompt": "toon look"
     }
   ]
