@@ -1,0 +1,118 @@
+{
+  "slot": "TT1",
+  "look": "toon",
+  "day": "2026-12-27",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "order": 13,
+  "source": "assets/flat/they-raced-for-a-golden-peanut",
+  "language": "pt-BR",
+  "topic": "[pt-BR] The goose tub race of Omaha, 1869 (long TikTok episode)",
+  "title": "Eles correram por um amendoim de ouro",
+  "description": "Em julho de 1869, mais de 2 mil pessoas em Omaha, nos Estados Unidos, viram Bob Hart e Sully atravessar um lago em tinas de lavar roupa, cada uma puxada por seis pares de gansos. O prêmio era um amendoim de ouro. Fontes: Pittsburgh Gazette, 27 de julho de 1869, e Flag of Our Union, 28 de agosto de 1869, que citam o Omaha Republican.",
+  "tags": [
+    "gansos",
+    "omaha",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "24 GANSOS. 2 TINAS.",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #13: eles correram por um amendoim de ouro 🪿🥜\nCada tina era puxada por 12 gansos. Bob ou Sully: em quem você apostaria? 👇\n\n#historia #historiasabsurdas #gansos #corrida #curiosidades",
+  "experiment": "E24 (TikTok opening rule). TT2 of the same day has the old opening as control.",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "race",
+      "narration": "Esses gansos vão virar a tina deste homem!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "peanut",
+      "narration": "E tudo isso por um amendoim de ouro. Será que alguém ganhou?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "E este é o jornal de verdade, de 1869.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "crowd",
+      "narration": "Em Omaha, nos Estados Unidos, mais de duas mil pessoas foram ver a corrida no lago.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "start",
+      "narration": "Cada homem tinha um chicote, uma tina de lavar roupa e doze gansos.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "weeds",
+      "narration": "No meio do lago, os gansos do Sully fugiram para o mato. Bob Hart abriu três corpos e meio de vantagem!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "kick",
+      "narration": "Sully foi chegando perto. Aí um ganso tentou mergulhar e deu um chute no olho do ganso de trás!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "panic",
+      "narration": "O ganso chutado gritou tanto que a equipe inteira entrou em pânico.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "tip",
+      "narration": "Bob ia ganhar fácil, mas os gansos dele empacaram, e a tina virou.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "mud",
+      "narration": "Sully caiu na risada. Só que os gansos dele deram uma guinada, e ele foi parar na lama!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "No fim, Bob levou o amendoim. E você, apostaria em quem?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

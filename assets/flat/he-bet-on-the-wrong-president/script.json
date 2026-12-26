@@ -1,0 +1,81 @@
+{
+  "slot": "YT2",
+  "look": "toon",
+  "day": "2026-12-27",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The peanut and toothpick bet of the 1900 election: losers had to roll a peanut up a hill with a toothpick",
+  "title": "He Bet on the Wrong President",
+  "description": "After the American election of November 1900, men who had bet on William Jennings Bryan paid with their dignity: they rolled a peanut up a hill with a toothpick, without touching it with their fingers. George Rummey, a Philadelphia councilman, started off laughing and reached the top sad and exhausted.\n\nThe whole story of the election bets is in our long video \"He Bet His Own Funeral\".\n\nSources: \"Election Bets in America\", The Strand Magazine, February 1901, pages 186-187 (the photograph is from there); Daily Colonist, 18 November 1900. The magazine called the idea brand new, but the Frederick News (Maryland) reported a peanut and toothpick bet in Philadelphia on 18 November 1892.",
+  "tags": [
+    "election bets",
+    "1900",
+    "peanut",
+    "weird history",
+    "strange bets",
+    "history facts"
+  ],
+  "hook_text": "WITH A TOOTHPICK?",
+  "hashtags": [
+    "#WeirdHistory",
+    "#TrueStory",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E37: real photograph as the second scene, and a pointer to the long video of the same day (E34). Should move: views of the long video that come from Shorts.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "climb",
+      "narration": "This man lost a bet. So he's rolling a peanut uphill, with a toothpick.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "photo",
+      "narration": "And yes, somebody took a real photograph.",
+      "image_prompt": "toon look",
+      "img": [
+        "peanut.jpg"
+      ]
+    },
+    {
+      "art": "duel",
+      "narration": "America, 1900. Thousands bet on the wrong president.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rules",
+      "narration": "The penalty? One peanut, one toothpick, one hill. No fingers.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rummey",
+      "narration": "George Rummey, a Philadelphia councilman, started off laughing. Half a block later, his back began to hurt.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "top",
+      "narration": "He reached the top sad and exhausted.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "kirk",
+      "narration": "In Pittsburgh, Edward Kirk rolled his for fifteen hundred feet, while people shouted at him.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "proof",
+      "narration": "Page one eighty-seven. Would you take that bet?",
+      "image_prompt": "toon look",
+      "img": [
+        "peanut.jpg"
+      ]
+    }
+  ]
+}

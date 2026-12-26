@@ -1,7 +1,5 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. Only unique stories (CLAUDE.md rule 15): sources and checks of each one are in docs/growth-log.md.
 The parrot witness of Dublin, January 1845: in court a lost parrot kissed its owner, then bit the lip of a boy who tried the same
-The Losers' Carnival, 7 November 1900: Americans who bet on Bryan pushed peanuts uphill with toothpicks and played street organs
-The goose tub race of Omaha, July 1869: two men raced across a pond in wash tubs pulled by twelve geese each, for a golden peanut
 The cat race of Bisbee, Arizona, July 1923: five cats in wire harness, 75 yards to run, and none got more than 10 feet from the start
 The cow that beat a racing mare, New Richmond, Wisconsin, May 1913: two rival hotel keepers settled an old argument on a half-mile track

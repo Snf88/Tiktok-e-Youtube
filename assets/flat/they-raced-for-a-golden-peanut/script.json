@@ -1,0 +1,75 @@
+{
+  "slot": "YT1",
+  "look": "toon",
+  "day": "2026-12-27",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The goose tub race of Omaha, July 1869: two men raced across a pond in wash tubs pulled by twelve geese each, for a golden peanut",
+  "title": "They Raced for a Golden Peanut",
+  "description": "In July 1869, more than 2,000 people in Omaha, Nebraska, watched Bob Hart and Sully race across a pond in washtubs, each pulled by six pairs of geese. The prize was a golden peanut. One goose kicked another in the eye, one tub flipped over, and one driver ended up in the mud. Bob Hart took the prize.\n\nSources: \"A Goose Race\", Pittsburgh Gazette, 27 July 1869, and Flag of Our Union, 28 August 1869, both quoting the Omaha Republican. The newspaper column in the video is the real one. The drawings are ours.",
+  "tags": [
+    "goose race",
+    "omaha",
+    "1869",
+    "weird history",
+    "geese",
+    "history facts"
+  ],
+  "hook_text": "PULLED BY 24 GEESE",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Geese",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E36: slapstick race with a running gag (golden peanut) and a question about the two men; 0 rival videos. Should move: average % viewed, comments.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "race",
+      "narration": "Two men raced across a pond, in washtubs pulled by geese.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "This is the real newspaper, from 1869.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "crowd",
+      "narration": "Omaha, Nebraska. Over two thousand people came to watch.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "start",
+      "narration": "Each man had a whip, a washtub and twelve geese. The prize? A golden peanut.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "weeds",
+      "narration": "Halfway across, Sully's geese turned, and bolted for the weeds.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "kick",
+      "narration": "He caught up. Then one goose tried to dive, and kicked another one in the eye.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "flip",
+      "narration": "Bob Hart was winning, until his geese flipped his tub. Sully laughed, and landed in the mud.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "Bob took the peanut. Which one would you bet on?",
+      "image_prompt": "toon look"
+    }
+  ]
+}
