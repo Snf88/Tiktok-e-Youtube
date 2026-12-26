@@ -310,6 +310,21 @@ pounds from Leicester) and p. 247 (the new balloon was paid for by subscriptions
 | YT2 Balloon | E31: first-hand letter, comic crowd scenes, question about buying a piece | views, comments |
 | TT1 Bees (#11), TT2 Balloon (#12) | E24 continues inside the new look | retention at 0:03 and views, TT1 vs TT2 |
 
+## 2026-12-26 (daily run: videos for 27 Dec)
+**Health:** both posting runs of 25 Dec are green, no new owner notes. The long video of 27 Dec was already made and sent.
+**Tomorrow (27 Dec):** YT1 and TT1 (#13) the goose tub race of Omaha, 1869; YT2 and TT2 (#14) the peanut and toothpick bets of 1900, the Short that goes with the long video.
+**Rivals (yt-stats.yml, 26 Dec):** both `UNIQUE`, 0 videos. Web search on tiktok.com in English and Portuguese: found none.
+**Sources:** goose race: Pittsburgh Gazette, 27 July 1869, and Flag of Our Union, 28 Aug 1869, read in full; both copy one Omaha report. Peanut: Strand Magazine, Feb 1901,
+pp. 186-187 (photo shown); Frederick News, 18 Nov 1892, p. 3, through barrypopik.com (two hours on Chestnut Street, Philadelphia).
+**Scans:** page images of archive.org live on servers named `ia*.us.archive.org`, which the cloud environment blocks one by one. The owner allowed `ia600905.us.archive.org` (Gazette);
+the metadata of an item (`server` and `dir`) names the one it needs, and `update_environment` asks him for it. Do this first, not at the end.
+**Drawings to reuse:** goose, washtub, team of twelve, pond, reeds, mud (goose race `art.js`); portrait slope, town street, kneeling man (peanut `art.js`).
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| YT1 Goose race | E36: slapstick race with a running joke and a "Bob or Sully?" question | average % viewed, comments |
+| YT2 Peanut | E37: real photograph as scene two; E34: the owner links it to the long video | views of the long video that come from Shorts |
+| TT1 (#13), TT2 (#14) | E24 continues: opening rule in TT1, old opening in TT2 | retention at 0:03 and views |
+
 ## 2026-12-25 (daily run: 26 Dec was ready, two new stories)
 **Health:** both videos of 24 Dec were posted, no failed daily run, no new owner messages. The four videos of 26 Dec were made, sent and copied to the PC
 on 24 Dec, so nothing was made or sent again.

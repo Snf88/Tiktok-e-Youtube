@@ -23,7 +23,8 @@ def test_every_scene_has_its_drawing(folder):
     scenes, cover = flat.toon_scenes(sc, folder, merge(load_config(), sc.get("config_overrides") or {}))
     drawn = set(re.findall(r"^SC\.(\w+)=", (scenes[0].folder / "art.js").read_text(encoding="utf-8"), re.M))
     assert {s.art for s in scenes} | {cover.art} <= drawn
-    assert (scenes[0].folder / "clip.png").exists()  # the real page is shown as proof (docs/format.md)
+    # the real page, or a real photograph from it, is shown as proof (docs/format.md)
+    assert (scenes[0].folder / "clip.png").exists() or any((s.folder / "img" / n).exists() for s in scenes for n in s.images)
     assert cover.series == ""
     if sc["slot"].startswith("TT"):
         assert scenes[0].series == f"HISTÓRIAS ABSURDAS #{sc['order']}" and scenes[0].locale == "pt-BR"

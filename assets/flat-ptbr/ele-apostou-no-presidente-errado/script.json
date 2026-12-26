@@ -1,0 +1,119 @@
+{
+  "slot": "TT2",
+  "look": "toon",
+  "day": "2026-12-27",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "order": 14,
+  "source": "assets/flat/he-bet-on-the-wrong-president",
+  "language": "pt-BR",
+  "topic": "[pt-BR] The peanut and toothpick bet of 1900 (long TikTok episode)",
+  "title": "Ele apostou no presidente errado",
+  "description": "Depois da eleição americana de novembro de 1900, quem tinha apostado em William Jennings Bryan pagou com a vergonha: empurrar um amendoim ladeira acima com um palito de dente, sem usar os dedos. Fontes: The Strand Magazine, fevereiro de 1901, páginas 186 e 187 (a foto é de lá); Daily Colonist, 18 de novembro de 1900; Frederick News, 18 de novembro de 1892.",
+  "tags": [
+    "eleição",
+    "aposta",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "COM UM PALITO?",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #14: ele apostou no presidente errado 🥜\nA foto é real. Você toparia essa aposta? 👇\n\n#historia #historiasabsurdas #aposta #estadosunidos #curiosidades",
+  "experiment": "Control for E24: old opening (title read aloud, then the background).",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "climb",
+      "narration": "Este homem apostou no presidente errado, e teve que empurrar um amendoim ladeira acima.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "photo",
+      "narration": "A foto é real. Saiu numa revista de Londres, em 1901.",
+      "image_prompt": "toon look",
+      "img": [
+        "peanut.jpg"
+      ]
+    },
+    {
+      "art": "duel",
+      "narration": "Estados Unidos, novembro de 1900. McKinley contra Bryan. E quem apostou em Bryan se deu mal.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rules",
+      "narration": "O castigo da moda: um amendoim, um palito de dente e uma ladeira. Sem usar os dedos!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rummey",
+      "narration": "George Rummey, vereador da Filadélfia, começou rindo. Meio quarteirão depois, as costas começaram a doer.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "top",
+      "narration": "Ele chegou lá em cima triste e exausto.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "kirk",
+      "narration": "Em Pittsburgh, Edward Kirk empurrou o dele por mais de quatrocentos e cinquenta metros, com o povo gritando de todo lado.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "wrong",
+      "narration": "A revista disse que a ideia era novinha. Só que não era!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "wrong2",
+      "narration": "Oito anos antes, um jornal já tinha contado a mesma cena: duas horas empurrando um amendoim na Filadélfia.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "proof",
+      "narration": "Está na página 187. E você, toparia essa aposta?",
+      "image_prompt": "toon look",
+      "img": [
+        "peanut.jpg"
+      ]
+    }
+  ]
+}
