@@ -76,3 +76,9 @@ SC.game=(t,T0)=>{let i=LEVELS.findIndex(l=>t<l.b);if(i<0)i=LEVELS.length-1;const
   :done?pop(t,END+.15,540,292,88,TXT.win,-3)+pop(t,END+.9,540,1548,64,TXT.ask,0,'#fff')
   :g(540,286,intro<.3?bk(intro/.3):1,0,TO(0,-34,62,L0.name,GOLD)+TO(0,36,54,L0.sub,'#fff')))
  +`<g transform="translate(540 168)"><rect x="-330" y="-40" width="660" height="60" rx="30" fill="${O}" opacity=".85"/>${T(0,2,32,BADGE,'Fat',GOLD,'middle','letter-spacing="1"')}</g>`};
+// The cover: level 3 at its wildest, everything inside TikTok's 3:4 window (y 240 to 1680). Drawn at the moment of a hand + foot hit.
+SC.cover=t=>{LAMP=null;TINT=.12;
+ return twister(t)+[222,858].map((x,i)=>`<path d="M${x} -20 V260" stroke="${O}" stroke-width="13"/><path d="M${x} -20 V260" stroke="${COL[i]}" stroke-width="5"/>`).join('')+g(0,230,1,0,[0,1,2,3].map(l=>pad(l,t)).join('')+bloom(t,1,.6,false,2)+hero(t,false)
+  +token(0,205,560,1.25)+token(1,900,520,1.05)+token(3,985,1330,1.25)+token(2,95,1300,.95)
+  +[[858,770],[318,1392]].map(([x,y],j)=>[0,1,2,3,4,5,6,7].map(i=>{const q=i*.785+.3,r=165;return g(x+Math.cos(q)*r,y+S(q)*r*.85,1.25,i*40,`<path d="M0 -26 L8 -8 L26 0 L8 8 L0 26 L-8 8 L-26 0 L-8 -8 Z" fill="${i%2?'#FFE27A':COL[j?2:1]}" stroke="${O}" stroke-width="4"/>`)}).join('')).join(''))
+  +g(540,376,1,-3,TO(0,0,128,'SAVE THE',CREAM))+g(540,530,1,-3,TO(0,0,176,'FLOWER!',GOLD))};

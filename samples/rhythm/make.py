@@ -2,6 +2,7 @@
 
     python samples/rhythm/make.py still 1.0 6.2 ...   # contact sheet of those seconds -> /tmp/rhythm/sheet.jpg
     python samples/rhythm/make.py video out.mp4        # about 2 minutes on 4 CPUs
+    SONG=hurricane python samples/rhythm/make.py cover out.jpg   # the thumbnail
     SONG=hurricane python samples/rhythm/make.py ...   # English video timed to a real song (see below)
     SONG=hurricane SONG_FILE=song.mp3 python ...       # the same with the recording mixed in, from a file the owner supplies
 
@@ -159,11 +160,11 @@ def music(out: Path) -> Path:
     return out
 
 
-def _open(p):
+def _open(p, art: str = "game"):
     br = _browser(p)
     pg = br.new_page(viewport={"width": 1080, "height": 1920})
     pg.on("pageerror", lambda e: print("page:", e, flush=True))
-    html = _toon_page(Toon(folder=HERE, art="game", locale="en" if SONG else "pt", brand=""), 1080, 1920)
+    html = _toon_page(Toon(folder=HERE, art=art, locale="en" if SONG else "pt", brand=""), 1080, 1920)
     consts = "".join(f"const {k}={json.dumps(v)};" for k, v in {
         "NOTES": NOTES, "LEVELS": LEVELS, "BEAT": B, "END": END, "BADGE": "FLOWER IN A HURRICANE" if SONG else "SEMANA DA MÚSICA PORTUGUESA",
         "THEME": "flower" if SONG else "stone"}.items())
@@ -212,6 +213,18 @@ def still(times: list[float]) -> None:
     sheet.save(TMP / "sheet.jpg", quality=88)
 
 
+def cover(out: Path) -> None:
+    from playwright.sync_api import sync_playwright
+    t = next(t for t, limb in NOTES if limb == RH and [t, LF] in NOTES and t > LEVELS[3]["a"])
+    with sync_playwright() as p:
+        br, pg = _open(p, "cover")
+        pg.evaluate(f"draw({t}, {TOTAL})")
+        pg.screenshot(path=str(out), type="jpeg", quality=93)
+        br.close()
+
+
 if __name__ == "__main__":
     TMP.mkdir(exist_ok=True)
+    if sys.argv[1] == "cover":
+        sys.exit(cover(Path(sys.argv[2])))
     still([float(x) for x in sys.argv[2:]]) if sys.argv[1] == "still" else video(Path(sys.argv[2]))
