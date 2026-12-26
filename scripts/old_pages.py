@@ -11,6 +11,7 @@ import html
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
@@ -53,8 +54,9 @@ def main(args: list[str]) -> int:
     if args[:1] == ["--read"] and len(args) == 3:
         print(read(args[1], args[2]) or "not found")
         return 0
-    for q in args:
-        hits = search(q)
+    with ThreadPoolExecutor(4) as pool:   # several searches at once: each one can take up to a minute
+        results = list(pool.map(search, args))
+    for q, hits in zip(args, results):
         print(f"== {q}" + (" (search failed, try again)" if hits is None else ""))
         for h in hits or []:
             found = " || ".join(tidy(t)[:260] for t in (h.get("highlight", {}).get("text") or [])[:2])

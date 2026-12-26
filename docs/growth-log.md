@@ -310,6 +310,16 @@ pounds from Leicester) and p. 247 (the new balloon was paid for by subscriptions
 | YT2 Balloon | E31: first-hand letter, comic crowd scenes, question about buying a piece | views, comments |
 | TT1 Bees (#11), TT2 Balloon (#12) | E24 continues inside the new look | retention at 0:03 and views, TT1 vs TT2 |
 
+## 2026-12-25 (daily run: 26 Dec was ready, two new stories)
+**Health:** both videos of 24 Dec were posted, no failed daily run, no new owner messages. The four videos of 26 Dec were made, sent and copied to the PC
+on 24 Dec, so nothing was made or sent again.
+**Queue checks** (`yt-stats.yml` plus a web search on tiktok.com in English and Portuguese): the cat race, the goose race and both cow races are `UNIQUE`
+on YouTube with 0 rival videos, and no TikTok was found that tells them. The cow of 1894 was left out: one report only, and two cow races would look alike.
+| Story | Page (archive.org id) | Other prints | Take care |
+| --- | --- | --- | --- |
+| Goose tub race, Omaha 1869 | Pittsburgh Gazette, 27 July 1869 (`per_pittsburgh-weekly-gazette-895_pittsburgh-weekly-gazette_1869-07-27`), quoting the Omaha Republican | Flag of Our Union, 28 Aug 1869 (`sim_flag-of-our-union_1869-08-28_24_35`); Columbia Spy, 7 Aug 1869 | All are copies of one report, so say "one Omaha paper". Six PAIRS of geese per tub. Hart won although his tub tipped over; the Columbia Spy misprints "both took the prize". The page does not say who the men were or the exact day |
+| Cow beats mare, New Richmond 1913 | Gettysburg Times, 5 May 1913 (`gettysburg-times-1913-05-05`) | New Oxford Item, 8 May (`new-oxford-item-1913-05-08`); Bedford Gazette, 16 May (`bedford-gazette-1913-05-16`) | Same news-agency text in all three; look for a Wisconsin paper. The mare had to trot or pace, the cow could go as she pleased: that is the twist. Winnings: 24 dollars |
+
 ## 2026-12-24 (late: only unique stories, favourite music, two fixes)
 **Owner's rule:** only stories with no similar videos on YouTube or TikTok. `topic_check.py` now says `UNIQUE` only for at most 5 rival videos with
 under 10,000 views together (before: under 1 million views). For the videos of 26 Dec: web search on tiktok.com, in English and in Portuguese,
