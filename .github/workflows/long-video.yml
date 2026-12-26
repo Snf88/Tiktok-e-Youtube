@@ -1,9 +1,6 @@
 name: Long video (16:9, weekly)
 
 on:
-  push:   # on a work branch: a commit that changes request.json ({"folder", "action", "telegram"}) starts a run
-    branches: ["claude/project-thread-*"]
-    paths: ["assets/long/request.json"]
   schedule:
     - cron: "41 11 * * 0"   # Sunday: uploads the day's video, public at 15:00 Lisbon
   workflow_dispatch:
@@ -47,18 +44,6 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
-      - name: Read the request of a push
-        if: github.event_name == 'push'
-        run: |
-          python3 - <<'PY' >> "$GITHUB_ENV"
-          import json, re
-          q = json.load(open("assets/long/request.json"))
-          assert re.fullmatch(r"assets/long/[a-z0-9-]+", q["folder"]) and q["action"] in ("make", "send")
-          print("FOLDER=" + q["folder"])
-          print("ACTION=" + q["action"])
-          print("LIMIT=0")
-          print("SEND=" + ("--send" if q.get("telegram") else ""))
-          PY
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
