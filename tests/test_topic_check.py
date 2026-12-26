@@ -46,4 +46,11 @@ def test_check_searches_both_halves_and_shows_near_misses():
     r = tc.check(yt, "The bees that raced pigeons: twelve bees rolled in flour beat twelve pigeons home in 1888", "me")
     assert len(yt.queries) == 2
     assert (r["count"], r["views"]) == (1, 700)          # our own video never counts
-    assert r["closest"] == [(90_000, "Pigeon races a car")]  # shown, so a person can judge it
+    assert r["closest"] == [(90_000, "[0:00] Pigeon races a car")]  # shown, so a person can judge it
+
+
+def test_long_check_adds_a_search_and_lengths_are_readable():
+    yt = FakeYouTube()
+    tc.check(yt, "The bees that raced pigeons: twelve bees rolled in flour", "me", long=True)
+    assert len(yt.queries) == 3
+    assert [tc.length(x) for x in ("PT9M14S", "PT45S", "PT1H2M3S", None)] == ["9:14", "0:45", "62:03", "0:00"]

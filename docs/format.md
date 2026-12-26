@@ -48,6 +48,23 @@ He picked the third sample (`samples/page-style/page3.html`) and asked for it in
 Models: the bee race (`12-bees-raced-12-pigeons-guess-who-won`) and the balloon riot (`the-mob-that-sold-a-balloon-in-pieces`).
 Cost: no AI pictures; about 0.2 s of CPU time per frame, so the four videos take about 20-25 minutes to render plus the TikTok voices.
 
+## The weekly long video (owner, 25 Dec 2026: one per week, YouTube, Sundays at 15:00 Lisbon)
+Same look, 16:9, 6 to 8 minutes, one subject with many short true stories (not one fact stretched). Model: `assets/long/he-lost-an-election-bet-so-they-buried-him-alive`.
+1. **Subject:** he chooses from checked ideas. Offer 3 or 4 when none is chosen for the next Sunday; check with `yt-stats.yml`, `topics="--long <subject>: <what
+   happened>"` (counts 4-20 minute videos as well), plus a web search on youtube.com and tiktok.com. Two sources for the main story.
+2. **Folder** `assets/long/<slug>/`: `script.json` (`"look": "toon"`, `"format": "long"`, `"day"`: the Sunday, scenes with `art`, `narration`, and `chapter` on the
+   scene that starts one), `art.js`, `img/` with the real pages and photos, cropped (a scene lists the ones it uses in `"img"`; draw them with `photo(...)`).
+   About 1,000 words and 55 scenes of 4 to 9 seconds. Open with the strongest picture and finish that story only near the end.
+3. **Drawing for 16:9:** floor at y = 880, captions below y = 930, top corner right belongs to the brand. The first part of the model's `art.js` has a street, a
+   club room, a night hill, a grave, a river, a slope, wheelbarrows, a carriage, an organ and a coffin: copy what fits.
+4. `python scripts/preview_toon.py <folder> [scenes]`: sheets of 10 scenes, four moments each. Look at every one. Then `python -m shorts.longform make <folder>`
+   (about 10 minutes on 4 CPUs; `--only a,b` films only the scenes that were fixed) or the workflow `long-video.yml` (`make`, `telegram` on).
+5. **Delivery** by Friday evening, in Telegram and on his PC. The Sunday run of `long-video.yml` uploads it by itself, public at 15:00; he stops it with
+   "parar longo". `"hold": true` in `script.json` = it waits for his yes.
+6. **Title and cover:** CLAUDE.md rule 18. Write ten titles, drop the ones that explain the story, search YouTube for the best one, and read it next to the cover text.
+7. **Viewers come from the Shorts:** a Short of the same day tells one of the small stories, never the main one to the end. He links it by hand in YouTube
+   Studio (Short > Related video), because no API can: send him the two links and the steps.
+
 ## Copies for the owner's PC
 Toon videos weigh 29 to 61 MB, and copying a file to his PC from a cloud session allows 25 MB. Make the copy with
 `python -c "from shorts import notify; print(notify.fit('<video>.mp4', 24.5))"` (no visible difference in a side-by-side frame). The full-quality file

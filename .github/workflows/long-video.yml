@@ -1,0 +1,75 @@
+name: Long video (16:9, weekly)
+
+on:
+  schedule:
+    - cron: "41 11 * * 0"   # Sunday: uploads the day's video, public at 15:00 Lisbon
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "assets/long/<slug>"
+        required: true
+      action:
+        description: "make = film and keep; send = Telegram again; schedule = YouTube at the time below"
+        type: choice
+        options: [make, send, schedule]
+        default: make
+      limit:
+        description: "make: only the first N scenes (0 = all; a part is not kept)"
+        default: "0"
+      telegram:
+        description: "make: send the result to Telegram"
+        type: boolean
+        default: false
+      at:
+        description: "schedule: UTC time it becomes public, e.g. 2026-12-27T15:00:00Z"
+        default: ""
+
+concurrency:
+  group: long-video
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FOLDER: ${{ inputs.folder }}
+      ACTION: ${{ inputs.action || 'today' }}
+      LIMIT: ${{ inputs.limit }}
+      AT: ${{ inputs.at }}
+      SEND: ${{ inputs.telegram && '--send' || '' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/*microsoft*
+          for i in 1 2 3; do
+            (sudo apt-get update -qq || true) && sudo apt-get install -y -qq --fix-missing ffmpeg fonts-dejavu-core && exit 0
+            sleep 30
+          done
+          exit 1
+      - run: grep -v kokoro requirements.txt > /tmp/req.txt && pip install -q -r /tmp/req.txt
+      - if: env.ACTION == 'make'
+        run: python -m playwright install --with-deps chromium
+      - name: Run
+        run: |
+          case "$ACTION" in
+            today) python -m shorts.longform today ;;
+            make) python -m shorts.longform make "$FOLDER" --limit "$LIMIT" --keep $SEND ;;
+            send) python -m shorts.longform send "$FOLDER" ;;
+            schedule) python -m shorts.longform schedule "$FOLDER" "$AT" ;;
+          esac
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}

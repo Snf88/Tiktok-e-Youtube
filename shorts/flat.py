@@ -50,6 +50,7 @@ class Toon:
     locale: str = "en"
     series: str = ""  # badge at the top, e.g. "HISTÓRIAS ABSURDAS #11"
     brand: str = ""
+    images: tuple = ()  # files of <folder>/img this scene shows (IMG in the page)
 
 
 def toon_scenes(sc: dict, folder: Path | None, cfg: dict) -> tuple[list[Toon], Toon] | None:
@@ -63,7 +64,8 @@ def toon_scenes(sc: dict, folder: Path | None, cfg: dict) -> tuple[list[Toon], T
     tt = str(sc.get("slot") or "").upper().startswith("TT") and sc.get("order")
     common = {"folder": src, "locale": ch.get("language", "en"), "brand": ch.get("name", "").upper()}
     series = f"HISTÓRIAS ABSURDAS #{sc['order']}" if tt else ""
-    return [Toon(art=s["art"], series=series, **common) for s in sc["scenes"]], Toon(art="thumb", **common)
+    return ([Toon(art=s["art"], series=series, images=tuple(s.get("img") or ()), **common) for s in sc["scenes"]],
+            Toon(art="thumb", images=tuple(sc.get("thumb_img") or ()), **common))
 
 
 def _b64(path: Path) -> str:
@@ -80,9 +82,15 @@ def _toon_page(s: Toon, w: int, h: int, words: list | None = None) -> str:
         uri = f"data:image/png;base64,{_b64(clip)}"
     faces = "".join(f"@font-face{{font-family:{n};src:url(data:font/ttf;base64,{_b64(fonts / f)})}}"
                     for n, f in (("Fat", "AbrilFatface-Regular.ttf"), ("FellI", "IMFellEnglish-Italic.ttf")))
+    imgs = {}
+    for name in s.images:
+        from PIL import Image
+        f = s.folder / "img" / name
+        kind = "png" if f.suffix == ".png" else "jpeg"
+        imgs[f.stem] = [f"data:image/{kind};base64,{_b64(f)}", *Image.open(f).size]
     consts = "".join(f"const {k}={json.dumps(v)};" for k, v in {
         "W": w, "H": h, "WORDS": words or [], "ART": s.art, "LOCALE": s.locale, "SERIES": s.series, "BRAND": s.brand,
-        "CLIP": uri, "CW": cw, "CH": ch}.items())
+        "IMG": imgs, "CLIP": uri, "CW": cw, "CH": ch}.items())
     js = (TOON / "lib.js").read_text(encoding="utf-8") + "\n" + (s.folder / "art.js").read_text(encoding="utf-8")
     return (f"<!doctype html><html><head><meta charset=utf-8><style>{faces}html,body{{margin:0;background:#123;overflow:hidden}}"
             f"#root,#grain{{position:absolute;left:0;top:0;width:{w}px;height:{h}px}}#grain{{background:"
@@ -125,8 +133,10 @@ def render_scene(html: Path | Toon, seconds: float, cfg: dict, out: Path, words:
             pg.set_content(_page(html, w, h, words))
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(150)
+            # a toon page is always filmed with draw(): an art.js may have a helper of its own called frame
+            call = "draw" if isinstance(html, Toon) else "(typeof frame === 'function' ? frame : draw)"
             for f in range(frames):
-                pg.evaluate(f"(typeof frame === 'function' ? frame : draw)({f / fps}, {seconds})")
+                pg.evaluate(f"{call}({f / fps}, {seconds})")
                 ff.stdin.write(pg.screenshot(type="jpeg", quality=92))
             b.close()
         ff.stdin.close()

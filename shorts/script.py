@@ -75,7 +75,7 @@ Rules:
   characters the same way in every scene (same age, hair, clothes) so they look consistent. No text, no living people.
 - thumbnail_prompt: in ENGLISH, a close-up of the story's main character(s) FRONT AND CENTRE, big expressive faces,
   the key mysterious detail visible, simple background (owner rule: the main characters must be obvious at first glance).
-- title: max 70 characters, curiosity-driven, no clickbait lies.
+- title: max 50 characters, one strong idea that leaves the best part unsaid (like "He Bet His Own Funeral"); no year, place or explanation; it must be true.
 - description: 2-3 sentences for YouTube search: what the story is, main keywords, a question.
 - tags: 5-10 lowercase keywords.
 - hook_text: 3-6 word ALL CAPS line shown above the picture for the whole video and on the thumbnail. It must be instantly clear to someone who knows nothing about the story: name the subject (who/where) plus the mystery, e.g. "9 HIKERS FLED THEIR TENT. WHY?". No vague teasers, no names the viewer doesn't know yet.

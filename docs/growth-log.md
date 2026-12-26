@@ -343,3 +343,30 @@ many videos about a murder case of today, so the Dublin title and hook must lead
 | Losers' Carnival, 1900 | Strand Magazine, Feb 1901, from p. 185, with photos (`sim_strand-magazine_1901-02_21_122`) | Small-town papers of Nov and Dec 1900 (`per_sharp-county-record_1900-11`, `per_lamar-register_1900-12`) | "Half a million bets" is the magazine's own estimate. Crop the racist wording out of the scan |
 | Cow beats horse, 1894 | Daily Texarkanian, 23 Oct 1894 (`per_daily-texarkanian_1894-10`) | Look for a Michigan paper before writing; if none, say it is one report | Edward White was a Black farmer: draw him with dignity, crop the wording of the time |
 | Cat race of Bisbee, 1923 | Coconino Sun, 20 July 1923, quoting the Bisbee Review (`per_coconino-sun-1898_1923-07`) | Los Angeles Times, 12 July 1923 (`sim_los-angeles-times_the-los-angeles-times_1923-07-12_42`) | One cat was called "Volstead, Jr.", a Prohibition joke that needs half a sentence |
+
+## 2026-12-25 (ideas for the weekly long video; the owner chooses)
+YouTube checked with `yt-stats.yml` and `topics="--long ..."` (Shorts, any length, and 4-20 min), plus a web search on youtube.com and tiktok.com.
+The first long video (Dijon 1951, style B, 24 Dec 18:00) had 5 views after 16 hours; the channel has 7 subscribers.
+| Idea | Same story on YouTube | Sources read so far | Take care |
+| --- | --- | --- | --- |
+| Election bets of 1900, up to a loser put in a coffin and buried | none found | Strand Magazine, Feb 1901, pp. 185-191 (photos); Daily Colonist, 18 Nov 1900, "Election Bets" (Sweeney, Rummey, Hansel) | Burial: also in the St. Louis Post-Dispatch, 11 Nov 1900, "Buried Alive With Bryan" (`per_st-louis-post-dispatch_1900-11-11_53_82`). Neither says earth was thrown on the coffin. The Strand calls the peanut bet "brand-new", but barrypopik.com cites one from Philadelphia in Nov 1892 |
+| Hermann Zeitung, the tailor who posted himself in a box, 1890-1893 | none found; other people who posted themselves (Reg Spiers) do have Shorts | worldsfairchicago1893.com, 3 Oct 2023, which lists the newspapers of the time | Reports disagree on dates and height; read the newspapers first |
+| Wheelbarrow men Potter and Federmeyer, 1878-1879 | 2 Shorts (4,771 views) and one podcast episode | ultrarunninghistory.com; Fort Wayne Sentinel, 21 June and 2 Aug 1879; National Police Gazette, 23 Aug 1879 | Federmeyer was accused of skipping part of the route |
+| Quail bet: one (or two) a day for 30 days, Walcott 1883 | none found (all matches are about farming or food) | Leslie's Weekly, 27 Jan 1883; Atlanta Constitution, Jan-Feb 1883 | The Atlanta text of 20 Feb is partly an advert for a stomach remedy |
+Already told, so dropped: Dornon on stilts (12), Lebaudy (19), Harden-Hickey (7), Chadron cowboy race (23), Dr Tanner's fast (9). Louis de Rougemont: 91 matches, many of them false.
+
+**He chose the election bets.** First weekly long video in the toon look: `assets/long/he-lost-an-election-bet-so-they-buried-him-alive`, for Sunday 27 Dec at
+15:00 once he says yes. For the Short of the same day (the Losers' Carnival is in the queue): tell the peanut, the organ or the eggs, not the end of the coffin
+story; say that the peanut bet was not new (Philadelphia, reported by the Frederick News, Maryland, 18 Nov 1892); reuse the 16:9 drawings.
+| Video | Improvement | Measure at 7 days |
+| --- | --- | --- |
+| LONG Election bets | E33: toon look in 16:9, 57 scenes, real photographs, coffin story opened in second one and closed at the end | average % viewed and views, against Dijon (5 views at 16 h) |
+| LONG + Short of the day | E34: related-video link from the Short | views of the long video that come from Shorts |
+
+## 2026-12-26 (titles, owner's request)
+He wants more click-worthy titles, above all for the long videos; he likes the cover that says only "HE LOST THE BET". Rule 18 in CLAUDE.md. The election bets video changes
+from "He Lost an Election Bet. So They Buried Him Alive." to "He Bet His Own Funeral": the bet was that the loser is buried alive and pays for the funeral (Strand).
+"The Loser Gets Buried Alive" was dropped: a fishing video already has almost that title.
+| Video | Experiment | Measure |
+| --- | --- | --- |
+| Long videos from 27 Dec | E35: title of at most 45 characters that does not repeat the cover | click-through rate in YouTube Studio at 7 days |

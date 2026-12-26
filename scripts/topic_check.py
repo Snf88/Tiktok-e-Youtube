@@ -10,6 +10,7 @@ story, the topic is not unique. TikTok has no free search API: docs/format.md sa
 
     python scripts/topic_check.py queue                # every topic in data/ideas_queue.txt
     python scripts/topic_check.py "Topic: angle" ...   # these topics (several can also be separated by |)
+    python scripts/topic_check.py "--long T: a | U: b"  # also videos of 4 to 20 minutes (303 units a topic)
     python scripts/topic_check.py --history            # our past topics next to the views they got
 
 Read-only and free: each topic costs 202 units of the YouTube API's 10,000 a day. A cloud session has no keys, so run
@@ -61,18 +62,27 @@ def verdict(count: int, views: int) -> str:
     return "UNIQUE" if count <= MAX_VIDEOS and views < MAX_VIEWS else "TOLD" if views < USED else "USED UP"
 
 
-def check(yt, topic: str, own: str) -> dict:
+def length(iso: str) -> str:
+    """'PT9M14S' -> '9:14'"""
+    h, m, s = (int(x or 0) for x in re.fullmatch(r"P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "PT0S").groups())
+    return f"{h * 60 + m}:{s:02d}"
+
+
+def check(yt, topic: str, own: str, long: bool = False) -> dict:
     vids, closest = {}, []
-    for q, only in ((subject(topic), {"videoDuration": "short"}), (angle(topic), {})):  # Shorts, then any length
+    searches = [(subject(topic), {"videoDuration": "short"}), (angle(topic), {})]  # Shorts, then any length
+    if long:  # weekly long video: also the videos of 4 to 20 minutes
+        searches.append((subject(topic), {"videoDuration": "medium"}))
+    for q, only in searches:
         if not q:
             continue
         found = yt.search().list(part="id", q=q, type="video", maxResults=50, **only).execute()["items"]
         ids = [i["id"]["videoId"] for i in found]
-        items = yt.videos().list(part="snippet,statistics", id=",".join(ids)).execute()["items"] if ids else []
+        items = yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids)).execute()["items"] if ids else []
         items = [v for v in items if v["snippet"]["channelId"] != own]
         vids.update({v["id"]: v for v in items})
         closest += items[:4]
-    row = lambda v: (int(v["statistics"].get("viewCount", 0)), v["snippet"]["title"])  # noqa: E731
+    row = lambda v: (int(v["statistics"].get("viewCount", 0)), f'[{length(v.get("contentDetails", {}).get("duration"))}] {v["snippet"]["title"]}')  # noqa: E731
     hits = {i: row(v) for i, v in vids.items()
             if matches(topic, v["snippet"]["title"] + " " + v["snippet"].get("description", ""))}
     near = {v["id"]: row(v) for v in closest if v["id"] not in hits}
@@ -82,7 +92,8 @@ def check(yt, topic: str, own: str) -> dict:
 
 def main(args: list[str]) -> int:
     from shorts.youtube import _service
-    past = {}
+    past, long = {}, any("--long" in a for a in args)
+    args = [a.replace("--long", "").strip() for a in args]
     if "--history" in args:
         rows = json.loads((ROOT / "data/history.json").read_text(encoding="utf-8"))
         past = {r["topic"]: r.get("views") for r in rows if r.get("youtube_id") and r.get("topic")}
@@ -95,7 +106,7 @@ def main(args: list[str]) -> int:
     own = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
     for t in topics:
         try:
-            r = check(yt, t, own)
+            r = check(yt, t, own, long)
         except Exception as e:
             print(f"ERROR | {subject(t)} | {str(e)[:160]}")
             continue

@@ -1,0 +1,318 @@
+{
+ "look": "toon",
+ "format": "long",
+ "slot": "LONG",
+ "day": "2026-12-27",
+ "locale": "en",
+ "title": "He Bet His Own Funeral",
+ "topic": "Freak election bets of 1900: the Losers' Carnival",
+ "scenes": [
+  {
+   "art": "coffin1",
+   "narration": "November 1900. A man is lying in a coffin. The lid is screwed down. And he is very much alive.",
+   "chapter": "The man in the coffin"
+  },
+  {
+   "art": "carry1",
+   "narration": "The men who screwed it down carry him up a hill, lower him into a grave, and go back to their club."
+  },
+  {
+   "art": "why",
+   "narration": "Why? Because he bet on the wrong president."
+  },
+  {
+   "art": "title",
+   "narration": "This is the story of half a million crazy bets, and of the losers who really paid them."
+  },
+  {
+   "art": "page",
+   "narration": "I found it in an old copy of the Strand, the London magazine that published Sherlock Holmes. February 1901, page 185.",
+   "chapter": "The bets of 1900",
+   "img": [
+    "title.jpg"
+   ]
+  },
+  {
+   "art": "pics",
+   "narration": "Seven pages of grown men making fools of themselves. With photographs.",
+   "img": [
+    "peanut.jpg",
+    "boots.jpg",
+    "clown.jpg",
+    "freak.jpg",
+    "paint.jpg"
+   ],
+   "pause": 0.5
+  },
+  {
+   "art": "duel",
+   "narration": "The election was President William McKinley against William Jennings Bryan."
+  },
+  {
+   "art": "dignity",
+   "narration": "And many of their supporters didn't bet money. They bet their dignity."
+  },
+  {
+   "art": "rule",
+   "narration": "The rule was simple. If your man lost, you did something ridiculous, in the middle of town."
+  },
+  {
+   "art": "result",
+   "narration": "On the sixth of November, McKinley won. Easily."
+  },
+  {
+   "art": "carnival",
+   "narration": "The next day, thousands of people lined the streets to watch the losers pay. The magazine called it the Losers' Carnival."
+  },
+  {
+   "art": "half",
+   "narration": "It guessed there were half a million of these bets. About one for every thirty voters.",
+   "pause": 0.6
+  },
+  {
+   "art": "barrow",
+   "narration": "The favourite was the wheelbarrow. The loser pushes the winner down the main street, at the busiest hour.",
+   "chapter": "The wheelbarrow"
+  },
+  {
+   "art": "barrowpic",
+   "narration": "Here is one of them. The sign says: I bet on Bryan. The man enjoying the ride did not.",
+   "img": [
+    "barrow.jpg"
+   ]
+  },
+  {
+   "art": "rochester",
+   "narration": "In Rochester, New York, the main street was full of them all day."
+  },
+  {
+   "art": "wagon",
+   "narration": "In Reading, Pennsylvania, Mister Willis pulled the winner for more than a mile, in a toy wagon. The winner weighed two hundred pounds."
+  },
+  {
+   "art": "horn",
+   "narration": "Women bet too. Anna Metz rode a whole mile through Columbus, Ohio, blowing a horn, so that nobody could miss it."
+  },
+  {
+   "art": "block",
+   "narration": "In Chicago, Ethel Elarton was pushed round the block four times. The crowd got so big that it stopped the traffic.",
+   "pause": 0.6
+  },
+  {
+   "art": "organ",
+   "narration": "In second place, the barrel organ. The loser turns the handle. The winner keeps the coins.",
+   "chapter": "The barrel organ"
+  },
+  {
+   "art": "organpic",
+   "narration": "This is a well-known Philadelphia businessman, the magazine says. It was kind enough not to print his name.",
+   "img": [
+    "organ.jpg"
+   ]
+  },
+  {
+   "art": "sweeney",
+   "narration": "Mister Sweeney had to play for four hours outside a dance hall, with a sign on the organ."
+  },
+  {
+   "art": "sign",
+   "narration": "It said: I am Sweeney the fool, who had no better sense than to bet on Bryan, and then go vote for him."
+  },
+  {
+   "art": "fisher",
+   "narration": "Joseph Fisher carried his organ for eight hours, into banks and office buildings. They kept pushing him out.",
+   "pause": 0.6
+  },
+  {
+   "art": "peanut",
+   "narration": "Then there was the peanut. You get one peanut, one toothpick and one hill. Roll it to the top. No fingers.",
+   "chapter": "The peanut and the toothpick"
+  },
+  {
+   "art": "peanutpic",
+   "narration": "And yes, somebody took a photograph.",
+   "img": [
+    "peanut.jpg"
+   ]
+  },
+  {
+   "art": "rummey",
+   "narration": "George Rummey, a Philadelphia councilman, started up the hill laughing, with a crowd behind him. After half a block, his back began to hurt."
+  },
+  {
+   "art": "top",
+   "narration": "He reached the top that afternoon, a sad and exhausted man."
+  },
+  {
+   "art": "kirk",
+   "narration": "In Pittsburgh, Edward Kirk rolled his for fifteen hundred feet, while people shouted at him from all sides."
+  },
+  {
+   "art": "wrong",
+   "narration": "But here the magazine got something wrong. It says the peanut bet was brand new."
+  },
+  {
+   "art": "wrong2",
+   "narration": "It wasn't. A Maryland newspaper reported one in 1892, eight years earlier, in the same city.",
+   "pause": 0.6
+  },
+  {
+   "art": "clown",
+   "narration": "Some losers had it worse. A publisher in Rochester ran his office for two days dressed as a clown.",
+   "chapter": "Clowns, eggs and cod liver oil",
+   "img": [
+    "clown.jpg"
+   ]
+  },
+  {
+   "art": "painter",
+   "narration": "In Jacksonville, a man in a silk hat had to paint the winner's name on walls all over the city, from morning until nightfall.",
+   "img": [
+    "paint.jpg"
+   ]
+  },
+  {
+   "art": "coach",
+   "narration": "In Saint Paul, John Hamilton bet against his own coachman, and lost. So the coachman took the seat, and the boss pulled the carriage.",
+   "img": [
+    "coach.jpg"
+   ]
+  },
+  {
+   "art": "eggs",
+   "narration": "In Albany, Michael Burns stood still as a target for twenty-four dozen eggs. That's two hundred and eighty-eight eggs."
+  },
+  {
+   "art": "loaf",
+   "narration": "Michael Hannan carried a loaf of bread fourteen feet long, behind a brass band."
+  },
+  {
+   "art": "portrait",
+   "narration": "An artist in Cincinnati had to paint a portrait of the man he bet against, and deliver it to him in Washington.",
+   "img": [
+    "portrait.jpg"
+   ]
+  },
+  {
+   "art": "oil",
+   "narration": "A clerk in Baltimore had to drink a quart of cod liver oil."
+  },
+  {
+   "art": "tramp",
+   "narration": "And a stockbroker had to live as a tramp for two days. The magazine says this is him, asleep in a public square.",
+   "img": [
+    "tramp.jpg"
+   ]
+  },
+  {
+   "art": "bar",
+   "narration": "Maybe the most expensive one was in Chicago. A politician had to pay for everything an entertainer could drink in two weeks. He expected a bill of two thousand dollars."
+  },
+  {
+   "art": "beard",
+   "narration": "And one man was saved. Robert Green had bet his beard, forty years in the making. His rival had only bet a moustache."
+  },
+  {
+   "art": "beard2",
+   "narration": "They called it off. Not fair.",
+   "pause": 0.7
+  },
+  {
+   "art": "dark",
+   "narration": "But it wasn't all funny.",
+   "chapter": "When it stopped being funny",
+   "pause": 0.5
+  },
+  {
+   "art": "hop",
+   "narration": "Tucker Vanleer hopped across a trestle bridge on one foot, thirty feet above a river. One slip could have killed him."
+  },
+  {
+   "art": "swim",
+   "narration": "Isaac Brown tried to swim a freezing river. He almost drowned, and caught pneumonia. When the magazine went to print, he was between life and death. It doesn't say if he lived.",
+   "pause": 0.6
+  },
+  {
+   "art": "gibbons",
+   "narration": "And Austin Gibbons had promised a four-mile ride in a wheelbarrow. A month before the vote, an explosion took both his hands."
+  },
+  {
+   "art": "hooks",
+   "narration": "His friend wanted to cancel the bet. Gibbons said no. He got hooks, strapped them to his shoulders, and pushed him all four miles.",
+   "pause": 0.8
+  },
+  {
+   "art": "rivals",
+   "narration": "Which brings us back to the coffin. George Williams was for Bryan. Henry Rudolph was for McKinley. And neither of them would let it go.",
+   "chapter": "Buried alive"
+  },
+  {
+   "art": "deal",
+   "narration": "So they made a deal. The loser gets buried alive, and pays for the funeral.",
+   "img": [
+    "gruesome.jpg"
+   ]
+  },
+  {
+   "art": "club",
+   "narration": "Williams lost. Four days after the vote, he walked into his rivals' club in Philadelphia. There was black cloth on the door, and a coffin in the parlour."
+  },
+  {
+   "art": "screw",
+   "narration": "He got in. They put on the lid, and screwed it down."
+  },
+  {
+   "art": "hillwalk",
+   "narration": "They carried him up Buckeye Hill, to a grove of trees, where a grave was already waiting."
+  },
+  {
+   "art": "lower",
+   "narration": "They lowered him in. Then they went back to the club, and left him there.",
+   "pause": 0.7
+  },
+  {
+   "art": "coffin2",
+   "narration": "Neither report says they threw earth on top. But the lid was screwed tight, and he could hardly breathe."
+  },
+  {
+   "art": "push",
+   "narration": "He pushed. Nothing. He pushed again. And after several tries, the lid gave way."
+  },
+  {
+   "art": "feast",
+   "narration": "He climbed out, hurried back to the club, and they all sat down to eat. Guess who paid.",
+   "pause": 0.6
+  },
+  {
+   "art": "proof",
+   "narration": "It sounds invented. But two reports tell the same story: the magazine, and a Saint Louis newspaper, printed five days after the vote.",
+   "chapter": "Is it true?",
+   "img": [
+    "gruesome.jpg",
+    "burial.jpg"
+   ]
+  },
+  {
+   "art": "end",
+   "narration": "So, imagine you won the bet. What would you make the loser do? Tell me in the comments. And see you next Sunday."
+  }
+ ],
+ "description": "In November 1900, Americans bet something stranger than money on the election: their dignity. Losers pushed winners in wheelbarrows, rolled peanuts uphill with a toothpick, dressed as clowns, and one of them was screwed into a coffin and lowered into a grave.\n\nSources: \"Election Bets in America\" by E. Leslie Gilliams, The Strand Magazine, February 1901, pages 185-191 (all the photographs are from there). \"Buried Alive With Bryan\", St. Louis Post-Dispatch, 11 November 1900. \"Election Bets\", Daily Colonist, 18 November 1900. The half million bets is the magazine's own estimate. The peanut bet was not new in 1900: the Frederick News (Maryland) reported one in Philadelphia on 18 November 1892.\n\nThe drawings are ours. The voice is computer-generated.",
+ "tags": [
+  "history",
+  "weird history",
+  "1900",
+  "election",
+  "strange bets",
+  "forgotten history",
+  "buried alive",
+  "victorian",
+  "true story",
+  "animated history"
+ ],
+ "hashtags": [
+  "#history",
+  "#weirdhistory",
+  "#truestory"
+ ]
+}

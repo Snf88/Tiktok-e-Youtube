@@ -109,6 +109,23 @@ looks:
       margin_v: 350
     thumbnail: {font: AbrilFatface-Regular.ttf, colour: [246, 185, 59], ink: [36, 20, 28], brightness: 1.0, shade: 120, already_lifted: true}
 
+# The weekly long video (shorts/longform.py), laid over the settings and the look above.
+long:
+  video:
+    width: 1920
+    height: 1080
+    image_height: 1080
+    fps: 24
+    scene_gap: 0.35
+    music_dir: assets/music-lib
+    music_volume: 0.45           # below the Shorts' 0.71: it plays under the voice for minutes
+    music_duck: true
+    sfx_volume: 0
+    # one after the other; referencia-simao.mp3 stays out: its licence is unknown and a claim on a long video costs more
+    music_tracks: [electro-swing.mp3, nonstop.mp3, shine-blitz.mp3, kick-shock.mp3]
+  voice: {engine: edge, name: en-US-BrianMultilingualNeural, rate: "+6%", pitch: "+0Hz"}
+  subtitles: {size: 78, words_per_chunk: 6, max_chars: 34, outline: 8, margin_v: 34}
+
 llm:
   # Free tier of the Gemini API. Models are tried in order until one answers.
   models: ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"]

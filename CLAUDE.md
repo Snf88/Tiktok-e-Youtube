@@ -18,6 +18,7 @@ Code, comments and commit messages are in English.
 | Images | `shorts/images.py`: Cloudflare Workers AI, then Pexels, Pollinations and a placeholder. |
 | Style B (chosen 13 Dec 2026) | `shorts/flat.py` renders hand-made flat 2D vector scenes (`assets/flat/<video-slug>/scene_NN.html`, `thumb.html`, `script.json`) with shared pieces in `assets/flat/lib.js` (people, poses, labels, counters, props). The daily run uses a ready folder when its `script.json` topic equals the next queued idea; `previewed: true` means the owner already got it, so publish day sends only a reminder and the TikTok caption. Preview a folder: `daily-video` with `mode=review`, `revise_run=assets/flat/<slug>`. |
 | Toon look (all videos from 26 Dec 2026) | `assets/toon/lib.js` (explorer, people, animals, places), one `art.js` per story shared by the English and pt-BR folders, `looks.toon` in `config.yaml`, `scripts/preview_toon.py`. How to make a day: `docs/format.md`. |
+| Weekly long video (16:9, Sundays 15:00 Lisbon) | `shorts/longform.py`, `long-video.yml`, `assets/long/<slug>/`, `config.yaml` `long`. How to make one: `docs/format.md`. |
 | Animation | `shorts/animate.py`: 2.5D parallax (subject cut-out, inpainted background, dust, light). `shorts/render.py`: ffmpeg assembly, captions and music. `shorts/media.py`: ffmpeg helpers. |
 | Captions | `shorts/subtitles.py`: ASS captions with word highlight, title band and brand. |
 | Thumbnail | `shorts/thumbnail.py`. |
@@ -82,6 +83,12 @@ Code, comments and commit messages are in English.
     over any older text that says style B, 6 scenes, one shared `scene_NN.html` per scene or a fixed `music_file`, the daily task's prompt included.
     **Before writing the videos of a day**, look for folders whose `script.json` already has that `day` and slot, and for the release `dia-<day>`:
     if they are there, do not write or send them again, only finish what is missing (for example the copy to the owner's PC).
+17. **One long YouTube video per week (owner, 25 December 2026),** for consistency: Sundays at 15:00 Lisbon, on a subject he picked and that almost nobody covers. Steps in
+    `docs/format.md`. The Losers' Carnival (`assets/long/he-lost-an-election-bet-so-they-buried-him-alive`) is the first; a Short on the same subject reuses its `art.js` drawings and facts.
+18. **Click-worthy titles (owner, 26 December 2026),** above all for the long YouTube videos: short, one strong idea, and something left unsaid. His example is the
+    cover that says only "HE LOST THE BET". At most 45 characters for a long video (Shorts: 50), no year, place or explanation in the title (they go in the description),
+    and the title never repeats the cover: the two together make the question. Rule 8 still holds: the promise must be true and the video must pay it off.
+    Check that no other video has the same title. Example: cover "HE LOST THE BET", title "He Bet His Own Funeral".
 
 ## Channel facts
 
