@@ -66,7 +66,7 @@
     },
     {
       "art": "photo",
-      "narration": "A foto é real. Saiu numa revista de Londres, em 1901.",
+      "narration": "A foto é real. Saiu numa revista de Londres, em 1901. Repare no palito!",
       "image_prompt": "toon look",
       "img": [
         "peanut.jpg"
@@ -79,17 +79,17 @@
     },
     {
       "art": "rules",
-      "narration": "O castigo da moda: um amendoim, um palito de dente e uma ladeira. Sem usar os dedos!",
+      "narration": "O castigo da moda: um amendoim, um palito de dente e uma ladeira. Sem usar os dedos! E o palito tinha só cinco centímetros.",
       "image_prompt": "toon look"
     },
     {
       "art": "rummey",
-      "narration": "George Rummey, vereador da Filadélfia, começou rindo. Meio quarteirão depois, as costas começaram a doer.",
+      "narration": "George Rummey, vereador da Filadélfia, começou rindo, com uma multidão atrás. Meio quarteirão depois, as costas começaram a doer.",
       "image_prompt": "toon look"
     },
     {
       "art": "top",
-      "narration": "Ele chegou lá em cima triste e exausto.",
+      "narration": "Ele chegou lá em cima à tarde, triste e exausto.",
       "image_prompt": "toon look"
     },
     {
@@ -109,7 +109,7 @@
     },
     {
       "art": "proof",
-      "narration": "Está na página 187. E você, toparia essa aposta?",
+      "narration": "Está tudo na página 187 da revista. E você, toparia essa aposta?",
       "image_prompt": "toon look",
       "img": [
         "peanut.jpg"
