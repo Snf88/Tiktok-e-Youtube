@@ -1,15 +1,22 @@
-"""Rhythm test video: the explorer plays an original tune with hands and feet, the viewer follows.
+"""Rhythm test videos: the explorer plays the beat with hands and feet, the viewer follows.
 
     python samples/rhythm/make.py still 1.0 6.2 ...   # contact sheet of those seconds -> /tmp/rhythm/sheet.jpg
     python samples/rhythm/make.py video out.mp4        # about 2 minutes on 4 CPUs
+    SONG=hurricane python samples/rhythm/make.py ...   # English video timed to a real song (see below)
+    SONG=hurricane SONG_FILE=song.mp3 python ...       # the same with the recording mixed in, from a file the owner supplies
 
-The music is our own (written below, played with the FluidR3 soundfont, MIT). It is NOT "Pedra Filosofal": that song and
+SONG=hurricane follows "Flower In A Hurricane" (Justice ft. Tame Impala, SZA, King Gizzard & the Lizard Wizard). Only its timing was measured, by
+playing the official YouTube video (id 5dPwBWvmcbQ, 224.9 s): 126 BPM, the beat drops at 47.79 s and a new part starts at 64.93 s. The file
+has our own drums only; the recording is never downloaded. Second 0 of the video = second 45.885 of the song.
+
+The music of the default video is our own (written below, played with the FluidR3 soundfont, MIT). It is NOT "Pedra Filosofal": that song and
 its recording are protected, so the sample only borrows the idea of the title. Needs fluidsynth, fluid-soundfont-gm, pretty_midi.
 """
 from __future__ import annotations
 
 import io
 import json
+import os
 import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -22,7 +29,9 @@ from shorts.motion import _browser  # noqa: E402
 
 HERE, TMP, FPS = Path(__file__).parent, Path("/tmp/rhythm"), 30
 SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
-BPM = 100
+SONG = os.environ.get("SONG", "")
+SONG_AT = 47.79 - 4 * 60 / 126   # the count-in bar before the drop
+BPM = 126 if SONG else 100
 B = 60 / BPM
 LH, RH, LF, RF = range(4)
 
@@ -37,6 +46,11 @@ L3 = [[(0, LF), (.5, RH), (1, RF), (1.5, LH), (2, LF), (2.5, RH), (3, RF), (3.5,
       [(0, LF), (.5, RF), (1, LH), (1.5, RH), (2, LF), (2.5, RF), (3, LH), (3.25, RH), (3.5, LH), (3.75, RH)],
       [(0, LF), (0, RH), (.5, LH), (1, RF), (1.5, RH), (2, LF), (2, LH), (2.5, RH), (3, RF), (3.5, LH)],
       [(0, LF), (.5, RF), (1, LF), (1.5, RF), (2, LH), (2.25, RH), (2.5, LH), (2.75, RH), (3, LF), (3.5, RF)]]
+if SONG:   # 4 + 5 + 8 bars, so that level 3 opens with the song's new part; a bar is 1.9 s, so nothing is faster than eighth notes
+    L2 = [L2[0], L2[1], L2[2], L2[0], L2[3]]
+    L3 = [L3[0], L3[1], [(0, LF), (.5, RF), (1, LH), (1.5, RH), (2, LF), (2.5, RF), (3, LH), (3.5, RH)], L3[2], L3[4],
+          [(0, LF), (.5, RF), (1, LF), (1.5, RF), (2, LH), (2.5, RH), (3, LH), (3.5, RH)], L3[2],
+          [(0, LF), (0, RF), (.5, LH), (1, RH), (1.5, LF), (2, RF), (2.5, LH), (3, LH), (3, RH), (3.5, LF), (3.5, RF)]]
 BARS = [[]] + L1 + L2 + L3
 FINAL = 4 * len(BARS) * B
 NOTES = sorted([[round((4 * i + b) * B, 4), limb] for i, bar in enumerate(BARS) for b, limb in bar]
@@ -53,6 +67,39 @@ LEVELS = [{"a": 0, "b": 4 * B, "bg": 0, "name": "", "sub": ""},
           {"a": 4 * B, "b": _t(b), "bg": 0, "name": "Nível 1", "sub": "só os pés"},
           {"a": _t(b), "b": _t(c), "bg": 1, "name": "Nível 2", "sub": "pés e mãos"},
           {"a": _t(c), "b": END, "bg": 2, "name": "Nível 3", "sub": "boa sorte!"}]
+
+if SONG:
+    for lv, (name, sub) in zip(LEVELS[1:], (("Level 1", "feet only"), ("Level 2", "feet + hands"), ("Level 3", "good luck!"))):
+        lv.update(name=name, sub=sub)
+
+
+def drums(out: Path) -> Path:
+    """The hits of the video plus a light hi-hat: it stays in time under the real song and has no notes to clash with it."""
+    import pretty_midi as pm
+    mid, kit = pm.PrettyMIDI(initial_tempo=BPM), pm.Instrument(0, is_drum=True)
+
+    def n(pitch, t, vel):
+        kit.notes.append(pm.Note(int(vel), pitch, t, t + .1))
+    for q in range(4):
+        n(37, q * B, 112)
+    for e in range(8, round(FINAL / B * 2)):
+        n(46 if e % 8 == 7 else 42, e * B / 2, 58 if e % 2 else 42)
+    n(49, 4 * B, 84)
+    n(49, FINAL, 100)
+    for t, limb in NOTES:
+        for p, v in {LF: [(36, 122), (41, 70)], RF: [(36, 112), (45, 84)], LH: [(39, 112), (62, 90)], RH: [(38, 104), (39, 84)]}[limb]:
+            n(p, t, v)
+    mid.instruments = [kit]
+    mid.write(str(TMP / "tune.mid"))
+    subprocess.run(["fluidsynth", "-ni", "-q", "-g", "0.7", "-r", "44100", "-F", str(TMP / "tune.wav"), SF2, str(TMP / "tune.mid")], check=True)
+    fade, song = f"afade=t=out:st={TOTAL - 1.1}:d=1.1", os.environ.get("SONG_FILE")
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(TMP / "tune.wav")]
+    if song:
+        cmd += ["-ss", str(SONG_AT), "-i", song, "-filter_complex", f"[0]volume=.45[a];[1]volume=.9[b];[a][b]amix=2:normalize=0,loudnorm=I=-14:TP=-1.5,{fade}"]
+    else:
+        cmd += ["-af", f"loudnorm=I=-16:TP=-1.5,{fade}"]
+    subprocess.run([*cmd, "-t", str(TOTAL), "-ar", "44100", str(out)], check=True)
+    return out
 
 
 def music(out: Path) -> Path:
@@ -116,9 +163,10 @@ def _open(p):
     br = _browser(p)
     pg = br.new_page(viewport={"width": 1080, "height": 1920})
     pg.on("pageerror", lambda e: print("page:", e, flush=True))
-    html = _toon_page(Toon(folder=HERE, art="game", locale="pt", brand=""), 1080, 1920)
+    html = _toon_page(Toon(folder=HERE, art="game", locale="en" if SONG else "pt", brand=""), 1080, 1920)
     consts = "".join(f"const {k}={json.dumps(v)};" for k, v in {
-        "NOTES": NOTES, "LEVELS": LEVELS, "BEAT": B, "END": END, "BADGE": "SEMANA DA MÚSICA PORTUGUESA"}.items())
+        "NOTES": NOTES, "LEVELS": LEVELS, "BEAT": B, "END": END, "BADGE": "FLOWER IN A HURRICANE" if SONG else "SEMANA DA MÚSICA PORTUGUESA",
+        "THEME": "flower" if SONG else "stone"}.items())
     pg.set_content(html.replace("<script>", "<script>" + consts, 1))
     pg.evaluate("document.fonts.ready")
     pg.wait_for_timeout(200)
@@ -146,7 +194,7 @@ def video(out: Path) -> None:
     with ProcessPoolExecutor(w) as ex:
         parts = list(ex.map(_part, [(n * i // w, n * (i + 1) // w, str(TMP / f"p{i}.mp4")) for i in range(w)]))
     (TMP / "list.txt").write_text("".join(f"file '{p}'\n" for p in parts))
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(TMP / "list.txt"), "-i", str(music(TMP / "tune-n.wav")),
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(TMP / "list.txt"), "-i", str((drums if SONG else music)(TMP / "tune-n.wav")),
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
     print(out, round(TOTAL, 1), "s")
 
