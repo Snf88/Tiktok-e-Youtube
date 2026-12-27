@@ -1,0 +1,75 @@
+{
+  "slot": "YT1",
+  "look": "toon",
+  "day": "2026-12-28",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The parrot witness of Dublin, January 1845: in court a lost parrot kissed its owner, then bit the lip of a boy who tried the same",
+  "title": "The Parrot Who Testified With a Kiss",
+  "description": "Dublin, January 1845. Mr. Davis said the parrot was his. Mr. Moore had bought it. So Davis called the bird as his main witness: it kissed him, bit the lip of a boy who tried the same, barked like a dog and mewed like a cat. The magistrate gave it back to Davis.\n\nSources: \"A Parrot Examined as a Witness\", Illustrated London News, 11 January 1845, page 23 (the page in the video is the real one); The Mirror, 4 January 1845; The Spectator, 11 January 1845. Davis said in court that he did not think Moore had stolen the bird. The drawings are ours.",
+  "tags": [
+    "parrot",
+    "dublin",
+    "1845",
+    "weird history",
+    "court",
+    "history facts"
+  ],
+  "hook_text": "THEN HE BIT A BOY",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Parrot",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E38: dialogue comedy (questions and animal sounds) instead of a race; opens on the bite. Should move: average % viewed, shares.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "bite",
+      "narration": "This parrot bit a boy in court. That was evidence.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "This is the real newspaper, from January 1845.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "claim",
+      "narration": "Dublin. Davis lost this parrot. Moore bought him. Both wanted him.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "call",
+      "narration": "So Davis called his star witness: the parrot.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "kiss",
+      "narration": "Give me a kiss, he said. And the bird kissed him.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "dare",
+      "narration": "A boy said he'd kiss anybody, and leaned in. The parrot took him by the lip.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "pets",
+      "narration": "What does the dog say? Bow, wow, wow! And the cat? Meow!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "Case closed. Davis took his parrot home. Would your pet pick you?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

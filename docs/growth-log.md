@@ -386,3 +386,18 @@ from "He Lost an Election Bet. So They Buried Him Alive." to "He Bet His Own Fun
 | Video | Experiment | Measure |
 | --- | --- | --- |
 | Long videos from 27 Dec | E35: title of at most 45 characters that does not repeat the cover | click-through rate in YouTube Studio at 7 days |
+
+## 2026-12-27 (daily run: videos for 28 Dec)
+**Health:** both posting runs of 26 Dec and the long video of 27 Dec are green; no new owner notes.
+**Tomorrow (28 Dec):** YT1 and TT1 (#15) the parrot witness of Dublin, 1845; YT2 and TT2 (#16) the cat race of Bisbee, 1923.
+**Rivals (yt-stats.yml, 27 Dec):** both `UNIQUE`, 0 videos. Web search on tiktok.com in English and Portuguese: found none (only the modern murder case for "parrot witness").
+**Sources:** parrot: Illustrated London News, 11 Jan 1845, p. 23 (page shown); The Mirror, 4 Jan 1845 (Moore bought it in July); The Spectator, 11 Jan 1845 (he lost his money).
+Cats: Coconino Sun, 20 July 1923, p. 6 (page shown), quoting the Bisbee Review; Los Angeles Times, 12 July 1923. 60 miles an hour = 97 km/h; 75 yards = 69 m; 10 feet = 3 m.
+**Scans:** the owner allowed `ia601909.us.archive.org` and `ia600509.us.archive.org`.
+**New in `lib.js`:** `parrot` (stretches its neck, talks, bites), `cat` (sit, run, flat; wire harness, bow), `tune` (music notes). In the parrot `art.js`: court room, bird cage with cloth, Dublin street.
+**Queue:** one story left (the cow of New Richmond), so the next run has to look for new ones in old pages.
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| YT1 Parrot | E38: dialogue comedy with animal sounds instead of a race, opening on the bite | average % viewed, shares |
+| YT2 Cats | E39: a race where nobody runs, and "the runner or the one who swears?" | comments, viewed vs swiped |
+| TT1 (#15), TT2 (#16) | E24 continues: opening rule in TT1, old opening in TT2 | retention at 0:03 and views |

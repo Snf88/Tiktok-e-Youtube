@@ -1,0 +1,75 @@
+{
+  "slot": "YT2",
+  "look": "toon",
+  "day": "2026-12-28",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The cat race of Bisbee, Arizona, July 1923: five cats in wire harness, 75 yards to run, and none got more than 10 feet from the start",
+  "title": "5 Cats Entered a Race. None Finished.",
+  "description": "July 1923, Bisbee, Arizona. Five cats in wire harness, a 75-yard course and a crowd that had never seen a cat race. Not one cat got more than 10 feet from the start. One ran back. Another got tangled in his harness and swore at his owner \"in cat language\".\n\nSources: \"Cat Race Is Farce When Entries Become Excited\", Bisbee Review, reprinted in the Coconino Sun, 20 July 1923, page 6 (the column in the video is the real one); Los Angeles Times, 12 July 1923. The drawings are ours.",
+  "tags": [
+    "cats",
+    "cat race",
+    "bisbee",
+    "arizona",
+    "weird history",
+    "1923"
+  ],
+  "hook_text": "READY, SET... MEOW",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Cats",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E39: cats, and a race where nobody runs (anti-climax); question 'runner or swearer?'. Should move: comments, viewed vs swiped.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "race",
+      "narration": "Five cats entered a race. Nobody is running.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "This is the real report, from July 1923.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "town",
+      "narration": "Bisbee, Arizona. A whole crowd came to see its first cat race.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "track",
+      "narration": "Seventy-five yards. Five cats, in wire harness. In training, they were brilliant.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "go",
+      "narration": "Ready, set, go! Not one got past ten feet.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "back",
+      "narration": "One cat turned around, and ran back to the start.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "cuss",
+      "narration": "Another got tangled up, and cursed his owner, in cat language.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "The headline said it: farce. So, which one is your cat? The runner, or the one who swears?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2026-12-28",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT2",
+  "order": 16,
+  "source": "assets/flat/5-cats-entered-a-race-none-finished",
+  "topic": "[pt-BR] The cat race of Bisbee, 1923 (long TikTok episode)",
+  "title": "5 gatos numa corrida. Nenhum chegou.",
+  "description": "Bisbee, Arizona, julho de 1923: cinco gatos, uma pista de 75 jardas (uns 70 metros) e nenhum passou dos três metros. Fontes: Bisbee Review, no Coconino Sun de 20 de julho de 1923, página 6 (a coluna do vídeo é a verdadeira); Los Angeles Times, 12 de julho de 1923.",
+  "tags": [
+    "gatos",
+    "corrida de gatos",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "PREPARAR... MIAU!",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #16: 5 gatos numa corrida, nenhum chegou 🐱\nO jornal é real, de 1923. O seu gato é o que foge ou o que xinga? 👇\n\n#historia #historiasabsurdas #gatos #gatosengracados #curiosidades",
+  "experiment": "Control for E24: old opening (title read aloud, then the background).",
+  "scenes": [
+    {
+      "art": "race",
+      "narration": "Cinco gatos entraram numa corrida, e nenhum chegou ao fim.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Este é o jornal de verdade, de julho de 1923.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "town",
+      "narration": "Foi em Bisbee, no Arizona, nos Estados Unidos. Uma multidão foi ver a primeira corrida de gatos da vida dela.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "track",
+      "narration": "A pista tinha quase setenta metros, e cada gato ia preso a um arreio de arame.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "train",
+      "narration": "Nos treinos, eles tinham sido maravilhosos. O jornal achava que qualquer um faria a pista em sete segundos!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "go",
+      "narration": "Preparar, apontar, já! E nenhum gato passou dos três metros.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "meow",
+      "narration": "Com tanta gente olhando, eles travaram de medo. Só a garganta funcionava! O jornal brincou: se as pernas corressem como os miados, eles iriam a quase cem por hora.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "back",
+      "narration": "Um deles se chamava Volstead Júnior, igual ao político da Lei Seca. Ele até correu. Só que de volta para a largada!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "cuss",
+      "narration": "Outro, o Alvo de Sapato, se enrolou no arreio e gastou as forças xingando o dono, em língua de gato.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "ladies",
+      "narration": "Segundo o jornal, as gatas ficaram chocadas!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "A manchete chamou tudo de farsa, e o povo saiu decepcionado. E o seu gato, é o que foge ou o que xinga?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

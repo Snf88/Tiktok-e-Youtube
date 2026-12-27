@@ -1,0 +1,123 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2026-12-28",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT1",
+  "order": 15,
+  "source": "assets/flat/the-parrot-who-testified-with-a-kiss",
+  "topic": "[pt-BR] The parrot witness of Dublin, 1845 (long TikTok episode)",
+  "title": "O papagaio que testemunhou com um beijo",
+  "description": "Dublin, janeiro de 1845: dois homens brigavam pelo mesmo papagaio, e a testemunha principal foi o próprio bicho. Fontes: Illustrated London News, 11 de janeiro de 1845, página 23 (a página do vídeo é a verdadeira); The Mirror, 4 de janeiro de 1845; The Spectator, 11 de janeiro de 1845.",
+  "tags": [
+    "papagaio",
+    "dublin",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "E MORDEU O OUTRO",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #15: o papagaio que testemunhou com um beijo 🦜\nA página do jornal é real, de 1845. O seu bicho escolheria você? 👇\n\n#historia #historiasabsurdas #papagaio #animais #curiosidades",
+  "experiment": "E24 (TikTok opening rule). TT2 of the same day has the old opening as control.",
+  "scenes": [
+    {
+      "art": "bite",
+      "narration": "Ele pediu um beijo e quase perdeu o lábio!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "judge",
+      "narration": "E o juiz vai decidir o caso por causa desse bicho. Será que dá para confiar num papagaio?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Parece piada, mas saiu neste jornal de Londres, em 1845.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "claim",
+      "narration": "Em Dublin, na Irlanda, dois homens brigavam pelo mesmo papagaio. O senhor Davis tinha perdido o dele em abril. O senhor Moore tinha comprado um em julho.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "call",
+      "narration": "Davis disse: tragam o papagaio, ele é a minha principal testemunha! E todo mundo caiu na risada.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "whistle",
+      "narration": "A gaiola entrou coberta com um pano. E, antes de qualquer pergunta, o papagaio começou a assobiar uma música!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "kiss",
+      "narration": "Davis chegou perto e pediu: me dá um beijo, meu velho. O bicho esticou o pescoço e beijou o dono.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "dare",
+      "narration": "Um rapaz disse que ele faria isso com qualquer um. Pediu um beijo também, e o papagaio agarrou o lábio dele!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "nobody",
+      "narration": "Alguém mais quer tentar? Perguntou Davis. Ninguém quis, claro.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "pets",
+      "narration": "Aí veio a última prova. O que o cachorro diz? Au, au, au! E o gato? Miau!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "verdict",
+      "narration": "O juiz não precisou de mais nada: o papagaio era do Davis. E Moore ficou sem o bicho e sem o dinheiro.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "O papagaio foi embora assobiando. E o seu bicho, escolheria você?",
+      "image_prompt": "toon look"
+    }
+  ]
+}
