@@ -31,6 +31,7 @@ from shorts.flat import Toon, _toon_page  # noqa: E402
 from shorts.motion import _browser  # noqa: E402
 
 HERE, TMP, FPS, SR = Path(__file__).parent, Path("/tmp/rhythm-boss"), 30, 44100
+ARTS = [HERE / "art.js"]   # drawings loaded after samples/rhythm/art.js, in order (samples/rhythm-jungle adds its own)
 SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
 LF, RF = 2, 3
 LEAD_S = 2.0     # seconds a note travels
@@ -286,7 +287,7 @@ def _open(p, art: str = "game"):
     consts = "".join(f"const {k}={json.dumps(v)};" for k, v in {
         "NOTES": NOTES, "LEVELS": LEVELS, "BEATS": BEATS, "BEAT": 60 / 118, "END": END, "LEAD_S": LEAD_S, "BADGE": ""}.items())
     head, tail = html.rsplit("</script>", 1)
-    pg.set_content(head.replace("<script>", "<script>" + consts, 1) + "\n" + (HERE / "art.js").read_text(encoding="utf-8") + "</script>" + tail)
+    pg.set_content(head.replace("<script>", "<script>" + consts, 1) + "\n" + "\n".join(a.read_text(encoding="utf-8") for a in ARTS) + "</script>" + tail)
     pg.evaluate("document.fonts.ready")
     pg.wait_for_timeout(200)
     return br, pg
