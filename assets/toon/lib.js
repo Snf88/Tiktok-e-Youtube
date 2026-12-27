@@ -138,6 +138,37 @@ const bunting=(y,t)=>`<path d="M-20 ${y} Q270 ${y+90} 540 ${y+10} Q810 ${y+90} 1
 const DAY=()=>sky('#4FA3DC','#9BD6EE','#FFE9B0');
 const NIGHT=t=>sky('#141B4A','#3A2F78','#8A4F8A')+Array.from({length:50},(_,j)=>`<circle cx="${(j*197)%1150-20}" cy="${(j*89)%900+60}" r="${2+j%3}" fill="#fff" opacity="${.4+.6*Math.abs(S(t*1.5+j))}"/>`).join('');
 
+// ---- parrot facing right, feet at (0, 0), about 330 tall; hx, hy = how far the head stretches out, open = beak 0..1,
+//      mood 'ok' | 'happy' | 'angry', puff (raised feathers), flap. The tip of the beak is at PTIP(o).
+const PTIP=(o={})=>[146+(o.hx||0),-202+(o.hy||0)];
+function parrot(t,o={}){const hx=34+(o.hx||0),hy=-238+(o.hy||0)+(o.hx?0:4*S(t*3)),op=o.open||0,m=o.mood||'ok',f=o.flap?S(t*22):0,c='#46B05F',b=blink(t,o.p||0);
+ return `${P('M-58 -70 C-90 20 -100 90 -116 170 L-78 148 L-58 182 C-40 100 -20 30 4 -20 Z','#2F7FB8',9)}${P('M-70 -150 C-92 -40 -44 24 12 22 C70 18 94 -60 78 -130 C70 -182 -50 -210 -70 -150 Z',c)}
+ ${P(`M-64 -130 C-62 -200 ${hx-72} ${hy+20} ${hx-60} ${hy-4} L${hx+48} ${hy+44} C${hx+40} ${hy+84} 92 -180 80 -118`,c)}<path d="M-50 -136 Q10 -100 70 -124 L60 -90 Q10 -60 -50 -96 Z" fill="${c}"/><path d="M10 -120 C60 -120 70 -40 24 4 C70 -10 86 -70 72 -120 Z" fill="#F6D04D" opacity=".85"/>
+ ${o.puff?[-70,-40,-10,20].map((a,i)=>g(hx-46+i*6,hy-30+i*36,1,a-60,P('M-14 0 L0 -52 L14 0 Z',c,7))).join(''):''}${E(hx,hy,76,70,c)}${P(`M${hx-20} ${hy-66} Q${hx+20} ${hy-84} ${hx+56} ${hy-46} Q${hx+62} ${hy-20} ${hx+48} ${hy-22} Q${hx+10} ${hy-54} ${hx-20} ${hy-66} Z`,'#F6D04D',6)}
+ ${P(`M${hx+40} ${hy+16} Q${hx+80} ${hy+20} ${hx+88} ${hy+34+46*op} Q${hx+60} ${hy+56+34*op} ${hx+34} ${hy+42} Z`,'#8A7A66',8)}${P(`M${hx+44} ${hy-32} C${hx+104} ${hy-48} ${hx+136} ${hy} ${hx+112} ${hy+42} C${hx+100} ${hy+18} ${hx+74} ${hy+18} ${hx+44} ${hy+20} Z`,'#F3E3B8',9)}
+ ${E(hx+14,hy-14,37,37,'#FFF6E0',6)}${eye(hx+18,hy-14,24,{open:m=='happy'?0:b,lx:.6,ly:o.ly||0,lid:m=='angry'?.9:0,c,p:m=='angry'?.38:.52})}
+ ${o.flap?P(`M-50 -140 C${-90} ${-190-90*f} ${-170} ${-200-150*f} ${-230} ${-150-150*f} C-190 -90 -130 -40 -20 -60 Z`,'#2F8A4A'):P('M-66 -140 C-114 -60 -86 20 -44 52 C2 0 32 -60 10 -130 C-10 -164 -50 -164 -66 -140 Z','#2F8A4A')+`<path d="M-62 -122 Q-20 -150 8 -112 L6 -84 Q-24 -114 -72 -88 Z" fill="#E0483E"/><path d="M-70 -50 q24 14 60 4 M-58 -8 q18 8 36 -2" stroke="${O}" stroke-width="6" fill="none" opacity=".5"/>`}
+ ${P('M-14 16 Q-18 36 -34 38 M-14 16 Q-10 36 -4 40 M34 14 Q28 36 16 38 M34 14 Q40 34 50 38',0,12)}`}
+const note=(x,y,s,r=0,c='#FFF6D0')=>g(x,y,s,r,P('M-10 30 V-60 L52 -76 V16',0,20)+`<path d="M-10 30 V-60 L52 -76 V16" stroke="${c}" stroke-width="9" fill="none"/>`+E(-26,32,20,15,c,7)+E(36,18,20,15,c,7));
+// notes that rise from (x, y)
+const tune=(t,x,y,s=1)=>[0,1,2,3].map(i=>{const q=(t*.7+i/4)%1;return `<g opacity="${S(q*3.14)}">${note(x+q*170*s+30*S(q*7+i),y-q*330*s,.7*s+q*.5,14*S(t*4+i),['#FFF6D0','#FFC93C','#8FD8F5'][i%3])}</g>`}).join('');
+
+// ---- cat facing right, about 300 tall; o: c (fur), st (stripes), pose 'sit' | 'run' | 'flat', open = mouth 0..1,
+//      mood 'ok' | 'shock' | 'angry' | 'sleep' | 'happy', wire (harness), bow, p = phase
+function cat(t,o={}){const p=o.p||0,c=o.c||'#E8963A',st=o.st||mix(c,'#2A1238',.4),m=o.mood||'ok',op=o.open||0,b=m=='sleep'||m=='happy'?0:blink(t,p),run=o.pose=='run',flat=o.pose=='flat',q=S(t*(o.v||15)+p),tl=S(t*2.6+p);
+ const wire=(d)=>P(d,0,13)+`<path d="${d}" stroke="#C9D3DE" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+ const head=(x,y,r=0)=>g(x,y+(run?6*q:2*S(t*2.2+p)),1,r,P('M-70 -34 L-78 -112 L-22 -74 Z M70 -34 L78 -112 L22 -74 Z',c)+F('M-62 -52 L-66 -92 L-36 -72 Z M62 -52 L66 -92 L36 -72 Z','#F0A7A0')+E(0,0,92,78,c)+`<path d="M-12 -74 V-44 M12 -74 V-44 M-88 -2 h26 M-84 20 h24 M88 -2 h-26 M84 20 h-24" stroke="${st}" stroke-width="10" stroke-linecap="round"/>`
+  +E(8,34+op*8,44,28+op*14,'#FFF6E8',0)+eye(-28,-10,25,{open:b,lx:o.lx??.3,ly:o.ly||0,p:m=='shock'?.28:.62,lid:m=='angry'?.9:o.bored?.01:0,c})+eye(40,-10,25,{open:b,lx:o.lx??.3,ly:o.ly||0,p:m=='shock'?.28:.62,lid:m=='angry'?-.9:0,c})+(o.bored&&b?P('M-56 -16 Q-28 -46 0 -16 Z M12 -16 Q40 -46 68 -16 Z',c,7):'')
+  +(op>.08?E(8,44+op*10,12+16*op,6+28*op,'#7A2433',7)+E(8,52+op*24,8+8*op,4+9*op,'#F0857A',0):P('M-14 34 Q-2 44 8 32 Q18 44 30 34',0,7))+P('M-3 18 H19 L8 30 Z','#F0857A',6)+`<path d="M-34 32 L-104 22 M-34 42 L-102 50 M50 32 L118 22 M50 42 L116 50" stroke="${O}" stroke-width="5" stroke-linecap="round" opacity=".8"/>`
+  +(o.bow?g(60,-84,1,18,P('M0 0 L-44 -28 L-44 28 Z M0 0 L44 -28 L44 28 Z','#E0483E',8)+E(0,0,13,14,'#E0483E',7)):''));
+ if(run||flat){const y=flat?-62:-122+8*q,leg=(x,k)=>flat?'':P(`M${x} ${y+30} Q${x+k*30} ${y+70} ${x+k*78} -10`,0,44)+`<path d="M${x} ${y+30} Q${x+k*30} ${y+70} ${x+k*78} -10" stroke="${G(c)}" stroke-width="26" fill="none" stroke-linecap="round"/>`+`<path d="M${x} ${y+30} Q${x+k*30} ${y+70} ${x+k*78} -10" stroke="${c}" stroke-width="25" fill="none" stroke-linecap="round"/>`;
+  const tail=flat?`M-140 ${y+30} Q-220 ${y+50} ${-250} ${y+10+20*tl}`:`M-140 ${y-10} Q-210 ${y-30} ${-236} ${y-120+30*q}`;
+  return P(tail,0,42)+`<path d="${tail}" stroke="${c}" stroke-width="24" fill="none" stroke-linecap="round"/>`+leg(-104,q)+leg(74,-q)+E(-20,y,146,flat?56:66,c)+[-90,-50,-10,30].map(x=>`<path d="M${x} ${y-(flat?48:58)} q-10 26 0 50" stroke="${st}" stroke-width="13" fill="none" stroke-linecap="round"/>`).join('')+(flat?E(60,-14,36,16,c,8)+E(120,-14,36,16,c,8):'')+leg(-70,-q)+leg(106,q)
+   +(o.wire?wire(`M-70 ${y-64} Q-100 ${y} -64 ${y+62} M44 ${y-62} Q74 ${y} 40 ${y+62} M-74 ${y-60} L46 ${y-60}`):'')+head(134,y-(flat?22:70),run?-4:4)}
+ const tail=`M-70 -26 Q-170 -10 -172 ${-80-30*tl} Q-174 ${-130-30*tl} -140 ${-140-34*tl}`;
+ return P(tail,0,42)+`<path d="${tail}" stroke="${c}" stroke-width="24" fill="none" stroke-linecap="round"/>`+P('M-62 -190 C-120 -110 -128 -10 -84 0 L84 0 C104 -30 84 -130 52 -190 Z',c)+`<path d="M-86 -120 q26 2 40 16 M-98 -84 q28 0 44 14 M-104 -48 q28 -2 42 10" stroke="${st}" stroke-width="12" fill="none" stroke-linecap="round"/>`+P('M-6 -150 C-20 -90 -20 -40 -18 -4 H22 L26 -110 M26 -110 L32 -4 H72 C70 -60 70 -110 50 -160',c,9)+E(4,-8,32,17,'#FFF6E8',8)+E(56,-8,32,17,'#FFF6E8',8)
+  +(o.wire?wire('M-92 -128 Q-10 -84 70 -130 M-106 -66 Q-20 -24 84 -74 M-50 -176 L-66 -46'):'')+head(6,-226,o.tilt||0)}
+
 // ---- the page ----
 const SC={};
 // The cover (SC.thumb) is drawn 240 px higher, so characters around y 1700 stay inside TikTok's 3:4 cover window.
