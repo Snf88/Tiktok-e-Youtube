@@ -1,0 +1,113 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2026-12-29",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT2",
+  "order": 18,
+  "source": "assets/flat/men-baked-blindfolded-women-judged",
+  "topic": "[pt-BR] The Custard Pie Association of Hartford, Maine, 1900 (long TikTok episode)",
+  "title": "Derrubou a torta? Nariz nela!",
+  "description": "Hartford, Maine, por volta de 1900: os homens assavam, as mulheres julgavam de olhos vendados, e quem derrubava a torta ficava com o nariz na poça. Fontes: Age-Herald, 2 de setembro de 1900, página 12 (as linhas do vídeo são as verdadeiras; os pontos marcam um corte); Army and Navy Journal, 28 de agosto de 1897; New York Times, 2 de outubro de 1897.",
+  "tags": [
+    "torta",
+    "concurso",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "CAIU? NARIZ NELA!",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #18: derrubou a torta? Nariz nela! 🥧\nO jornal é real, de 1900. Marca quem da família ia derrubar primeiro 👇\n\n#historia #historiasabsurdas #torta #familia #curiosidades",
+  "experiment": "Control for E24: old opening (title read aloud, then the background).",
+  "scenes": [
+    {
+      "art": "nose",
+      "narration": "Derrubou a torta? Então esfregavam o seu nariz nela!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Este é o jornal de verdade, de setembro de 1900.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "brag",
+      "narration": "Foi em Hartford, uma cidadezinha do Maine, nos Estados Unidos. No piquenique de todo ano, os homens viviam se gabando da torta de creme da casa deles.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rule",
+      "narration": "Até que alguém decidiu: se os homens falam tanto, então os homens é que vão assar!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "slop",
+      "narration": "No começo foi um desastre, com torta caindo no chão. E quem derrubava a sua ficava com o nariz na poça.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "judge",
+      "narration": "Quem provava eram as mulheres, de olhos vendados. E perdia ponto quem gastava lenha demais, e até quem abria o forno toda hora para espiar.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "navy",
+      "narration": "Um dos cozinheiros era ninguém menos que o ministro da Marinha dos Estados Unidos. Ele mandava nos navios de guerra! O nome dele era John Long.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "lose",
+      "narration": "A torta dele era linda. Mas, na hora de provar, perdeu para um velho fazendeiro solteiro, que cozinhava para si mesmo havia trinta anos.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "big",
+      "narration": "Em 1897, o ministro apareceu com uma torta de meio metro de largura. E ganhou o título de sócio para sempre.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "O homem tinha uma frota inteira, e queria era ganhar com torta. E na sua família, quem ia acabar com o nariz nela?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

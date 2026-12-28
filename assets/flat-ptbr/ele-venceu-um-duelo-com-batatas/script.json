@@ -1,0 +1,123 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2026-12-29",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT1",
+  "order": 17,
+  "source": "assets/flat/he-won-a-duel-with-potatoes",
+  "topic": "[pt-BR] The potato duel of Kentucky, 1840s (long TikTok episode)",
+  "title": "Ele venceu um duelo com batatas",
+  "description": "Kentucky, década de 1840: desafiado para um duelo, o pastor Bill Bowman escolheu batatas. Fontes: The Youth's Companion, 10 de abril de 1890, página 204 (a coluna do vídeo é a verdadeira); Sacramento Daily Record-Union, 14 de outubro de 1889; Decatur Daily Republican, 3 de outubro de 1889. A história foi publicada uns 40 anos depois, e os jornais discordam do ano e da cidade.",
+  "tags": [
+    "duelo",
+    "batatas",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "O PASTOR E O VALENTÃO",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #17: ele venceu um duelo com batatas 🥔\nA revista é real, de 1890. Que comida você escolheria como arma? 👇\n\n#historia #historiasabsurdas #duelo #batata #curiosidades",
+  "experiment": "E24 (TikTok opening rule). TT2 of the same day has the old opening as control.",
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "Chamaram ele para um duelo, e ele escolheu batatas!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "count",
+      "narration": "E o outro homem vai se arrepender de cada uma delas. Quantas será que ele aguenta?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Parece piada, mas saiu nesta revista de verdade, em 1890.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "service",
+      "narration": "Foi no Kentucky, nos Estados Unidos, por volta de 1840 e poucos. No meio do culto do pastor Bill Bowman, um valentão entrou fazendo bagunça. E levou uma bronca!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rebuke",
+      "narration": "Que vergonha, na frente de todo mundo! O valentão ficou tão bravo que mandou um desafio para um duelo.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rules",
+      "narration": "Só que havia uma regra: quem é desafiado escolhe a arma. E o pastor escolheu batatas, do tamanho do punho dele.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "paces",
+      "narration": "Quinze passos de distância, e uma batata de cada vez. O valentão ficou furioso! Mas, se fugisse, seria chamado de covarde.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "town",
+      "narration": "A cidade inteira foi assistir.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "first",
+      "narration": "O pastor jogou primeiro. Pá! A batata explodiu em mil pedaços. O povo gritou tanto que o valentão se atrapalhou, e errou.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "six",
+      "narration": "E, toda vez que ele se abaixava para pegar outra, levava mais uma. A sexta acertou nas costelas, e ele se dobrou no chão.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "bed",
+      "narration": "Passou mais de uma semana de cama. Por causa de batatas!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "Dizem que foi o fim dos duelos naquela região. E você, que comida escolheria como arma?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

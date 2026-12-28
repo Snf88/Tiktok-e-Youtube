@@ -401,3 +401,20 @@ Cats: Coconino Sun, 20 July 1923, p. 6 (page shown), quoting the Bisbee Review; 
 | YT1 Parrot | E38: dialogue comedy with animal sounds instead of a race, opening on the bite | average % viewed, shares |
 | YT2 Cats | E39: a race where nobody runs, and "the runner or the one who swears?" | comments, viewed vs swiped |
 | TT1 (#15), TT2 (#16) | E24 continues: opening rule in TT1, old opening in TT2 | retention at 0:03 and views |
+
+## 2026-12-28 (daily run: videos for 29 Dec)
+**Health:** both posting runs of 27 Dec and the weekly report of 28 Dec are green; no new owner notes.
+**Tomorrow (29 Dec):** YT1 and TT1 (#17) the potato duel of Kentucky, 1840s; YT2 and TT2 (#18) the Custard Pie Association of Hartford, Maine, 1900.
+The cow of New Richmond stays in the queue: after bees, geese and cats, one more animal race would look alike.
+**Rivals (yt-stats.yml, 28 Dec):** both `UNIQUE`, 0 videos. Web search on tiktok.com in English and Portuguese: found none.
+**Sources:** duel: The Youth's Companion, 10 Apr 1890, p. 204 (column shown); Sacramento Daily Record-Union, 14 Oct 1889; Decatur Daily Republican, 3 Oct 1889. All go back to one teller,
+Dr. Morrison, about 40 years later; year (1843 or 1848) and town (Millersburg or Millerstown) differ, so the video says "the story" and "they say", and the description explains it.
+Pie: Age-Herald, 2 Sept 1900, p. 12 (lines shown, the dots mark a cut), from the New York Tribune; Army and Navy Journal, 28 Aug 1897, and New York Times, 2 Oct 1897 (20 inches, life membership).
+**Scans:** the owner allowed `ia600605.us.archive.org`, `dn711406.ca.archive.org` and `ia601400.us.archive.org`. archive.org may redirect to another server each time: use the `server` of the metadata in the address.
+**Drawings to reuse:** potato, measure of potatoes, splat, church, pulpit, bed, fist, pistol (duel `art.js`); pie, puddle, baker's hat and apron, stove, blindfold, warship, lake camp (pie `art.js`).
+**Lesson:** a drawing kept in a top-level `const` loses its colours, because gradients are registered on each frame: make it a function.
+| Video | Improvement | Measure at 48 h |
+| --- | --- | --- |
+| YT1 Potato duel | E40: two-man slapstick instead of animals or a race; the odd weapon is on screen in frame one | viewed vs swiped, comments |
+| YT2 Pie | E41: silly penalty first, famous loser, and "who in your family?" | shares, comments |
+| TT1 (#17), TT2 (#18) | E24 continues: opening rule in TT1, old opening in TT2 | retention at 0:03 and views |
