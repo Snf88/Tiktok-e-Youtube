@@ -380,5 +380,14 @@
     "day": "2026-12-28",
     "slot": "YT1",
     "experiment": "E38: dialogue comedy (questions and animal sounds) instead of a race; opens on the bite. Should move: average % viewed, shares."
+  },
+  {
+    "date": "2026-12-28",
+    "topic": "The cat race of Bisbee, Arizona, July 1923: five cats in wire harness, 75 yards to run, and none got more than 10 feet from the start",
+    "title": "5 Cats Entered a Race. None Finished.",
+    "youtube_id": "xNfp3kdh-ug",
+    "day": "2026-12-28",
+    "slot": "YT2",
+    "experiment": "E39: cats, and a race where nobody runs (anti-climax); question 'runner or swearer?'. Should move: comments, viewed vs swiped."
   }
 ]
