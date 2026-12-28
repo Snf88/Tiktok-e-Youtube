@@ -84,5 +84,35 @@
       "Linha do Tempo Flash \u2013 anima a cronologia de um evento hist\u00f3rico em 30\u202fsegundos e encerra com um desafio ao espectador.",
       "Objeto Misterioso \u2013 mostra um artefato pouco conhecido, explica brevemente a sua origem e pede aos espectadores que adivinhem a sua fun\u00e7\u00e3o."
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "youtube": {
+      "subs": 9,
+      "views": 17866,
+      "videos": 32
+    },
+    "tiktok": {
+      "date": "2026-12-24",
+      "video": "Este frango viveu 18 meses sem cabe\u00e7a",
+      "language": "pt-BR",
+      "views": 73,
+      "likes": 5,
+      "comments": 0,
+      "seconds": 70,
+      "posted": "2026-12-23 21:05",
+      "note": "owner screenshot in Claude project, 24 Dec 11:45 UTC"
+    },
+    "ideas": [
+      "Ativar os presentes nas lives do TikTok \u2013 precisa de 1\u202f000 seguidores para fazer transmiss\u00f5es ao vivo; os espectadores enviam presentes que se convertem em dinheiro.",
+      "Candidatar\u2011se ao programa de Super Follows do X (Twitter) \u2013 exige 10\u202f000 seguidores e 5\u202f000 intera\u00e7\u00f5es nos \u00faltimos 30 dias; permite que f\u00e3s paguem mensalmente por conte\u00fado extra, verificar.",
+      "Criar um blog gratuito no WordPress.com e ligar o Google AdSense \u2013 n\u00e3o h\u00e1 n\u00famero m\u00ednimo de visitantes; os an\u00fancios pagam por cliques.",
+      "Lemon8 \u2013 app de v\u00eddeos curtos da ByteDance, gratuito e ainda em expans\u00e3o; pode publicar o mesmo Shorts para alcan\u00e7ar novos utilizadores.",
+      "Brave Creators \u2013 programa de recompensas do navegador Brave que paga BAT por visualiza\u00e7\u00f5es de v\u00eddeos; n\u00e3o tem requisitos m\u00ednimos, verificar.",
+      "DLive \u2013 plataforma de streaming que paga em criptomoeda por visualiza\u00e7\u00f5es e doa\u00e7\u00f5es; pode usar para lives de perguntas\u2011respostas sem custos iniciais.",
+      "Foto Antiga, Hist\u00f3ria Oculta: mostro uma fotografia rara e pergunto o que est\u00e1 a acontecer na imagem.",
+      "Som do Passado: recrio o som de um momento hist\u00f3rico e desafio os espectadores a adivinhar o evento.",
+      "Quiz de Tr\u00eas: dou tr\u00eas afirma\u00e7\u00f5es sobre um caso misterioso, uma est\u00e1 errada, e pe\u00e7o para adivinhar qual \u00e9."
+    ]
   }
 ]
