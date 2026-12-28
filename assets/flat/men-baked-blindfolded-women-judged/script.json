@@ -1,0 +1,75 @@
+{
+  "slot": "YT2",
+  "look": "toon",
+  "day": "2026-12-29",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The Custard Pie Association of Hartford, Maine, 1900: men baked, blindfolded women judged, and one baker was the Secretary of the Navy",
+  "title": "Men Baked. Blindfolded Women Judged.",
+  "description": "Hartford, Maine, around 1900. The men bragged so much about custard pie that it was decided they should bake it themselves. Blindfolded women were the tasters, and whoever dropped a pie had his nose rubbed in the puddle. One of the bakers was John D. Long, Secretary of the Navy.\n\nSources: \"Mr. Long as a Piemaker\", New York Tribune dispatch in the Age-Herald (Birmingham, Alabama), 2 September 1900, page 12 (the lines in the video are the real ones; the dots mark a cut); Army and Navy Journal, 28 August 1897, and New York Times, 2 October 1897, for the 20-inch pie. The papers tell the club's origin in different ways. The drawings are ours.",
+  "tags": [
+    "custard pie",
+    "maine",
+    "us navy",
+    "weird history",
+    "1900",
+    "baking"
+  ],
+  "hook_text": "DROP IT? NOSE IN IT",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Pie",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E41: a village contest with a silly penalty and a famous loser; ends on 'who in your family?'. Should move: shares, comments.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "nose",
+      "narration": "Drop your pie, and your nose goes in it.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "That's from a real newspaper, in 1900.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "brag",
+      "narration": "Hartford, Maine. The men bragged about custard pie so much, there was a new rule: the men bake.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "judge",
+      "narration": "The judges? Women. Blindfolded.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "navy",
+      "narration": "And one baker ran the entire United States Navy: John Long.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "lose",
+      "narration": "His pie looked perfect. But he lost to an old bachelor, with a tiny farm.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "big",
+      "narration": "In 1897, he turned up with a pie twenty inches wide.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "So, who in your family would end up nose first?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

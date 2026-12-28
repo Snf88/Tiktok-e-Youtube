@@ -1,0 +1,80 @@
+{
+  "slot": "YT1",
+  "look": "toon",
+  "day": "2026-12-29",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The potato duel of Kentucky, 1840s: challenged by a bully, preacher Bill Bowman chose potatoes as the weapon and won",
+  "title": "He Won a Duel With Potatoes",
+  "description": "Kentucky, the 1840s. A bully broke up a church service, the preacher told him off, and the bully challenged him to a duel. But the man who is challenged picks the weapon. Bill Bowman picked potatoes.\n\nSources: \"A Potato-Duel\", The Youth's Companion, 10 April 1890, page 204 (the column in the video is the real one); Sacramento Daily Record-Union, 14 October 1889; Decatur Daily Republican, 3 October 1889. The story was printed about 40 years later, and the papers disagree on the year (1843 or 1848) and the town (Millersburg or Millerstown). We found no report from the time. The drawings are ours.",
+  "tags": [
+    "duel",
+    "potatoes",
+    "kentucky",
+    "weird history",
+    "1840s",
+    "history facts"
+  ],
+  "hook_text": "DUEL? BRING POTATOES",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Duel",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E40: two-man slapstick, no animals and no race; the odd choice of weapon is on screen in frame one; question 'what is your weapon?'. Should move: viewed vs swiped, comments.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "Challenged to a duel, this preacher picked potatoes.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "The story is in this real magazine, from 1890.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "service",
+      "narration": "Kentucky, the 1840s. A bully wrecked his service, so Bill Bowman told him off.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rules",
+      "narration": "The bully wanted a duel. But whoever is challenged picks the weapon.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "paces",
+      "narration": "Fifteen paces. One potato at a time. Each as big as a fist.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "first",
+      "narration": "Bowman threw first. Splat! The bully threw back, and missed.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "six",
+      "narration": "Every time he bent down for another, he got hit again. The sixth one folded him in half.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "bed",
+      "narration": "He spent over a week in bed.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "And they say that was the end of duels there. So, what's your weapon?",
+      "image_prompt": "toon look"
+    }
+  ]
+}
