@@ -19,6 +19,7 @@ from pathlib import Path
 
 from . import feedback, history, notify
 from .media import even_loudness
+from .script import COMMENT_PROMPT
 
 # "parar YT1" = the next one; "parar YT1 2/1" = the one of 2 January (several days can be ready at once)
 SLOT_RE = re.compile(r"parar\s*(yt|tt)\s*([12])(?:\s*(?:de|do dia|dia|do)?\s*(\d{1,2})\s*[/-]\s*(\d{1,2}))?", re.I)
@@ -76,7 +77,10 @@ def announce(meta: dict, cfg: dict) -> None:
     from .pipeline import slug
     notify.send_video(meta["video"], f"{slot} · {meta['title']}", name=f"{day}-{slot}-{slug(meta['title'])}.mp4")
     if slot.startswith("TT") and meta.get("tiktok_caption"):
-        notify.send_text(meta["tiktok_caption"])
+        cap = meta["tiktok_caption"]
+        if str(meta.get("language", "")).startswith("pt"):  # older sidecars: no English question under a Portuguese caption
+            cap = cap.replace("\n" + COMMENT_PROMPT, "")
+        notify.send_text(cap)
 
 
 def stash(root: Path = Path("output")) -> int:
