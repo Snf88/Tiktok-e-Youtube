@@ -82,7 +82,7 @@ SC.game=(t,T0)=>{let i=LEVELS.findIndex(l=>t<l.b);if(i<0)i=LEVELS.length-1;const
  const left=Math.round(LEVELS[0].n-Math.floor(beatAt(t)+.001));
  return bg+boss(t,done)+K.mid(t,lv,done)+field(t,lv,done)+(i>1&&since<.4||done&&since<.4?[2,3].map(l=>poof(540+side(l)*LN,1430,since/.4,1.3)).join(''):'')+shots(t)+(K.over?K.over(t,lv,done):'')
  +(K.hud?K.hud(t,done):life(t,done,K.life[done?1:0]))
- +(i==0?g(540,980,1,0,TO(0,0,K.hs||92,K.hook[0],CREAM)+TO(0,104,K.hs||92,K.hook[1],GOLD))+pop(t,.05,540-LN-6,1690,58,'LEFT',0,'#fff')+pop(t,.15,540+LN+6,1690,58,'RIGHT',0,'#fff')+(left>0&&left<4?TO(540,1390,210,String(left),'#fff'):'')
+ +(i==0?(K.hook2&&beatAt(t)>=LEVELS[0].n-8?g(540,980,1+.07*dn(t),0,TO(0,0,K.hs||92,K.hook2[0],CREAM)+TO(0,104,K.hs||92,K.hook2[1],GOLD)):g(540,980,1,0,TO(0,0,K.hs||92,K.hook[0],CREAM)+TO(0,104,K.hs||92,K.hook[1],GOLD)))+pop(t,.05,540-LN-6,1690,58,'LEFT',0,'#fff')+pop(t,.15,540+LN+6,1690,58,'RIGHT',0,'#fff')+(left>0&&left<4?TO(540,1390,210,String(left),'#fff'):'')
   :done?pop(t,END+FLY+.15,540,1010,K.ws||96,K.win,-3)+pop(t,END+FLY+.9,540,1140,60,K.ask,0,'#fff')
   :intro<1.6?g(540,980,bk(intro/.25)*(1-ez((intro-1.35)/.25)),-3,TO(0,0,120,L0.name,GOLD)+TO(0,88,60,L0.sub,'#fff')):'')};
 // the cover (inside TikTok's 3:4 window, y 240 to 1680)

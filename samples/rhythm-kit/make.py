@@ -5,6 +5,7 @@
 
 The video has only a guide beat made here: neither the recording nor its melody is in it. The owner adds the official sound in TikTok.
 Second 0 of the video = second 0 of the TikTok sound. Tempo and phase were measured in each sound on 29 Dec 2026 (strongest rises in four bands).
+Choose a sound whose kick is strong from the first second (the owner rejected "Blue": its kick only comes in at 11 s). If it comes later, no steps before it ("intro").
 Rules learned from the owner's corrections: every step on a beat, a step on 1 and 3 of every bar, and long notes start and end on a beat.
 """
 from __future__ import annotations
@@ -52,6 +53,11 @@ FINAL = [*both(0), (1, LH, 0), (1, RH, 0), *both(2), (3, LH, 0), (3, RH, 0)]
 
 # bpm, ph: beat b sounds at ph + b * 60 / bpm. levels: bars of each level after the two bars of the hook. end: the beat of the last hit.
 SONGS = {
+    # tiktok.com/music/StayinAlive-6740534232386373634 (60 s, a strong kick on every single beat from 0.18 s to the end: the model for new songs)
+    "alive": dict(bpm=103.7, ph=.18, col=("#2FB58A", "#FF6A3C"), end=80, subs=("wake up, dino!", "press and HOLD!", "meteors!"), levels=[
+        [SLOW, WALK, WALK2, STOMP, WALK],
+        [WALK, STOMP, HL, HR, HL3, HR3, STOMP],
+        [mix(LF), WALK, mix(RF), HL3, HR3, ALL]]),
     # tiktok.com/music/Blue-Da-Ba-Dee-Gabry-Ponte-Ice-Pop-Radio-6738435302177654786 (60 s, the full beat from 11.4 s, the chorus from beat 56)
     "blue": dict(bpm=128.03, ph=.207, col=("#FF4FA3", "#FFB01F"), end=84, subs=("moon walk", "press and HOLD!", "full colour!"), levels=[
         [SLOW, SLOW, SLOW, STOMP, WALK],
@@ -78,13 +84,14 @@ SONGS = {
         [WALK, STOMP, HL, HR, WALK2, STOMP, HL3, HR3, WALK, STOMP],
         [mix(LF), WALK, mix(RF), HL3, HR3, ALL]]),
     # tiktok.com/music/x-7693178966001633332 (60 s, drop on beat 16)
-    "royal": dict(bpm=130.0, ph=.091, col=("#2F7BFF", "#FF5A2C"), end=104, subs=("feet only", "now use your HANDS!", "hands + feet!"), levels=[
-        [SLOW, SLOW, WALK, STOMP, WALK, WALK2, STOMP, STOMP],
+    "royal": dict(bpm=130.0, ph=.091, col=("#2F7BFF", "#FF5A2C"), end=104, intro=16, subs=("feet only", "now use your HANDS!", "hands + feet!"), levels=[
+        [STOMP, WALK, WALK2, STOMP, WALK, STOMP],
         [CATCH, CATCH, SAVE2, RELAY, RELAY2, FEET_HANDS, RELAY, FEET_HANDS],
         [RELAY, FEET_HANDS, RELAY2, CROSS, FEET_HANDS, HL_SAVE, HR_SAVE, FINAL]]),
 }
-NAME, INTRO = sys.argv[1], 8
+NAME = sys.argv[1]
 C = SONGS[NAME]
+INTRO = C.get("intro", 8)      # no steps before this beat: it must be where the song's kick comes in
 g.BEATS = [round(C["ph"] + i * 60 / C["bpm"], 4) for i in range(C["end"] + 16)]
 at, LAST = g.at, C["end"]
 CHART = [bar for lv in C["levels"] for bar in lv]

@@ -20,10 +20,10 @@ const K={feet:'studs',shoes:[[['#2F7BFF','#FFE27A'],['#FF5A2C','#FFE27A']],[['#1
   t=>sky('#2A6AD8','#7AC0F8','#FFF3C4')+rays(540,560,t*7)+[620,700,780,860].map((y,i)=>crowdRow(t,y,36+i*3,['#2F7BFF','#fff','#FF5A2C','#FFE27A'],i%2*-30)).join('')+flag(t,230,620,1.1,'#FF5A2C','#FFE27A')+flag(t,780,620,1.1,'#2F7BFF','#fff',2)+goal(t,0)],
  mid:(t,lv,done)=>pitch(1010,['#5CB04E','#4EA050','#2F7E52','#6CC05A'][lv],['#52A046','#459248','#28704A','#60B250'][lv])
   +buddy(t,300,1090,.56,'bull',{c:'#FF5A2C',num:'7',jump:done,p:.7})+buddy(t,780,1090,.56,'shark',{c:'#2F7BFF',num:'10',off:1,jump:done,p:1.1}),
- over:(t,lv,done)=>(t>LEVELS[2].a-1.4||COVER_?(done?'':pads(t)+throws(t))+glove(0,t,done)+glove(1,t,done)+(done?'':caught(t)):'')+(t>=BEATS[16]&&t<BEATS[16]+1.3?g(540,980,bk((t-BEATS[16])/.25)*(1-ez((t-BEATS[16]-1.05)/.25)),-3,TO(0,0,150,'KICK-OFF!',GOLD)):'')+(done?confetti(t,56,['#2F7BFF','#FF5A2C','#FFE27A','#fff']):''),
+ over:(t,lv,done)=>(t>LEVELS[2].a-1.4||COVER_?(done?'':pads(t)+throws(t))+glove(0,t,done)+glove(1,t,done)+(done?'':caught(t)):'')+(done?confetti(t,56,['#2F7BFF','#FF5A2C','#FFE27A','#fff']):''),
  hud:(t,done)=>{const f=flinch(t);return g(540,150,1+.05*f,0,R(-330,-62,660,124,'#1B1730',26,11)+T(-306,-14,30,'GOALS','Fat',CREAM,'start')+T(-250,46,66,String(goals(t)),'Fat',mix(GOLD,'#FFFFFF',f*.8))+T(-126,-14,30,'SAVES','Fat',CREAM,'start')+T(-76,46,66,String(saves(t)),'Fat','#8CE07A')+R(110,-44,190,88,'#3A3458',16,7)+T(205,16,46,done?'FT':String(Math.min(90,Math.floor(90*Math.max(0,(t-LEVELS[1].a)/(END-LEVELS[1].a)))))+"'",'Fat','#8CE07A'))},
  boss:{body:'#F6C92E',sleeve:'#E8B41E',cloth:'#2B2438',glove:'#FF5A2C',glow:'#FFE27A',
   chest:()=>P('M-60 -14 L6 40 L76 -18 L88 6 L10 80 L-76 12 Z','#2B2438',8)+T(6,190,130,'1','Fat','#2B2438')+`<path d="M-128 120 H-96 M112 120 H150 M-134 156 H-100 M118 156 H158" stroke="#2B2438" stroke-width="14"/>`,
   hat:()=>P('M-122 -186 C-140 -330 152 -330 134 -186 Q6 -226 -122 -186 Z','#2F7BFF',11)+P('M-118 -190 Q6 -232 130 -190 Q210 -160 190 -138 Q80 -178 6 -176 Q-66 -176 -112 -156 Z','#1E54B8',10)+E(6,-292,16,12,'#1E54B8',7)+g(6,-240,.8,0,foot_ball(0,0,1,10))},
  shot:(x,y,s,a)=>foot_ball(x,y,s*1.2,a*2),
- life:['',''],hook:['Beat the keeper with','HANDS + FEET'],hs:78,win:'CHAMPIONS!',ask:'Hands or feet: which was harder?',cover:{bg:1,over:1,txt:'HANDS + FEET!',size:128}};
+ life:['',''],hook2:['Wait for','the DROP...'],hook:['Beat the keeper with','HANDS + FEET'],hs:78,win:'CHAMPIONS!',ask:'Hands or feet: which was harder?',cover:{bg:1,over:1,txt:'HANDS + FEET!',size:128}};
