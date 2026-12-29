@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import feedback, history, notify
+from .media import even_loudness
 
 # "parar YT1" = the next one; "parar YT1 2/1" = the one of 2 January (several days can be ready at once)
 SLOT_RE = re.compile(r"parar\s*(yt|tt)\s*([12])(?:\s*(?:de|do dia|dia|do)?\s*(\d{1,2})\s*[/-]\s*(\d{1,2}))?", re.I)
@@ -86,6 +87,10 @@ def stash(root: Path = Path("output")) -> int:
         day, slot = meta.get("day"), meta.get("slot_label")
         if not (day and slot) or not Path(meta["video"]).exists():
             continue
+        try:
+            even_loudness(meta["video"])
+        except Exception as e:  # a quiet video is better than none
+            print(f"  loudness not evened: {e}")
         tag, tmp = f"dia-{day}", mf.parent / "stash"
         tmp.mkdir(exist_ok=True)
         files = []
@@ -145,6 +150,9 @@ def resend(cfg: dict, day: str, slots: list[str], covers: bool = False) -> None:
                        check=True)
         meta = json.loads(next(d.glob("*.json")).read_text(encoding="utf-8"))
         meta["video"], meta["thumbnail"] = str(next(d.glob("*.mp4"))), str(next(d.glob("*.jpg")))
+        if even_loudness(meta["video"]):
+            subprocess.run(["gh", "release", "upload", tag, meta["video"], "--clobber"], check=True)
+            print(f"  louder: {slot}")
         announce(meta, cfg)
         print(f"  telegram: sent {slot}")
 

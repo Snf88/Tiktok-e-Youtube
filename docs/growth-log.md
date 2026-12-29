@@ -440,3 +440,5 @@ The owner is away from the afternoon of 30 Dec and asked for the videos up to 3 
 **Drawings to reuse:** cow and horse in profile with trot and run (`beast`), race track that scrolls, stand, wooden leg (`peg`), river road, granny that sneezes (`gran`), dummy,
 bakery, night roof, ladder, bakers' hats. Each is in the `art.js` of its story.
 **Lessons:** a `room` wall must be about 2,600 px high or the cover shows a dark band; a slanted scan has to be rotated before it is cut; run `node --check` on every `art.js`.
+**Sound (E52):** videos with the Kokoro voices came out 5 to 6 dB quieter than the others (-24.5 against -19 LUFS; both YouTube videos of 27 Dec were like that). `even_loudness` in
+`shorts/media.py` now raises them, voice and music together, when a day is stored or sent again. Watch the average % viewed of Kokoro videos before and after.
