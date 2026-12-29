@@ -1,0 +1,80 @@
+{
+  "slot": "YT1",
+  "look": "toon",
+  "day": "2026-12-31",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The secret snoring contest of the Portsmouth, Ohio, firemen, 1917: Captain Lou Ellis won without knowing the plan",
+  "title": "He Won While Sound Asleep",
+  "description": "Portsmouth, Ohio, February 1917. Firemen of the Seventh Street engine house planned a snoring contest between two colleagues, on one condition: the two must not get an inkling of it.\n\nSources: Portsmouth Daily Times, 12 February 1917, page 4, \"Capt. Ellis Wins Snoring Contest\" (the clipping in the video is the real one), and 1 February 1917, \"What's This, a Snoring Contest\". The paper does not say how the snores were judged. The drawings are ours.",
+  "tags": [
+    "snoring",
+    "firefighters",
+    "ohio",
+    "weird history",
+    "1917",
+    "history facts"
+  ],
+  "hook_text": "SHH! DON'T TELL HIM",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Firefighters",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E44: relatable comedy (everybody knows a snorer), sound drawn on screen, tag-somebody question. Should move: shares, comments.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "This man won a contest while he was asleep.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "This is the real newspaper, from 1917.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "house",
+      "narration": "Portsmouth, Ohio. Two firemen snored so hard, nobody could say who was worse.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "plan",
+      "narration": "So the others planned a championship: Frank, against Captain Lou.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rule",
+      "narration": "But in secret. It only counted if those two had no idea.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "night",
+      "narration": "One night: lights out, and everybody quiet.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "duel",
+      "narration": "First, Frank. Then, Captain Lou.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "result",
+      "narration": "The vote was unanimous. The captain won, by a wide margin.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "So, who wins that trophy in your house?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

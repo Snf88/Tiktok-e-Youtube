@@ -1,0 +1,123 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2026-12-31",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT1",
+  "order": 21,
+  "source": "assets/flat/he-won-while-sound-asleep",
+  "topic": "[pt-BR] The secret snoring contest of the Portsmouth, Ohio, firemen, 1917: Captain Lou Ellis won without knowing the plan (long TikTok episode)",
+  "title": "Ele ganhou um campeonato dormindo",
+  "description": "Portsmouth, Ohio (EUA), fevereiro de 1917: os bombeiros organizaram um concurso de ronco, com a condição de os dois finalistas não desconfiarem de nada. Fontes: Portsmouth Daily Times, 12 de fevereiro de 1917, página 4 (o recorte do vídeo é o verdadeiro), e 1 de fevereiro de 1917. O jornal não conta como os roncos foram avaliados.",
+  "tags": [
+    "ronco",
+    "bombeiros",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "NÃO CONTA PRA ELE!",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #21: ele ganhou um campeonato dormindo 😴🏆\nO jornal é real, de 1917. Marca quem ronca aí na sua casa! 👇\n\n#historia #historiasabsurdas #curiosidades #ronco #bombeiros",
+  "experiment": "E24 (TikTok opening rule). TT2 of the same day has the old opening as control.",
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "Ele ganhou um campeonato enquanto dormia!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "how",
+      "narration": "E o plano era ele nem ficar sabendo. Mas campeonato de quê?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "De ronco! Está neste jornal de verdade, de 1917.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "house",
+      "narration": "Foi em Portsmouth, nos Estados Unidos. Dois bombeiros roncavam tanto, mas tanto, que ninguém sabia dizer quem era o pior.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "plan",
+      "narration": "Então o Ben, um colega deles, teve uma ideia: organizar um campeonato, de noite. O Frank contra o capitão Lou. Tipo final de Copa!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rule",
+      "narration": "Só tinha uma condição: os dois não podiam desconfiar de nada! Imagina todo mundo fingindo que está tudo normal.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "night",
+      "narration": "Chegou a noite. Luzes apagadas, todo mundo quietinho, e aí começou.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "frank",
+      "narration": "De um lado, o Frank. Nada mal, hein?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "lou",
+      "narration": "E, do outro, o capitão Lou! Parecia uma locomotiva entrando no quarto.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "result",
+      "narration": "A decisão foi unânime: deu o capitão! E o jornal diz que o Frank perdeu por uma grande diferença. Nem precisou de desempate!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "morning",
+      "narration": "Imagina você acordar, tomar o seu café, abrir o jornal, e descobrir que é campeão de ronco. Na frente da cidade inteira!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "E na sua casa, quem leva esse troféu? Marca essa pessoa aqui, sem dó!",
+      "image_prompt": "toon look"
+    }
+  ]
+}

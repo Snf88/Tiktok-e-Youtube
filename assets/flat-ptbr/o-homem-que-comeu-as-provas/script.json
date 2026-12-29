@@ -1,0 +1,124 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2026-12-31",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT2",
+  "order": 22,
+  "source": "assets/flat/the-police-report-was-four-words",
+  "topic": "[pt-BR] The gambling suspect who ate the evidence, Chicago, 1908: \"No case; evidence eaten\" (long TikTok episode)",
+  "title": "O homem que comeu as provas",
+  "description": "Chicago, dezembro de 1908: um suspeito de anotar apostas engoliu os papéis na frente dos detetives. Fontes: \"Alleged Gambler Swallows Evidence\", Oakland Tribune, 5 de dezembro de 1908, página 12 (a coluna do vídeo é a verdadeira); \"Evidence Eaten\", Bryan Morning Eagle, 6 de dezembro de 1908, página 1. O homem era só suspeito, e os jornais não dizem o nome dele.",
+  "tags": [
+    "polícia",
+    "apostas",
+    "chicago",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "CADÊ A PROVA?",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #22: o homem que comeu as provas 📄😋\nO jornal é real, de 1908. Você soltava ele, ou esperava até amanhã? 👇\n\n#historia #historiasabsurdas #curiosidades #policia #chicago",
+  "experiment": "Control of E24: old opening (place and date in the first line).",
+  "scenes": [
+    {
+      "art": "scraps",
+      "narration": "Chicago, 1908. Um homem está sentado num bar, rabiscando uns pedacinhos de papel.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "O caso dele saiu neste jornal de verdade. E o final é oficial!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "squad",
+      "narration": "Naquela época, a polícia de Chicago tinha até um esquadrão só para caçar jogos de aposta. Eles não estavam para brincadeira.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "spy",
+      "narration": "Dois detetives viram a cena, e desconfiaram na hora: aquilo ali são apostas!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rush",
+      "narration": "Entraram correndo no bar, e deram voz de prisão.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "swallow",
+      "narration": "E o que ele fez? Juntou os papéis, fez uma bolinha, e engoliu.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "again",
+      "narration": "Engoliu tudo! Na cara dos dois. Imagina a cena!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "free",
+      "narration": "Sem papel, não tem prova. E, sem prova, não tem caso. Tiveram que soltar o homem.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "report",
+      "narration": "De volta à delegacia, os detetives entregaram o relatório. Ele dizia só isto: Sem caso. Provas comidas. Quatro palavras!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "noname",
+      "narration": "O jornal nem conta como ele se chamava. Oficialmente, era só um suspeito. Um suspeito de barriga cheia!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "thin",
+      "narration": "E tem um detalhe: o papel era bem fininho. Será que ele já estava preparado? Se estava, que plano mais esquisito!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "E você, detetive: soltava ele na hora, ou esperava até o dia seguinte?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

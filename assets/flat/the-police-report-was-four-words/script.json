@@ -1,0 +1,75 @@
+{
+  "slot": "YT2",
+  "look": "toon",
+  "day": "2026-12-31",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The gambling suspect who ate the evidence, Chicago, 1908: \"No case; evidence eaten\"",
+  "title": "The Police Report Was Four Words",
+  "description": "Chicago, December 1908. Detectives of the gambling squad arrested a man in a saloon. He had the evidence in his hands, for a moment.\n\nSources: \"Alleged Gambler Swallows Evidence\", Oakland Tribune, 5 December 1908, page 12 (the column in the video is the real one); \"Evidence Eaten\", Bryan Morning Eagle, 6 December 1908, page 1. The man was only a suspect, and the papers do not name him. The drawings are ours.",
+  "tags": [
+    "police",
+    "chicago",
+    "gambling",
+    "weird history",
+    "1908",
+    "history facts"
+  ],
+  "hook_text": "HE ATE THE EVIDENCE",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Chicago",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E45: crime comedy whose punchline is a real official sentence; two-way question. Should move: rewatches, comments.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "The police had the evidence. Then he ate it.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "It's in this real newspaper, from 1908.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "scraps",
+      "narration": "In a Chicago saloon, a man was writing on tiny scraps of thin paper.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rush",
+      "narration": "Detectives thought they were bets. So they ran in, and arrested him.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "swallow",
+      "narration": "He gathered the papers, rolled them into a ball, and swallowed it.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "free",
+      "narration": "No papers, no proof. They had to let him go.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "report",
+      "narration": "Back at the station, this was the whole report: No case. Evidence eaten.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "So, detective: let him go, or wait until tomorrow?",
+      "image_prompt": "toon look"
+    }
+  ]
+}
