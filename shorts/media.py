@@ -25,3 +25,18 @@ def duration(path: str | Path) -> float:
         capture_output=True, text=True, check=True,
     ).stdout.strip()
     return float(out)
+
+
+def even_loudness(video: str | Path, target: float = -18.5) -> bool:
+    """Raise a finished video that is clearly quieter than the others (the Kokoro voices come out 5 to 6 dB lower),
+    voice and music together, with a limiter against clipping. The picture is copied. True = the file was changed."""
+    video = Path(video)
+    now = loudness(video)
+    if now <= -50 or now >= target - 1:
+        return False
+    out = video.with_name(video.stem + "-even.mp4")
+    run(["ffmpeg", "-y", "-i", str(video), "-map", "0:v", "-map", "0:a", "-c:v", "copy",
+         "-af", f"volume={target - now:.2f}dB,alimiter=limit=0.89:level=disabled,aresample=44100",
+         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)])
+    out.replace(video)
+    return True

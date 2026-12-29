@@ -139,7 +139,7 @@ def tidy_caption(cap: str, max_tags: int = 4) -> str:
     text = re.sub(r"[ \t]*#(?!\d+\b)\w+", "", cap)
     text = "\n".join(line.rstrip() for line in text.splitlines()).strip()
     keep = [h for h in tags if h not in GENERIC_TAGS][:max_tags]
-    if text and "?" not in text:  # TikTok pushes videos people comment on: always end on a question
+    if text and "?" not in text and "👇" not in text:  # TikTok pushes videos people comment on: always end on a question
         text = f"{text}\n{COMMENT_PROMPT}"
     return f"{text}\n\n{' '.join(keep)}".strip() if keep else text
 
