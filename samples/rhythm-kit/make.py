@@ -43,9 +43,20 @@ STOMP, SKIP, SKIP2 = both(0, 2), [(0, LF, 0), (1, RF, 0), (2, LF, 0)], [(0, RF, 
 HL, HR = hold(LF, 2, 2), hold(RF, 2, 2)
 HL3, HR3 = hold(LF, 3, 1, 2, 3), hold(RF, 3, 1, 2, 3)
 ALL = both(0, 1, 2, 3)
+LH, RH = 0, 1     # the hands (only in "royal"): balls to catch at the sides of the screen
+CATCH, SAVE2 = [(0, LH, 0), (2, RH, 0)], [(b, x, 0) for b in (0, 2) for x in (LH, RH)]
+RELAY, RELAY2 = [(0, LF, 0), (1, LH, 0), (2, RF, 0), (3, RH, 0)], [(0, RF, 0), (1, RH, 0), (2, LF, 0), (3, LH, 0)]
+FEET_HANDS, CROSS = [*both(0), (2, LH, 0), (2, RH, 0)], [(0, LF, 0), (0, RH, 0), (2, RF, 0), (2, LH, 0)]
+HL_SAVE, HR_SAVE = [(0, LF, 3), (1, LH, 0), (2, RH, 0), (3, LH, 0)], [(0, RF, 3), (1, RH, 0), (2, LH, 0), (3, RH, 0)]
+FINAL = [*both(0), (1, LH, 0), (1, RH, 0), *both(2), (3, LH, 0), (3, RH, 0)]
 
 # bpm, ph: beat b sounds at ph + b * 60 / bpm. levels: bars of each level after the two bars of the hook. end: the beat of the last hit.
 SONGS = {
+    # tiktok.com/music/Blue-Da-Ba-Dee-Gabry-Ponte-Ice-Pop-Radio-6738435302177654786 (60 s, the full beat from 11.4 s, the chorus from beat 56)
+    "blue": dict(bpm=128.03, ph=.207, col=("#FF4FA3", "#FFB01F"), end=84, subs=("moon walk", "press and HOLD!", "full colour!"), levels=[
+        [SLOW, SLOW, SLOW, STOMP, WALK],
+        [WALK, STOMP, HL, HR, WALK2, HL3, HR3],
+        [mix(LF), WALK, mix(RF), WALK2, HL3, STOMP, ALL]]),
     # tiktok.com/music/Uptown-Funk-feat-Bruno-Mars-222447581480501248 (30 s, full band from beat 20)
     "uptown": dict(bpm=115.0, ph=.294, col=("#3F8CFF", "#FF4D5E"), end=48, tail=4.5, cover=9.6, subs=("sneak out", "press and HOLD!", "RUN!"), levels=[
         [SLOW, WALK, STOMP],
@@ -67,10 +78,10 @@ SONGS = {
         [WALK, STOMP, HL, HR, WALK2, STOMP, HL3, HR3, WALK, STOMP],
         [mix(LF), WALK, mix(RF), HL3, HR3, ALL]]),
     # tiktok.com/music/x-7693178966001633332 (60 s, drop on beat 16)
-    "royal": dict(bpm=130.0, ph=.091, col=("#2F7BFF", "#FF5A2C"), end=104, subs=("warm-up", "press and HOLD!", "final minute!"), levels=[
+    "royal": dict(bpm=130.0, ph=.091, col=("#2F7BFF", "#FF5A2C"), end=104, subs=("feet only", "now use your HANDS!", "hands + feet!"), levels=[
         [SLOW, SLOW, WALK, STOMP, WALK, WALK2, STOMP, STOMP],
-        [WALK, STOMP, HL, HR, WALK2, STOMP, HL3, HR3],
-        [mix(LF), WALK, mix(RF), HL3, WALK2, HR3, STOMP, ALL]]),
+        [CATCH, CATCH, SAVE2, RELAY, RELAY2, FEET_HANDS, RELAY, FEET_HANDS],
+        [RELAY, FEET_HANDS, RELAY2, CROSS, FEET_HANDS, HL_SAVE, HR_SAVE, FINAL]]),
 }
 NAME, INTRO = sys.argv[1], 8
 C = SONGS[NAME]
@@ -94,13 +105,22 @@ g.TMP.mkdir(exist_ok=True)
 def _arts() -> list[Path]:
     """The kung fu drawings with this theme's colours and first beat, then the theme and the kit."""
     s = (HERE.parent / "rhythm-kungfu" / "art.js").read_text(encoding="utf-8")
-    for a, b in [("COL[2]='#19BFA6';COL[3]='#FF5C93'", f"COL[2]='{C['col'][0]}';COL[3]='{C['col'][1]}'"), ("const BAR3=3", "const BAR3=0"), ("const face=", "let face="), ("const ears=", "let ears="),
+    for a, b in [("COL[2]='#19BFA6';COL[3]='#FF5C93'", f"COL[2]='{C['col'][0]}';COL[3]='{C['col'][1]}'"), ("const BAR3=3", "const BAR3=0"), ("const face=", "let face="), ("const ears=", "let ears="), ("const foot=", "let foot="), ("const paw=", "let paw="),
                  ("L92 392 Q0 414 -92 392 Z','#3A3244'", "L92 392 Q0 414 -92 392 Z',K.pants[1]"), ("L112 640 H-112 Z','#FFF8EC'", "L112 640 H-112 Z',K.pants[0]")]:
         assert s.count(a) == 1, a
         s = s.replace(a, b)
     base = g.TMP / "base.js"
     base.write_text(s, encoding="utf-8")
-    return [*g.ARTS, base, HERE / f"{NAME}.js", HERE / "kit.js"]
+    boss = g.TMP / "boss.js"      # hands (limbs 0 and 1) have their own pads: the deck, the shots and the life bar only follow the feet
+    b = g.ARTS[0].read_text(encoding="utf-8")
+    for x, y in [("const deck=", "let deck="), ("const HITS=NOTES.map", "const FNOTES=NOTES.filter(n=>n[1]>1),HITS=FNOTES.map"), ("if(n[1]==l){const a=t-(n[0]-LEAD_S)", "if(n[1]%2==l%2){const a=t-(n[0]-LEAD_S)")]:
+        assert b.count(x) == 1, x
+        b = b.replace(x, y)
+    boss.write_text(b, encoding="utf-8")
+    head, tail = s.split("const crack=", 1)
+    head, fld = head.rsplit("const trail=", 1)
+    base.write_text(head + "const trail=" + fld + "const crack=" + tail.replace("NOTES", "FNOTES"), encoding="utf-8")
+    return [boss, base, HERE / f"{NAME}.js", HERE / "kit.js", HERE / "feet.js"]
 
 
 def music(out: Path) -> Path:
@@ -125,7 +145,7 @@ def music(out: Path) -> Path:
     n(49, LAST, 110)
     hit("kick", g.END, 1)
     for t, x, d in g.NOTES:
-        hit("stomp", t, .9 if x == LF else .78)
+        hit("stomp" if x > 1 else "clap", t, .9 if x == LF else .78)
         for k in range(1, int(d / .075)):
             kit.notes.append(pm.Note(58 + min(40, k), 70, t + k * .075, t + k * .075 + .05))
     loud = g._master({}, kit, dry, g.TMP / "loud.wav", {}, 1.5, .62)

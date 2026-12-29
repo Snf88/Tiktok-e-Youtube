@@ -3,7 +3,7 @@
 // {pairs, wood, pants, bg:[3 levels + ending], mid(t,lv,done), over(t,lv,done), boss:{...}, shot(x,y,r,a), life:[name, beaten], hook:[2 lines], win, ask, cover}
 const _face=face,_ears=ears;
 Object.assign(SOCK,{mugcat:['#FFF3D6','#7A4428',{ear:'cat',spots:3}],croi:['#E8A050','#A8622A',{ear:'none',bands:1,nose:'smile'}],mocha:['#9A6242','#FFF3D6',{ear:'round',cream:1}],cinnamon:['#F0C48A','#B8703A',{ear:'flop',swirl:1}],berry:['#FF6E8E','#4DAA5B',{ear:'spikes',seeds:1,nose:'smile'}],matcha:['#A8D078','#5A8A3E',{ear:'long',hat:'beret'}],
- tiger2:['#FF9A3C','#3A2430',{ear:'round',stripes:1,hat:'band'}],disco:['#C9B6FF','#6A5AC0',{ear:'round',tiles:1,shades:1}],tigerp:['#FFB52E','#5A2A1E',{ear:'cat',stripes:1,hat:'band'}],panther:['#4A3A6E','#FF5C93',{ear:'cat'}],parrot:['#FF5C4A','#FFD25A',{ear:'tuft',nose:'beak',disc:1}],koala:['#A8B0C8','#FFD8E8',{ear:'big',shades:1}],robot:['#9AD8E8','#4A6A9E',{ear:'horns',nose:'smile',tiles:1}]});
+ tiger2:['#FF9A3C','#3A2430',{ear:'round',stripes:1,hat:'band'}],alien:['#6CB4FF','#2F5AC8',{ear:'antenna'}],alienp:['#FF9AD0','#C0408A',{ear:'antenna'}],alieng:['#9AE06A','#3F9A4E',{ear:'antenna'}],alieny:['#FFD85A','#D0802A',{ear:'antenna'}],disco:['#C9B6FF','#6A5AC0',{ear:'round',tiles:1,shades:1}],tigerp:['#FFB52E','#5A2A1E',{ear:'cat',stripes:1,hat:'band'}],panther:['#4A3A6E','#FF5C93',{ear:'cat'}],parrot:['#FF5C4A','#FFD25A',{ear:'tuft',nose:'beak',disc:1}],koala:['#A8B0C8','#FFD8E8',{ear:'big',shades:1}],robot:['#9AD8E8','#4A6A9E',{ear:'horns',nose:'smile',tiles:1}]});
 SOCK.party=['#FFB0D0','#C04A8E',{ear:'cat',hat:'party'}];
 const star=(x,y,s,r,c)=>g(x,y,s,r,`<path d="M0 -26 L8 -8 L26 0 L8 8 L0 26 L-8 8 L-26 0 L-8 -8 Z" fill="${c}" stroke="${O}" stroke-width="4"/>`);
 const HATS={cap:()=>P('M-66 -44 C-74 -112 74 -112 66 -44 Z','#27408B',9)+P('M-72 -52 Q0 -22 72 -52 L64 -30 Q0 -4 -64 -30 Z','#1B2240',8)+star(0,-72,.8,0,GOLD),
@@ -50,6 +50,7 @@ ears=(n,w)=>{const [c,k,o]=SOCK[n];if(!o)return _ears(n,w);const two=f=>[-1,1].m
   flop:()=>two(m=>g(m*70,-36,1,m*(10+w*24),P(`M0 -18 C${m*50} -26 ${m*52} 60 ${m*26} 84 C${m*4} 90 ${m*-8} 40 0 -18 Z`,k,10))),long:()=>two(m=>g(m*36,-48,1,m*(12+w*14),E(0,-58,24,74,c,10)+E(0,-54,10,50,k,0))),
   tuft:()=>[-24,0,24].map(a=>g(0,-52,1,a+w*10,P('M-18 0 Q0 -104 18 0 Z',c,9))).join(''),puff:()=>two(m=>E(m*70,-34,36,36,k,10))+E(0,-72,40,34,k,10),spikes:()=>[-46,-16,16,46].map(x=>P(`M${x-20} -48 L${x} -104 L${x+20} -48 Z`,k,9)).join(''),
   horns:()=>two(m=>P(`M${m*40} -48 C${m*80} -50 ${m*104} -80 ${m*92} -122 C${m*70} -96 ${m*40} -92 ${m*24} -62 Z`,k,9)),antlers:()=>two(m=>`<path d="M${m*34} -50 C${m*50} -90 ${m*52} -110 ${m*84} -140 M${m*50} -94 L${m*98} -98 M${m*52} -110 L${m*42} -146" stroke="${O}" stroke-width="27" fill="none" stroke-linecap="round"/><path d="M${m*34} -50 C${m*50} -90 ${m*52} -110 ${m*84} -140 M${m*50} -94 L${m*98} -98 M${m*52} -110 L${m*42} -146" stroke="${k}" stroke-width="14" fill="none" stroke-linecap="round"/>`+E(m*86,-34,26,15,c,9)),
+  antenna:()=>two(m=>`<path d="M${m*30} -54 Q${m*34} -100 ${m*62} -118" stroke="${O}" stroke-width="11" fill="none"/>`+E(m*64,-122,17,17,k,8)),
   spines:()=>Array.from({length:9},(_,i)=>g(0,20,1,-88+i*22,P('M-22 -72 L0 -142 L22 -72 Z',k,9))).join(''),mane:()=>Array.from({length:9},(_,i)=>{const q=(-180+i*22.5)*Math.PI/180;return E(Math.cos(q)*88,20+S(q)*88,30,30,k,10)}).join(''),fin:()=>P('M-26 -52 Q-6 -130 52 -136 Q26 -90 40 -50 Z',c,10)}[o.ear]()};
 PAIRS.splice(0,3,...K.pairs);WOOD.splice(0,4,...K.wood);
 // ---- a friend that dances: animal head, coloured top, legs and arms that swap on every beat ----
@@ -73,7 +74,8 @@ const skyline=(y,c,lit,sh=0,n=9,h0=300)=>Array.from({length:n},(_,i)=>{const w=1
 const confetti=(t,n,cs)=>Array.from({length:n},(_,i)=>{const y=((i*317+t*(190+i%5*40))%2100)-90,x=((i*233+50*S(t*1.7+i))%1160)-40;return `<rect x="-11" y="-7" width="22" height="14" fill="${cs[i%cs.length]}" stroke="${O}" stroke-width="3" transform="translate(${x} ${y}) rotate(${t*160+i*40}) scale(1 ${S(t*6+i).toFixed(2)})"/>`}).join('');
 const snow=(t,n,v=150,w=0)=>`<g fill="#fff">`+Array.from({length:n},(_,i)=>{const y=((i*317+t*(v+i%5*40))%2050)-60,x=(((i*233+40*S(t*1.1+i)-y*w)%1200)+1200)%1200-60;return `<circle cx="${x}" cy="${y}" r="${6+i%4*4}" opacity=".9"/>`}).join('')+'</g>';
 const beam=(x,y,a,c,o=.3)=>g(x,y,1,a,`<path d="M-24 0 L-190 1500 H190 L24 0 Z" fill="${c}" opacity="${o}"/>`);
-const shots=t=>NOTES.filter(n=>t>=n[0]&&t<n[0]+FLY).map(([a,l])=>{const k=(t-a)/FLY,x0=540+side(l)*LN,x=lerp(x0,540,k),y=lerp(HY-30,700,k)-S(k*Math.PI)*150;return `<circle cx="${x}" cy="${y}" r="${lerp(84,50,k)}" fill="#fff" opacity=".3"/>`+K.shot(x,y,lerp(1.25,.75,k),a*50+k*400)}).join('');
+const shots=t=>FNOTES.filter(n=>t>=n[0]&&t<n[0]+FLY).map(([a,l])=>{const k=(t-a)/FLY,x0=540+side(l)*LN,x=lerp(x0,540,k),y=lerp(HY-30,700,k)-S(k*Math.PI)*150;return `<circle cx="${x}" cy="${y}" r="${lerp(84,50,k)}" fill="#fff" opacity=".3"/>`+K.shot(x,y,lerp(1.25,.75,k),a*50+k*400)}).join('');
+let COVER_=false;
 SC.game=(t,T0)=>{let i=LEVELS.findIndex(l=>t<l.b);if(i<0)i=LEVELS.length-1;const L0=LEVELS[i],done=t>=END+FLY,q=t-END-FLY,lv=done?3:L0.bg,intro=t-L0.a;LAMP=null;TINT=0;
  const since=done?q:intro,open=(done||i>1)&&since<.45,prev=done?2:LEVELS[i-1]?.bg??0;let bg=K.bg[lv](t);
  if(open){DEF.iris=`<clipPath id="iris"><circle cx="540" cy="620" r="${1500*ez(since/.45)}"/></clipPath>`;bg=K.bg[prev](t)+`<g clip-path="url(#iris)">${bg}</g>`}
@@ -84,4 +86,4 @@ SC.game=(t,T0)=>{let i=LEVELS.findIndex(l=>t<l.b);if(i<0)i=LEVELS.length-1;const
   :done?pop(t,END+FLY+.15,540,1010,K.ws||96,K.win,-3)+pop(t,END+FLY+.9,540,1140,60,K.ask,0,'#fff')
   :intro<1.6?g(540,980,bk(intro/.25)*(1-ez((intro-1.35)/.25)),-3,TO(0,0,120,L0.name,GOLD)+TO(0,88,60,L0.sub,'#fff')):'')};
 // the cover (inside TikTok's 3:4 window, y 240 to 1680)
-SC.cover=t=>{LAMP=null;const v=K.cover.bg||0;return K.bg[v](t)+g(0,190,1,0,boss(t,false,true)+K.mid(t,v,false)+deck(t,v)+[2,3].map(l=>target(l,t)).join('')+paw(3,.7,0)+paw(2,.86,0)+[2,3].map(l=>foot(l,-9,K.cover.lv||0)).join(''))+g(540,372,1,-3,TO(0,0,K.cover.size||150,K.cover.txt,GOLD))};
+SC.cover=t=>{LAMP=null;const v=K.cover.bg||0;COVER_=true;return K.bg[v](t)+g(0,190,1,0,boss(t,false,true)+K.mid(t,v,false)+deck(t,v)+[2,3].map(l=>target(l,t)).join('')+paw(3,.7,0)+paw(2,.86,0)+[2,3].map(l=>foot(l,-9,K.cover.lv||0)).join('')+(K.cover.over?K.over(t,v,false):''))+g(540,372,1,-3,TO(0,0,K.cover.size||150,K.cover.txt,GOLD))};
