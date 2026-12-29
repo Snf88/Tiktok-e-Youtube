@@ -424,12 +424,12 @@ The owner is away from the afternoon of 30 Dec and asked for the videos up to 3 
 **Rivals (yt-stats.yml, 29 Dec; the cow on 25 Dec):** all ten `UNIQUE`. Web search on tiktok.com in English and Portuguese: found none.
 | Day | Slot | Story | Page shown | Second source, and care taken |
 | --- | --- | --- | --- | --- |
-| 30 Dec | YT1, TT1 #19 | A whole jail stolen, with prisoners inside | see the header of its `art.js` | same place |
-| 30 Dec | YT2, TT2 #20 | Nose contest | see the header of its `art.js` | same place |
-| 31 Dec | YT1, TT1 #21 | Snoring contest won asleep | see the header of its `art.js` | same place |
-| 31 Dec | YT2, TT2 #22 | The man who ate the evidence | see the header of its `art.js` | same place |
-| 1 Jan | YT1, TT1 #23 | The bald men's club | see the header of its `art.js` | same place |
-| 1 Jan | YT2, TT2 #24 | The jury that drank the evidence | see the header of its `art.js` | same place |
+| 30 Dec | YT1, TT1 #19 | A whole jail stolen, with prisoners inside | St. Louis Post-Dispatch, 11 Sept 1895, p. 1 | One report only, no follow-up found; the video says so |
+| 30 Dec | YT2, TT2 #20 | Nose contest | Daily Morning Journal and Courier, 14 Apr 1898, p. 4 (from The Lancet) | A second report of July 1898 (Society of Jolly Boys) |
+| 31 Dec | YT1, TT1 #21 | Snoring contest won asleep | Portsmouth Daily Times, 12 Feb 1917, p. 4 | Same paper, 1 Feb 1917: the plan needs the two men not to know |
+| 31 Dec | YT2, TT2 #22 | The man who ate the evidence | Oakland Tribune, 5 Dec 1908, p. 12 | Bryan Morning Eagle, 6 Dec 1908, p. 1 |
+| 1 Jan | YT1, TT1 #23 | The bald men's club | Star-Independent, 30 Oct 1914, p. 2 | Fort Wayne Sentinel, 4 Nov 1914; Weekly Soliphone, 22 Oct 1915 |
+| 1 Jan | YT2, TT2 #24 | The jury that drank the evidence | Bisbee Daily Review, 12 Oct 1911, p. 8 | New York Times, 8 Oct 1911 |
 | 2 Jan | YT1, TT1 #25 | Wooden-leg race, Nogent-sur-Marne, 1895 | Once a Week, 11 Apr 1895, p. 9 | New Oxford Item, 17 May 1895. The counts of runners with and without a knee disagree, so they are left out |
 | 2 Jan | YT2, TT2 #26 | Dummy on the bakery roof, Decatur, 1890 | Decatur Daily Republican, 10 Jan 1890, p. 3 | One joking report. It does not say who yelled, and neither do we |
 | 3 Jan | YT1, TT1 #27 | Cow beats racing mare, New Richmond, 1913 | New Oxford Item, May 1913, p. 3 | Pittsburgh Gazette-Times, 4 May 1913. No times are given |
