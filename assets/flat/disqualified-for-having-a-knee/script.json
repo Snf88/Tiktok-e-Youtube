@@ -1,0 +1,95 @@
+{
+  "slot": "YT1",
+  "look": "toon",
+  "day": "2027-01-02",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The wooden-leg race of Nogent-sur-Marne, France, 1895: the winner was disqualified because he had a knee",
+  "title": "Disqualified for Having a Knee",
+  "description": "Nogent-sur-Marne, near Paris, 1895. An innkeeper named Viard organized a race for people with a wooden leg. Sixty-seven answered. The winner still had his knee, and that was too much of an advantage.\n\nSources: \"Wooden Leg Racing in France\", Once a Week (later Collier's), 11 April 1895, page 9 (the title and lines in the video are the real ones, the dots mark a cut); New Oxford Item, 17 May 1895. The runners entered for fun and for the prizes, and were proud of it. The drawings are ours.",
+  "tags": [
+    "race",
+    "france",
+    "wooden leg",
+    "weird history",
+    "1895",
+    "history facts"
+  ],
+  "hook_text": "HE FINISHED FIRST",
+  "hashtags": [
+    "#WeirdHistory",
+    "#France",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E48: paradox in the first sentence (won, but had a knee) that only the middle explains; fair or not question. Should move: average % viewed, comments.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "He won this race, but he had a knee.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Yes, that was the problem. This is a real magazine, from 1895.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "race",
+      "narration": "Near Paris, an innkeeper organized a race only for people with a wooden leg.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "crowdr",
+      "narration": "Sixty-seven people signed up.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "orleans",
+      "narration": "One had come all the way from Orleans, on foot.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "grease",
+      "narration": "The track was muddy, so one runner greased his wooden leg.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "problem",
+      "narration": "But some still had their own knee, and others did not.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "win",
+      "narration": "Paul Roulin, an old soldier, had one. He came first, easily.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "dq",
+      "narration": "And everybody agreed: disqualified.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "deal",
+      "narration": "He took it well, if the newspapers promised to say he won.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "prize",
+      "narration": "They did. And he got a bronze statue.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "So, was it fair, or not?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

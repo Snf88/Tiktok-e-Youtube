@@ -1,0 +1,90 @@
+{
+  "slot": "YT1",
+  "look": "toon",
+  "day": "2027-01-03",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The cow that beat a racing mare, New Richmond, Wisconsin, 1913",
+  "title": "The Horse Was Not Allowed to Run",
+  "description": "New Richmond, Wisconsin, spring 1913. Two rival hotel owners, Anthony Meath and George Cranston, settled an old argument: could his cow beat a racing mare? The horse had to trot or pace. The cow could go as she pleased.\n\nSources: \"Cow Beats Horse in Race\", New Oxford Item, May 1913, page 3 (the lines in the video are the real ones, the dots mark a cut); \"Bossy Beats Racehorse\", Pittsburgh Gazette-Times, 4 May 1913. The papers do not give the times. The drawings are ours.",
+  "tags": [
+    "cow",
+    "horse race",
+    "wisconsin",
+    "weird history",
+    "1913",
+    "history facts"
+  ],
+  "hook_text": "COW WINS $24",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Cow",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E50: animals as heroes plus an unfair rule (the horse may only trot), result held back until two thirds. Should move: average % viewed, likes.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "This cow beat a racehorse.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "It was in the newspapers, in 1913.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rivals",
+      "narration": "In a town in Wisconsin, two men had rival hotels. One had a cow. The other had a racing mare.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "argue",
+      "narration": "And for a long time, they argued about which one was faster.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "crowdc",
+      "narration": "So they took them to the fairgrounds. And a big crowd came.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rules",
+      "narration": "One lap of the track. But the horse could only trot, or pace.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "free",
+      "narration": "The cow could go as she pleased.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "start",
+      "narration": "Ready, set, go!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "win",
+      "narration": "And it was the cow! The paper calls her a safe winner.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "money",
+      "narration": "Her owner went home with twenty-four dollars.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "So, was that fair? Or would you bet on the cow too?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

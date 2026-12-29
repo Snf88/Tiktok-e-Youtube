@@ -1,0 +1,119 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2027-01-03",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT2",
+  "order": 28,
+  "source": "assets/flat/she-sneezed-until-she-fell-over",
+  "topic": "[pt-BR] The sneezing contest of six old women in Lancashire, England, 1905 (long TikTok episode)",
+  "title": "Ela espirrou até cair no chão",
+  "description": "Lancashire, Inglaterra, 1905: seis senhoras, uma lata do melhor rapé e um concurso de espirros. A vencedora espirrou até cair, exausta. Fonte: \"Sneezing Competition\", Rawlins Republican, 21 de junho de 1905, página 2 (a página do vídeo é a verdadeira, completa); a mesma notícia saiu no North Hastings Review, em maio de 1905. O jornal não diz o nome da cidade nem das senhoras.",
+  "tags": [
+    "espirro",
+    "concurso",
+    "inglaterra",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "SAÚDE, CAMPEÃ!",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #28: o prêmio do concurso de espirros foi um lenço 🤧🏆\nO jornal é real, de 1905. Quem da sua família ganhava essa? 👇\n\n#historia #historiasabsurdas #curiosidades #espirro #inglaterra",
+  "experiment": "Control of E24: old opening (place and date in the first line).",
+  "scenes": [
+    {
+      "art": "town",
+      "narration": "Inglaterra, 1905. Numa cidade do norte, seis senhoras de idade se inscreveram num concurso muito especial.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "E o concurso foi tão estranho, que saiu até num jornal dos Estados Unidos. É este aqui, de verdade.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rule",
+      "narration": "A regra era simples: espirrar. E, para conseguir, valia qualquer truque que elas conhecessem.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "snuff",
+      "narration": "A organização até ofereceu uma lata do melhor rapé. Rapé é um pó de tabaco, que as pessoas cheiravam. E que faz qualquer um espirrar muito!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "go",
+      "narration": "Tudo pronto? Um, dois, três, e: atchim!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "laugh",
+      "narration": "Quem estava assistindo passou mal, de tanto rir. Foi uma gargalhada geral, ninguém conseguia parar!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "keep",
+      "narration": "As outras foram ficando para trás. Mas uma delas não parava. Era um espirro, e mais um, e mais outro, e mais outro!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "fall",
+      "narration": "Ela só parou quando caiu no chão, exausta. Mas caiu como campeã!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "prize",
+      "narration": "Pois é, ela ganhou! O prêmio foi uma moeda de ouro.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "hanky",
+      "narration": "E o prêmio tinha mais uma coisa. Adivinha: um lenço de seda!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "Convenhamos: depois daquilo tudo, ela precisava mesmo. E agora me conta: na sua família, quem ganhava esse concurso?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

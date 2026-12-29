@@ -1,0 +1,124 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2027-01-02",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT2",
+  "order": 26,
+  "source": "assets/flat/the-suspect-refused-to-answer",
+  "topic": "[pt-BR] The policeman who tried to arrest a dummy on a bakery roof, Decatur, Illinois, 1890 (long TikTok episode)",
+  "title": "O suspeito não quis responder",
+  "description": "Decatur, Illinois (EUA), janeiro de 1890: os funcionários de uma padaria colocaram um boneco de trapos no telhado e chamaram a polícia. Fonte: \"Arrested a Dummy\", Decatur Daily Republican, 10 de janeiro de 1890, página 3 (as linhas do vídeo são as verdadeiras, os pontos marcam um corte). É uma notícia só, em tom de brincadeira: não diz o nome do policial nem quem deu o grito.",
+  "tags": [
+    "polícia",
+    "pegadinha",
+    "padaria",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "PRENDAM ESSE HOMEM!",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #26: o suspeito não quis responder 🚔🥖\nO jornal é real, de 1890. Você subia naquele telhado? 👇\n\n#historia #historiasabsurdas #curiosidades #pegadinha #policia",
+  "experiment": "Control of E24: old opening (place and date in the first line).",
+  "scenes": [
+    {
+      "art": "plan",
+      "narration": "Decatur, Estados Unidos, janeiro de 1890. De noite, numa padaria, os funcionários tiveram uma ideia.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "O resultado foi parar neste jornal de verdade. E não acabou nada bem para a polícia.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "build",
+      "narration": "Eles pegaram um monte de trapos velhos, e foram moldando, até virar um homem.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "dress",
+      "narration": "Depois, vestiram o boneco com roupa de festa. Ficou chique!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "roof",
+      "narration": "E colocaram ele em cima do telhado da padaria. Agora, só faltava a vítima.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "call",
+      "narration": "Aí, mandaram chamar a polícia: seu guarda, tem um vagabundo no nosso telhado!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "climb",
+      "narration": "O policial era corajoso. Subiu a escada com passo firme, e foi direto até o suspeito.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "ask",
+      "narration": "O que o senhor está fazendo aqui em cima? Silêncio. Nenhuma resposta.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "grab",
+      "narration": "O homem nem piscou. Então, o policial foi para cima dele!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "yell",
+      "narration": "E, na mesma hora, veio um grito tão alto, mas tão alto, que o telhado tremeu! De quem foi? O jornal não conta.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "fall",
+      "narration": "O policial levou um tombo, e saiu correndo. O jornal garante que ninguém achou ele até hoje!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "Já o boneco preferiu não comentar o caso. E você: subia naquele telhado, de noite, sozinho?",
+      "image_prompt": "toon look"
+    }
+  ]
+}
