@@ -418,3 +418,25 @@ Pie: Age-Herald, 2 Sept 1900, p. 12 (lines shown, the dots mark a cut), from the
 | YT1 Potato duel | E40: two-man slapstick instead of animals or a race; the odd weapon is on screen in frame one | viewed vs swiped, comments |
 | YT2 Pie | E41: silly penalty first, famous loser, and "who in your family?" | shares, comments |
 | TT1 (#17), TT2 (#18) | E24 continues: opening rule in TT1, old opening in TT2 | retention at 0:03 and views |
+
+## 2026-12-29 (five days made ahead: videos for 30 Dec to 3 Jan)
+The owner is away from the afternoon of 30 Dec and asked for the videos up to 3 January, to schedule the TikToks himself. Series #19 to #28.
+**Rivals (yt-stats.yml, 29 Dec; the cow on 25 Dec):** all ten `UNIQUE`. Web search on tiktok.com in English and Portuguese: found none.
+| Day | Slot | Story | Page shown | Second source, and care taken |
+| --- | --- | --- | --- | --- |
+| 30 Dec | YT1, TT1 #19 | A whole jail stolen, with prisoners inside | see the header of its `art.js` | same place |
+| 30 Dec | YT2, TT2 #20 | Nose contest | see the header of its `art.js` | same place |
+| 31 Dec | YT1, TT1 #21 | Snoring contest won asleep | see the header of its `art.js` | same place |
+| 31 Dec | YT2, TT2 #22 | The man who ate the evidence | see the header of its `art.js` | same place |
+| 1 Jan | YT1, TT1 #23 | The bald men's club | see the header of its `art.js` | same place |
+| 1 Jan | YT2, TT2 #24 | The jury that drank the evidence | see the header of its `art.js` | same place |
+| 2 Jan | YT1, TT1 #25 | Wooden-leg race, Nogent-sur-Marne, 1895 | Once a Week, 11 Apr 1895, p. 9 | New Oxford Item, 17 May 1895. The counts of runners with and without a knee disagree, so they are left out |
+| 2 Jan | YT2, TT2 #26 | Dummy on the bakery roof, Decatur, 1890 | Decatur Daily Republican, 10 Jan 1890, p. 3 | One joking report. It does not say who yelled, and neither do we |
+| 3 Jan | YT1, TT1 #27 | Cow beats racing mare, New Richmond, 1913 | New Oxford Item, May 1913, p. 3 | Pittsburgh Gazette-Times, 4 May 1913. No times are given |
+| 3 Jan | YT2, TT2 #28 | Sneezing contest, Lancashire, 1905 | Rawlins Republican, 21 June 1905, p. 2 | North Hastings Review, May 1905. Neither names the town |
+
+**Improvements E42 to E51:** one per video, written in `experiment` of each `script.json`. E24 continues: opening rule in TT1, old opening in TT2.
+**Telegram:** the messages now name the day ("Amanhã, 30/12" or "Sábado, 02/01"), and "parar YT1 2/1" holds back a video of a later day.
+**Drawings to reuse:** cow and horse in profile with trot and run (`beast`), race track that scrolls, stand, wooden leg (`peg`), river road, granny that sneezes (`gran`), dummy,
+bakery, night roof, ladder, bakers' hats. Each is in the `art.js` of its story.
+**Lessons:** a `room` wall must be about 2,600 px high or the cover shows a dark band; a slanted scan has to be rotated before it is cut; run `node --check` on every `art.js`.
