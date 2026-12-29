@@ -1,0 +1,123 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2027-01-01",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT1",
+  "order": 23,
+  "source": "assets/flat/they-shaved-to-join-the-club",
+  "topic": "[pt-BR] The Bald Head Club of America, Winsted, Connecticut, 1914: men shaved their heads to be bald enough (long TikTok episode)",
+  "title": "Rasparam a cabeça para entrar no clube",
+  "description": "Winsted, Connecticut (EUA), outubro de 1914: o jantar do Clube dos Carecas da América. Fontes: \"Shiny Pates; Cabaret Girls\", Star-Independent (Harrisburg), 30 de outubro de 1914, página 2 (as linhas do vídeo são as verdadeiras, os pontos marcam um corte); Weekly Soliphone, 22 de outubro de 1915. Três polegadas = 7,6 centímetros. O fundador, John Rodemeyer, era jornalista e gostava de uma boa piada.",
+  "tags": [
+    "careca",
+    "clube",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "SÓ ENTRA CARECA",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #23: rasparam a cabeça só para entrar neste clube 👨‍🦲\nO jornal é real, de 1914. Marca o careca mais bonito que você conhece! 👇\n\n#historia #historiasabsurdas #curiosidades #careca #clube",
+  "experiment": "E24 (TikTok opening rule). TT2 of the same day has the old opening as control.",
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "Homens rasparam a cabeça só para entrar neste clube!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "why",
+      "narration": "E teve até prêmio para o careca mais cabeludo. Como assim?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Está neste jornal de verdade, de 1914.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rule",
+      "narration": "Era o Clube dos Carecas da América. E não entrava qualquer um: a careca precisava ter mais de sete centímetros e meio de largura!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "barbers",
+      "narration": "Tinha cabelo demais? Era só correr para o barbeiro. Na cidadezinha de Winsted, nos Estados Unidos, eles não paravam!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "banquet",
+      "narration": "No dia do jantar, apareceram cento e cinquenta carecas. O clube nunca tinha juntado tantos no mesmo lugar.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "sign",
+      "narration": "Tinha banda de música, e um letreiro com duas carecas na porta. Em cima de uma delas, uma mosca gigante!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "girls",
+      "narration": "Para escolher os vencedores, chamaram dançarinas de um cabaré de Nova York.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "prizes",
+      "narration": "Ganhou o mais careca, o mais bonito, o mais alto, o mais baixinho. E, sim, o careca mais cabeludo!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "comb",
+      "narration": "Em 1915, o prêmio dele era um pente, e uma escova.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "gift",
+      "narration": "E a lembrancinha da festa? Um vidro de tônico para o cabelo crescer!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "E você, quem colocava nesse clube? Marca aí o careca mais bonito que você conhece.",
+      "image_prompt": "toon look"
+    }
+  ]
+}

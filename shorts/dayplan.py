@@ -19,12 +19,24 @@ from pathlib import Path
 
 from . import feedback, history, notify
 
-SLOT_RE = re.compile(r"parar\s*(yt|tt)\s*([12])", re.I)
+# "parar YT1" = the next one; "parar YT1 2/1" = the one of 2 January (several days can be ready at once)
+SLOT_RE = re.compile(r"parar\s*(yt|tt)\s*([12])(?:\s*(?:de|do dia|dia|do)?\s*(\d{1,2})\s*[/-]\s*(\d{1,2}))?", re.I)
+WEEKDAYS = ("Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo")
 
 
 def pretty_day(day: str) -> str:
     """'2026-12-21' -> '21/12'."""
     return f"{day[8:10]}/{day[5:7]}"
+
+
+def when(day: str) -> tuple[str, str]:
+    """How to name the day of a video, and what to add to 'parar YT1' so that it means that day.
+    '2026-12-21' -> ('Amanhã, 21/12', '') the day before, ('Segunda, 21/12', ' 21/12') when it is made earlier."""
+    from zoneinfo import ZoneInfo
+    d = datetime.strptime(day, "%Y-%m-%d").date()
+    if d - datetime.now(ZoneInfo("Europe/Lisbon")).date() == timedelta(days=1):
+        return f"Amanhã, {pretty_day(day)}", ""
+    return f"{WEEKDAYS[d.weekday()]}, {pretty_day(day)}", f" {d.day}/{d.month}"
 
 
 def slot_hour(cfg: dict, slot: str) -> str | None:
@@ -48,15 +60,16 @@ def asset_name(day: str, slot: str, title: str, ext: str) -> str:
 
 
 def announce(meta: dict, cfg: dict) -> None:
-    """Telegram for one video of tomorrow: header, cover, video, and for TikTok the caption to paste."""
+    """Telegram for one video of a coming day: header, cover, video, and for TikTok the caption to paste."""
     day, slot = meta["day"], meta["slot_label"].upper()
+    label, extra = when(day)
     if slot.startswith("YT"):
-        head = (f"📅 Amanhã, {pretty_day(day)} · {slot} (YouTube)\n{meta['title']}\n"
+        head = (f"📅 {label} · {slot} (YouTube)\n{meta['title']}\n"
                 f"Sai sozinho às {slot_hour(cfg, slot)}. Se não disseres nada, fica aprovado. "
-                f"Para travar, escreve: parar {slot}")
+                f"Para travar, escreve: parar {slot}{extra}")
     else:
-        head = (f"📅 Amanhã, {pretty_day(day)} · {slot} (TikTok)\n{meta['title']}\n"
-                f"Publicas tu no TikTok com a legenda que vem a seguir. Para travar, escreve: parar {slot}")
+        head = (f"📅 {label} · {slot} (TikTok)\n{meta['title']}\n"
+                f"Publicas tu no TikTok com a legenda que vem a seguir. Para travar, escreve: parar {slot}{extra}")
     notify.send_text(head)
     notify.send_photo(meta["thumbnail"], f"{slot} · capa")
     from .pipeline import slug
@@ -137,13 +150,19 @@ def resend(cfg: dict, day: str, slots: list[str], covers: bool = False) -> None:
 
 
 def stopped(slot: str, day: str) -> bool:
-    """Did the owner write 'parar <slot>' in Telegram yesterday or today?"""
-    prev = (datetime.strptime(day, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d")
+    """Did the owner write 'parar <slot>' in Telegram yesterday or today, or 'parar <slot> <day>/<month>' at any time
+    in the last two weeks?"""
+    d = datetime.strptime(day, "%Y-%m-%d")
+    prev, oldest = ((d - timedelta(days=n)).strftime("%Y-%m-%d") for n in (1, 14))
     for n in feedback.load().get("notes", []):
-        if n.get("date") in (prev, day):
-            for m in SLOT_RE.finditer(n.get("text", "")):
-                if f"{m.group(1)}{m.group(2)}".upper() == slot.upper():
-                    return True
+        date = n.get("date") or ""
+        if not oldest <= date <= day:
+            continue
+        for m in SLOT_RE.finditer(n.get("text", "")):
+            if f"{m.group(1)}{m.group(2)}".upper() != slot.upper():
+                continue
+            if (int(m.group(3)), int(m.group(4))) == (d.day, d.month) if m.group(3) else date in (prev, day):
+                return True
     return False
 
 

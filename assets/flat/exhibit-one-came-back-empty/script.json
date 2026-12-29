@@ -1,0 +1,80 @@
+{
+  "slot": "YT2",
+  "look": "toon",
+  "day": "2027-01-01",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The jury that drank the evidence, Rock Island, Illinois, 1911",
+  "title": "Exhibit One Came Back Empty",
+  "description": "Rock Island, Illinois, October 1911. In a case about selling liquor without a license, the jury took Exhibit No. 1 to the jury room: half a pint of whisky.\n\nSources: \"The Evidence Disappears\", Bisbee Daily Review, 12 October 1911, page 8, from the Rock Island Union (the lines in the video are the real ones, the dots mark cuts); New York Times, 8 October 1911. The drawings are ours.",
+  "tags": [
+    "jury",
+    "court",
+    "whisky",
+    "illinois",
+    "weird history",
+    "1911"
+  ],
+  "hook_text": "THE JURY WAS THIRSTY",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Court",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E47: shortest hook so far (5 words) that is the whole joke; last line turns the question on the jury. Should move: viewed vs swiped, rewatches.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "This jury drank the evidence.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Here it is, in a real newspaper, from 1911.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "court",
+      "narration": "Rock Island, Illinois. A man is on trial, for selling liquor without a license.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "exhibit",
+      "narration": "Exhibit Number One: half a pint of whisky.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "out",
+      "narration": "The jury takes it to their room, to think. One hour. Two. Three. Four.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "sample",
+      "narration": "And, just to make sure of the evidence, they sampled it.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "back",
+      "narration": "They came back with no verdict, and an empty bottle.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "retry",
+      "narration": "So there had to be a new trial, with a new jury.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "Guilty, or not guilty? I mean the jury.",
+      "image_prompt": "toon look"
+    }
+  ]
+}

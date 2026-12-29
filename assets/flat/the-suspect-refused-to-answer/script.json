@@ -1,0 +1,90 @@
+{
+  "slot": "YT2",
+  "look": "toon",
+  "day": "2027-01-02",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The policeman who tried to arrest a dummy on a bakery roof, Decatur, Illinois, 1890",
+  "title": "The Suspect Refused to Answer",
+  "description": "Decatur, Illinois, January 1890. The workers of Brewer's bakery made a man out of old rags, dressed him up, put him on the roof, and sent for a policeman.\n\nSource: \"Arrested a Dummy\", Decatur Daily Republican, 10 January 1890, page 3 (the lines in the video are the real ones, the dots mark a cut). It is a single, joking report: it does not name the officer or say who yelled. The drawings are ours.",
+  "tags": [
+    "police",
+    "prank",
+    "bakery",
+    "illinois",
+    "weird history",
+    "1890"
+  ],
+  "hook_text": "ARREST THAT MAN!",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Prank",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E49: classic prank with a chase, viewer knows more than the policeman (dramatic irony). Should move: average % viewed, shares.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "A policeman really tried to arrest this man.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "It's in this real newspaper, from 1890.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "plan",
+      "narration": "Decatur, Illinois. One night, the workers at a bakery had an idea.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "build",
+      "narration": "They took old rags, shaped them into a man, and dressed him up.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "roof",
+      "narration": "Then they put him on the roof.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "call",
+      "narration": "And they sent for the police: come and get that bum!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "climb",
+      "narration": "The officer climbed the ladder, walked up to him, and asked what he wanted.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "grab",
+      "narration": "No answer. So he grabbed him.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "yell",
+      "narration": "And there was a yell so loud, it shook the roof.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "fall",
+      "narration": "The officer fell over, and ran. The paper said they had not found him yet.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "The dummy made no comment. So, would you have gone up there?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

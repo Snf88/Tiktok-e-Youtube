@@ -1,0 +1,124 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2027-01-01",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT2",
+  "order": 24,
+  "source": "assets/flat/exhibit-one-came-back-empty",
+  "topic": "[pt-BR] The jury that drank the evidence, Rock Island, Illinois, 1911 (long TikTok episode)",
+  "title": "O júri que bebeu a prova",
+  "description": "Rock Island, Illinois (EUA), outubro de 1911: num julgamento por venda de bebida sem licença, os jurados beberam a prova número um. Fontes: \"The Evidence Disappears\", Bisbee Daily Review, 12 de outubro de 1911, página 8, copiado do Rock Island Union (as linhas do vídeo são as verdadeiras, os pontos marcam cortes); New York Times, 8 de outubro de 1911.",
+  "tags": [
+    "júri",
+    "tribunal",
+    "uísque",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "CADÊ O UÍSQUE?",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #24: o júri que bebeu a prova 🥃⚖️\nO jornal é real, de 1911. Culpado ou inocente? Estou falando do júri! 👇\n\n#historia #historiasabsurdas #curiosidades #tribunal #juri",
+  "experiment": "Control of E24: old opening (place and date in the first line).",
+  "scenes": [
+    {
+      "art": "court",
+      "narration": "Rock Island, Estados Unidos, 1911. Um homem vai a julgamento, por vender bebida sem licença.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "O caso está neste jornal de verdade. E ninguém esperava esse final.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "exhibit",
+      "narration": "A prova número um era uma garrafinha de uísque, com etiqueta e tudo.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "simple",
+      "narration": "Era simples: se aquilo fosse uísque mesmo, ele estava encrencado. E quem ia decidir era o júri, gente comum da cidade.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "into",
+      "narration": "Os jurados foram para uma sala, para decidir. E levaram a prova com eles. Presta atenção nessa parte!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "out",
+      "narration": "Passou uma hora. Duas. Três. Quatro horas! E nada de resposta.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "wait",
+      "narration": "Do lado de fora, todo mundo esperando. Que caso difícil, hein?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "sample",
+      "narration": "Só que, lá dentro, eles queriam ter certeza. Então, resolveram provar a prova! Um golinho aqui, outro ali.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "back",
+      "narration": "Voltaram sem decisão nenhuma. E com a garrafa vazia! Da prova, só sobrou o vidro.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "retry",
+      "narration": "O jeito foi marcar outro julgamento, com outro júri. Imagina a cara do juiz.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "proof",
+      "narration": "Mas agora me explica uma coisa: sem o uísque, qual era a prova? O bafo deles?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "Então, vota aí nos comentários: culpado, ou inocente? Calma, eu estou falando do júri!",
+      "image_prompt": "toon look"
+    }
+  ]
+}

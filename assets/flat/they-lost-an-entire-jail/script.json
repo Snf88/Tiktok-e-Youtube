@@ -1,0 +1,80 @@
+{
+  "slot": "YT1",
+  "look": "toon",
+  "day": "2026-12-30",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The stolen jail of Winamac, Indiana, 1895: a freight train took the boxcar jail away with three prisoners inside",
+  "title": "They Lost an Entire Jail",
+  "description": "Winamac, Indiana, September 1895. The old jail was gone, the new one was not built yet, so the prisoners were kept in a freight car on a siding. Then a train came by.\n\nSource: \"Stolen Jail\", St. Louis Post-Dispatch, 11 September 1895, page 1 (the column in the video is the real one). It is a single report, sent the next morning, and we found no later story that says how it ended. The drawings are ours.",
+  "tags": [
+    "jail",
+    "indiana",
+    "train",
+    "weird history",
+    "1890s",
+    "history facts"
+  ],
+  "hook_text": "3 PRISONERS INSIDE",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Trains",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E42: crime story whose thief did not know he was stealing; huge moving object in frame one; two-way question 'escaped or kidnapped?'. Should move: viewed vs swiped, comments.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "Someone stole a jail, with three prisoners inside.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "It's right here, on the front page, in 1895.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "old",
+      "narration": "In Winamac, Indiana, the old jail had just been torn down. The new one wasn't ready.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "car",
+      "narration": "So they covered a freight car with iron, barred it up, and left it on the railroad.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "trio",
+      "narration": "Inside: a tramp arrested for stealing chickens, and two men charged with assault.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "couple",
+      "narration": "Then one night, a freight train hooked on to the jail, by mistake.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "leave",
+      "narration": "And off it went. Next morning: no jail, no prisoners, not a trace.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "east",
+      "narration": "All the paper could say was: somewhere east of here.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "We never found out how it ended. So, did they escape, or were they kidnapped?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

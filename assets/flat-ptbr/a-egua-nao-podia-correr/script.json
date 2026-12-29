@@ -1,0 +1,129 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2027-01-03",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT1",
+  "order": 27,
+  "source": "assets/flat/the-horse-was-not-allowed-to-run",
+  "topic": "[pt-BR] The cow that beat a racing mare, New Richmond, Wisconsin, 1913 (long TikTok episode)",
+  "title": "A égua não podia correr",
+  "description": "New Richmond, Wisconsin (EUA), 1913: dois donos de hotéis rivais fizeram uma corrida entre uma vaca e uma égua de corrida. A égua só podia trotar, a vaca podia ir como quisesse. Fontes: \"Cow Beats Horse in Race\", New Oxford Item, maio de 1913, página 3 (as linhas do vídeo são as verdadeiras, os pontos marcam um corte); \"Bossy Beats Racehorse\", Pittsburgh Gazette-Times, 4 de maio de 1913.",
+  "tags": [
+    "vaca",
+    "corrida",
+    "cavalo",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "A VACA GANHOU",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #27: uma vaca venceu uma égua de corrida, e o dono levou a grana 🐄💰\nO jornal é real, de 1913. Você apostava na vaca? 👇\n\n#historia #historiasabsurdas #curiosidades #vaca #corrida",
+  "experiment": "E24 (TikTok opening rule). TT2 of the same day has the old opening as control.",
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "Esta vaca venceu uma égua de corrida, e o dono dela ainda ganhou dinheiro com isso!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Saiu nos jornais, em 1913.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rivals",
+      "narration": "Numa cidade dos Estados Unidos, tinha dois hotéis rivais. O dono de um tinha uma vaca. O dono do outro tinha uma égua de corrida.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "argue",
+      "narration": "E fazia tempo que os dois discutiam: qual delas corre mais?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "crowdc",
+      "narration": "Um dia, decidiram resolver isso na pista. Foi uma multidão ver, parecia que a cidade inteira estava lá.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rules",
+      "narration": "A prova era uma volta na pista. Só que a égua tinha uma regra: ela só podia trotar. Galopar, nem pensar!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "free",
+      "narration": "E a vaca? A vaca podia ir do jeito que ela quisesse.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "start",
+      "narration": "As duas paradas na linha de partida. Atenção, preparar, já!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "race",
+      "narration": "A égua, toda elegante, no trote. E a vaca foi embora, lá na frente!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "win",
+      "narration": "E quem ganhou? A vaca! E o jornal diz que foi com folga.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "money",
+      "narration": "O dono dela levou para casa vinte e quatro dólares.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "loser",
+      "narration": "Agora, imagina a cara do outro: a égua de corrida dele perdeu para uma vaca.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "E você, o que acha: foi justo? Ou também apostava na vaca?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

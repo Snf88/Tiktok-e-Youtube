@@ -1,0 +1,124 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2026-12-30",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT2",
+  "order": 20,
+  "source": "assets/flat/judges-called-his-nose-aggressive",
+  "topic": "[pt-BR] The nose contest of Milan, 1898: 23 competitors, official descriptions and a gold medal (long TikTok episode)",
+  "title": "O nariz que ganhou medalha de ouro",
+  "description": "Milão, 1898: trinta e seis inscritos e vinte e três narizes avaliados num concurso, cada prêmio com descrição oficial. Fontes: \"The Milan Nose Contest\", The Daily Morning Journal and Courier (New Haven), 14 de abril de 1898, página 4, copiado da revista The Lancet (as linhas do vídeo são as verdadeiras, os pontos marcam um corte); \"A Competition of Noses\", 1898, sobre o jantar e o poema. Os rostos são desenhos nossos.",
+  "tags": [
+    "nariz",
+    "concurso",
+    "itália",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "AGRESSIVO E CORTANTE",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #20: o nariz que ganhou medalha de ouro 👃🥇\nO jornal é real, de 1898. Descreva o seu nariz em três palavras! 👇\n\n#historia #historiasabsurdas #curiosidades #nariz #italia",
+  "experiment": "Control of E24: old opening (place and date in the first line).",
+  "scenes": [
+    {
+      "art": "start",
+      "narration": "Em 1898, na Itália, fizeram um concurso de narizes. De narizes!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "A notícia está neste jornal de verdade, que copiou uma revista médica inglesa.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "line",
+      "narration": "Trinta e seis pessoas se inscreveram, em Milão. Mas só vinte e três tiveram coragem de aparecer.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "exam",
+      "narration": "Os juízes examinaram todo mundo numa sala chamada Nasoteca, cheia de pinturas de narigudos.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "five",
+      "narration": "E levaram aquilo muito a sério. Cada nariz premiado ganhou uma descrição oficial.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "small",
+      "narration": "Um deles era sem pretensão, mas sólido, e bem plantado. Que elogio!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "third",
+      "narration": "O terceiro lugar foi para o nariz do Carlo: refinado e simétrico.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "second",
+      "narration": "O segundo foi para o do Antonio: dominador, com narinas largas e cavernosas. Parece até uma gruta!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "first",
+      "narration": "E a medalha de ouro foi para Fortunato, um vendedor de fósforos. O nariz dele era comprido, agressivo, e cortante como uma faca!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "poem",
+      "narration": "No jantar dos prêmios, ainda leram um poema para o nariz.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "padua",
+      "narration": "E não foi a primeira vez. Sete anos antes, na cidade de Pádua, os prêmios foram lenços, e caixinhas de rapé.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "E o seu nariz, como os juízes descreveriam? Escreve aí: três palavras.",
+      "image_prompt": "toon look"
+    }
+  ]
+}

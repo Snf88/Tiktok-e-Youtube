@@ -1,0 +1,95 @@
+{
+  "slot": "YT2",
+  "look": "toon",
+  "day": "2027-01-03",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The sneezing contest of six old women in Lancashire, England, 1905",
+  "title": "She Sneezed Until She Fell Over",
+  "description": "Lancashire, England, 1905. Six old women, one tin of the best snuff and a very simple contest: sneeze. The winner kept going until she fell down exhausted.\n\nSource: \"Sneezing Competition\", Rawlins Republican, 21 June 1905, page 2 (the page in the video is the real one, complete); the same report ran in the North Hastings Review in May 1905. It does not name the town or the women. The drawings are ours.",
+  "tags": [
+    "sneezing",
+    "contest",
+    "england",
+    "weird history",
+    "1905",
+    "history facts"
+  ],
+  "hook_text": "BLESS YOU, CHAMP",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Funny",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E51: sound gag (achoo) with a rising counter; family question at the end. Should move: shares, comments.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "This old lady won a gold coin, for sneezing.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "It was in this real newspaper, from 1905.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "town",
+      "narration": "In a town in Lancashire, England, six old ladies entered a contest.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rule",
+      "narration": "All they had to do was sneeze. And any trick was allowed.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "snuff",
+      "narration": "They even got a tin of the best snuff: powdered tobacco, for the nose.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "go",
+      "narration": "One, two, three. Achoo!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "laugh",
+      "narration": "The people watching could not stop laughing.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "keep",
+      "narration": "But one of them just kept going. And going. And going.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "fall",
+      "narration": "Until she fell down, exhausted.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "prize",
+      "narration": "So she won! The prize: one gold sovereign.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "hanky",
+      "narration": "And, of course, a silk handkerchief.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "So, who in your family would win this?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

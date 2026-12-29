@@ -1,3 +1,2 @@
 # One video topic per line. The daily run takes the first line and removes it.
 # Lines starting with # are ignored. Only unique stories (CLAUDE.md rule 15): sources and checks of each one are in docs/growth-log.md.
-The cow that beat a racing mare, New Richmond, Wisconsin, May 1913: two rival hotel keepers settled an old argument on a half-mile track

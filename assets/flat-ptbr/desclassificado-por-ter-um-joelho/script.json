@@ -1,0 +1,129 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2027-01-02",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT1",
+  "order": 25,
+  "source": "assets/flat/disqualified-for-having-a-knee",
+  "topic": "[pt-BR] The wooden-leg race of Nogent-sur-Marne, France, 1895: the winner was disqualified because he had a knee (long TikTok episode)",
+  "title": "Desclassificado por ter um joelho",
+  "description": "Nogent-sur-Marne, perto de Paris, 1895: uma corrida só para quem tinha perna de pau, com sessenta e sete participantes. O vencedor ainda tinha o joelho, e foi desclassificado. Fontes: \"Wooden Leg Racing in France\", Once a Week (depois Collier's), 11 de abril de 1895, página 9 (o título e as linhas do vídeo são os verdadeiros, os pontos marcam um corte); New Oxford Item, 17 de maio de 1895. Todos se inscreveram por vontade própria, pela festa e pelos prêmios.",
+  "tags": [
+    "corrida",
+    "frança",
+    "perna de pau",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "ELE CHEGOU EM PRIMEIRO",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #25: ele venceu, e foi desclassificado por ter um joelho 🦵🏁\nA revista é real, de 1895. Foi justo ou injusto? 👇\n\n#historia #historiasabsurdas #curiosidades #corrida #franca",
+  "experiment": "E24 (TikTok opening rule). TT2 of the same day has the old opening as control.",
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "Ele venceu a corrida, e foi desclassificado por ter um joelho!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "how",
+      "narration": "Um joelho! Que corrida é essa, em que ter joelho é trapaça?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Está nesta revista de verdade, de 1895.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "race",
+      "narration": "Foi perto de Paris. O dono de uma hospedaria organizou uma corrida só para quem tinha perna de pau.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "crowdr",
+      "narration": "Apareceram sessenta e sete corredores. Entre os inscritos, tinha um acrobata, um que dizia ser conde, e uma moça.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "orleans",
+      "narration": "E um deles veio a pé desde Orléans. São mais de cem quilômetros!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "grease",
+      "narration": "No dia, a pista era pura lama. Então, um corredor passou graxa na perna de pau.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "problem",
+      "narration": "Só que alguns ainda tinham o joelho, e outros não. Deu protesto antes da largada!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "win",
+      "narration": "O Paul, um velho soldado, tinha joelho. E chegou em primeiro, com folga.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "dq",
+      "narration": "A decisão foi unânime: desclassificado!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "deal",
+      "narration": "Ele até aceitou numa boa, com uma condição: os jornais tinham que contar que ele venceu.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "prize",
+      "narration": "No fim, ganhou uma estátua de bronze. E outro corredor levou uma caixa de tabaco, feita de uma perna de pau.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "E você, o que acha: foi justo, ou foi injusto?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

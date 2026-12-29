@@ -1,0 +1,80 @@
+{
+  "slot": "YT1",
+  "look": "toon",
+  "day": "2027-01-01",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The Bald Head Club of America, Winsted, Connecticut, 1914: men shaved their heads to be bald enough",
+  "title": "They Shaved to Join the Club",
+  "description": "Winsted, Connecticut, October 1914. The Bald Head Club of America met for its third annual banquet. To be eligible, a bald spot had to be three inches wide, and the local barbers did a big business.\n\nSources: \"Shiny Pates; Cabaret Girls\", Star-Independent (Harrisburg), 30 October 1914, page 2 (the lines in the video are the real ones, the dots mark a cut); Weekly Soliphone, 22 October 1915. The club was real, and its founder, John Rodemeyer, was a newspaperman who liked a good joke. The drawings are ours.",
+  "tags": [
+    "bald",
+    "club",
+    "connecticut",
+    "weird history",
+    "1914",
+    "history facts"
+  ],
+  "hook_text": "BALD MEN ONLY",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Bald",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E46: cheerful club story with a surprise gift at the end and a 'who would you sign up?' question. Should move: shares, comments.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "Men shaved their heads to join this club.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "It's all in this real newspaper, from 1914.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "rule",
+      "narration": "The Bald Head Club of America. To get in, your bald spot had to be three inches wide.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "barbers",
+      "narration": "Too much hair? The barbers of Winsted, Connecticut, fixed that. Business was booming.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "banquet",
+      "narration": "A hundred and fifty bald men came to dinner, with a band.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "sign",
+      "narration": "And a sign with two bald heads. One had a giant fly on it.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "prizes",
+      "narration": "There were prizes for the baldest, the handsomest, and even the hairiest bald man.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "gift",
+      "narration": "And the gift for every guest? A bottle of hair restorer.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "So, who would you sign up?",
+      "image_prompt": "toon look"
+    }
+  ]
+}

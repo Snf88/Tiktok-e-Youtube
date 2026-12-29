@@ -1,0 +1,123 @@
+{
+  "language": "pt-BR",
+  "config_overrides": {
+    "channel": {
+      "language": "pt-BR",
+      "hashtags": [
+        "#historia",
+        "#curiosidades",
+        "#historiasabsurdas"
+      ],
+      "name": "Torto no Tempo"
+    },
+    "voice": {
+      "fallback": {
+        "lang": "pt",
+        "tld": "com.br"
+      },
+      "rotation": [
+        {
+          "name": "pt-BR-AntonioNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        },
+        {
+          "name": "pt-BR-FranciscaNeural",
+          "rate": "+12%",
+          "pitch": "+0Hz"
+        }
+      ]
+    },
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "look": "toon",
+  "day": "2026-12-30",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "slot": "TT1",
+  "order": 19,
+  "source": "assets/flat/they-lost-an-entire-jail",
+  "topic": "[pt-BR] The stolen jail of Winamac, Indiana, 1895: a freight train took the boxcar jail away with three prisoners inside (long TikTok episode)",
+  "title": "Roubaram uma cadeia inteira",
+  "description": "Winamac, Indiana (EUA), setembro de 1895: um trem de carga levou por engano o vagão que servia de cadeia, com três presos dentro. Fonte: \"Stolen Jail\", St. Louis Post-Dispatch, 11 de setembro de 1895, página 1 (a coluna do vídeo é a verdadeira). É uma notícia só, enviada no dia seguinte, e não encontramos outra que conte o final.",
+  "tags": [
+    "cadeia",
+    "trem",
+    "história bizarra",
+    "curiosidades"
+  ],
+  "hook_text": "3 PRESOS LÁ DENTRO",
+  "hashtags": [
+    "#Historia",
+    "#Curiosidades",
+    "#HistoriasAbsurdas"
+  ],
+  "tiktok_caption": "Histórias Absurdas #19: roubaram uma cadeia inteira 🚂\nO jornal é real, de 1895. Foi fuga ou sequestro? 👇\n\n#historia #historiasabsurdas #curiosidades #trem #cadeia",
+  "experiment": "E24 (TikTok opening rule). TT2 of the same day has the old opening as control.",
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "Roubaram uma cadeia inteira, com três presos dentro!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "who",
+      "narration": "E o ladrão nem sabia que estava roubando. Quem será que foi?",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "Parece piada, mas saiu na primeira página deste jornal, em 1895.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "old",
+      "narration": "Foi em Winamac, uma cidadezinha dos Estados Unidos. A cadeia velha tinha sido derrubada, para construir uma nova.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "car",
+      "narration": "E os presos, ficavam onde? Pegaram um vagão de trem, cobriram de ferro, colocaram grades, e pronto: cadeia!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "trio",
+      "narration": "Lá dentro estavam três homens: um andarilho, preso por roubar galinhas, e dois acusados de agressão.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "wheels",
+      "narration": "Só que essa cadeia ficou parada num desvio, do lado da linha do trem. Com rodas e tudo!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "couple",
+      "narration": "Aí, numa noite, passou um trem de carga. E engataram a cadeia junto com os outros vagões, por engano!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "leave",
+      "narration": "E lá se foi ela. De manhã, cadê a cadeia? Cadê os presos? Nem sinal.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "east",
+      "narration": "O jornal só sabia dizer uma coisa: ela estava em algum lugar, para o leste.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "free",
+      "narration": "Imagina a cara do ladrão de galinhas: dormiu preso, e acordou viajando de graça!",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "Se acharam a cadeia depois, nós não descobrimos. E você, o que acha: foi fuga, ou foi sequestro?",
+      "image_prompt": "toon look"
+    }
+  ]
+}
