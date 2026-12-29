@@ -1,0 +1,80 @@
+{
+  "slot": "YT2",
+  "look": "toon",
+  "day": "2026-12-30",
+  "previewed": true,
+  "thumbnail_prompt": "toon look",
+  "topic": "The nose contest of Milan, 1898: 23 competitors, official descriptions and a gold medal",
+  "title": "Judges Called His Nose Aggressive",
+  "description": "Milan, 1898. Thirty-six people entered a nose contest and twenty-three appeared before the judges. Every prize came with an official description.\n\nSources: \"The Milan Nose Contest\", The Daily Morning Journal and Courier (New Haven), 14 April 1898, page 4, reprinted from The Lancet (the lines in the video are the real ones, the dots mark a cut); \"A Competition of Noses\", 1898, on the dinner and the poem. The descriptions are English translations printed at the time. The faces are our drawings.",
+  "tags": [
+    "nose",
+    "contest",
+    "italy",
+    "milan",
+    "weird history",
+    "history facts"
+  ],
+  "hook_text": "AND IT WON GOLD",
+  "hashtags": [
+    "#WeirdHistory",
+    "#Italy",
+    "#History"
+  ],
+  "tiktok_caption": "",
+  "experiment": "E43: a beauty contest nobody has seen, with funny official descriptions as running joke; question asks for three words on the viewer's own nose. Should move: comments, average % viewed.",
+  "config_overrides": {
+    "video": {
+      "music_dir": "assets/music-lib",
+      "music_duck": true,
+      "sfx_volume": 0
+    }
+  },
+  "scenes": [
+    {
+      "art": "hook",
+      "narration": "This nose won a gold medal.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "page",
+      "narration": "The contest is in this real newspaper, from 1898.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "line",
+      "narration": "Thirty-six people signed up in Milan. Only twenty-three showed their faces.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "exam",
+      "narration": "The judges examined them in a room called the Nasoteca, full of painted noses.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "third",
+      "narration": "Third place: refined, and symmetrical.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "second",
+      "narration": "Second place: domineering, with nostrils wide and cavernous.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "first",
+      "narration": "And the gold went to Fortunato, a match seller. His nose was long, aggressive, and sharp like a knife blade.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "poem",
+      "narration": "At the prize dinner, they even read a poem to the nose.",
+      "image_prompt": "toon look"
+    },
+    {
+      "art": "end",
+      "narration": "So, how would the judges describe yours? Three words.",
+      "image_prompt": "toon look"
+    }
+  ]
+}
