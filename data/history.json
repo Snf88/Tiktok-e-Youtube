@@ -416,5 +416,14 @@
     "day": "2026-12-30",
     "slot": "YT1",
     "experiment": "E42: crime story whose thief did not know he was stealing; huge moving object in frame one; two-way question 'escaped or kidnapped?'. Should move: viewed vs swiped, comments."
+  },
+  {
+    "date": "2026-12-30",
+    "topic": "The nose contest of Milan, 1898: 23 competitors, official descriptions and a gold medal",
+    "title": "Judges Called His Nose Aggressive",
+    "youtube_id": "JYK3-JG-8Vo",
+    "day": "2026-12-30",
+    "slot": "YT2",
+    "experiment": "E43: a beauty contest nobody has seen, with funny official descriptions as running joke; question asks for three words on the viewer's own nose. Should move: comments, average % viewed."
   }
 ]
