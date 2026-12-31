@@ -77,12 +77,13 @@ def check(yt, topic: str, own: str, long: bool = False) -> dict:
         if not q:
             continue
         found = yt.search().list(part="id", q=q, type="video", maxResults=50, **only).execute()["items"]
-        ids = [i["id"]["videoId"] for i in found]
+        ids = [i["id"]["videoId"] for i in found if "videoId" in i["id"]]  # some answers come without an id
         items = yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids)).execute()["items"] if ids else []
         items = [v for v in items if v["snippet"]["channelId"] != own]
         vids.update({v["id"]: v for v in items})
         closest += items[:4]
-    row = lambda v: (int(v["statistics"].get("viewCount", 0)), f'[{length(v.get("contentDetails", {}).get("duration"))}] {v["snippet"]["title"]}')  # noqa: E731
+    row = lambda v: (int(v["statistics"].get("viewCount", 0)), f'[{length(v.get("contentDetails", {}).get("duration"))}] {v["snippet"]["title"][:90]}'
+                     f' ({v["snippet"].get("channelTitle", "?")}, youtu.be/{v["id"]})')  # noqa: E731
     hits = {i: row(v) for i, v in vids.items()
             if matches(topic, v["snippet"]["title"] + " " + v["snippet"].get("description", ""))}
     near = {v["id"]: row(v) for v in closest if v["id"] not in hits}
@@ -113,9 +114,9 @@ def main(args: list[str]) -> int:
         ours = f" | ours: {past[t]} views" if t in past else ""
         print(f"{verdict(r['count'], r['views'])} | {r['count']} videos, {r['views']:,} views{ours} | {subject(t)}")
         for n, title in r["top"]:
-            print(f"      {n:,} | {title[:90]}")
+            print(f"      {n:,} | {title[:160]}")
         for n, title in r["closest"]:
-            print(f"      closest, not counted: {n:,} | {title[:90]}")
+            print(f"      closest, not counted: {n:,} | {title[:160]}")
     return 0
 
 
