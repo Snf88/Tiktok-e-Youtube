@@ -425,5 +425,14 @@
     "day": "2026-12-30",
     "slot": "YT2",
     "experiment": "E43: a beauty contest nobody has seen, with funny official descriptions as running joke; question asks for three words on the viewer's own nose. Should move: comments, average % viewed."
+  },
+  {
+    "date": "2026-12-31",
+    "topic": "The secret snoring contest of the Portsmouth, Ohio, firemen, 1917: Captain Lou Ellis won without knowing the plan",
+    "title": "He Won While Sound Asleep",
+    "youtube_id": "yjkUnuayp5s",
+    "day": "2026-12-31",
+    "slot": "YT1",
+    "experiment": "E44: relatable comedy (everybody knows a snorer), sound drawn on screen, tag-somebody question. Should move: shares, comments."
   }
 ]
