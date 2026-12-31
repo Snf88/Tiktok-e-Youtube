@@ -442,3 +442,21 @@ bakery, night roof, ladder, bakers' hats. Each is in the `art.js` of its story.
 **Lessons:** a `room` wall must be about 2,600 px high or the cover shows a dark band; a slanted scan has to be rotated before it is cut; run `node --check` on every `art.js`.
 **Sound (E52):** videos with the Kokoro voices came out 5 to 6 dB quieter than the others (-24.5 against -19 LUFS; both YouTube videos of 27 Dec were like that). `even_loudness` in
 `shorts/media.py` now raises them, voice and music together, when a day is stored or sent again. Watch the average % viewed of Kokoro videos before and after.
+
+## 2026-12-31 (weekly long video for Sunday 3 January: `assets/long/why-a-stranger-gave-lincoln-this-knife`)
+**Numbers of the earlier long videos (30 Dec):** "He Bet His Own Funeral" 1 view, watched 13 s of 6:16 (3.7 %); Dijon 8 views. Too few views to read anything but the early exit.
+**Story:** the jackknife that ugly men passed to uglier men: Harvard 1794, a sailor in Halifax, Kentucky, Indiana, a California fair of 1865, and Lincoln on a train.
+**Topics dropped first:** the original pick on newspapers and the quail bet are already told by other videos; the wheelbarrow election bet has a similar Short.
+**Rivals (yt-stats.yml, 31 Dec, `--long`):** "ugliest man jackknife" 3 counted videos, all about something else (Minecraft, WrestleMania); "ugliest man contests" 1 video, 624 views
+(Zimbabwe today); no video on the knife, the Harvard custom or the Liverpool club in web searches of YouTube and TikTok, English and Portuguese. One title seen once, "Have you got what it
+takes to join the Ugly Club?" (149 views), may touch the club chapter: check it again before Sunday.
+| Video | Improvement | Measure |
+| --- | --- | --- |
+| LONG | E53: one object followed through the whole video, with a card "WHO HAS THE KNIFE?" that changes owner; a question asked at 0:35 and answered only at the end; a famous name in the title | average % viewed (was 3.7 %) and views at 7 days |
+
+**Care taken:** Carpenter (1866) says the train story happened, but the same knife and the same jokes were told about others, and the video says so. The Kentucky judge is fiction ("a story
+printed in 1840"). The Halifax story was written a century later. The landlord's wife who died of fright has no proof, and the video says so. Lincoln has no beard on the train: the story is set
+in his lawyer years.
+**Drawings to reuse:** `U` (person with odd nose, chin, ears, wig, wart), jackknife that opens and closes, train carriage with moving windows, `campus`, `study`, `club`, `fair`, `ball`, `wharf`
+with ship, running horses, rifle, `holder` (corner card that follows an object).
+**Lessons:** hold a knife with the blade up, or it seems to stab the person in front; hand it over closed. `scripts/topic_check.py` now prints the channel and link of each rival.

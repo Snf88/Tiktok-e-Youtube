@@ -1,0 +1,298 @@
+{
+ "look": "toon",
+ "format": "long",
+ "slot": "LONG",
+ "day": "2027-01-03",
+ "locale": "en",
+ "title": "Why a Stranger Gave Lincoln This Knife",
+ "topic": "The Ugly Knife: a jackknife handed from ugly man to uglier man, from Harvard in 1794 to Abraham Lincoln",
+ "scenes": [
+  {
+   "art": "train1",
+   "narration": "A stranger walks up to Abraham Lincoln on a train, and puts his hand in his pocket.",
+   "chapter": "The stranger on the train"
+  },
+  {
+   "art": "train2",
+   "narration": "Excuse me, sir, he says. I have something that belongs to you. And he takes out a knife."
+  },
+  {
+   "art": "rule",
+   "narration": "Somebody had given him this knife, years ago, with one rule. Keep it, until you meet a man uglier than you."
+  },
+  {
+   "art": "yours",
+   "narration": "I have carried it ever since, says the stranger. And now, sir, I think it is yours.",
+   "pause": 0.5
+  },
+  {
+   "art": "glee",
+   "narration": "Lincoln used to tell that story about himself. With great glee."
+  },
+  {
+   "art": "carpenter",
+   "narration": "It is in this book from 1866, by a painter who spent six months with him at the White House. He says it really happened.",
+   "img": [
+    "carpenter.jpg"
+   ]
+  },
+  {
+   "art": "older",
+   "narration": "But that knife was already famous, long before Lincoln."
+  },
+  {
+   "art": "trail",
+   "narration": "So I followed it through old books and newspapers, from one ugly man to the next, for seventy years. And at the end, we find out if that story was really his.",
+   "pause": 0.6
+  },
+  {
+   "art": "harvard",
+   "narration": "The oldest trace I found is at Harvard College, in 1794.",
+   "chapter": "The Ugly Knife of Harvard, 1794"
+  },
+  {
+   "art": "consol",
+   "narration": "Every year, the ugliest student of the senior class got a jackknife from his classmates. As a reward, or a consolation, for the plainness of his features."
+  },
+  {
+   "art": "biglow",
+   "narration": "That year, the owner was William Biglow. And before he left college, he wrote a funny will, in verse."
+  },
+  {
+   "art": "thieves",
+   "narration": "He left his candles, a spoon and a hammer to the shy lads who had already stolen them."
+  },
+  {
+   "art": "prentiss",
+   "narration": "And he left the knife to his friend Charles Prentiss. That knife, he wrote, which ugliness inherits, and due to his superior merits."
+  },
+  {
+   "art": "descend",
+   "narration": "It must go from class to class, he said, till time and ugliness shall end."
+  },
+  {
+   "art": "sumner",
+   "narration": "A year later, Prentiss wrote his own will, and passed it on to Charles Sumner. He grew up to be a sheriff."
+  },
+  {
+   "art": "chain",
+   "narration": "They say the knife had a big blade at one end, and an iron chain at the other, to fasten it to its owner."
+  },
+  {
+   "art": "lost",
+   "narration": "They lost it anyway."
+  },
+  {
+   "art": "oyster",
+   "narration": "After that, any knife would do. Even an oyster knife."
+  },
+  {
+   "art": "wooden",
+   "narration": "One winner got a knife made of wood. He burned it immediately."
+  },
+  {
+   "art": "vote",
+   "narration": "By the 1850s, the class voted for the winner, and could spend up to twenty dollars on the knife."
+  },
+  {
+   "art": "medal",
+   "narration": "It wasn't the only prize. The laziest man at Harvard got a leather medal. And at a college in Indiana, the knife went to the greatest liar.",
+   "pause": 0.6
+  },
+  {
+   "art": "sailor",
+   "narration": "But the knife did not stay in college. Around 1810, in Halifax, Nova Scotia, a sailor was carrying one.",
+   "chapter": "From one ugly man to the next"
+  },
+  {
+   "art": "sailor2",
+   "narration": "His shipmates had given it to him, because he was the ugliest man they had ever seen."
+  },
+  {
+   "art": "sabatier",
+   "narration": "Then he met Mister William Sabatier. The sailor took a good look. And a rule is a rule."
+  },
+  {
+   "art": "nq",
+   "narration": "That is how a reader told it to a London magazine, a hundred years later.",
+   "img": [
+    "sailor.jpg"
+   ]
+  },
+  {
+   "art": "race",
+   "narration": "In a Kentucky story printed in 1840, a horse race needs a judge. One man is the undisputed possessor of the celebrated jackknife.",
+   "img": [
+    "race.jpg"
+   ]
+  },
+  {
+   "art": "irons",
+   "narration": "They had moulded his face on the irons of the fireplace, to frighten the children away from the fire. He got the job."
+  },
+  {
+   "art": "jones",
+   "narration": "And in Indiana, a lawyer called Judge Jones was given the knife at the State Fair. He laughed, and put it in his pocket."
+  },
+  {
+   "art": "follow",
+   "narration": "Then one day he saw a man in the street. He followed him through the whole town, studying his face."
+  },
+  {
+   "art": "present",
+   "narration": "My dear sir, he said, I have a present that belongs to you. I thought this prize was fair, until I met you. And he quietly walked away.",
+   "pause": 0.6
+  },
+  {
+   "art": "fair",
+   "narration": "My favourite is from California, in October 1865. A county fair gave prizes for the best bull, the best butter, and the ugliest man.",
+   "chapter": "The man who won his own prize"
+  },
+  {
+   "art": "premium",
+   "narration": "Here it is. An elegant jackknife, for the ugliest man. A gift from Mister Cunningham.",
+   "img": [
+    "premium.jpg"
+   ]
+  },
+  {
+   "art": "ladies",
+   "narration": "The jury was a committee of ladies. They read their report in the ballroom, at midnight."
+  },
+  {
+   "art": "senator",
+   "narration": "First came Senator Stewart, of Nevada. It was so close, they were sorry they didn't have two knives."
+  },
+  {
+   "art": "sexton",
+   "narration": "But a judge called Sexton wanted it too. He found a rule. No prizes for people from another state."
+  },
+  {
+   "art": "sigh",
+   "narration": "The report says that the senator folded his arms, and walked away, sighing with the wind in the pines."
+  },
+  {
+   "art": "rules2",
+   "narration": "So the knife was going to the judge. Until somebody else found a rule. The judge didn't live in the right county either."
+  },
+  {
+   "art": "captain",
+   "narration": "And who found it? Captain Cunningham. The man who gave the knife. So he won his own prize."
+  },
+  {
+   "art": "speech",
+   "narration": "He hung it round his neck, on a rope, and made a speech. Prizes are for those who excel, he said. So this proves that I excel at something.",
+   "pause": 0.7
+  },
+  {
+   "art": "liverpool",
+   "narration": "And some men wanted to be ugly long before that. In 1743, in Liverpool, England, there was a whole club for it.",
+   "chapter": "The Ugly Face Club, 1743"
+  },
+  {
+   "art": "clubrules",
+   "narration": "To get in, you had to be single, and honourable, and good fun. And there had to be something odd, or droll, about your face."
+  },
+  {
+   "art": "points",
+   "narration": "A large mouth, thin jaws, or a long nose and a long chin that almost met. All good points."
+  },
+  {
+   "art": "farmer",
+   "narration": "One merchant, Joseph Farmer, was called the phoenix of the society. A face like his, they wrote, would not appear again for a thousand years."
+  },
+  {
+   "art": "wood",
+   "narration": "And they described an architect like a building. Stone coloured complexion. A dimple in his attic storey."
+  },
+  {
+   "art": "accounts",
+   "narration": "Their account book survived. Six shillings for the barber. And seventeen and six, for five pictures of ugly faces."
+  },
+  {
+   "art": "married",
+   "narration": "And if a member got married? He paid a fine."
+  },
+  {
+   "art": "fake",
+   "narration": "But careful. In 1842, an American paper said that London had an Ugly Club too, so ugly that the landlord's wife opened the door, and died of fright. I found nothing to prove it.",
+   "img": [
+    "ugly1842.jpg"
+   ],
+   "pause": 0.6
+  },
+  {
+   "art": "virginia",
+   "narration": "In 1866, the Ugly Club at the University of Virginia gave the ugliest man a pair of boots. The most conceited man got slippers.",
+   "chapter": "Vote for the ugliest"
+  },
+  {
+   "art": "vote1903",
+   "narration": "And in 1903, a newspaper in Kentucky let its readers vote for the ugliest man in the county."
+  },
+  {
+   "art": "withdraw",
+   "narration": "One candidate gave up. He had just seen his friend, Charlie Smithson. Uglier than Charlie? His conscience would not let him say that.",
+   "pause": 0.7
+  },
+  {
+   "art": "back",
+   "narration": "So, back to the train. Did a stranger really give Lincoln that knife?",
+   "chapter": "Was it really Lincoln's story?"
+  },
+  {
+   "art": "archie",
+   "narration": "The painter believed it. But Lincoln also joked that the knife belonged to a friend, Archie Williams, who had carried it for twenty years."
+  },
+  {
+   "art": "rifle",
+   "narration": "And people told another one. Young Abe points his gun at a stranger. I promised to shoot any man uglier than me."
+  },
+  {
+   "art": "rifle2",
+   "narration": "The stranger takes a good look at him. If I am uglier than you, he says, then shoot."
+  },
+  {
+   "art": "joke1853",
+   "narration": "It's a great joke. But a Pennsylvania newspaper printed it in 1853, about somebody else."
+  },
+  {
+   "art": "many",
+   "narration": "So maybe there were many knives. Or maybe Lincoln just knew a good story when he heard one."
+  },
+  {
+   "art": "why",
+   "narration": "That knife was an insult. He put it in his pocket, and turned it into a joke that made everybody like him."
+  },
+  {
+   "art": "face",
+   "narration": "And this is the face. You decide.",
+   "img": [
+    "lincoln.jpg"
+   ],
+   "pause": 0.6
+  },
+  {
+   "art": "end",
+   "narration": "I never found out where the knife is now. So if a stranger says, I have something that belongs to you, be careful. Who would you give it to? Tell me in the comments. And see you next Sunday."
+  }
+ ],
+ "description": "For seventy years, Americans passed a jackknife from one ugly man to an uglier one. It started as a student joke at Harvard, travelled with a sailor and a judge, was won by the man who had donated it, and ended up in Abraham Lincoln's favourite story about his own face.\n\nSources: F. B. Carpenter, \"Six Months at the White House with Abraham Lincoln\", 1866, pages 148-149. B. H. Hall, \"A Collection of College Words and Customs\", 1856, pages 267-270 (the Harvard knife; it quotes the Federal Orrery, Boston, 1795). William Biglow's will: Proceedings of the Massachusetts Historical Society, November 1911. H. D. Sheldon, \"Student Life and Customs\", 1901. Notes and Queries, 25 December 1909 and 22 January 1910 (the sailor in Halifax). \"A Quarter Race in Kentucky\", American Turf Register, October 1840. Harper's New Monthly Magazine, September 1858 (Judge Jones). \"A Special Premium\", The Quincy Union (California), 14 October 1865. The Ugly Face Club: Liverpool Mercury, 29 September 1887, and Transactions of the Historic Society of Lancashire and Cheshire, 1912. The Dramatic Mirror, 12 February 1842. The New York Times, 3 July 1866 (University of Virginia). Hopkinsville Kentuckian, 2 and 30 June 1903. \"Ugly vs. Ugly\", Democrat and Sentinel (Pennsylvania), 30 December 1853.\n\nWhat we don't know: whether the stranger on the train existed. Carpenter says that it really happened; the same knife and the same jokes were already told about other men. The Kentucky story is fiction. The Halifax story was written down a century later. The photograph of Lincoln is from 1864.\n\nThe drawings are ours. The voice is computer-generated.",
+ "tags": [
+  "history",
+  "weird history",
+  "abraham lincoln",
+  "ugly club",
+  "harvard history",
+  "1800s",
+  "forgotten history",
+  "strange traditions",
+  "true story",
+  "animated history"
+ ],
+ "hashtags": [
+  "#history",
+  "#weirdhistory",
+  "#lincoln"
+ ]
+}
