@@ -460,3 +460,13 @@ in his lawyer years.
 **Drawings to reuse:** `U` (person with odd nose, chin, ears, wig, wart), jackknife that opens and closes, train carriage with moving windows, `campus`, `study`, `club`, `fair`, `ball`, `wharf`
 with ship, running horses, rifle, `holder` (corner card that follows an object).
 **Lessons:** hold a knife with the blade up, or it seems to stab the person in front; hand it over closed. `scripts/topic_check.py` now prints the channel and link of each rival.
+
+## 2027-01-01 (checks for the long videos of 3 and 10 January)
+**Ugly Knife, second check:** still told by nobody on YouTube. One chapter (the Ugly Face Club, 1 of 6.8 minutes) has a short Polish video about the same club: 1:36, 1,043 views, `3ERrxUpEsEA`.
+**Ideas for 10 January** (YouTube with `--long`, plus web search of YouTube and TikTok in English and Portuguese). The verdict counts words, so read the closest titles:
+| Idea | Same story on YouTube | Old pages read so far | Take care |
+| --- | --- | --- | --- |
+| Henpecked Husbands: secret hilltop meetings with sentries, 1906-1927 | none; the matches are jokes, dramas and a Disney episode. Not opened: "Hen-Pecked Husbands" (`HbgQ8ORmlaQ`), maybe an old newsreel | Portsmouth Herald, 14 July 1924; Journal of Education, 3 Dec 1925 (the wives' society); Brainerd Daily Dispatch, 6 Feb 1911; New Castle News, 28 Jan 1927 | Three different clubs (Lancashire, Yorkshire, Oldham). Press jokes ("1,387 years before Christ") are not facts |
+| Talking marathon, New York, 1928 | none (0 to 2 videos, all about something else) | Atlanta Constitution, 26 Dec 1928; Washington Post, 10 and 29 Dec 1928; Brainerd Daily Dispatch, 27 Dec 1928; Time, "Gab Fest" | 31 or 36 contestants; ended in a tie, the tie-break is not found yet |
+| Shaving matches between barbers, 1858-1901 | none (2 videos, both about something else) | Ballou's, 11 Dec 1858 (70 men in an hour); Atlanta Constitution, 17 Jan 1883 ($1,000); Freeland Tribune, 12 June 1890 (girl of four); Police Gazette, 30 Mar 1895 | Many small cases, no single hero; the times are the barbers' own claims |
+Dropped: rocking chair marathons of 1929 (a British Movietone newsreel of one is on YouTube), theatre hats, champion liars, laziest man (too few pages).
