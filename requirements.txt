@@ -13,4 +13,4 @@ onnxruntime>=1.20
 opencv-python-headless>=4.10
 playwright>=1.48
 kokoro>=0.9.4
-soundfile>=0.12
+soundfile>=0.14.0
