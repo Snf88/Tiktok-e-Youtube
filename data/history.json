@@ -443,5 +443,14 @@
     "day": "2026-12-31",
     "slot": "YT2",
     "experiment": "E45: crime comedy whose punchline is a real official sentence; two-way question. Should move: rewatches, comments."
+  },
+  {
+    "date": "2027-01-01",
+    "topic": "The Bald Head Club of America, Winsted, Connecticut, 1914: men shaved their heads to be bald enough",
+    "title": "They Shaved to Join the Club",
+    "youtube_id": "c7NrwIzCFEQ",
+    "day": "2027-01-01",
+    "slot": "YT1",
+    "experiment": "E46: cheerful club story with a surprise gift at the end and a 'who would you sign up?' question. Should move: shares, comments."
   }
 ]
