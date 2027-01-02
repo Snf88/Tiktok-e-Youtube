@@ -461,5 +461,14 @@
     "day": "2027-01-01",
     "slot": "YT2",
     "experiment": "E47: shortest hook so far (5 words) that is the whole joke; last line turns the question on the jury. Should move: viewed vs swiped, rewatches."
+  },
+  {
+    "date": "2027-01-02",
+    "topic": "The wooden-leg race of Nogent-sur-Marne, France, 1895: the winner was disqualified because he had a knee",
+    "title": "Disqualified for Having a Knee",
+    "youtube_id": "hvhxEiBEvrY",
+    "day": "2027-01-02",
+    "slot": "YT1",
+    "experiment": "E48: paradox in the first sentence (won, but had a knee) that only the middle explains; fair or not question. Should move: average % viewed, comments."
   }
 ]
