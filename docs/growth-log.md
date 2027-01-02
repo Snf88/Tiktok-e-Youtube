@@ -293,6 +293,20 @@ got 4 views. Small sample; the 12-15 Dec videos (new channel) do not follow it.
 | OPEN topics only | E28 | average views at 48 h back above 1,000 (review 2 Jan) |
 | Stronger story in YT1 | E29 | YT1 + YT2 total per day vs 20-23 Dec (about 1,090) |
 
+**Result, read on 2 January 2027** (`yt-stats.yml`, lifetime views so far; the videos of 31 Dec and 1 Jan have had less than 48 h).
+| Shorts published | Videos | Mean views | Median |
+| --- | --- | --- | --- |
+| 16-19 Dec | 8 | 1,052 | 1,024 |
+| 20-23 Dec | 8 | 545 | 592 |
+| 24-25 Dec | 4 | 628 | 712 |
+| 26 Dec-1 Jan (toon look, unique stories) | 14 | 256 | 172 |
+- E28 **failed its target**: 256 views instead of more than 1,000. E29 failed too: about 510 views per day instead of 1,090; YT1 beat YT2 on 4 of 7 days.
+- People who see them watch about as much as before: mean 51% viewed (10 videos of 26-30 Dec with data) against 52% for 20-23 Dec. So YouTube is showing them less.
+  The cause is not proven: toon look, unique stories, the holidays and the fall that began on 20 Dec are all mixed.
+- Most watched: 12 Bees 72%, 5 Cats 71%, Blindfolded Women Judged 67% (only 33 views). Least: Golden Peanut 38%, Entire Jail 40%, Potato Duel 41%.
+- First signs of recovery: They Shaved to Join the Club had 989 views in its first 21 hours.
+- Decision: uniqueness and the look are the owner's rules, so they stay. Read again on 9 January, with a normal week after the holidays.
+
 ## 2026-12-24 (night: the toon look starts on 26 Dec)
 **Owner's choice:** sample 3, a full-screen cartoon with the lantern explorer, for all four daily videos from 26 Dec. **Start date: 2026-12-26.**
 It starts the same day as rule 15 (OPEN topics, stronger story in YT1), so the first week cannot separate the two effects. TT1 keeps the

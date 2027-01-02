@@ -76,7 +76,7 @@ Code, comments and commit messages are in English.
     The queue may be short: never refill it from a list of weird facts to reach a number of lines (this wins over the daily task's prompt). If it
     is empty, find the day's two stories in old pages. b) Of the two stories of the day, the stronger one goes in YT1 (afternoon) and the other in YT2. Stronger = the fact is
     impossible to believe and can be seen in frame one; if equal, the one with fewer rival views. TT1 and TT2 follow the same order. c) Log the
-    rival views of each video in `docs/growth-log.md` and review this rule on 2 January 2027. The toon look started the same day (26 Dec, owner's choice), so the numbers of 26 Dec to 1 Jan mix both changes: say so when reading them.
+    rival views of each video in `docs/growth-log.md` and review this rule on 9 January 2027 (first reading, 2 January: views fell, cause not proven; see the log). The toon look started the same day (26 Dec, owner's choice), so the numbers of 26 Dec to 1 Jan mix both changes: say so when reading them.
 16. **Be different (owner, 24 December 2026; top priority in every video).** The channel must not be one more channel of generic AI videos.
     Find stories in old magazines and newspapers, keep the page as proof, compare a second source, and follow `docs/format.md`.
     **The owner approved the toon look with the lantern explorer on 24 December 2026, for all four videos of the day from 26 Dec.** This wins
