@@ -46,7 +46,7 @@ def test_check_searches_both_halves_and_shows_near_misses():
     r = tc.check(yt, "The bees that raced pigeons: twelve bees rolled in flour beat twelve pigeons home in 1888", "me")
     assert len(yt.queries) == 2
     assert (r["count"], r["views"]) == (1, 700)          # our own video never counts
-    assert r["closest"] == [(90_000, "[0:00] Pigeon races a car")]  # shown, so a person can judge it
+    assert r["closest"] == [(90_000, "[0:00] Pigeon races a car (?, youtu.be/b)")]  # shown, so a person can judge it
 
 
 def test_long_check_adds_a_search_and_lengths_are_readable():

@@ -442,3 +442,31 @@ bakery, night roof, ladder, bakers' hats. Each is in the `art.js` of its story.
 **Lessons:** a `room` wall must be about 2,600 px high or the cover shows a dark band; a slanted scan has to be rotated before it is cut; run `node --check` on every `art.js`.
 **Sound (E52):** videos with the Kokoro voices came out 5 to 6 dB quieter than the others (-24.5 against -19 LUFS; both YouTube videos of 27 Dec were like that). `even_loudness` in
 `shorts/media.py` now raises them, voice and music together, when a day is stored or sent again. Watch the average % viewed of Kokoro videos before and after.
+
+## 2026-12-31 (weekly long video for Sunday 3 January: `assets/long/why-a-stranger-gave-lincoln-this-knife`)
+**Numbers of the earlier long videos (30 Dec):** "He Bet His Own Funeral" 1 view, watched 13 s of 6:16 (3.7 %); Dijon 8 views. Too few views to read anything but the early exit.
+**Story:** the jackknife that ugly men passed to uglier men: Harvard 1794, a sailor in Halifax, Kentucky, Indiana, a California fair of 1865, and Lincoln on a train.
+**Topics dropped first:** the original pick on newspapers and the quail bet are already told by other videos; the wheelbarrow election bet has a similar Short.
+**Rivals (yt-stats.yml, 31 Dec, `--long`):** "ugliest man jackknife" 3 counted videos, all about something else (Minecraft, WrestleMania); "ugliest man contests" 1 video, 624 views
+(Zimbabwe today); no video on the knife, the Harvard custom or the Liverpool club in web searches of YouTube and TikTok, English and Portuguese. One title seen once, "Have you got what it
+takes to join the Ugly Club?" (149 views), may touch the club chapter: check it again before Sunday.
+| Video | Improvement | Measure |
+| --- | --- | --- |
+| LONG | E53: one object followed through the whole video, with a card "WHO HAS THE KNIFE?" that changes owner; a question asked at 0:35 and answered only at the end; a famous name in the title | average % viewed (was 3.7 %) and views at 7 days |
+
+**Care taken:** Carpenter (1866) says the train story happened, but the same knife and the same jokes were told about others, and the video says so. The Kentucky judge is fiction ("a story
+printed in 1840"). The Halifax story was written a century later. The landlord's wife who died of fright has no proof, and the video says so. Lincoln has no beard on the train: the story is set
+in his lawyer years.
+**Drawings to reuse:** `U` (person with odd nose, chin, ears, wig, wart), jackknife that opens and closes, train carriage with moving windows, `campus`, `study`, `club`, `fair`, `ball`, `wharf`
+with ship, running horses, rifle, `holder` (corner card that follows an object).
+**Lessons:** hold a knife with the blade up, or it seems to stab the person in front; hand it over closed. `scripts/topic_check.py` now prints the channel and link of each rival.
+
+## 2027-01-01 (checks for the long videos of 3 and 10 January)
+**Ugly Knife, second check:** still told by nobody on YouTube. One chapter (the Ugly Face Club, 1 of 6.8 minutes) has a short Polish video about the same club: 1:36, 1,043 views, `3ERrxUpEsEA`.
+**Ideas for 10 January** (YouTube with `--long`, plus web search of YouTube and TikTok in English and Portuguese). The verdict counts words, so read the closest titles:
+| Idea | Same story on YouTube | Old pages read so far | Take care |
+| --- | --- | --- | --- |
+| Henpecked Husbands: secret hilltop meetings with sentries, 1906-1927 | none; the matches are jokes, dramas and a Disney episode. Not opened: "Hen-Pecked Husbands" (`HbgQ8ORmlaQ`), maybe an old newsreel | Portsmouth Herald, 14 July 1924; Journal of Education, 3 Dec 1925 (the wives' society); Brainerd Daily Dispatch, 6 Feb 1911; New Castle News, 28 Jan 1927 | Three different clubs (Lancashire, Yorkshire, Oldham). Press jokes ("1,387 years before Christ") are not facts |
+| Talking marathon, New York, 1928 | none (0 to 2 videos, all about something else) | Atlanta Constitution, 26 Dec 1928; Washington Post, 10 and 29 Dec 1928; Brainerd Daily Dispatch, 27 Dec 1928; Time, "Gab Fest" | 31 or 36 contestants; ended in a tie, the tie-break is not found yet |
+| Shaving matches between barbers, 1858-1901 | none (2 videos, both about something else) | Ballou's, 11 Dec 1858 (70 men in an hour); Atlanta Constitution, 17 Jan 1883 ($1,000); Freeland Tribune, 12 June 1890 (girl of four); Police Gazette, 30 Mar 1895 | Many small cases, no single hero; the times are the barbers' own claims |
+Dropped: rocking chair marathons of 1929 (a British Movietone newsreel of one is on YouTube), theatre hats, champion liars, laziest man (too few pages).
